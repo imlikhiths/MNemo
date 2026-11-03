@@ -8,6 +8,7 @@
 #   python -m intake.extract ... --list > needed.txt        (only print the video ids of the plan)
 
 import argparse
+import faulthandler
 import glob
 import json
 import os
@@ -43,7 +44,9 @@ def main():
     ap.add_argument("--negatives", type=float, default=0.6)
     ap.add_argument("--shard", default="0/1", help="i/n: this process does every n-th video starting at i")
     ap.add_argument("--list", action="store_true", help="print the planned video ids and stop")
+    ap.add_argument("--limit", type=int, default=None, help="only the first N videos of this shard (for a test)")
     a = ap.parse_args()
+    faulthandler.enable()                     # a crash inside MediaPipe / OpenCV / torch still prints where
 
     videos = plan(a.ann, a.negatives)
     if a.list:
@@ -55,7 +58,9 @@ def main():
     perception = Perception(any_object=True, own_hands_only=False)   # public videos: any hand, any COCO object
     fx = IntakeFeatures()
     files = find_videos(a.videos)
-    todo = videos[i::n]
+    todo = videos[i::n][:a.limit]
+    print(f"shard {a.shard}: {len(todo)} videos, {sum(v['id'] in files for v in todo)} of them found under {a.videos}",
+          flush=True)
     t_start, done, missing = time.time(), 0, 0
     for k, v in enumerate(todo, 1):
         out = os.path.join(a.out, v["split"], f"{v['subject']}__{v['id']}.npz")
@@ -65,6 +70,8 @@ def main():
             missing += 1
             continue
         t0 = time.time()
+        if done < 3:
+            print(f"  starting {v['id']} ({files[v['id']]})", flush=True)
         feats, times = video_features(files[v["id"]], perception, fx)
         if not len(times):
             print(f"  [{k}/{len(todo)}] {v['id']}: unreadable, skipped", flush=True)
