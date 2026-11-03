@@ -163,3 +163,15 @@ MODEL_CHECKPOINT = _p("models", "hoi_tcn.pt")
 FEATURE_DIR = _p("data", "features")
 OWN_VIDEO_DIR = _p("data", "own", "videos")
 OWN_LABELS_CSV = _p("data", "own", "labels.csv")
+
+# ── INTAKE: eating and drinking (intake/) ──
+# One box: a chest camera and our own small model (the HOI-TCN architecture) detect WHEN the wearer drinks or
+# eats; the intake log keeps the times and raises "no drink for N hours" alerts. No big pretrained model.
+INTAKE_FPS = 5                 # frames per second for intake (drinking lasts ~8 s; half the work of 10 fps)
+INTAKE_CLASSES = ["drink", "eat"]
+# COCO names (YOLOv8n) that tell the model what is near the hand
+INTAKE_CONTAINERS = {"cup", "bottle", "wine glass"}
+INTAKE_FOOD = {"banana", "apple", "sandwich", "orange", "broccoli", "carrot", "hot dog", "pizza", "donut", "cake"}
+INTAKE_UTENSILS = {"fork", "knife", "spoon", "bowl"}
+INTAKE_MODEL = _p("models", "intake_tcn.pt")     # our trained model (intake/train.py)
+INTAKE_NO_DRINK_ALERT_H = 3.0  # alert when nothing was drunk for this long (while the camera was worn)
