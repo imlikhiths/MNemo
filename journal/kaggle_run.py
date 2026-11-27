@@ -1,0 +1,96 @@
+# journal/kaggle_run.py
+# Run diary jobs on a GPU (Kaggle T4): each job = one system on one recording under one camera-off condition
+# (journal/jobs.py writes the job files on the laptop). Answers are cached per model under the exact prompt
+# (journal/runner.py), so a stopped run continues and identical prompts are never asked twice.
+#
+#   python -m journal.kaggle_run --jobs jobs.json --roots roots.json --out OUT [--shard 0/3]
+#
+# Output: OUT/diaries/<system>/<recording>__<nogap|gaps>.json  {windows, rows, stats}
+#         OUT/cache/<model>.jsonl                              the prompt cache
+
+import argparse
+import json
+import os
+import time
+
+from journal.recording import load_recording
+from journal.runner import PromptCache, gpu_name, rows_to_json, run_diary, windows_to_json
+
+
+class FakeDescriber:
+    """For dry runs (--fake): checks videos, windows and files without a GPU."""
+
+    def __init__(self, model):
+        self.model_id = "fake:" + model
+
+    def _video_call(self, images, seconds, fn, max_new_tokens, stop_on_loop=False):
+        fn(len(images) + len(images) % 2)
+        return "PLACE: kitchen\nDID: picks up | cup | -"
+
+
+def out_path(out: str, job: dict) -> str:
+    rec_id = job["rec"].get("id") or f"epic_{job['rec']['name']}"
+    return os.path.join(out, "diaries", job["system"], f"{rec_id}__{'gaps' if job['gaps'] else 'nogap'}.json")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--jobs", required=True)
+    ap.add_argument("--roots", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--shard", default="0/1", help="i/n: this run does every n-th recording, starting at i")
+    ap.add_argument("--fake", action="store_true", help="dry run without a GPU: a fake model answers every window")
+    a = ap.parse_args()
+    with open(a.jobs) as f:
+        jobs = json.load(f)["jobs"]
+    with open(a.roots) as f:
+        roots = json.load(f)
+    i, n = map(int, a.shard.split("/"))
+    recs = sorted({j["rec"].get("id") or f"epic_{j['rec']['name']}" for j in jobs})
+    mine = set(recs[i::n])
+    todo = [j for j in jobs if (j["rec"].get("id") or f"epic_{j['rec']['name']}") in mine
+            and not os.path.exists(out_path(a.out, j))]
+    print(f"{len(jobs)} jobs, {len(todo)} to run in shard {a.shard} on {gpu_name()}", flush=True)
+    from modules.vlm_logger import VLMDescriber
+    describers, caches = {}, {}
+    os.makedirs(os.path.join(a.out, "cache"), exist_ok=True)
+    t_start = time.time()
+    for k, job in enumerate(sorted(todo, key=lambda j: (j["model"], j["system"])), 1):
+        model = job["model"]
+        if model not in describers:
+            describers.clear()                                    # one model in GPU memory at a time
+            import gc
+            gc.collect()
+            describers[model] = FakeDescriber(model) if a.fake else VLMDescriber(model_id=model)
+        if model not in caches:
+            caches[model] = PromptCache(os.path.join(a.out, "cache", model.replace("/", "__") + ".jsonl"))
+        cache = caches[model]
+        try:
+            rec = load_recording(job["rec"], roots, gaps=job["gaps"])
+        except FileNotFoundError as e:
+            print(f"  [{k}/{len(todo)}] {job['system']} {job['rec'].get('id')}: MISSING VIDEO {e}", flush=True)
+            continue
+        call = None if job["call"] is None else {int(x): bool(v) for x, v in job["call"].items()}
+        t0 = time.time()
+        ws, rows = run_diary(rec, describers[model], job["style"], call, cache, job["version"], job["frames"])
+        called = [w for w in ws if w["called"]]
+        video_s = sum(p.length for p in rec.visible)
+        stats = {"windows": len(ws), "calls": len(called), "new_calls": sum(not w["cached"] for w in called),
+                 "vlm_seconds": round(sum(w["dt"] for w in called), 1), "video_seconds": round(video_s, 1),
+                 "vlm_per_video_second": round(sum(w["dt"] for w in called) / video_s, 3) if video_s else None,
+                 "gpu": gpu_name(), "wall_seconds": round(time.time() - t0, 1)}
+        path = out_path(a.out, job)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path + ".part", "w") as f:
+            json.dump({"job": {x: job[x] for x in job if x != "call"}, "windows": windows_to_json(ws),
+                       "rows": rows_to_json(rows), "stats": stats}, f)
+        os.replace(path + ".part", path)
+        el = (time.time() - t_start) / 60
+        print(f"  [{k}/{len(todo)}] {job['system']:>18s} {rec.id}{' (gaps)' if job['gaps'] else ''}: "
+              f"{stats['calls']}/{stats['windows']} calls, {stats['new_calls']} new, "
+              f"{stats['vlm_per_video_second']} VLM s/s | {el:.0f} min", flush=True)
+    print("done", flush=True)
+
+
+if __name__ == "__main__":
+    main()
