@@ -154,7 +154,9 @@ def window_mean(store: dict, idx: np.ndarray, values: np.ndarray) -> dict[int, f
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", required=True, help="a journal/sets file name, e.g. adl_sessions, charades_sessions")
+    ap.add_argument("--set", required=True, help="a journal/sets file name (adl_sessions, charades_sessions, ...), or "
+                    "charades_train (the train people's videos, for the intake detector)")
+    ap.add_argument("--charades-ann", default="data/charades_ann/CharadesEgo")
     ap.add_argument("--roots", required=True, help='JSON file: {"epic": ..., "charades": ..., "adl": ...}')
     ap.add_argument("--out", required=True)
     ap.add_argument("--shard", default="0/1")
@@ -167,8 +169,12 @@ def main():
     torch.set_num_threads(a.threads)
     cv2.setNumThreads(1)
     from journal.fetch_epic import SETS
-    with open(os.path.join(SETS, f"{a.set}.json")) as f:
-        entries = json.load(f)
+    if a.set == "charades_train":
+        from journal.train_small import charades_train_entries
+        entries = charades_train_entries(a.charades_ann)
+    else:
+        with open(os.path.join(SETS, f"{a.set}.json")) as f:
+            entries = json.load(f)
     with open(a.roots) as f:
         roots = json.load(f)
     i, n = map(int, a.shard.split("/"))
