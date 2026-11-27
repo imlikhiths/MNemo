@@ -45,8 +45,8 @@ EPIC_SAVED_NAMES = {
 HOI_PIECE_S = 60.0                     # small-model training / validation / test pieces (tools.fetch_epic_windows)
 
 SESSION_MIN_S, SESSION_MAX_S = 20 * 60.0, 30 * 60.0
-EPIC_SESSION_GAP_S = 300.0             # camera off between two EPIC videos of a session
-CHARADES_GAP_S = 60.0                  # camera off between two Charades-Ego videos of a session
+EPIC_SESSION_GAP_S = 0.0               # videos of a session are joined back to back (Amendment A0)
+CHARADES_GAP_S = 0.0                   # (Amendment A0); camera-off time = the simulated blocks only
 GAP_SHARE = 0.15                       # simulated camera-off time: 15% of the recorded time, in 1-3 blocks
 CLIP_S = 60.0
 
@@ -265,7 +265,7 @@ def charades_people(ann_dir: str, val_fraction: float = 0.15, seed: int = 0):
 
 
 def charades_sessions(rows: list[dict], people: list[str], role: str) -> list[dict]:
-    """All first-person videos of one person, in random order, joined with 60-s camera-off gaps."""
+    """All first-person videos of one person, in random order, joined back to back (Amendment A0)."""
     by_p = defaultdict(list)
     for r in rows:
         if r["subject"] in people:

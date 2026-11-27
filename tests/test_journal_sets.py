@@ -44,7 +44,7 @@ def test_sessions_are_continuous_disjoint_and_20_to_30_min():
         assert not seen & set(vids)
         seen |= set(vids)
         for a, b in zip(s["parts"], s["parts"][1:]):
-            assert b["at_s"] >= a["at_s"] + (a["to_s"] - a["from_s"])            # in order, never overlapping
+            assert b["at_s"] >= a["at_s"] + (a["to_s"] - a["from_s"]) - 0.01     # in order, never overlapping
         for a, b in s["not_scored"]:
             assert 0 <= a < b <= s["timeline_s"]
 

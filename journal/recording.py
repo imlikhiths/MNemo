@@ -83,12 +83,18 @@ class Recording:
 
 # ── building recordings from the frozen sets ──
 
+_INDEX: dict[str, dict[str, str]] = {}
+
+
 def _find(root: str, name: str) -> str:
-    for ext in ("mp4", "MP4"):
-        hits = glob.glob(os.path.join(root, "**", f"{name}.{ext}"), recursive=True)
-        if hits:
-            return hits[0]
-    raise FileNotFoundError(f"{name} not found under {root}")
+    """Path of <name>.mp4 anywhere under root (the folder is indexed once)."""
+    if root not in _INDEX:
+        _INDEX[root] = {os.path.splitext(os.path.basename(p))[0]: p
+                        for ext in ("mp4", "MP4") for p in glob.glob(os.path.join(root, "**", f"*.{ext}"),
+                                                                     recursive=True)}
+    if name not in _INDEX[root]:
+        raise FileNotFoundError(f"{name} not found under {root}")
+    return _INDEX[root][name]
 
 
 def video_seconds(path: str) -> float:
@@ -140,8 +146,9 @@ def load_recording(entry: dict, roots: dict, gaps: bool = False) -> Recording:
     """entry: one item of epic_test_clips / epic_val_clips / epic_sessions / charades_sessions / adl_sessions.
     roots: {"epic": folder with clips/ and sessions/, "charades": folder with <id>.mp4, "adl": ADL folder}."""
     ds = entry["dataset"]
-    if "parts" not in entry and ds == "EPIC-KITCHENS-100":                         # one-minute clip
-        parts = [Part(entry["video"], os.path.join(roots["epic"], "clips", entry["name"] + ".mp4"), 0.0,
+    if "parts" not in entry and ds == "EPIC-KITCHENS-100":           # one-minute clip or training piece
+        folder = "train" if entry["role"] == "train" else "clips"
+        parts = [Part(entry["video"], os.path.join(roots["epic"], folder, entry["name"] + ".mp4"), 0.0,
                       entry["length"], 0.0, entry["start"])]
         timeline, blocks, not_scored = entry["length"], [], []
     elif ds == "EPIC-KITCHENS-100":

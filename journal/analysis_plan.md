@@ -41,9 +41,9 @@ small-model pieces.
 | Set | Source | People | Size | Role |
 |---|---|---|---|---|
 | T1 EPIC clips | EPIC-KITCHENS-100, test people P02 P06 P08 P14 P26 | 5 | 100 one-minute clips (P14: 2, footage used up) | test |
-| T2 EPIC sessions | same people; consecutive videos joined, 5-min camera-off gap between videos | 4 (P14 too short) | 8 sessions, 23.5–30 min, 3.9 h | test |
+| T2 EPIC sessions | same people; consecutive videos joined back to back (A0) | 4 (P14 too short) | 8 sessions, 23.5–30 min, 3.9 h | test |
 | T3 ADL | Pirsiavash & Ramanan 2012: **chest-mounted** GoPro, own homes, unscripted | 20 | 20 recordings, about 30 min each, about 10 h | test (zero-shot: never trained or tuned on) |
-| T4 Charades-Ego sessions | all first-person test videos of a person, random order, 60-s gaps | 27 (anyone also in train excluded) | 27 sessions, 760 videos, 6.1 h | test |
+| T4 Charades-Ego sessions | all first-person test videos of a person, random order, joined back to back (A0) | 27 (anyone also in train excluded) | 27 sessions, 760 videos, 6.1 h | test |
 | T5 Ego4D NLQ | the three runs made before this plan (20 different clips each, τ = 0.6, the value the validation rule also chose) | — | 147–226 questions per run | reported as already run |
 | V-EPIC | EPIC validation people P04 P21 P22 P27 P31 | 5 | 30 earlier + 30 new one-minute clips, 3 sessions | validation |
 | V-Charades | 15% of Charades-Ego train people (seed 0) | 11 | 11 sessions, 3.9 h | validation |
@@ -257,4 +257,6 @@ This is spread over the team's Kaggle accounts.
 
 ## Amendments
 
-(none yet)
+**A0 (2026-11-27, before any run).** Session videos are now joined back to back. The draft of this plan put 5 min (EPIC) or 60 s (Charades-Ego) of camera-off time between joined videos. That was a side effect of joining separate videos into one session, not a test condition. For Charades-Ego it is about two thirds of the timeline. With it, ENGRAM-cov would answer CAN'T TELL to almost every "no" question for an artificial reason, and PE1 would measure the joins rather than the method.
+
+Camera-off time is now only the simulated blocks of section 2, as intended. The sessions still contain the same videos in the same order, with the same simulated blocks, so only `at_s` and `timeline_s` changed.
