@@ -427,6 +427,7 @@ class VLMDescriber:
         import torch
         from transformers import AutoModelForImageTextToText, AutoProcessor
         self.torch = torch
+        self.model_id = model_id
         self.track_states = track_states
         self.processor = processor or AutoProcessor.from_pretrained(model_id)
         if model is None:
