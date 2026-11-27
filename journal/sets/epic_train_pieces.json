@@ -1,0 +1,5212 @@
+[
+ {
+  "name": "P01_109_w3590",
+  "video": "P01_109",
+  "start": 3590.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_05_w141",
+  "video": "P01_05",
+  "start": 141.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_107_w50",
+  "video": "P01_107",
+  "start": 50.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_07_w81",
+  "video": "P01_07",
+  "start": 81.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_103_w43",
+  "video": "P01_103",
+  "start": 43.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_01_w1",
+  "video": "P01_01",
+  "start": 1.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_105_w2",
+  "video": "P01_105",
+  "start": 2.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_105_w1175",
+  "video": "P01_105",
+  "start": 1175.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_109_w203",
+  "video": "P01_109",
+  "start": 203.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_109_w434",
+  "video": "P01_109",
+  "start": 434.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_16_w14",
+  "video": "P01_16",
+  "start": 14.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_106_w329",
+  "video": "P01_106",
+  "start": 329.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_06_w23",
+  "video": "P01_06",
+  "start": 23.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_106_w543",
+  "video": "P01_106",
+  "start": 543.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_109_w3215",
+  "video": "P01_109",
+  "start": 3215.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_104_w36",
+  "video": "P01_104",
+  "start": 36.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_18_w1936",
+  "video": "P01_18",
+  "start": 1936.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_10_w69",
+  "video": "P01_10",
+  "start": 69.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_02_w318",
+  "video": "P01_02",
+  "start": 318.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_08_w5",
+  "video": "P01_08",
+  "start": 5.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_103_w114",
+  "video": "P01_103",
+  "start": 114.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_19_w367",
+  "video": "P01_19",
+  "start": 367.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_03_w0",
+  "video": "P01_03",
+  "start": 0.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P01_16_w80",
+  "video": "P01_16",
+  "start": 80.0,
+  "length": 60.0,
+  "person": "P01",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_09_w10",
+  "video": "P03_09",
+  "start": 10.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_02_w60",
+  "video": "P03_02",
+  "start": 60.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_112_w98",
+  "video": "P03_112",
+  "start": 98.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_101_w16",
+  "video": "P03_101",
+  "start": 16.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_28_w3",
+  "video": "P03_28",
+  "start": 3.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_120_w578",
+  "video": "P03_120",
+  "start": 578.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_04_w5",
+  "video": "P03_04",
+  "start": 5.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_118_w66",
+  "video": "P03_118",
+  "start": 66.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_07_w7",
+  "video": "P03_07",
+  "start": 7.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_19_w276",
+  "video": "P03_19",
+  "start": 276.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_120_w32",
+  "video": "P03_120",
+  "start": 32.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_102_w7",
+  "video": "P03_102",
+  "start": 7.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_123_w48",
+  "video": "P03_123",
+  "start": 48.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_16_w81",
+  "video": "P03_16",
+  "start": 81.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_09_w286",
+  "video": "P03_09",
+  "start": 286.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_10_w37",
+  "video": "P03_10",
+  "start": 37.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_20_w117",
+  "video": "P03_20",
+  "start": 117.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_121_w276",
+  "video": "P03_121",
+  "start": 276.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_111_w1",
+  "video": "P03_111",
+  "start": 1.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_117_w7",
+  "video": "P03_117",
+  "start": 7.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_04_w1333",
+  "video": "P03_04",
+  "start": 1333.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_04_w292",
+  "video": "P03_04",
+  "start": 292.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_109_w597",
+  "video": "P03_109",
+  "start": 597.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P03_17_w32",
+  "video": "P03_17",
+  "start": 32.0,
+  "length": 60.0,
+  "person": "P03",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_03_w11",
+  "video": "P05_03",
+  "start": 11.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_03_w93",
+  "video": "P05_03",
+  "start": 93.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_03_w357",
+  "video": "P05_03",
+  "start": 357.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_05_w2",
+  "video": "P05_05",
+  "start": 2.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_02_w2",
+  "video": "P05_02",
+  "start": 2.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_02_w91",
+  "video": "P05_02",
+  "start": 91.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_01_w28",
+  "video": "P05_01",
+  "start": 28.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_04_w84",
+  "video": "P05_04",
+  "start": 84.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_03_w488",
+  "video": "P05_03",
+  "start": 488.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_04_w1",
+  "video": "P05_04",
+  "start": 1.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_06_w2",
+  "video": "P05_06",
+  "start": 2.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_03_w277",
+  "video": "P05_03",
+  "start": 277.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_03_w766",
+  "video": "P05_03",
+  "start": 766.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_01_w185",
+  "video": "P05_01",
+  "start": 185.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_01_w92",
+  "video": "P05_01",
+  "start": 92.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_01_w300",
+  "video": "P05_01",
+  "start": 300.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_06_w199",
+  "video": "P05_06",
+  "start": 199.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_08_w59",
+  "video": "P05_08",
+  "start": 59.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_04_w278",
+  "video": "P05_04",
+  "start": 278.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_05_w93",
+  "video": "P05_05",
+  "start": 93.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_08_w188",
+  "video": "P05_08",
+  "start": 188.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_02_w158",
+  "video": "P05_02",
+  "start": 158.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_08_w1181",
+  "video": "P05_08",
+  "start": 1181.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P05_06_w138",
+  "video": "P05_06",
+  "start": 138.0,
+  "length": 60.0,
+  "person": "P05",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_107_w113",
+  "video": "P07_107",
+  "start": 113.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_110_w121",
+  "video": "P07_110",
+  "start": 121.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_10_w23",
+  "video": "P07_10",
+  "start": 23.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_113_w428",
+  "video": "P07_113",
+  "start": 428.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_04_w407",
+  "video": "P07_04",
+  "start": 407.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_111_w3",
+  "video": "P07_111",
+  "start": 3.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_113_w5",
+  "video": "P07_113",
+  "start": 5.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_116_w24",
+  "video": "P07_116",
+  "start": 24.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_115_w147",
+  "video": "P07_115",
+  "start": 147.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_102_w0",
+  "video": "P07_102",
+  "start": 0.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_10_w223",
+  "video": "P07_10",
+  "start": 223.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_110_w1",
+  "video": "P07_110",
+  "start": 1.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_102_w115",
+  "video": "P07_102",
+  "start": 115.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_06_w76",
+  "video": "P07_06",
+  "start": 76.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_01_w22",
+  "video": "P07_01",
+  "start": 22.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_10_w1460",
+  "video": "P07_10",
+  "start": 1460.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_114_w69",
+  "video": "P07_114",
+  "start": 69.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_02_w2",
+  "video": "P07_02",
+  "start": 2.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_09_w6",
+  "video": "P07_09",
+  "start": 6.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_112_w19",
+  "video": "P07_112",
+  "start": 19.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_05_w90",
+  "video": "P07_05",
+  "start": 90.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_09_w70",
+  "video": "P07_09",
+  "start": 70.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_03_w176",
+  "video": "P07_03",
+  "start": 176.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P07_08_w105",
+  "video": "P07_08",
+  "start": 105.0,
+  "length": 60.0,
+  "person": "P07",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_104_w190",
+  "video": "P09_104",
+  "start": 190.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_105_w59",
+  "video": "P09_105",
+  "start": 59.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_104_w75",
+  "video": "P09_104",
+  "start": 75.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_106_w60",
+  "video": "P09_106",
+  "start": 60.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_02_w6",
+  "video": "P09_02",
+  "start": 6.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_02_w309",
+  "video": "P09_02",
+  "start": 309.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_04_w1",
+  "video": "P09_04",
+  "start": 1.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_02_w97",
+  "video": "P09_02",
+  "start": 97.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_03_w1",
+  "video": "P09_03",
+  "start": 1.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_05_w107",
+  "video": "P09_05",
+  "start": 107.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_06_w85",
+  "video": "P09_06",
+  "start": 85.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_103_w343",
+  "video": "P09_103",
+  "start": 343.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_05_w183",
+  "video": "P09_05",
+  "start": 183.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_03_w73",
+  "video": "P09_03",
+  "start": 73.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_06_w181",
+  "video": "P09_06",
+  "start": 181.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_02_w173",
+  "video": "P09_02",
+  "start": 173.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_104_w275",
+  "video": "P09_104",
+  "start": 275.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_103_w531",
+  "video": "P09_103",
+  "start": 531.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_06_w253",
+  "video": "P09_06",
+  "start": 253.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_104_w375",
+  "video": "P09_104",
+  "start": 375.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_05_w35",
+  "video": "P09_05",
+  "start": 35.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_103_w415",
+  "video": "P09_103",
+  "start": 415.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_103_w148",
+  "video": "P09_103",
+  "start": 148.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P09_103_w631",
+  "video": "P09_103",
+  "start": 631.0,
+  "length": 60.0,
+  "person": "P09",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_04_w2286",
+  "video": "P10_04",
+  "start": 2286.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_01_w148",
+  "video": "P10_01",
+  "start": 148.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_04_w2556",
+  "video": "P10_04",
+  "start": 2556.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_01_w13",
+  "video": "P10_01",
+  "start": 13.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_04_w894",
+  "video": "P10_04",
+  "start": 894.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_01_w667",
+  "video": "P10_01",
+  "start": 667.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_04_w2999",
+  "video": "P10_04",
+  "start": 2999.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_04_w2179",
+  "video": "P10_04",
+  "start": 2179.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_02_w12",
+  "video": "P10_02",
+  "start": 12.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_04_w258",
+  "video": "P10_04",
+  "start": 258.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_04_w548",
+  "video": "P10_04",
+  "start": 548.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_04_w1123",
+  "video": "P10_04",
+  "start": 1123.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_04_w1861",
+  "video": "P10_04",
+  "start": 1861.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_02_w172",
+  "video": "P10_02",
+  "start": 172.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_02_w681",
+  "video": "P10_02",
+  "start": 681.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_04_w2675",
+  "video": "P10_04",
+  "start": 2675.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_02_w434",
+  "video": "P10_02",
+  "start": 434.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_02_w1014",
+  "video": "P10_02",
+  "start": 1014.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_04_w183",
+  "video": "P10_04",
+  "start": 183.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_01_w490",
+  "video": "P10_01",
+  "start": 490.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_02_w368",
+  "video": "P10_02",
+  "start": 368.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_02_w244",
+  "video": "P10_02",
+  "start": 244.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_04_w1018",
+  "video": "P10_04",
+  "start": 1018.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P10_04_w442",
+  "video": "P10_04",
+  "start": 442.0,
+  "length": 60.0,
+  "person": "P10",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_103_w80",
+  "video": "P11_103",
+  "start": 80.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_109_w111",
+  "video": "P11_109",
+  "start": 111.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_101_w104",
+  "video": "P11_101",
+  "start": 104.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_102_w5",
+  "video": "P11_102",
+  "start": 5.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_03_w1",
+  "video": "P11_03",
+  "start": 1.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_03_w64",
+  "video": "P11_03",
+  "start": 64.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_109_w17",
+  "video": "P11_109",
+  "start": 17.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_105_w114",
+  "video": "P11_105",
+  "start": 114.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_01_w59",
+  "video": "P11_01",
+  "start": 59.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_104_w573",
+  "video": "P11_104",
+  "start": 573.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_104_w8",
+  "video": "P11_104",
+  "start": 8.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_01_w121",
+  "video": "P11_01",
+  "start": 121.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_15_w16",
+  "video": "P11_15",
+  "start": 16.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_05_w1079",
+  "video": "P11_05",
+  "start": 1079.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_04_w26",
+  "video": "P11_04",
+  "start": 26.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_15_w198",
+  "video": "P11_15",
+  "start": 198.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_13_w1",
+  "video": "P11_13",
+  "start": 1.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_04_w98",
+  "video": "P11_04",
+  "start": 98.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_101_w8",
+  "video": "P11_101",
+  "start": 8.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_103_w15",
+  "video": "P11_103",
+  "start": 15.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_05_w144",
+  "video": "P11_05",
+  "start": 144.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_15_w399",
+  "video": "P11_15",
+  "start": 399.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_05_w751",
+  "video": "P11_05",
+  "start": 751.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P11_107_w12",
+  "video": "P11_107",
+  "start": 12.0,
+  "length": 60.0,
+  "person": "P11",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_101_w1315",
+  "video": "P12_101",
+  "start": 1315.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_101_w215",
+  "video": "P12_101",
+  "start": 215.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_101_w291",
+  "video": "P12_101",
+  "start": 291.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_101_w677",
+  "video": "P12_101",
+  "start": 677.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_103_w141",
+  "video": "P12_103",
+  "start": 141.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_104_w400",
+  "video": "P12_104",
+  "start": 400.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_104_w598",
+  "video": "P12_104",
+  "start": 598.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_104_w42",
+  "video": "P12_104",
+  "start": 42.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_104_w824",
+  "video": "P12_104",
+  "start": 824.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_104_w669",
+  "video": "P12_104",
+  "start": 669.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_01_w194",
+  "video": "P12_01",
+  "start": 194.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_101_w137",
+  "video": "P12_101",
+  "start": 137.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_06_w82",
+  "video": "P12_06",
+  "start": 82.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_105_w97",
+  "video": "P12_105",
+  "start": 97.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_01_w259",
+  "video": "P12_01",
+  "start": 259.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_02_w1592",
+  "video": "P12_02",
+  "start": 1592.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_103_w397",
+  "video": "P12_103",
+  "start": 397.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_02_w304",
+  "video": "P12_02",
+  "start": 304.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_07_w47",
+  "video": "P12_07",
+  "start": 47.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_101_w29",
+  "video": "P12_101",
+  "start": 29.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_02_w1006",
+  "video": "P12_02",
+  "start": 1006.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_04_w1082",
+  "video": "P12_04",
+  "start": 1082.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_07_w131",
+  "video": "P12_07",
+  "start": 131.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P12_02_w1773",
+  "video": "P12_02",
+  "start": 1773.0,
+  "length": 60.0,
+  "person": "P12",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_06_w51",
+  "video": "P13_06",
+  "start": 51.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_04_w10",
+  "video": "P13_04",
+  "start": 10.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_07_w28",
+  "video": "P13_07",
+  "start": 28.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_09_w339",
+  "video": "P13_09",
+  "start": 339.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_04_w116",
+  "video": "P13_04",
+  "start": 116.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_05_w53",
+  "video": "P13_05",
+  "start": 53.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_10_w0",
+  "video": "P13_10",
+  "start": 0.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_08_w53",
+  "video": "P13_08",
+  "start": 53.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_08_w1935",
+  "video": "P13_08",
+  "start": 1935.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_10_w93",
+  "video": "P13_10",
+  "start": 93.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_08_w619",
+  "video": "P13_08",
+  "start": 619.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_08_w1233",
+  "video": "P13_08",
+  "start": 1233.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_08_w962",
+  "video": "P13_08",
+  "start": 962.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_07_w97",
+  "video": "P13_07",
+  "start": 97.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_09_w93",
+  "video": "P13_09",
+  "start": 93.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_08_w1094",
+  "video": "P13_08",
+  "start": 1094.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_08_w1618",
+  "video": "P13_08",
+  "start": 1618.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_08_w533",
+  "video": "P13_08",
+  "start": 533.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_08_w125",
+  "video": "P13_08",
+  "start": 125.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_09_w235",
+  "video": "P13_09",
+  "start": 235.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_09_w469",
+  "video": "P13_09",
+  "start": 469.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_08_w1385",
+  "video": "P13_08",
+  "start": 1385.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_05_w149",
+  "video": "P13_05",
+  "start": 149.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P13_08_w1159",
+  "video": "P13_08",
+  "start": 1159.0,
+  "length": 60.0,
+  "person": "P13",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_03_w201",
+  "video": "P15_03",
+  "start": 201.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_03_w96",
+  "video": "P15_03",
+  "start": 96.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_10_w98",
+  "video": "P15_10",
+  "start": 98.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_07_w60",
+  "video": "P15_07",
+  "start": 60.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_02_w429",
+  "video": "P15_02",
+  "start": 429.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_08_w13",
+  "video": "P15_08",
+  "start": 13.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_08_w130",
+  "video": "P15_08",
+  "start": 130.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_08_w290",
+  "video": "P15_08",
+  "start": 290.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_02_w23",
+  "video": "P15_02",
+  "start": 23.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_08_w193",
+  "video": "P15_08",
+  "start": 193.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_08_w395",
+  "video": "P15_08",
+  "start": 395.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_09_w3",
+  "video": "P15_09",
+  "start": 3.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_02_w223",
+  "video": "P15_02",
+  "start": 223.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_10_w13",
+  "video": "P15_10",
+  "start": 13.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_13_w153",
+  "video": "P15_13",
+  "start": 153.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_07_w137",
+  "video": "P15_07",
+  "start": 137.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_13_w637",
+  "video": "P15_13",
+  "start": 637.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_12_w0",
+  "video": "P15_12",
+  "start": 0.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_13_w840",
+  "video": "P15_13",
+  "start": 840.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_13_w368",
+  "video": "P15_13",
+  "start": 368.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_08_w488",
+  "video": "P15_08",
+  "start": 488.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_09_w262",
+  "video": "P15_09",
+  "start": 262.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_09_w191",
+  "video": "P15_09",
+  "start": 191.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P15_13_w749",
+  "video": "P15_13",
+  "start": 749.0,
+  "length": 60.0,
+  "person": "P15",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w13",
+  "video": "P16_01",
+  "start": 13.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w499",
+  "video": "P16_01",
+  "start": 499.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w705",
+  "video": "P16_01",
+  "start": 705.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w96",
+  "video": "P16_01",
+  "start": 96.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w1113",
+  "video": "P16_01",
+  "start": 1113.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_03_w0",
+  "video": "P16_03",
+  "start": 0.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w1173",
+  "video": "P16_01",
+  "start": 1173.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w222",
+  "video": "P16_01",
+  "start": 222.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w297",
+  "video": "P16_01",
+  "start": 297.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w367",
+  "video": "P16_01",
+  "start": 367.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w562",
+  "video": "P16_01",
+  "start": 562.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w932",
+  "video": "P16_01",
+  "start": 932.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_03_w119",
+  "video": "P16_03",
+  "start": 119.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w1024",
+  "video": "P16_01",
+  "start": 1024.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w804",
+  "video": "P16_01",
+  "start": 804.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w158",
+  "video": "P16_01",
+  "start": 158.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w437",
+  "video": "P16_01",
+  "start": 437.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w629",
+  "video": "P16_01",
+  "start": 629.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P16_01_w870",
+  "video": "P16_01",
+  "start": 870.0,
+  "length": 60.0,
+  "person": "P16",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_04_w28",
+  "video": "P17_04",
+  "start": 28.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_03_w2",
+  "video": "P17_03",
+  "start": 2.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_01_w0",
+  "video": "P17_01",
+  "start": 0.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_01_w96",
+  "video": "P17_01",
+  "start": 96.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_04_w580",
+  "video": "P17_04",
+  "start": 580.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_04_w992",
+  "video": "P17_04",
+  "start": 992.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_03_w144",
+  "video": "P17_03",
+  "start": 144.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_03_w234",
+  "video": "P17_03",
+  "start": 234.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_03_w503",
+  "video": "P17_03",
+  "start": 503.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_04_w229",
+  "video": "P17_04",
+  "start": 229.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_03_w701",
+  "video": "P17_03",
+  "start": 701.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_03_w363",
+  "video": "P17_03",
+  "start": 363.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_04_w500",
+  "video": "P17_04",
+  "start": 500.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_04_w91",
+  "video": "P17_04",
+  "start": 91.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_03_w882",
+  "video": "P17_03",
+  "start": 882.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_04_w836",
+  "video": "P17_04",
+  "start": 836.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_04_w394",
+  "video": "P17_04",
+  "start": 394.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_03_w592",
+  "video": "P17_03",
+  "start": 592.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_04_w302",
+  "video": "P17_04",
+  "start": 302.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_03_w774",
+  "video": "P17_03",
+  "start": 774.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_04_w717",
+  "video": "P17_04",
+  "start": 717.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P17_04_w925",
+  "video": "P17_04",
+  "start": 925.0,
+  "length": 60.0,
+  "person": "P17",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_01_w1",
+  "video": "P19_01",
+  "start": 1.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_03_w69",
+  "video": "P19_03",
+  "start": 69.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_04_w183",
+  "video": "P19_04",
+  "start": 183.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_04_w775",
+  "video": "P19_04",
+  "start": 775.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_04_w437",
+  "video": "P19_04",
+  "start": 437.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_01_w156",
+  "video": "P19_01",
+  "start": 156.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_03_w6",
+  "video": "P19_03",
+  "start": 6.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_04_w375",
+  "video": "P19_04",
+  "start": 375.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_01_w66",
+  "video": "P19_01",
+  "start": 66.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_01_w406",
+  "video": "P19_01",
+  "start": 406.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_01_w720",
+  "video": "P19_01",
+  "start": 720.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_04_w4",
+  "video": "P19_04",
+  "start": 4.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_01_w625",
+  "video": "P19_01",
+  "start": 625.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_02_w3",
+  "video": "P19_02",
+  "start": 3.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_04_w715",
+  "video": "P19_04",
+  "start": 715.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_01_w267",
+  "video": "P19_01",
+  "start": 267.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_04_w98",
+  "video": "P19_04",
+  "start": 98.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_01_w344",
+  "video": "P19_01",
+  "start": 344.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_04_w553",
+  "video": "P19_04",
+  "start": 553.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_04_w307",
+  "video": "P19_04",
+  "start": 307.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_01_w466",
+  "video": "P19_01",
+  "start": 466.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_04_w247",
+  "video": "P19_04",
+  "start": 247.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_01_w535",
+  "video": "P19_01",
+  "start": 535.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P19_04_w646",
+  "video": "P19_04",
+  "start": 646.0,
+  "length": 60.0,
+  "person": "P19",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_04_w101",
+  "video": "P20_04",
+  "start": 101.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_01_w111",
+  "video": "P20_01",
+  "start": 111.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_01_w322",
+  "video": "P20_01",
+  "start": 322.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_03_w20",
+  "video": "P20_03",
+  "start": 20.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_02_w357",
+  "video": "P20_02",
+  "start": 357.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_04_w584",
+  "video": "P20_04",
+  "start": 584.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_01_w925",
+  "video": "P20_01",
+  "start": 925.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_02_w3",
+  "video": "P20_02",
+  "start": 3.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_04_w492",
+  "video": "P20_04",
+  "start": 492.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_01_w1247",
+  "video": "P20_01",
+  "start": 1247.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_01_w227",
+  "video": "P20_01",
+  "start": 227.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_01_w1308",
+  "video": "P20_01",
+  "start": 1308.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_03_w95",
+  "video": "P20_03",
+  "start": 95.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_01_w35",
+  "video": "P20_01",
+  "start": 35.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_02_w96",
+  "video": "P20_02",
+  "start": 96.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_04_w1007",
+  "video": "P20_04",
+  "start": 1007.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_01_w647",
+  "video": "P20_01",
+  "start": 647.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_04_w1992",
+  "video": "P20_04",
+  "start": 1992.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_04_w1868",
+  "video": "P20_04",
+  "start": 1868.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_01_w564",
+  "video": "P20_01",
+  "start": 564.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_02_w257",
+  "video": "P20_02",
+  "start": 257.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_01_w387",
+  "video": "P20_01",
+  "start": 387.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_04_w693",
+  "video": "P20_04",
+  "start": 693.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P20_04_w1467",
+  "video": "P20_04",
+  "start": 1467.0,
+  "length": 60.0,
+  "person": "P20",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_101_w1240",
+  "video": "P23_101",
+  "start": 1240.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_02_w360",
+  "video": "P23_02",
+  "start": 360.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_101_w1303",
+  "video": "P23_101",
+  "start": 1303.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_101_w1511",
+  "video": "P23_101",
+  "start": 1511.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_102_w1921",
+  "video": "P23_102",
+  "start": 1921.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_101_w18",
+  "video": "P23_101",
+  "start": 18.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_102_w214",
+  "video": "P23_102",
+  "start": 214.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_102_w1348",
+  "video": "P23_102",
+  "start": 1348.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_102_w2216",
+  "video": "P23_102",
+  "start": 2216.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_101_w1662",
+  "video": "P23_101",
+  "start": 1662.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_101_w717",
+  "video": "P23_101",
+  "start": 717.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_102_w2346",
+  "video": "P23_102",
+  "start": 2346.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_101_w499",
+  "video": "P23_101",
+  "start": 499.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_02_w1232",
+  "video": "P23_02",
+  "start": 1232.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_03_w45",
+  "video": "P23_03",
+  "start": 45.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_04_w1329",
+  "video": "P23_04",
+  "start": 1329.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_04_w1128",
+  "video": "P23_04",
+  "start": 1128.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_102_w3289",
+  "video": "P23_102",
+  "start": 3289.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_102_w455",
+  "video": "P23_102",
+  "start": 455.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_01_w22",
+  "video": "P23_01",
+  "start": 22.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_102_w3130",
+  "video": "P23_102",
+  "start": 3130.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_102_w311",
+  "video": "P23_102",
+  "start": 311.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_03_w213",
+  "video": "P23_03",
+  "start": 213.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P23_102_w32",
+  "video": "P23_102",
+  "start": 32.0,
+  "length": 60.0,
+  "person": "P23",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_08_w4",
+  "video": "P24_08",
+  "start": 4.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_07_w7",
+  "video": "P24_07",
+  "start": 7.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_05_w994",
+  "video": "P24_05",
+  "start": 994.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_02_w65",
+  "video": "P24_02",
+  "start": 65.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_04_w299",
+  "video": "P24_04",
+  "start": 299.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_08_w708",
+  "video": "P24_08",
+  "start": 708.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_07_w105",
+  "video": "P24_07",
+  "start": 105.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_05_w1540",
+  "video": "P24_05",
+  "start": 1540.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_03_w52",
+  "video": "P24_03",
+  "start": 52.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_08_w1297",
+  "video": "P24_08",
+  "start": 1297.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_03_w282",
+  "video": "P24_03",
+  "start": 282.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_06_w242",
+  "video": "P24_06",
+  "start": 242.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_01_w442",
+  "video": "P24_01",
+  "start": 442.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_03_w370",
+  "video": "P24_03",
+  "start": 370.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_08_w553",
+  "video": "P24_08",
+  "start": 553.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_04_w140",
+  "video": "P24_04",
+  "start": 140.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_07_w683",
+  "video": "P24_07",
+  "start": 683.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_07_w290",
+  "video": "P24_07",
+  "start": 290.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_01_w150",
+  "video": "P24_01",
+  "start": 150.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_05_w606",
+  "video": "P24_05",
+  "start": 606.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_01_w270",
+  "video": "P24_01",
+  "start": 270.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_02_w528",
+  "video": "P24_02",
+  "start": 528.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_06_w2",
+  "video": "P24_06",
+  "start": 2.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P24_08_w1057",
+  "video": "P24_08",
+  "start": 1057.0,
+  "length": 60.0,
+  "person": "P24",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_102_w2",
+  "video": "P25_102",
+  "start": 2.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_103_w91",
+  "video": "P25_103",
+  "start": 91.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_104_w532",
+  "video": "P25_104",
+  "start": 532.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_104_w614",
+  "video": "P25_104",
+  "start": 614.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_104_w743",
+  "video": "P25_104",
+  "start": 743.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_107_w2007",
+  "video": "P25_107",
+  "start": 2007.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_107_w1419",
+  "video": "P25_107",
+  "start": 1419.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_101_w269",
+  "video": "P25_101",
+  "start": 269.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_101_w49",
+  "video": "P25_101",
+  "start": 49.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_107_w703",
+  "video": "P25_107",
+  "start": 703.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_102_w87",
+  "video": "P25_102",
+  "start": 87.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_107_w2088",
+  "video": "P25_107",
+  "start": 2088.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_11_w190",
+  "video": "P25_11",
+  "start": 190.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_05_w184",
+  "video": "P25_05",
+  "start": 184.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_04_w216",
+  "video": "P25_04",
+  "start": 216.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_102_w180",
+  "video": "P25_102",
+  "start": 180.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_05_w34",
+  "video": "P25_05",
+  "start": 34.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_09_w117",
+  "video": "P25_09",
+  "start": 117.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_01_w41",
+  "video": "P25_01",
+  "start": 41.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_03_w72",
+  "video": "P25_03",
+  "start": 72.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_12_w33",
+  "video": "P25_12",
+  "start": 33.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_104_w675",
+  "video": "P25_104",
+  "start": 675.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_101_w347",
+  "video": "P25_101",
+  "start": 347.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P25_102_w422",
+  "video": "P25_102",
+  "start": 422.0,
+  "length": 60.0,
+  "person": "P25",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_113_w139",
+  "video": "P28_113",
+  "start": 139.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_103_w113",
+  "video": "P28_103",
+  "start": 113.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_02_w12",
+  "video": "P28_02",
+  "start": 12.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_104_w163",
+  "video": "P28_104",
+  "start": 163.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_11_w4",
+  "video": "P28_11",
+  "start": 4.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_01_w97",
+  "video": "P28_01",
+  "start": 97.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_112_w22",
+  "video": "P28_112",
+  "start": 22.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_111_w265",
+  "video": "P28_111",
+  "start": 265.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_111_w59",
+  "video": "P28_111",
+  "start": 59.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_104_w34",
+  "video": "P28_104",
+  "start": 34.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_103_w773",
+  "video": "P28_103",
+  "start": 773.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_02_w72",
+  "video": "P28_02",
+  "start": 72.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_101_w243",
+  "video": "P28_101",
+  "start": 243.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_102_w111",
+  "video": "P28_102",
+  "start": 111.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_08_w155",
+  "video": "P28_08",
+  "start": 155.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_07_w7",
+  "video": "P28_07",
+  "start": 7.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_03_w461",
+  "video": "P28_03",
+  "start": 461.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_10_w0",
+  "video": "P28_10",
+  "start": 0.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_05_w36",
+  "video": "P28_05",
+  "start": 36.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_108_w136",
+  "video": "P28_108",
+  "start": 136.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_05_w191",
+  "video": "P28_05",
+  "start": 191.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_113_w215",
+  "video": "P28_113",
+  "start": 215.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_09_w242",
+  "video": "P28_09",
+  "start": 242.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P28_111_w489",
+  "video": "P28_111",
+  "start": 489.0,
+  "length": 60.0,
+  "person": "P28",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_04_w107",
+  "video": "P29_04",
+  "start": 107.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_01_w18",
+  "video": "P29_01",
+  "start": 18.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_04_w9",
+  "video": "P29_04",
+  "start": 9.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_01_w917",
+  "video": "P29_01",
+  "start": 917.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_03_w1693",
+  "video": "P29_03",
+  "start": 1693.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_01_w521",
+  "video": "P29_01",
+  "start": 521.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_03_w442",
+  "video": "P29_03",
+  "start": 442.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_03_w61",
+  "video": "P29_03",
+  "start": 61.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_03_w254",
+  "video": "P29_03",
+  "start": 254.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_02_w123",
+  "video": "P29_02",
+  "start": 123.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_03_w536",
+  "video": "P29_03",
+  "start": 536.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_03_w164",
+  "video": "P29_03",
+  "start": 164.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_03_w1026",
+  "video": "P29_03",
+  "start": 1026.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_01_w1155",
+  "video": "P29_01",
+  "start": 1155.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_01_w1028",
+  "video": "P29_01",
+  "start": 1028.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_03_w1995",
+  "video": "P29_03",
+  "start": 1995.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_01_w1290",
+  "video": "P29_01",
+  "start": 1290.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_03_w930",
+  "video": "P29_03",
+  "start": 930.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_03_w1861",
+  "video": "P29_03",
+  "start": 1861.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_01_w431",
+  "video": "P29_01",
+  "start": 431.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_02_w24",
+  "video": "P29_02",
+  "start": 24.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_01_w848",
+  "video": "P29_01",
+  "start": 848.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_03_w622",
+  "video": "P29_03",
+  "start": 622.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P29_01_w1230",
+  "video": "P29_01",
+  "start": 1230.0,
+  "length": 60.0,
+  "person": "P29",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_110_w36",
+  "video": "P30_110",
+  "start": 36.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_103_w13",
+  "video": "P30_103",
+  "start": 13.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_01_w5",
+  "video": "P30_01",
+  "start": 5.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_109_w4",
+  "video": "P30_109",
+  "start": 4.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_101_w4",
+  "video": "P30_101",
+  "start": 4.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_104_w7",
+  "video": "P30_104",
+  "start": 7.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_112_w14",
+  "video": "P30_112",
+  "start": 14.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_107_w940",
+  "video": "P30_107",
+  "start": 940.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_113_w13",
+  "video": "P30_113",
+  "start": 13.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_101_w261",
+  "video": "P30_101",
+  "start": 261.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_107_w244",
+  "video": "P30_107",
+  "start": 244.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_111_w138",
+  "video": "P30_111",
+  "start": 138.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_10_w248",
+  "video": "P30_10",
+  "start": 248.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_02_w63",
+  "video": "P30_02",
+  "start": 63.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_113_w240",
+  "video": "P30_113",
+  "start": 240.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_11_w192",
+  "video": "P30_11",
+  "start": 192.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_04_w627",
+  "video": "P30_04",
+  "start": 627.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_110_w168",
+  "video": "P30_110",
+  "start": 168.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_06_w189",
+  "video": "P30_06",
+  "start": 189.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_101_w68",
+  "video": "P30_101",
+  "start": 68.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_104_w209",
+  "video": "P30_104",
+  "start": 209.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_11_w91",
+  "video": "P30_11",
+  "start": 91.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_104_w133",
+  "video": "P30_104",
+  "start": 133.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P30_111_w877",
+  "video": "P30_111",
+  "start": 877.0,
+  "length": 60.0,
+  "person": "P30",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_107_w1177",
+  "video": "P35_107",
+  "start": 1177.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_104_w373",
+  "video": "P35_104",
+  "start": 373.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_109_w246",
+  "video": "P35_109",
+  "start": 246.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_107_w48",
+  "video": "P35_107",
+  "start": 48.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_108_w62",
+  "video": "P35_108",
+  "start": 62.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_101_w181",
+  "video": "P35_101",
+  "start": 181.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_109_w41",
+  "video": "P35_109",
+  "start": 41.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_108_w606",
+  "video": "P35_108",
+  "start": 606.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_107_w555",
+  "video": "P35_107",
+  "start": 555.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_109_w101",
+  "video": "P35_109",
+  "start": 101.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_104_w2039",
+  "video": "P35_104",
+  "start": 2039.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_105_w743",
+  "video": "P35_105",
+  "start": 743.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_109_w620",
+  "video": "P35_109",
+  "start": 620.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_104_w199",
+  "video": "P35_104",
+  "start": 199.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_103_w1189",
+  "video": "P35_103",
+  "start": 1189.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_108_w2504",
+  "video": "P35_108",
+  "start": 2504.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_109_w405",
+  "video": "P35_109",
+  "start": 405.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_109_w1026",
+  "video": "P35_109",
+  "start": 1026.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_101_w286",
+  "video": "P35_101",
+  "start": 286.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_107_w1433",
+  "video": "P35_107",
+  "start": 1433.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_105_w130",
+  "video": "P35_105",
+  "start": 130.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_108_w2829",
+  "video": "P35_108",
+  "start": 2829.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_108_w133",
+  "video": "P35_108",
+  "start": 133.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P35_107_w771",
+  "video": "P35_107",
+  "start": 771.0,
+  "length": 60.0,
+  "person": "P35",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w180",
+  "video": "P37_101",
+  "start": 180.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_102_w29",
+  "video": "P37_102",
+  "start": 29.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w4",
+  "video": "P37_101",
+  "start": 4.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w83",
+  "video": "P37_101",
+  "start": 83.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w278",
+  "video": "P37_101",
+  "start": 278.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w1310",
+  "video": "P37_101",
+  "start": 1310.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "busiest state",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w1400",
+  "video": "P37_101",
+  "start": 1400.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_102_w517",
+  "video": "P37_102",
+  "start": 517.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w1213",
+  "video": "P37_101",
+  "start": 1213.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w621",
+  "video": "P37_101",
+  "start": 621.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w1473",
+  "video": "P37_101",
+  "start": 1473.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_102_w93",
+  "video": "P37_102",
+  "start": 93.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "busiest pickput",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_103_w137",
+  "video": "P37_103",
+  "start": 137.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_103_w252",
+  "video": "P37_103",
+  "start": 252.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_103_w16",
+  "video": "P37_103",
+  "start": 16.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_103_w334",
+  "video": "P37_103",
+  "start": 334.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w895",
+  "video": "P37_101",
+  "start": 895.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w484",
+  "video": "P37_101",
+  "start": 484.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_102_w313",
+  "video": "P37_102",
+  "start": 313.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w390",
+  "video": "P37_101",
+  "start": 390.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_102_w244",
+  "video": "P37_102",
+  "start": 244.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w724",
+  "video": "P37_101",
+  "start": 724.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_101_w970",
+  "video": "P37_101",
+  "start": 970.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P37_102_w153",
+  "video": "P37_102",
+  "start": 153.0,
+  "length": 60.0,
+  "person": "P37",
+  "role": "train",
+  "why": "random",
+  "dataset": "EPIC-KITCHENS-100"
+ }
+]

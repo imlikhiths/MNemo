@@ -181,6 +181,75 @@ def epic_clips(people: list[str], n: int, durations: dict, annotated: set, avoid
     return out
 
 
+STATE_VERBS = {"open", "close", "turn-on", "turn-off"}        # EPIC verb class keys of state changes
+PICK_PUT_VERBS = {"take", "put"}
+
+
+def epic_train_people(epic_dir: str) -> list[str]:
+    with open(os.path.join(epic_dir, "EPIC_100_train.csv")) as f:
+        people = {r["participant_id"] for r in csv.DictReader(f)}
+    return sorted(people - set(EPIC_TEST) - set(EPIC_VAL))
+
+
+def epic_train_pieces(epic_dir: str, durations: dict, n_random: int = 12, n_pickput: int = 6, n_state: int = 6,
+                      length: float = CLIP_S) -> list[dict]:
+    """Training pieces for HOI-TCN v2, from the EPIC train people only: per person n_random ordinary minutes, plus the
+    minutes with the most pick-up/put-down endings and the most open/close/turn-on/turn-off endings."""
+    with open(os.path.join(epic_dir, "EPIC_100_verb_classes.csv")) as f:
+        key_of = {int(r["id"]): r["key"] for r in csv.DictReader(f)}
+    ends = defaultdict(lambda: defaultdict(list))                # person → kind → [(video, end time)]
+    by_video = defaultdict(list)
+    with open(os.path.join(epic_dir, "EPIC_100_train.csv")) as f:
+        for r in csv.DictReader(f):
+            key = key_of[int(r["verb_class"])]
+            h, m, s = r["stop_timestamp"].split(":")
+            end = int(h) * 3600 + int(m) * 60 + float(s)
+            by_video[r["video_id"]].append(end)
+            kind = "pickput" if key in PICK_PUT_VERBS else "state" if key in STATE_VERBS else None
+            if kind:
+                ends[r["participant_id"]][kind].append((r["video_id"], end))
+    out = []
+    for p in epic_train_people(epic_dir):
+        taken = defaultdict(list)
+
+        def free(v, t0):
+            return t0 >= 0 and t0 + length <= durations[v] and not any(_overlaps(t0, t0 + length, a, a + length)
+                                                                         for a in taken[v])
+
+        def add(v, t0, why):
+            taken[v].append(t0)
+            out.append({"name": f"{v}_w{int(t0)}", "video": v, "start": t0, "length": length, "person": p,
+                        "role": "train", "why": why, "dataset": "EPIC-KITCHENS-100"})
+
+        for kind, n in (("state", n_state), ("pickput", n_pickput)):
+            cands = []
+            for v, e in ends[p][kind]:
+                if v not in durations:
+                    continue
+                t0 = float(int(max(0.0, min(e - 2.0, durations[v] - length))))   # an event ending 2 s in
+                count = sum(1 for v2, e2 in ends[p][kind] if v2 == v and t0 <= e2 <= t0 + length)
+                cands.append((-count, v, t0))
+            got = 0
+            for _, v, t0 in sorted(set(cands)):
+                if got == n:
+                    break
+                if free(v, t0):
+                    add(v, t0, f"busiest {kind}")
+                    got += 1
+        vids = sorted((v for v in by_video if v.startswith(p + "_") and v in durations and durations[v] >= length),
+                      key=_num)
+        rng, got = _rng("epic-train", p), 0
+        for _ in range(1000):
+            if got == n_random or not vids:
+                break
+            v = rng.choice(vids)
+            t0 = float(int(rng.uniform(0, durations[v] - length)))
+            if free(v, t0):
+                add(v, t0, "random")
+                got += 1
+    return out
+
+
 # ── Charades-Ego ──
 
 def charades_people(ann_dir: str, val_fraction: float = 0.15, seed: int = 0):
@@ -284,6 +353,7 @@ def main():
         "charades_sessions": charades_sessions(test_rows, test_people, "test")
                              + charades_sessions(train_rows, val_people, "val"),
         "adl_sessions": adl_sessions(a.adl),
+        "epic_train_pieces": epic_train_pieces(a.epic, durations),
     }
     os.makedirs(a.out, exist_ok=True)
     for name, items in sets.items():

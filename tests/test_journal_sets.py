@@ -66,3 +66,20 @@ def test_simulated_gaps_cover_15_percent_inside_the_recording(name):
         assert g[0][0] >= 0.05 and g[-1][1] <= 0.95
         assert all(b[0] - a[1] >= 0.02 for a, b in zip(g, g[1:]))
         assert g == simulated_gaps(s["id"])                       # seeded: the same every time
+
+
+def test_train_pieces_only_from_train_people_and_never_overlap():
+    pieces = _load("epic_train_pieces")
+    assert not {p["person"] for p in pieces} & {"P02", "P06", "P08", "P14", "P26", "P04", "P21", "P22", "P27", "P31"}
+    for i, p in enumerate(pieces):
+        assert not any(q["video"] == p["video"] and _overlap(p["start"], p["start"] + 60, q["start"], q["start"] + 60)
+                       for q in pieces[:i])
+
+
+def test_fetch_list_covers_every_epic_piece_once():
+    from journal.fetch_epic import jobs
+    j = jobs()
+    assert len({(sub, name) for sub, name, *_ in j}) == len(j)
+    n_parts = sum(len(s["parts"]) for s in _load("epic_sessions"))
+    assert sum(sub == "sessions" for sub, *_ in j) == n_parts
+    assert sum(sub == "clips" for sub, *_ in j) == len(_load("epic_test_clips")) + len(_load("epic_val_clips"))
