@@ -1,0 +1,350 @@
+[
+ {
+  "id": "adl_P_01",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_01",
+  "video": "P_01.MP4",
+  "camera_off_gaps": [
+   [
+    0.0692,
+    0.1165
+   ],
+   [
+    0.2421,
+    0.3448
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_02",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_02",
+  "video": "P_02.MP4",
+  "camera_off_gaps": [
+   [
+    0.3694,
+    0.412
+   ],
+   [
+    0.4899,
+    0.5099
+   ],
+   [
+    0.7054,
+    0.7928
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_03",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_03",
+  "video": "P_03.MP4",
+  "camera_off_gaps": [
+   [
+    0.4271,
+    0.4837
+   ],
+   [
+    0.6582,
+    0.7208
+   ],
+   [
+    0.7933,
+    0.8241
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_04",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_04",
+  "video": "P_04.MP4",
+  "camera_off_gaps": [
+   [
+    0.3304,
+    0.3759
+   ],
+   [
+    0.4474,
+    0.515
+   ],
+   [
+    0.7842,
+    0.8212
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_05",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_05",
+  "video": "P_05.MP4",
+  "camera_off_gaps": [
+   [
+    0.6637,
+    0.8137
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_06",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_06",
+  "video": "P_06.MP4",
+  "camera_off_gaps": [
+   [
+    0.2468,
+    0.3191
+   ],
+   [
+    0.7872,
+    0.865
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_07",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_07",
+  "video": "P_07.MP4",
+  "camera_off_gaps": [
+   [
+    0.1434,
+    0.2225
+   ],
+   [
+    0.2458,
+    0.2928
+   ],
+   [
+    0.346,
+    0.3699
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_08",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_08",
+  "video": "P_08.MP4",
+  "camera_off_gaps": [
+   [
+    0.7795,
+    0.9295
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_09",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_09",
+  "video": "P_09.MP4",
+  "camera_off_gaps": [
+   [
+    0.3251,
+    0.4751
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_10",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_10",
+  "video": "P_10.MP4",
+  "camera_off_gaps": [
+   [
+    0.1811,
+    0.2384
+   ],
+   [
+    0.5146,
+    0.6072
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_11",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_11",
+  "video": "P_11.MP4",
+  "camera_off_gaps": [
+   [
+    0.0628,
+    0.0805
+   ],
+   [
+    0.2632,
+    0.2868
+   ],
+   [
+    0.5629,
+    0.6717
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_12",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_12",
+  "video": "P_12.MP4",
+  "camera_off_gaps": [
+   [
+    0.5373,
+    0.6873
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_13",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_13",
+  "video": "P_13.MP4",
+  "camera_off_gaps": [
+   [
+    0.3524,
+    0.4657
+   ],
+   [
+    0.5773,
+    0.5956
+   ],
+   [
+    0.6954,
+    0.7137
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_14",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_14",
+  "video": "P_14.MP4",
+  "camera_off_gaps": [
+   [
+    0.4938,
+    0.547
+   ],
+   [
+    0.5702,
+    0.667
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_15",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_15",
+  "video": "P_15.MP4",
+  "camera_off_gaps": [
+   [
+    0.5201,
+    0.6442
+   ],
+   [
+    0.7234,
+    0.7493
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_16",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_16",
+  "video": "P_16.MP4",
+  "camera_off_gaps": [
+   [
+    0.2813,
+    0.4126
+   ],
+   [
+    0.6741,
+    0.6928
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_17",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_17",
+  "video": "P_17.MP4",
+  "camera_off_gaps": [
+   [
+    0.0799,
+    0.1095
+   ],
+   [
+    0.3928,
+    0.4164
+   ],
+   [
+    0.4464,
+    0.5432
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_18",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_18",
+  "video": "P_18.MP4",
+  "camera_off_gaps": [
+   [
+    0.1846,
+    0.3346
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_19",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_19",
+  "video": "P_19.MP4",
+  "camera_off_gaps": [
+   [
+    0.0962,
+    0.222
+   ],
+   [
+    0.277,
+    0.3011
+   ]
+  ]
+ },
+ {
+  "id": "adl_P_20",
+  "role": "test",
+  "dataset": "ADL",
+  "person": "P_20",
+  "video": "P_20.MP4",
+  "camera_off_gaps": [
+   [
+    0.4624,
+    0.5042
+   ],
+   [
+    0.5752,
+    0.6833
+   ]
+  ]
+ }
+]

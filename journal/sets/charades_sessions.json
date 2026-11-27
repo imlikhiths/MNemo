@@ -1,0 +1,8126 @@
+[
+ {
+  "id": "charades_15B9",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "15B9",
+  "parts": [
+   {
+    "video": "NBDZZEGO",
+    "from_s": 0.0,
+    "to_s": 35.83,
+    "at_s": 0.0
+   },
+   {
+    "video": "K0GZPEGO",
+    "from_s": 0.0,
+    "to_s": 34.46,
+    "at_s": 95.83
+   },
+   {
+    "video": "9ZKYDEGO",
+    "from_s": 0.0,
+    "to_s": 37.96,
+    "at_s": 190.29
+   },
+   {
+    "video": "J11WMEGO",
+    "from_s": 0.0,
+    "to_s": 44.58,
+    "at_s": 288.25
+   },
+   {
+    "video": "FIDBIEGO",
+    "from_s": 0.0,
+    "to_s": 49.92,
+    "at_s": 392.83
+   },
+   {
+    "video": "AW7U4EGO",
+    "from_s": 0.0,
+    "to_s": 41.62,
+    "at_s": 502.75
+   },
+   {
+    "video": "F829EEGO",
+    "from_s": 0.0,
+    "to_s": 41.42,
+    "at_s": 604.37
+   },
+   {
+    "video": "B0S85EGO",
+    "from_s": 0.0,
+    "to_s": 39.21,
+    "at_s": 705.79
+   },
+   {
+    "video": "J7G5OEGO",
+    "from_s": 0.0,
+    "to_s": 37.04,
+    "at_s": 805.0
+   },
+   {
+    "video": "M3088EGO",
+    "from_s": 0.0,
+    "to_s": 39.62,
+    "at_s": 902.04
+   },
+   {
+    "video": "T0U4CEGO",
+    "from_s": 0.0,
+    "to_s": 42.71,
+    "at_s": 1001.66
+   },
+   {
+    "video": "2CPK8EGO",
+    "from_s": 0.0,
+    "to_s": 48.75,
+    "at_s": 1104.37
+   },
+   {
+    "video": "RWCPZEGO",
+    "from_s": 0.0,
+    "to_s": 42.42,
+    "at_s": 1213.12
+   },
+   {
+    "video": "CQOGIEGO",
+    "from_s": 0.0,
+    "to_s": 41.38,
+    "at_s": 1315.54
+   },
+   {
+    "video": "RXA9ZEGO",
+    "from_s": 0.0,
+    "to_s": 49.08,
+    "at_s": 1416.92
+   },
+   {
+    "video": "NL7J1EGO",
+    "from_s": 0.0,
+    "to_s": 47.58,
+    "at_s": 1526.0
+   }
+  ],
+  "recorded_s": 673.58,
+  "timeline_s": 1573.58,
+  "camera_off_gaps": [
+   [
+    0.4758,
+    0.5186
+   ],
+   [
+    0.6811,
+    0.7883
+   ]
+  ]
+ },
+ {
+  "id": "charades_1Y2L",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "1Y2L",
+  "parts": [
+   {
+    "video": "NV04VEGO",
+    "from_s": 0.0,
+    "to_s": 57.62,
+    "at_s": 0.0
+   }
+  ],
+  "recorded_s": 57.62,
+  "timeline_s": 57.62,
+  "camera_off_gaps": [
+   [
+    0.1573,
+    0.199
+   ],
+   [
+    0.3053,
+    0.3876
+   ],
+   [
+    0.8885,
+    0.9146
+   ]
+  ]
+ },
+ {
+  "id": "charades_3VLX",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "3VLX",
+  "parts": [
+   {
+    "video": "UW3XIEGO",
+    "from_s": 0.0,
+    "to_s": 35.92,
+    "at_s": 0.0
+   },
+   {
+    "video": "2UAB5EGO",
+    "from_s": 0.0,
+    "to_s": 34.21,
+    "at_s": 95.92
+   },
+   {
+    "video": "YFS0QEGO",
+    "from_s": 0.0,
+    "to_s": 31.29,
+    "at_s": 190.13
+   },
+   {
+    "video": "4OZKJEGO",
+    "from_s": 0.0,
+    "to_s": 26.62,
+    "at_s": 281.42
+   },
+   {
+    "video": "NM2AXEGO",
+    "from_s": 0.0,
+    "to_s": 36.79,
+    "at_s": 368.04
+   },
+   {
+    "video": "CC0LBEGO",
+    "from_s": 0.0,
+    "to_s": 36.29,
+    "at_s": 464.83
+   },
+   {
+    "video": "ECAD4EGO",
+    "from_s": 0.0,
+    "to_s": 43.71,
+    "at_s": 561.12
+   },
+   {
+    "video": "JBRP2EGO",
+    "from_s": 0.0,
+    "to_s": 26.92,
+    "at_s": 664.83
+   },
+   {
+    "video": "9H55DEGO",
+    "from_s": 0.0,
+    "to_s": 33.21,
+    "at_s": 751.75
+   },
+   {
+    "video": "YBUX1EGO",
+    "from_s": 0.0,
+    "to_s": 25.17,
+    "at_s": 844.96
+   },
+   {
+    "video": "OZH09EGO",
+    "from_s": 0.0,
+    "to_s": 16.54,
+    "at_s": 930.13
+   },
+   {
+    "video": "1U4OUEGO",
+    "from_s": 0.0,
+    "to_s": 36.62,
+    "at_s": 1006.67
+   },
+   {
+    "video": "M0Y12EGO",
+    "from_s": 0.0,
+    "to_s": 47.17,
+    "at_s": 1103.29
+   },
+   {
+    "video": "CVCJWEGO",
+    "from_s": 0.0,
+    "to_s": 20.58,
+    "at_s": 1210.46
+   },
+   {
+    "video": "EPECBEGO",
+    "from_s": 0.0,
+    "to_s": 39.12,
+    "at_s": 1291.04
+   },
+   {
+    "video": "RW9HOEGO",
+    "from_s": 0.0,
+    "to_s": 27.33,
+    "at_s": 1390.16
+   },
+   {
+    "video": "RCVAGEGO",
+    "from_s": 0.0,
+    "to_s": 28.88,
+    "at_s": 1477.49
+   },
+   {
+    "video": "88R4UEGO",
+    "from_s": 0.0,
+    "to_s": 46.58,
+    "at_s": 1566.37
+   },
+   {
+    "video": "BZ5E5EGO",
+    "from_s": 0.0,
+    "to_s": 37.92,
+    "at_s": 1672.95
+   },
+   {
+    "video": "ZCFPXEGO",
+    "from_s": 0.0,
+    "to_s": 52.21,
+    "at_s": 1770.87
+   },
+   {
+    "video": "CJMTEEGO",
+    "from_s": 0.0,
+    "to_s": 27.5,
+    "at_s": 1883.08
+   }
+  ],
+  "recorded_s": 710.58,
+  "timeline_s": 1910.58,
+  "camera_off_gaps": [
+   [
+    0.067,
+    0.0863
+   ],
+   [
+    0.403,
+    0.4555
+   ],
+   [
+    0.777,
+    0.8551
+   ]
+  ]
+ },
+ {
+  "id": "charades_4OHY",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "4OHY",
+  "parts": [
+   {
+    "video": "OXL3GEGO",
+    "from_s": 0.0,
+    "to_s": 30.75,
+    "at_s": 0.0
+   },
+   {
+    "video": "AF0EFEGO",
+    "from_s": 0.0,
+    "to_s": 32.42,
+    "at_s": 90.75
+   },
+   {
+    "video": "5W35LEGO",
+    "from_s": 0.0,
+    "to_s": 33.25,
+    "at_s": 183.17
+   },
+   {
+    "video": "GGRMHEGO",
+    "from_s": 0.0,
+    "to_s": 37.42,
+    "at_s": 276.42
+   },
+   {
+    "video": "0N16WEGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 373.84
+   },
+   {
+    "video": "4W56OEGO",
+    "from_s": 0.0,
+    "to_s": 31.46,
+    "at_s": 464.34
+   },
+   {
+    "video": "Z4AUTEGO",
+    "from_s": 0.0,
+    "to_s": 31.17,
+    "at_s": 555.8
+   },
+   {
+    "video": "LS926EGO",
+    "from_s": 0.0,
+    "to_s": 33.25,
+    "at_s": 646.97
+   },
+   {
+    "video": "O9PE4EGO",
+    "from_s": 0.0,
+    "to_s": 31.54,
+    "at_s": 740.22
+   },
+   {
+    "video": "68DRNEGO",
+    "from_s": 0.0,
+    "to_s": 32.0,
+    "at_s": 831.76
+   },
+   {
+    "video": "64U9XEGO",
+    "from_s": 0.0,
+    "to_s": 32.62,
+    "at_s": 923.76
+   },
+   {
+    "video": "BS846EGO",
+    "from_s": 0.0,
+    "to_s": 34.25,
+    "at_s": 1016.38
+   },
+   {
+    "video": "494MCEGO",
+    "from_s": 0.0,
+    "to_s": 35.04,
+    "at_s": 1110.63
+   },
+   {
+    "video": "YCWZGEGO",
+    "from_s": 0.0,
+    "to_s": 33.75,
+    "at_s": 1205.67
+   },
+   {
+    "video": "QLXEXEGO",
+    "from_s": 0.0,
+    "to_s": 40.33,
+    "at_s": 1299.42
+   }
+  ],
+  "recorded_s": 499.75,
+  "timeline_s": 1339.75,
+  "camera_off_gaps": [
+   [
+    0.4654,
+    0.6154
+   ]
+  ]
+ },
+ {
+  "id": "charades_6L8D",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "6L8D",
+  "parts": [
+   {
+    "video": "WB78IEGO",
+    "from_s": 0.0,
+    "to_s": 30.67,
+    "at_s": 0.0
+   }
+  ],
+  "recorded_s": 30.67,
+  "timeline_s": 30.67,
+  "camera_off_gaps": [
+   [
+    0.2958,
+    0.4458
+   ]
+  ]
+ },
+ {
+  "id": "charades_6W7J",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "6W7J",
+  "parts": [
+   {
+    "video": "AY7RLEGO",
+    "from_s": 0.0,
+    "to_s": 32.5,
+    "at_s": 0.0
+   },
+   {
+    "video": "HIX6DEGO",
+    "from_s": 0.0,
+    "to_s": 28.25,
+    "at_s": 92.5
+   }
+  ],
+  "recorded_s": 60.75,
+  "timeline_s": 120.75,
+  "camera_off_gaps": [
+   [
+    0.0842,
+    0.2342
+   ]
+  ]
+ },
+ {
+  "id": "charades_7CY9",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "7CY9",
+  "parts": [
+   {
+    "video": "TVEHJEGO",
+    "from_s": 0.0,
+    "to_s": 29.42,
+    "at_s": 0.0
+   },
+   {
+    "video": "YCQM7EGO",
+    "from_s": 0.0,
+    "to_s": 29.71,
+    "at_s": 89.42
+   },
+   {
+    "video": "YWE36EGO",
+    "from_s": 0.0,
+    "to_s": 30.46,
+    "at_s": 179.13
+   },
+   {
+    "video": "DTZEPEGO",
+    "from_s": 0.0,
+    "to_s": 30.17,
+    "at_s": 269.59
+   },
+   {
+    "video": "6Q1XPEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 359.76
+   },
+   {
+    "video": "5LLW9EGO",
+    "from_s": 0.0,
+    "to_s": 29.71,
+    "at_s": 450.34
+   },
+   {
+    "video": "HQ9OOEGO",
+    "from_s": 0.0,
+    "to_s": 30.67,
+    "at_s": 540.05
+   },
+   {
+    "video": "YSD8JEGO",
+    "from_s": 0.0,
+    "to_s": 30.12,
+    "at_s": 630.72
+   },
+   {
+    "video": "0RK9PEGO",
+    "from_s": 0.0,
+    "to_s": 30.54,
+    "at_s": 720.84
+   },
+   {
+    "video": "R6BJVEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 811.38
+   },
+   {
+    "video": "TTVUQEGO",
+    "from_s": 0.0,
+    "to_s": 30.25,
+    "at_s": 901.96
+   },
+   {
+    "video": "8GLK7EGO",
+    "from_s": 0.0,
+    "to_s": 29.62,
+    "at_s": 992.21
+   },
+   {
+    "video": "Z52XOEGO",
+    "from_s": 0.0,
+    "to_s": 30.33,
+    "at_s": 1081.83
+   },
+   {
+    "video": "5G1TWEGO",
+    "from_s": 0.0,
+    "to_s": 30.25,
+    "at_s": 1172.16
+   },
+   {
+    "video": "DVSVQEGO",
+    "from_s": 0.0,
+    "to_s": 30.08,
+    "at_s": 1262.41
+   },
+   {
+    "video": "1GL7YEGO",
+    "from_s": 0.0,
+    "to_s": 30.29,
+    "at_s": 1352.49
+   }
+  ],
+  "recorded_s": 482.78,
+  "timeline_s": 1382.78,
+  "camera_off_gaps": [
+   [
+    0.3342,
+    0.4042
+   ],
+   [
+    0.5204,
+    0.5819
+   ],
+   [
+    0.7108,
+    0.7292
+   ]
+  ]
+ },
+ {
+  "id": "charades_A66R",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "A66R",
+  "parts": [
+   {
+    "video": "IVMPFEGO",
+    "from_s": 0.0,
+    "to_s": 38.42,
+    "at_s": 0.0
+   },
+   {
+    "video": "39JUOEGO",
+    "from_s": 0.0,
+    "to_s": 24.5,
+    "at_s": 98.42
+   }
+  ],
+  "recorded_s": 62.92,
+  "timeline_s": 122.92,
+  "camera_off_gaps": [
+   [
+    0.5141,
+    0.5339
+   ],
+   [
+    0.7252,
+    0.7868
+   ],
+   [
+    0.8484,
+    0.917
+   ]
+  ]
+ },
+ {
+  "id": "charades_DJ17",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "DJ17",
+  "parts": [
+   {
+    "video": "BETZNEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 0.0
+   },
+   {
+    "video": "YWWY4EGO",
+    "from_s": 0.0,
+    "to_s": 30.83,
+    "at_s": 90.58
+   },
+   {
+    "video": "O79D3EGO",
+    "from_s": 0.0,
+    "to_s": 31.83,
+    "at_s": 181.41
+   },
+   {
+    "video": "RDKEFEGO",
+    "from_s": 0.0,
+    "to_s": 31.58,
+    "at_s": 273.24
+   },
+   {
+    "video": "VXTKHEGO",
+    "from_s": 0.0,
+    "to_s": 30.25,
+    "at_s": 364.82
+   },
+   {
+    "video": "5QVJTEGO",
+    "from_s": 0.0,
+    "to_s": 33.58,
+    "at_s": 455.07
+   },
+   {
+    "video": "LD1W3EGO",
+    "from_s": 0.0,
+    "to_s": 31.58,
+    "at_s": 548.65
+   },
+   {
+    "video": "7ZZJ3EGO",
+    "from_s": 0.0,
+    "to_s": 31.62,
+    "at_s": 640.23
+   },
+   {
+    "video": "F1UJ6EGO",
+    "from_s": 0.0,
+    "to_s": 31.38,
+    "at_s": 731.85
+   },
+   {
+    "video": "N7S4ZEGO",
+    "from_s": 0.0,
+    "to_s": 31.29,
+    "at_s": 823.23
+   },
+   {
+    "video": "5VZ67EGO",
+    "from_s": 0.0,
+    "to_s": 32.08,
+    "at_s": 914.52
+   },
+   {
+    "video": "BGTMZEGO",
+    "from_s": 0.0,
+    "to_s": 32.12,
+    "at_s": 1006.6
+   },
+   {
+    "video": "IXVTAEGO",
+    "from_s": 0.0,
+    "to_s": 33.92,
+    "at_s": 1098.72
+   },
+   {
+    "video": "AEM7KEGO",
+    "from_s": 0.0,
+    "to_s": 31.29,
+    "at_s": 1192.64
+   },
+   {
+    "video": "VR7KBEGO",
+    "from_s": 0.0,
+    "to_s": 33.38,
+    "at_s": 1283.93
+   },
+   {
+    "video": "ZK4VJEGO",
+    "from_s": 0.0,
+    "to_s": 32.58,
+    "at_s": 1377.31
+   },
+   {
+    "video": "FWZN5EGO",
+    "from_s": 0.0,
+    "to_s": 32.58,
+    "at_s": 1469.89
+   },
+   {
+    "video": "QKJQYEGO",
+    "from_s": 0.0,
+    "to_s": 31.21,
+    "at_s": 1562.47
+   },
+   {
+    "video": "FBOELEGO",
+    "from_s": 0.0,
+    "to_s": 33.04,
+    "at_s": 1653.68
+   },
+   {
+    "video": "GJTEYEGO",
+    "from_s": 0.0,
+    "to_s": 32.54,
+    "at_s": 1746.72
+   },
+   {
+    "video": "M669JEGO",
+    "from_s": 0.0,
+    "to_s": 37.04,
+    "at_s": 1839.26
+   },
+   {
+    "video": "G5N4TEGO",
+    "from_s": 0.0,
+    "to_s": 33.21,
+    "at_s": 1936.3
+   },
+   {
+    "video": "01N08EGO",
+    "from_s": 0.0,
+    "to_s": 30.29,
+    "at_s": 2029.51
+   },
+   {
+    "video": "YNZDAEGO",
+    "from_s": 0.0,
+    "to_s": 34.62,
+    "at_s": 2119.8
+   },
+   {
+    "video": "WW3HXEGO",
+    "from_s": 0.0,
+    "to_s": 32.75,
+    "at_s": 2214.42
+   },
+   {
+    "video": "TTI07EGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 2307.17
+   },
+   {
+    "video": "GERMDEGO",
+    "from_s": 0.0,
+    "to_s": 30.96,
+    "at_s": 2398.59
+   },
+   {
+    "video": "N60CREGO",
+    "from_s": 0.0,
+    "to_s": 30.38,
+    "at_s": 2489.55
+   },
+   {
+    "video": "L7KMAEGO",
+    "from_s": 0.0,
+    "to_s": 32.58,
+    "at_s": 2579.93
+   },
+   {
+    "video": "4SUK6EGO",
+    "from_s": 0.0,
+    "to_s": 32.38,
+    "at_s": 2672.51
+   },
+   {
+    "video": "OHVW2EGO",
+    "from_s": 0.0,
+    "to_s": 30.46,
+    "at_s": 2764.89
+   },
+   {
+    "video": "UX2M4EGO",
+    "from_s": 0.0,
+    "to_s": 31.17,
+    "at_s": 2855.35
+   },
+   {
+    "video": "FOV8GEGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 2946.52
+   },
+   {
+    "video": "N48NMEGO",
+    "from_s": 0.0,
+    "to_s": 33.17,
+    "at_s": 3037.94
+   },
+   {
+    "video": "9DYL8EGO",
+    "from_s": 0.0,
+    "to_s": 31.58,
+    "at_s": 3131.11
+   },
+   {
+    "video": "HEZ3GEGO",
+    "from_s": 0.0,
+    "to_s": 32.17,
+    "at_s": 3222.69
+   },
+   {
+    "video": "44FPXEGO",
+    "from_s": 0.0,
+    "to_s": 31.12,
+    "at_s": 3314.86
+   },
+   {
+    "video": "A8SZFEGO",
+    "from_s": 0.0,
+    "to_s": 31.12,
+    "at_s": 3405.98
+   },
+   {
+    "video": "N6GSSEGO",
+    "from_s": 0.0,
+    "to_s": 31.54,
+    "at_s": 3497.1
+   },
+   {
+    "video": "XXLN1EGO",
+    "from_s": 0.0,
+    "to_s": 31.25,
+    "at_s": 3588.64
+   },
+   {
+    "video": "O2XI6EGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 3679.89
+   },
+   {
+    "video": "JBABZEGO",
+    "from_s": 0.0,
+    "to_s": 32.0,
+    "at_s": 3770.47
+   },
+   {
+    "video": "8ZQLUEGO",
+    "from_s": 0.0,
+    "to_s": 32.83,
+    "at_s": 3862.47
+   },
+   {
+    "video": "616H4EGO",
+    "from_s": 0.0,
+    "to_s": 31.92,
+    "at_s": 3955.3
+   },
+   {
+    "video": "CBJVBEGO",
+    "from_s": 0.0,
+    "to_s": 36.0,
+    "at_s": 4047.22
+   },
+   {
+    "video": "JVENTEGO",
+    "from_s": 0.0,
+    "to_s": 32.33,
+    "at_s": 4143.22
+   },
+   {
+    "video": "AKJ3MEGO",
+    "from_s": 0.0,
+    "to_s": 30.25,
+    "at_s": 4235.55
+   },
+   {
+    "video": "HWZJCEGO",
+    "from_s": 0.0,
+    "to_s": 31.33,
+    "at_s": 4325.8
+   },
+   {
+    "video": "1PDUVEGO",
+    "from_s": 0.0,
+    "to_s": 32.83,
+    "at_s": 4417.13
+   },
+   {
+    "video": "LXGTEEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 4509.96
+   },
+   {
+    "video": "8BQ6KEGO",
+    "from_s": 0.0,
+    "to_s": 32.17,
+    "at_s": 4600.38
+   },
+   {
+    "video": "7U90PEGO",
+    "from_s": 0.0,
+    "to_s": 31.83,
+    "at_s": 4692.55
+   },
+   {
+    "video": "WDAIPEGO",
+    "from_s": 0.0,
+    "to_s": 33.25,
+    "at_s": 4784.38
+   },
+   {
+    "video": "J30SUEGO",
+    "from_s": 0.0,
+    "to_s": 35.96,
+    "at_s": 4877.63
+   },
+   {
+    "video": "75LYGEGO",
+    "from_s": 0.0,
+    "to_s": 32.25,
+    "at_s": 4973.59
+   },
+   {
+    "video": "L3ZPIEGO",
+    "from_s": 0.0,
+    "to_s": 31.29,
+    "at_s": 5065.84
+   },
+   {
+    "video": "LVTHBEGO",
+    "from_s": 0.0,
+    "to_s": 31.33,
+    "at_s": 5157.13
+   },
+   {
+    "video": "2VAQYEGO",
+    "from_s": 0.0,
+    "to_s": 31.25,
+    "at_s": 5248.46
+   },
+   {
+    "video": "BS8DEEGO",
+    "from_s": 0.0,
+    "to_s": 36.67,
+    "at_s": 5339.71
+   },
+   {
+    "video": "2QSO2EGO",
+    "from_s": 0.0,
+    "to_s": 31.25,
+    "at_s": 5436.38
+   },
+   {
+    "video": "CGRF6EGO",
+    "from_s": 0.0,
+    "to_s": 31.96,
+    "at_s": 5527.63
+   },
+   {
+    "video": "K4GEZEGO",
+    "from_s": 0.0,
+    "to_s": 31.88,
+    "at_s": 5619.59
+   },
+   {
+    "video": "555W8EGO",
+    "from_s": 0.0,
+    "to_s": 31.92,
+    "at_s": 5711.47
+   },
+   {
+    "video": "H62B5EGO",
+    "from_s": 0.0,
+    "to_s": 33.33,
+    "at_s": 5803.39
+   },
+   {
+    "video": "LTXGBEGO",
+    "from_s": 0.0,
+    "to_s": 32.33,
+    "at_s": 5896.72
+   },
+   {
+    "video": "5JGXNEGO",
+    "from_s": 0.0,
+    "to_s": 32.25,
+    "at_s": 5989.05
+   },
+   {
+    "video": "GAAOVEGO",
+    "from_s": 0.0,
+    "to_s": 31.58,
+    "at_s": 6081.3
+   },
+   {
+    "video": "VNNHOEGO",
+    "from_s": 0.0,
+    "to_s": 31.5,
+    "at_s": 6172.88
+   },
+   {
+    "video": "KVY9OEGO",
+    "from_s": 0.0,
+    "to_s": 33.0,
+    "at_s": 6264.38
+   },
+   {
+    "video": "7LCQCEGO",
+    "from_s": 0.0,
+    "to_s": 32.92,
+    "at_s": 6357.38
+   },
+   {
+    "video": "8YNAAEGO",
+    "from_s": 0.0,
+    "to_s": 31.75,
+    "at_s": 6450.3
+   },
+   {
+    "video": "3B48DEGO",
+    "from_s": 0.0,
+    "to_s": 31.75,
+    "at_s": 6542.05
+   },
+   {
+    "video": "MF394EGO",
+    "from_s": 0.0,
+    "to_s": 32.54,
+    "at_s": 6633.8
+   },
+   {
+    "video": "210Y2EGO",
+    "from_s": 0.0,
+    "to_s": 32.29,
+    "at_s": 6726.34
+   },
+   {
+    "video": "N6XYJEGO",
+    "from_s": 0.0,
+    "to_s": 33.33,
+    "at_s": 6818.63
+   },
+   {
+    "video": "91S7BEGO",
+    "from_s": 0.0,
+    "to_s": 34.21,
+    "at_s": 6911.96
+   },
+   {
+    "video": "T4F20EGO",
+    "from_s": 0.0,
+    "to_s": 32.12,
+    "at_s": 7006.17
+   },
+   {
+    "video": "NK1TBEGO",
+    "from_s": 0.0,
+    "to_s": 31.33,
+    "at_s": 7098.29
+   },
+   {
+    "video": "7EPPJEGO",
+    "from_s": 0.0,
+    "to_s": 31.33,
+    "at_s": 7189.62
+   },
+   {
+    "video": "54ACVEGO",
+    "from_s": 0.0,
+    "to_s": 31.54,
+    "at_s": 7280.95
+   },
+   {
+    "video": "DUP5TEGO",
+    "from_s": 0.0,
+    "to_s": 30.88,
+    "at_s": 7372.49
+   },
+   {
+    "video": "CGI9KEGO",
+    "from_s": 0.0,
+    "to_s": 31.08,
+    "at_s": 7463.37
+   },
+   {
+    "video": "ZTBMPEGO",
+    "from_s": 0.0,
+    "to_s": 30.33,
+    "at_s": 7554.45
+   },
+   {
+    "video": "8WMX0EGO",
+    "from_s": 0.0,
+    "to_s": 31.92,
+    "at_s": 7644.78
+   },
+   {
+    "video": "YWT57EGO",
+    "from_s": 0.0,
+    "to_s": 31.67,
+    "at_s": 7736.7
+   },
+   {
+    "video": "PRODQEGO",
+    "from_s": 0.0,
+    "to_s": 32.17,
+    "at_s": 7828.37
+   },
+   {
+    "video": "5BSKFEGO",
+    "from_s": 0.0,
+    "to_s": 32.83,
+    "at_s": 7920.54
+   },
+   {
+    "video": "HYZSVEGO",
+    "from_s": 0.0,
+    "to_s": 34.62,
+    "at_s": 8013.37
+   },
+   {
+    "video": "6GKM0EGO",
+    "from_s": 0.0,
+    "to_s": 32.25,
+    "at_s": 8107.99
+   }
+  ],
+  "recorded_s": 2860.24,
+  "timeline_s": 8140.24,
+  "camera_off_gaps": [
+   [
+    0.718,
+    0.868
+   ]
+  ]
+ },
+ {
+  "id": "charades_EV0Z",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "EV0Z",
+  "parts": [
+   {
+    "video": "MIL2GEGO",
+    "from_s": 0.0,
+    "to_s": 39.29,
+    "at_s": 0.0
+   },
+   {
+    "video": "ACO6REGO",
+    "from_s": 0.0,
+    "to_s": 33.46,
+    "at_s": 99.29
+   },
+   {
+    "video": "KX10SEGO",
+    "from_s": 0.0,
+    "to_s": 31.21,
+    "at_s": 192.75
+   },
+   {
+    "video": "2MK76EGO",
+    "from_s": 0.0,
+    "to_s": 30.83,
+    "at_s": 283.96
+   },
+   {
+    "video": "X2JTKEGO",
+    "from_s": 0.0,
+    "to_s": 31.75,
+    "at_s": 374.79
+   },
+   {
+    "video": "7CJAIEGO",
+    "from_s": 0.0,
+    "to_s": 32.0,
+    "at_s": 466.54
+   },
+   {
+    "video": "14J04EGO",
+    "from_s": 0.0,
+    "to_s": 30.79,
+    "at_s": 558.54
+   },
+   {
+    "video": "5LWZKEGO",
+    "from_s": 0.0,
+    "to_s": 31.46,
+    "at_s": 649.33
+   },
+   {
+    "video": "72JSMEGO",
+    "from_s": 0.0,
+    "to_s": 36.71,
+    "at_s": 740.79
+   },
+   {
+    "video": "OSID5EGO",
+    "from_s": 0.0,
+    "to_s": 30.92,
+    "at_s": 837.5
+   },
+   {
+    "video": "KCY59EGO",
+    "from_s": 0.0,
+    "to_s": 30.83,
+    "at_s": 928.42
+   },
+   {
+    "video": "PACQ0EGO",
+    "from_s": 0.0,
+    "to_s": 31.75,
+    "at_s": 1019.25
+   },
+   {
+    "video": "MQJ6BEGO",
+    "from_s": 0.0,
+    "to_s": 34.62,
+    "at_s": 1111.0
+   },
+   {
+    "video": "YR9FTEGO",
+    "from_s": 0.0,
+    "to_s": 30.88,
+    "at_s": 1205.62
+   },
+   {
+    "video": "9OUGYEGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 1296.5
+   },
+   {
+    "video": "95MGMEGO",
+    "from_s": 0.0,
+    "to_s": 31.21,
+    "at_s": 1387.92
+   },
+   {
+    "video": "MOJKYEGO",
+    "from_s": 0.0,
+    "to_s": 31.08,
+    "at_s": 1479.13
+   },
+   {
+    "video": "NW4JNEGO",
+    "from_s": 0.0,
+    "to_s": 40.88,
+    "at_s": 1570.21
+   },
+   {
+    "video": "G2AOYEGO",
+    "from_s": 0.0,
+    "to_s": 33.75,
+    "at_s": 1671.09
+   },
+   {
+    "video": "OMN9JEGO",
+    "from_s": 0.0,
+    "to_s": 31.75,
+    "at_s": 1764.84
+   },
+   {
+    "video": "XP6MQEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 1856.59
+   },
+   {
+    "video": "RHVH3EGO",
+    "from_s": 0.0,
+    "to_s": 31.08,
+    "at_s": 1947.01
+   },
+   {
+    "video": "YV2JTEGO",
+    "from_s": 0.0,
+    "to_s": 31.67,
+    "at_s": 2038.09
+   },
+   {
+    "video": "CCQY9EGO",
+    "from_s": 0.0,
+    "to_s": 31.17,
+    "at_s": 2129.76
+   },
+   {
+    "video": "A33I2EGO",
+    "from_s": 0.0,
+    "to_s": 32.96,
+    "at_s": 2220.93
+   },
+   {
+    "video": "H9CONEGO",
+    "from_s": 0.0,
+    "to_s": 30.75,
+    "at_s": 2313.89
+   },
+   {
+    "video": "XZ4IYEGO",
+    "from_s": 0.0,
+    "to_s": 38.92,
+    "at_s": 2404.64
+   },
+   {
+    "video": "2QKBNEGO",
+    "from_s": 0.0,
+    "to_s": 31.75,
+    "at_s": 2503.56
+   },
+   {
+    "video": "YNJH8EGO",
+    "from_s": 0.0,
+    "to_s": 31.25,
+    "at_s": 2595.31
+   },
+   {
+    "video": "0WRGREGO",
+    "from_s": 0.0,
+    "to_s": 31.83,
+    "at_s": 2686.56
+   },
+   {
+    "video": "6ZBUWEGO",
+    "from_s": 0.0,
+    "to_s": 35.42,
+    "at_s": 2778.39
+   },
+   {
+    "video": "QOZW9EGO",
+    "from_s": 0.0,
+    "to_s": 31.0,
+    "at_s": 2873.81
+   },
+   {
+    "video": "65JP4EGO",
+    "from_s": 0.0,
+    "to_s": 30.75,
+    "at_s": 2964.81
+   },
+   {
+    "video": "JN74IEGO",
+    "from_s": 0.0,
+    "to_s": 31.46,
+    "at_s": 3055.56
+   },
+   {
+    "video": "N6LT4EGO",
+    "from_s": 0.0,
+    "to_s": 32.42,
+    "at_s": 3147.02
+   },
+   {
+    "video": "GJ733EGO",
+    "from_s": 0.0,
+    "to_s": 38.96,
+    "at_s": 3239.44
+   },
+   {
+    "video": "9MIDFEGO",
+    "from_s": 0.0,
+    "to_s": 30.96,
+    "at_s": 3338.4
+   },
+   {
+    "video": "JD6P7EGO",
+    "from_s": 0.0,
+    "to_s": 30.75,
+    "at_s": 3429.36
+   },
+   {
+    "video": "JWG6LEGO",
+    "from_s": 0.0,
+    "to_s": 32.96,
+    "at_s": 3520.11
+   },
+   {
+    "video": "NKX2XEGO",
+    "from_s": 0.0,
+    "to_s": 30.92,
+    "at_s": 3613.07
+   },
+   {
+    "video": "TQINTEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 3703.99
+   },
+   {
+    "video": "NFO7REGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 3794.57
+   },
+   {
+    "video": "LQJG9EGO",
+    "from_s": 0.0,
+    "to_s": 31.38,
+    "at_s": 3885.15
+   },
+   {
+    "video": "3TT5HEGO",
+    "from_s": 0.0,
+    "to_s": 31.92,
+    "at_s": 3976.53
+   },
+   {
+    "video": "9BUDVEGO",
+    "from_s": 0.0,
+    "to_s": 31.54,
+    "at_s": 4068.45
+   },
+   {
+    "video": "EULKEEGO",
+    "from_s": 0.0,
+    "to_s": 32.71,
+    "at_s": 4159.99
+   },
+   {
+    "video": "GYLANEGO",
+    "from_s": 0.0,
+    "to_s": 33.04,
+    "at_s": 4252.7
+   },
+   {
+    "video": "7F94VEGO",
+    "from_s": 0.0,
+    "to_s": 32.33,
+    "at_s": 4345.74
+   },
+   {
+    "video": "XBSDDEGO",
+    "from_s": 0.0,
+    "to_s": 31.04,
+    "at_s": 4438.07
+   },
+   {
+    "video": "LAL5BEGO",
+    "from_s": 0.0,
+    "to_s": 34.75,
+    "at_s": 4529.11
+   }
+  ],
+  "recorded_s": 1623.86,
+  "timeline_s": 4563.86,
+  "camera_off_gaps": [
+   [
+    0.3832,
+    0.5332
+   ]
+  ]
+ },
+ {
+  "id": "charades_H76V",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "H76V",
+  "parts": [
+   {
+    "video": "TUP1TEGO",
+    "from_s": 0.0,
+    "to_s": 24.08,
+    "at_s": 0.0
+   }
+  ],
+  "recorded_s": 24.08,
+  "timeline_s": 24.08,
+  "camera_off_gaps": [
+   [
+    0.2645,
+    0.349
+   ],
+   [
+    0.398,
+    0.4634
+   ]
+  ]
+ },
+ {
+  "id": "charades_H8N1",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "H8N1",
+  "parts": [
+   {
+    "video": "3F0N8EGO",
+    "from_s": 0.0,
+    "to_s": 26.79,
+    "at_s": 0.0
+   },
+   {
+    "video": "KXC8MEGO",
+    "from_s": 0.0,
+    "to_s": 21.67,
+    "at_s": 86.79
+   },
+   {
+    "video": "HY7KQEGO",
+    "from_s": 0.0,
+    "to_s": 14.54,
+    "at_s": 168.46
+   },
+   {
+    "video": "2P3X9EGO",
+    "from_s": 0.0,
+    "to_s": 24.04,
+    "at_s": 243.0
+   },
+   {
+    "video": "19QB5EGO",
+    "from_s": 0.0,
+    "to_s": 18.0,
+    "at_s": 327.04
+   },
+   {
+    "video": "BL6HLEGO",
+    "from_s": 0.0,
+    "to_s": 18.46,
+    "at_s": 405.04
+   },
+   {
+    "video": "Q6UAOEGO",
+    "from_s": 0.0,
+    "to_s": 22.17,
+    "at_s": 483.5
+   },
+   {
+    "video": "0FEXMEGO",
+    "from_s": 0.0,
+    "to_s": 14.33,
+    "at_s": 565.67
+   },
+   {
+    "video": "YV94MEGO",
+    "from_s": 0.0,
+    "to_s": 20.12,
+    "at_s": 640.0
+   },
+   {
+    "video": "DVDNGEGO",
+    "from_s": 0.0,
+    "to_s": 13.38,
+    "at_s": 720.12
+   },
+   {
+    "video": "TGPDEEGO",
+    "from_s": 0.0,
+    "to_s": 16.62,
+    "at_s": 793.5
+   },
+   {
+    "video": "XWGTQEGO",
+    "from_s": 0.0,
+    "to_s": 18.12,
+    "at_s": 870.12
+   },
+   {
+    "video": "BZXR6EGO",
+    "from_s": 0.0,
+    "to_s": 12.08,
+    "at_s": 948.24
+   },
+   {
+    "video": "WVH1DEGO",
+    "from_s": 0.0,
+    "to_s": 23.29,
+    "at_s": 1020.32
+   },
+   {
+    "video": "UHXKGEGO",
+    "from_s": 0.0,
+    "to_s": 29.96,
+    "at_s": 1103.61
+   },
+   {
+    "video": "HTWE5EGO",
+    "from_s": 0.0,
+    "to_s": 14.21,
+    "at_s": 1193.57
+   },
+   {
+    "video": "08WXXEGO",
+    "from_s": 0.0,
+    "to_s": 11.08,
+    "at_s": 1267.78
+   },
+   {
+    "video": "H24P6EGO",
+    "from_s": 0.0,
+    "to_s": 22.58,
+    "at_s": 1338.86
+   },
+   {
+    "video": "ATFJ6EGO",
+    "from_s": 0.0,
+    "to_s": 35.54,
+    "at_s": 1421.44
+   },
+   {
+    "video": "VB250EGO",
+    "from_s": 0.0,
+    "to_s": 26.79,
+    "at_s": 1516.98
+   },
+   {
+    "video": "IEZPXEGO",
+    "from_s": 0.0,
+    "to_s": 28.96,
+    "at_s": 1603.77
+   },
+   {
+    "video": "4WS3CEGO",
+    "from_s": 0.0,
+    "to_s": 49.79,
+    "at_s": 1692.73
+   },
+   {
+    "video": "RCC8WEGO",
+    "from_s": 0.0,
+    "to_s": 15.71,
+    "at_s": 1802.52
+   },
+   {
+    "video": "3YLJSEGO",
+    "from_s": 0.0,
+    "to_s": 16.29,
+    "at_s": 1878.23
+   },
+   {
+    "video": "CJGRCEGO",
+    "from_s": 0.0,
+    "to_s": 19.58,
+    "at_s": 1954.52
+   },
+   {
+    "video": "S0SJHEGO",
+    "from_s": 0.0,
+    "to_s": 32.96,
+    "at_s": 2034.1
+   },
+   {
+    "video": "J76DEEGO",
+    "from_s": 0.0,
+    "to_s": 11.58,
+    "at_s": 2127.06
+   },
+   {
+    "video": "20GTVEGO",
+    "from_s": 0.0,
+    "to_s": 26.42,
+    "at_s": 2198.64
+   },
+   {
+    "video": "X0WK0EGO",
+    "from_s": 0.0,
+    "to_s": 19.58,
+    "at_s": 2285.06
+   },
+   {
+    "video": "6GGWXEGO",
+    "from_s": 0.0,
+    "to_s": 15.79,
+    "at_s": 2364.64
+   },
+   {
+    "video": "SUF7QEGO",
+    "from_s": 0.0,
+    "to_s": 17.58,
+    "at_s": 2440.43
+   },
+   {
+    "video": "JPJ8JEGO",
+    "from_s": 0.0,
+    "to_s": 29.42,
+    "at_s": 2518.01
+   },
+   {
+    "video": "VOZ1TEGO",
+    "from_s": 0.0,
+    "to_s": 41.46,
+    "at_s": 2607.43
+   },
+   {
+    "video": "6PYUQEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 2708.89
+   },
+   {
+    "video": "CFJCGEGO",
+    "from_s": 0.0,
+    "to_s": 18.96,
+    "at_s": 2799.31
+   },
+   {
+    "video": "4ZYWIEGO",
+    "from_s": 0.0,
+    "to_s": 17.17,
+    "at_s": 2878.27
+   },
+   {
+    "video": "5ONU5EGO",
+    "from_s": 0.0,
+    "to_s": 33.92,
+    "at_s": 2955.44
+   },
+   {
+    "video": "N05JHEGO",
+    "from_s": 0.0,
+    "to_s": 20.29,
+    "at_s": 3049.36
+   },
+   {
+    "video": "HKKESEGO",
+    "from_s": 0.0,
+    "to_s": 18.0,
+    "at_s": 3129.65
+   },
+   {
+    "video": "GDVUHEGO",
+    "from_s": 0.0,
+    "to_s": 16.54,
+    "at_s": 3207.65
+   },
+   {
+    "video": "RHJ7SEGO",
+    "from_s": 0.0,
+    "to_s": 14.54,
+    "at_s": 3284.19
+   },
+   {
+    "video": "6GETYEGO",
+    "from_s": 0.0,
+    "to_s": 11.83,
+    "at_s": 3358.73
+   },
+   {
+    "video": "BNCZFEGO",
+    "from_s": 0.0,
+    "to_s": 17.54,
+    "at_s": 3430.56
+   },
+   {
+    "video": "MCIB5EGO",
+    "from_s": 0.0,
+    "to_s": 30.46,
+    "at_s": 3508.1
+   },
+   {
+    "video": "XB5NGEGO",
+    "from_s": 0.0,
+    "to_s": 12.42,
+    "at_s": 3598.56
+   },
+   {
+    "video": "DSQMBEGO",
+    "from_s": 0.0,
+    "to_s": 19.79,
+    "at_s": 3670.98
+   },
+   {
+    "video": "EV10AEGO",
+    "from_s": 0.0,
+    "to_s": 18.38,
+    "at_s": 3750.77
+   },
+   {
+    "video": "MZVH4EGO",
+    "from_s": 0.0,
+    "to_s": 16.25,
+    "at_s": 3829.15
+   },
+   {
+    "video": "GO4KGEGO",
+    "from_s": 0.0,
+    "to_s": 20.04,
+    "at_s": 3905.4
+   },
+   {
+    "video": "1LE1XEGO",
+    "from_s": 0.0,
+    "to_s": 30.25,
+    "at_s": 3985.44
+   },
+   {
+    "video": "KTHI4EGO",
+    "from_s": 0.0,
+    "to_s": 15.38,
+    "at_s": 4075.69
+   },
+   {
+    "video": "4BT1JEGO",
+    "from_s": 0.0,
+    "to_s": 29.46,
+    "at_s": 4151.07
+   },
+   {
+    "video": "GJ6SNEGO",
+    "from_s": 0.0,
+    "to_s": 14.79,
+    "at_s": 4240.53
+   },
+   {
+    "video": "860AUEGO",
+    "from_s": 0.0,
+    "to_s": 42.29,
+    "at_s": 4315.32
+   },
+   {
+    "video": "4TTD5EGO",
+    "from_s": 0.0,
+    "to_s": 16.5,
+    "at_s": 4417.61
+   },
+   {
+    "video": "W28V1EGO",
+    "from_s": 0.0,
+    "to_s": 18.04,
+    "at_s": 4494.11
+   },
+   {
+    "video": "AHRQTEGO",
+    "from_s": 0.0,
+    "to_s": 20.67,
+    "at_s": 4572.15
+   },
+   {
+    "video": "KLIW5EGO",
+    "from_s": 0.0,
+    "to_s": 26.42,
+    "at_s": 4652.82
+   },
+   {
+    "video": "OVX5TEGO",
+    "from_s": 0.0,
+    "to_s": 27.54,
+    "at_s": 4739.24
+   },
+   {
+    "video": "F3PYNEGO",
+    "from_s": 0.0,
+    "to_s": 19.25,
+    "at_s": 4826.78
+   },
+   {
+    "video": "UA5PFEGO",
+    "from_s": 0.0,
+    "to_s": 24.54,
+    "at_s": 4906.03
+   },
+   {
+    "video": "ULDM8EGO",
+    "from_s": 0.0,
+    "to_s": 43.67,
+    "at_s": 4990.57
+   },
+   {
+    "video": "HRJVCEGO",
+    "from_s": 0.0,
+    "to_s": 23.21,
+    "at_s": 5094.24
+   },
+   {
+    "video": "KBF0OEGO",
+    "from_s": 0.0,
+    "to_s": 15.58,
+    "at_s": 5177.45
+   },
+   {
+    "video": "6XAC5EGO",
+    "from_s": 0.0,
+    "to_s": 28.71,
+    "at_s": 5253.03
+   },
+   {
+    "video": "7JML5EGO",
+    "from_s": 0.0,
+    "to_s": 25.67,
+    "at_s": 5341.74
+   },
+   {
+    "video": "12PK9EGO",
+    "from_s": 0.0,
+    "to_s": 11.88,
+    "at_s": 5427.41
+   },
+   {
+    "video": "XKE4SEGO",
+    "from_s": 0.0,
+    "to_s": 17.46,
+    "at_s": 5499.29
+   },
+   {
+    "video": "1JSZ1EGO",
+    "from_s": 0.0,
+    "to_s": 9.17,
+    "at_s": 5576.75
+   },
+   {
+    "video": "8JPE1EGO",
+    "from_s": 0.0,
+    "to_s": 26.33,
+    "at_s": 5645.92
+   },
+   {
+    "video": "38ZZPEGO",
+    "from_s": 0.0,
+    "to_s": 18.0,
+    "at_s": 5732.25
+   },
+   {
+    "video": "0K355EGO",
+    "from_s": 0.0,
+    "to_s": 32.54,
+    "at_s": 5810.25
+   },
+   {
+    "video": "WKRKYEGO",
+    "from_s": 0.0,
+    "to_s": 24.75,
+    "at_s": 5902.79
+   },
+   {
+    "video": "TZMQ5EGO",
+    "from_s": 0.0,
+    "to_s": 23.54,
+    "at_s": 5987.54
+   },
+   {
+    "video": "15ERXEGO",
+    "from_s": 0.0,
+    "to_s": 22.38,
+    "at_s": 6071.08
+   },
+   {
+    "video": "PFVX0EGO",
+    "from_s": 0.0,
+    "to_s": 19.54,
+    "at_s": 6153.46
+   },
+   {
+    "video": "UG7OZEGO",
+    "from_s": 0.0,
+    "to_s": 28.33,
+    "at_s": 6233.0
+   },
+   {
+    "video": "7BYREEGO",
+    "from_s": 0.0,
+    "to_s": 26.42,
+    "at_s": 6321.33
+   },
+   {
+    "video": "DMSFJEGO",
+    "from_s": 0.0,
+    "to_s": 29.58,
+    "at_s": 6407.75
+   },
+   {
+    "video": "HRESWEGO",
+    "from_s": 0.0,
+    "to_s": 19.0,
+    "at_s": 6497.33
+   },
+   {
+    "video": "OU90KEGO",
+    "from_s": 0.0,
+    "to_s": 20.33,
+    "at_s": 6576.33
+   }
+  ],
+  "recorded_s": 1796.66,
+  "timeline_s": 6596.66,
+  "camera_off_gaps": [
+   [
+    0.3284,
+    0.3476
+   ],
+   [
+    0.4096,
+    0.5404
+   ]
+  ]
+ },
+ {
+  "id": "charades_HNHZ",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "HNHZ",
+  "parts": [
+   {
+    "video": "5N8KKEGO",
+    "from_s": 0.0,
+    "to_s": 16.88,
+    "at_s": 0.0
+   },
+   {
+    "video": "MO3A4EGO",
+    "from_s": 0.0,
+    "to_s": 16.92,
+    "at_s": 76.88
+   }
+  ],
+  "recorded_s": 33.8,
+  "timeline_s": 93.8,
+  "camera_off_gaps": [
+   [
+    0.5388,
+    0.6888
+   ]
+  ]
+ },
+ {
+  "id": "charades_I2IV",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "I2IV",
+  "parts": [
+   {
+    "video": "JF6SKEGO",
+    "from_s": 0.0,
+    "to_s": 25.96,
+    "at_s": 0.0
+   },
+   {
+    "video": "GP0I5EGO",
+    "from_s": 0.0,
+    "to_s": 32.5,
+    "at_s": 85.96
+   },
+   {
+    "video": "VY75TEGO",
+    "from_s": 0.0,
+    "to_s": 30.96,
+    "at_s": 178.46
+   },
+   {
+    "video": "V2I7EEGO",
+    "from_s": 0.0,
+    "to_s": 32.0,
+    "at_s": 269.42
+   },
+   {
+    "video": "GLFCFEGO",
+    "from_s": 0.0,
+    "to_s": 33.54,
+    "at_s": 361.42
+   },
+   {
+    "video": "7DEUXEGO",
+    "from_s": 0.0,
+    "to_s": 34.62,
+    "at_s": 454.96
+   },
+   {
+    "video": "SJ4RPEGO",
+    "from_s": 0.0,
+    "to_s": 32.58,
+    "at_s": 549.58
+   },
+   {
+    "video": "GNL58EGO",
+    "from_s": 0.0,
+    "to_s": 34.17,
+    "at_s": 642.16
+   },
+   {
+    "video": "DNOZ9EGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 736.33
+   },
+   {
+    "video": "AFG7LEGO",
+    "from_s": 0.0,
+    "to_s": 29.04,
+    "at_s": 827.75
+   },
+   {
+    "video": "R9N7BEGO",
+    "from_s": 0.0,
+    "to_s": 31.08,
+    "at_s": 916.79
+   },
+   {
+    "video": "ZBOC2EGO",
+    "from_s": 0.0,
+    "to_s": 24.58,
+    "at_s": 1007.87
+   },
+   {
+    "video": "GR197EGO",
+    "from_s": 0.0,
+    "to_s": 32.54,
+    "at_s": 1092.45
+   },
+   {
+    "video": "3NJLIEGO",
+    "from_s": 0.0,
+    "to_s": 31.29,
+    "at_s": 1184.99
+   },
+   {
+    "video": "7ER1TEGO",
+    "from_s": 0.0,
+    "to_s": 28.75,
+    "at_s": 1276.28
+   },
+   {
+    "video": "L4VASEGO",
+    "from_s": 0.0,
+    "to_s": 35.92,
+    "at_s": 1365.03
+   },
+   {
+    "video": "YA66QEGO",
+    "from_s": 0.0,
+    "to_s": 40.67,
+    "at_s": 1460.95
+   },
+   {
+    "video": "UMY7CEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 1561.62
+   },
+   {
+    "video": "UJN60EGO",
+    "from_s": 0.0,
+    "to_s": 31.5,
+    "at_s": 1652.04
+   },
+   {
+    "video": "OWPFMEGO",
+    "from_s": 0.0,
+    "to_s": 36.08,
+    "at_s": 1743.54
+   },
+   {
+    "video": "XZ7TWEGO",
+    "from_s": 0.0,
+    "to_s": 31.67,
+    "at_s": 1839.62
+   },
+   {
+    "video": "YD13IEGO",
+    "from_s": 0.0,
+    "to_s": 33.71,
+    "at_s": 1931.29
+   },
+   {
+    "video": "KCRYHEGO",
+    "from_s": 0.0,
+    "to_s": 31.83,
+    "at_s": 2025.0
+   },
+   {
+    "video": "W1XD0EGO",
+    "from_s": 0.0,
+    "to_s": 29.54,
+    "at_s": 2116.83
+   },
+   {
+    "video": "15AKPEGO",
+    "from_s": 0.0,
+    "to_s": 30.83,
+    "at_s": 2206.37
+   },
+   {
+    "video": "S8YZIEGO",
+    "from_s": 0.0,
+    "to_s": 34.62,
+    "at_s": 2297.2
+   },
+   {
+    "video": "O4RAREGO",
+    "from_s": 0.0,
+    "to_s": 31.08,
+    "at_s": 2391.82
+   },
+   {
+    "video": "B2RYSEGO",
+    "from_s": 0.0,
+    "to_s": 32.96,
+    "at_s": 2482.9
+   },
+   {
+    "video": "U3AWBEGO",
+    "from_s": 0.0,
+    "to_s": 32.25,
+    "at_s": 2575.86
+   },
+   {
+    "video": "ZY59NEGO",
+    "from_s": 0.0,
+    "to_s": 31.21,
+    "at_s": 2668.11
+   },
+   {
+    "video": "Q2Y9JEGO",
+    "from_s": 0.0,
+    "to_s": 35.92,
+    "at_s": 2759.32
+   },
+   {
+    "video": "DEEDREGO",
+    "from_s": 0.0,
+    "to_s": 30.17,
+    "at_s": 2855.24
+   },
+   {
+    "video": "QO363EGO",
+    "from_s": 0.0,
+    "to_s": 35.0,
+    "at_s": 2945.41
+   },
+   {
+    "video": "HS0WUEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 3040.41
+   },
+   {
+    "video": "8C2OKEGO",
+    "from_s": 0.0,
+    "to_s": 30.92,
+    "at_s": 3130.83
+   },
+   {
+    "video": "W3UK5EGO",
+    "from_s": 0.0,
+    "to_s": 53.42,
+    "at_s": 3221.75
+   },
+   {
+    "video": "OLMTNEGO",
+    "from_s": 0.0,
+    "to_s": 47.75,
+    "at_s": 3335.17
+   },
+   {
+    "video": "GA6XPEGO",
+    "from_s": 0.0,
+    "to_s": 31.25,
+    "at_s": 3442.92
+   },
+   {
+    "video": "XFQ4QEGO",
+    "from_s": 0.0,
+    "to_s": 30.38,
+    "at_s": 3534.17
+   },
+   {
+    "video": "LAOPZEGO",
+    "from_s": 0.0,
+    "to_s": 30.62,
+    "at_s": 3624.55
+   },
+   {
+    "video": "WEIVYEGO",
+    "from_s": 0.0,
+    "to_s": 30.04,
+    "at_s": 3715.17
+   },
+   {
+    "video": "UHAPLEGO",
+    "from_s": 0.0,
+    "to_s": 35.5,
+    "at_s": 3805.21
+   }
+  ],
+  "recorded_s": 1380.71,
+  "timeline_s": 3840.71,
+  "camera_off_gaps": [
+   [
+    0.3693,
+    0.5193
+   ]
+  ]
+ },
+ {
+  "id": "charades_I4RP",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "I4RP",
+  "parts": [
+   {
+    "video": "E11MUEGO",
+    "from_s": 0.0,
+    "to_s": 13.58,
+    "at_s": 0.0
+   },
+   {
+    "video": "E7LF8EGO",
+    "from_s": 0.0,
+    "to_s": 10.38,
+    "at_s": 73.58
+   },
+   {
+    "video": "OPMY3EGO",
+    "from_s": 0.0,
+    "to_s": 24.29,
+    "at_s": 143.96
+   },
+   {
+    "video": "TM3BEEGO",
+    "from_s": 0.0,
+    "to_s": 9.04,
+    "at_s": 228.25
+   },
+   {
+    "video": "F2ERFEGO",
+    "from_s": 0.0,
+    "to_s": 8.21,
+    "at_s": 297.29
+   },
+   {
+    "video": "CWXIHEGO",
+    "from_s": 0.0,
+    "to_s": 5.83,
+    "at_s": 365.5
+   },
+   {
+    "video": "QZH5PEGO",
+    "from_s": 0.0,
+    "to_s": 18.42,
+    "at_s": 431.33
+   },
+   {
+    "video": "F3GZYEGO",
+    "from_s": 0.0,
+    "to_s": 17.29,
+    "at_s": 509.75
+   },
+   {
+    "video": "6AFMPEGO",
+    "from_s": 0.0,
+    "to_s": 5.0,
+    "at_s": 587.04
+   },
+   {
+    "video": "Y2WOCEGO",
+    "from_s": 0.0,
+    "to_s": 21.17,
+    "at_s": 652.04
+   },
+   {
+    "video": "3L274EGO",
+    "from_s": 0.0,
+    "to_s": 26.38,
+    "at_s": 733.21
+   },
+   {
+    "video": "PZTHIEGO",
+    "from_s": 0.0,
+    "to_s": 15.92,
+    "at_s": 819.59
+   },
+   {
+    "video": "62LDFEGO",
+    "from_s": 0.0,
+    "to_s": 10.04,
+    "at_s": 895.51
+   },
+   {
+    "video": "1X8OYEGO",
+    "from_s": 0.0,
+    "to_s": 9.04,
+    "at_s": 965.55
+   },
+   {
+    "video": "56JETEGO",
+    "from_s": 0.0,
+    "to_s": 22.79,
+    "at_s": 1034.59
+   },
+   {
+    "video": "EZ9F1EGO",
+    "from_s": 0.0,
+    "to_s": 16.79,
+    "at_s": 1117.38
+   },
+   {
+    "video": "RQHRGEGO",
+    "from_s": 0.0,
+    "to_s": 9.88,
+    "at_s": 1194.17
+   },
+   {
+    "video": "XT8D3EGO",
+    "from_s": 0.0,
+    "to_s": 9.71,
+    "at_s": 1264.05
+   },
+   {
+    "video": "UONGWEGO",
+    "from_s": 0.0,
+    "to_s": 14.88,
+    "at_s": 1333.76
+   },
+   {
+    "video": "YL7BDEGO",
+    "from_s": 0.0,
+    "to_s": 10.67,
+    "at_s": 1408.64
+   },
+   {
+    "video": "55N04EGO",
+    "from_s": 0.0,
+    "to_s": 9.29,
+    "at_s": 1479.31
+   },
+   {
+    "video": "P8LS2EGO",
+    "from_s": 0.0,
+    "to_s": 42.04,
+    "at_s": 1548.6
+   },
+   {
+    "video": "M1CMREGO",
+    "from_s": 0.0,
+    "to_s": 23.5,
+    "at_s": 1650.64
+   },
+   {
+    "video": "AR7Q5EGO",
+    "from_s": 0.0,
+    "to_s": 10.92,
+    "at_s": 1734.14
+   },
+   {
+    "video": "608CTEGO",
+    "from_s": 0.0,
+    "to_s": 9.54,
+    "at_s": 1805.06
+   },
+   {
+    "video": "LGU8SEGO",
+    "from_s": 0.0,
+    "to_s": 20.12,
+    "at_s": 1874.6
+   },
+   {
+    "video": "KOJLPEGO",
+    "from_s": 0.0,
+    "to_s": 15.71,
+    "at_s": 1954.72
+   },
+   {
+    "video": "Q6XPXEGO",
+    "from_s": 0.0,
+    "to_s": 6.75,
+    "at_s": 2030.43
+   },
+   {
+    "video": "22QBGEGO",
+    "from_s": 0.0,
+    "to_s": 8.29,
+    "at_s": 2097.18
+   },
+   {
+    "video": "MZSX6EGO",
+    "from_s": 0.0,
+    "to_s": 12.71,
+    "at_s": 2165.47
+   },
+   {
+    "video": "IYPROEGO",
+    "from_s": 0.0,
+    "to_s": 29.0,
+    "at_s": 2238.18
+   },
+   {
+    "video": "P1UP6EGO",
+    "from_s": 0.0,
+    "to_s": 29.29,
+    "at_s": 2327.18
+   },
+   {
+    "video": "32YUPEGO",
+    "from_s": 0.0,
+    "to_s": 8.38,
+    "at_s": 2416.47
+   },
+   {
+    "video": "C85D9EGO",
+    "from_s": 0.0,
+    "to_s": 36.75,
+    "at_s": 2484.85
+   },
+   {
+    "video": "NVW79EGO",
+    "from_s": 0.0,
+    "to_s": 12.42,
+    "at_s": 2581.6
+   },
+   {
+    "video": "12SLKEGO",
+    "from_s": 0.0,
+    "to_s": 14.29,
+    "at_s": 2654.02
+   },
+   {
+    "video": "DXASPEGO",
+    "from_s": 0.0,
+    "to_s": 19.21,
+    "at_s": 2728.31
+   },
+   {
+    "video": "DUL1MEGO",
+    "from_s": 0.0,
+    "to_s": 10.25,
+    "at_s": 2807.52
+   },
+   {
+    "video": "RFDX8EGO",
+    "from_s": 0.0,
+    "to_s": 25.33,
+    "at_s": 2877.77
+   },
+   {
+    "video": "1U3DDEGO",
+    "from_s": 0.0,
+    "to_s": 15.25,
+    "at_s": 2963.1
+   },
+   {
+    "video": "YVS90EGO",
+    "from_s": 0.0,
+    "to_s": 11.29,
+    "at_s": 3038.35
+   },
+   {
+    "video": "RFJH7EGO",
+    "from_s": 0.0,
+    "to_s": 12.58,
+    "at_s": 3109.64
+   },
+   {
+    "video": "IP0CVEGO",
+    "from_s": 0.0,
+    "to_s": 15.25,
+    "at_s": 3182.22
+   },
+   {
+    "video": "N9XTZEGO",
+    "from_s": 0.0,
+    "to_s": 5.0,
+    "at_s": 3257.47
+   },
+   {
+    "video": "3FDT4EGO",
+    "from_s": 0.0,
+    "to_s": 19.12,
+    "at_s": 3322.47
+   },
+   {
+    "video": "1MJZ8EGO",
+    "from_s": 0.0,
+    "to_s": 16.58,
+    "at_s": 3401.59
+   },
+   {
+    "video": "ENF33EGO",
+    "from_s": 0.0,
+    "to_s": 11.62,
+    "at_s": 3478.17
+   },
+   {
+    "video": "SA1IUEGO",
+    "from_s": 0.0,
+    "to_s": 14.5,
+    "at_s": 3549.79
+   },
+   {
+    "video": "RCOHJEGO",
+    "from_s": 0.0,
+    "to_s": 14.67,
+    "at_s": 3624.29
+   },
+   {
+    "video": "3W1HJEGO",
+    "from_s": 0.0,
+    "to_s": 17.0,
+    "at_s": 3698.96
+   },
+   {
+    "video": "ZYA86EGO",
+    "from_s": 0.0,
+    "to_s": 9.12,
+    "at_s": 3775.96
+   },
+   {
+    "video": "09J7GEGO",
+    "from_s": 0.0,
+    "to_s": 15.25,
+    "at_s": 3845.08
+   }
+  ],
+  "recorded_s": 800.33,
+  "timeline_s": 3860.33,
+  "camera_off_gaps": [
+   [
+    0.1396,
+    0.1583
+   ],
+   [
+    0.3651,
+    0.4964
+   ]
+  ]
+ },
+ {
+  "id": "charades_KY33",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "KY33",
+  "parts": [
+   {
+    "video": "TXW0EEGO",
+    "from_s": 0.0,
+    "to_s": 31.71,
+    "at_s": 0.0
+   }
+  ],
+  "recorded_s": 31.71,
+  "timeline_s": 31.71,
+  "camera_off_gaps": [
+   [
+    0.1949,
+    0.2165
+   ],
+   [
+    0.2548,
+    0.3605
+   ],
+   [
+    0.5338,
+    0.5565
+   ]
+  ]
+ },
+ {
+  "id": "charades_OSPI",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "OSPI",
+  "parts": [
+   {
+    "video": "I3O05EGO",
+    "from_s": 0.0,
+    "to_s": 3.54,
+    "at_s": 0.0
+   }
+  ],
+  "recorded_s": 3.54,
+  "timeline_s": 3.54,
+  "camera_off_gaps": [
+   [
+    0.0625,
+    0.1257
+   ],
+   [
+    0.2783,
+    0.3448
+   ],
+   [
+    0.4018,
+    0.4221
+   ]
+  ]
+ },
+ {
+  "id": "charades_PLZR",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "PLZR",
+  "parts": [
+   {
+    "video": "KHEM0EGO",
+    "from_s": 0.0,
+    "to_s": 40.5,
+    "at_s": 0.0
+   },
+   {
+    "video": "YK581EGO",
+    "from_s": 0.0,
+    "to_s": 38.25,
+    "at_s": 100.5
+   },
+   {
+    "video": "4UYN9EGO",
+    "from_s": 0.0,
+    "to_s": 35.38,
+    "at_s": 198.75
+   },
+   {
+    "video": "6MNL6EGO",
+    "from_s": 0.0,
+    "to_s": 34.58,
+    "at_s": 294.13
+   },
+   {
+    "video": "1IA7OEGO",
+    "from_s": 0.0,
+    "to_s": 32.75,
+    "at_s": 388.71
+   },
+   {
+    "video": "DILJNEGO",
+    "from_s": 0.0,
+    "to_s": 33.46,
+    "at_s": 481.46
+   },
+   {
+    "video": "LZTLYEGO",
+    "from_s": 0.0,
+    "to_s": 31.62,
+    "at_s": 574.92
+   }
+  ],
+  "recorded_s": 246.54,
+  "timeline_s": 606.54,
+  "camera_off_gaps": [
+   [
+    0.3446,
+    0.4946
+   ]
+  ]
+ },
+ {
+  "id": "charades_RYWG",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "RYWG",
+  "parts": [
+   {
+    "video": "CDAKFEGO",
+    "from_s": 0.0,
+    "to_s": 19.83,
+    "at_s": 0.0
+   },
+   {
+    "video": "5EM6YEGO",
+    "from_s": 0.0,
+    "to_s": 11.42,
+    "at_s": 79.83
+   }
+  ],
+  "recorded_s": 31.25,
+  "timeline_s": 91.25,
+  "camera_off_gaps": [
+   [
+    0.3599,
+    0.4013
+   ],
+   [
+    0.6637,
+    0.7723
+   ]
+  ]
+ },
+ {
+  "id": "charades_UOBZ",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "UOBZ",
+  "parts": [
+   {
+    "video": "YUJRVEGO",
+    "from_s": 0.0,
+    "to_s": 34.38,
+    "at_s": 0.0
+   }
+  ],
+  "recorded_s": 34.38,
+  "timeline_s": 34.38,
+  "camera_off_gaps": [
+   [
+    0.2213,
+    0.2634
+   ],
+   [
+    0.471,
+    0.5789
+   ]
+  ]
+ },
+ {
+  "id": "charades_UTMU",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "UTMU",
+  "parts": [
+   {
+    "video": "CMXF0EGO",
+    "from_s": 0.0,
+    "to_s": 48.17,
+    "at_s": 0.0
+   },
+   {
+    "video": "H77OXEGO",
+    "from_s": 0.0,
+    "to_s": 34.21,
+    "at_s": 108.17
+   },
+   {
+    "video": "JGDY9EGO",
+    "from_s": 0.0,
+    "to_s": 38.54,
+    "at_s": 202.38
+   },
+   {
+    "video": "SYXMYEGO",
+    "from_s": 0.0,
+    "to_s": 25.38,
+    "at_s": 300.92
+   },
+   {
+    "video": "UBZYVEGO",
+    "from_s": 0.0,
+    "to_s": 34.46,
+    "at_s": 386.3
+   },
+   {
+    "video": "CNB5DEGO",
+    "from_s": 0.0,
+    "to_s": 50.75,
+    "at_s": 480.76
+   },
+   {
+    "video": "0HJFXEGO",
+    "from_s": 0.0,
+    "to_s": 31.75,
+    "at_s": 591.51
+   },
+   {
+    "video": "REMUKEGO",
+    "from_s": 0.0,
+    "to_s": 50.79,
+    "at_s": 683.26
+   },
+   {
+    "video": "ZLSC3EGO",
+    "from_s": 0.0,
+    "to_s": 34.75,
+    "at_s": 794.05
+   },
+   {
+    "video": "67IPFEGO",
+    "from_s": 0.0,
+    "to_s": 24.33,
+    "at_s": 888.8
+   },
+   {
+    "video": "MT5B8EGO",
+    "from_s": 0.0,
+    "to_s": 27.5,
+    "at_s": 973.13
+   },
+   {
+    "video": "F9L7TEGO",
+    "from_s": 0.0,
+    "to_s": 31.67,
+    "at_s": 1060.63
+   },
+   {
+    "video": "20DK5EGO",
+    "from_s": 0.0,
+    "to_s": 25.92,
+    "at_s": 1152.3
+   },
+   {
+    "video": "TDVNMEGO",
+    "from_s": 0.0,
+    "to_s": 26.79,
+    "at_s": 1238.22
+   },
+   {
+    "video": "HHHK4EGO",
+    "from_s": 0.0,
+    "to_s": 48.25,
+    "at_s": 1325.01
+   },
+   {
+    "video": "ZD4JSEGO",
+    "from_s": 0.0,
+    "to_s": 33.42,
+    "at_s": 1433.26
+   },
+   {
+    "video": "XWBJ6EGO",
+    "from_s": 0.0,
+    "to_s": 32.83,
+    "at_s": 1526.68
+   },
+   {
+    "video": "Q8Q7MEGO",
+    "from_s": 0.0,
+    "to_s": 34.75,
+    "at_s": 1619.51
+   },
+   {
+    "video": "9Y6OFEGO",
+    "from_s": 0.0,
+    "to_s": 29.5,
+    "at_s": 1714.26
+   },
+   {
+    "video": "GGEEPEGO",
+    "from_s": 0.0,
+    "to_s": 32.46,
+    "at_s": 1803.76
+   },
+   {
+    "video": "A419FEGO",
+    "from_s": 0.0,
+    "to_s": 29.79,
+    "at_s": 1896.22
+   },
+   {
+    "video": "M99CSEGO",
+    "from_s": 0.0,
+    "to_s": 37.38,
+    "at_s": 1986.01
+   },
+   {
+    "video": "PNV3HEGO",
+    "from_s": 0.0,
+    "to_s": 34.04,
+    "at_s": 2083.39
+   },
+   {
+    "video": "VLS7SEGO",
+    "from_s": 0.0,
+    "to_s": 35.12,
+    "at_s": 2177.43
+   },
+   {
+    "video": "8KTAXEGO",
+    "from_s": 0.0,
+    "to_s": 40.88,
+    "at_s": 2272.55
+   },
+   {
+    "video": "PJDE0EGO",
+    "from_s": 0.0,
+    "to_s": 43.33,
+    "at_s": 2373.43
+   },
+   {
+    "video": "B2BLLEGO",
+    "from_s": 0.0,
+    "to_s": 34.25,
+    "at_s": 2476.76
+   },
+   {
+    "video": "C048GEGO",
+    "from_s": 0.0,
+    "to_s": 31.08,
+    "at_s": 2571.01
+   },
+   {
+    "video": "27GTWEGO",
+    "from_s": 0.0,
+    "to_s": 28.92,
+    "at_s": 2662.09
+   },
+   {
+    "video": "XEE9CEGO",
+    "from_s": 0.0,
+    "to_s": 32.88,
+    "at_s": 2751.01
+   },
+   {
+    "video": "P15W0EGO",
+    "from_s": 0.0,
+    "to_s": 30.79,
+    "at_s": 2843.89
+   },
+   {
+    "video": "WN7EQEGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 2934.68
+   },
+   {
+    "video": "L7Y0VEGO",
+    "from_s": 0.0,
+    "to_s": 39.46,
+    "at_s": 3026.1
+   },
+   {
+    "video": "I7DBAEGO",
+    "from_s": 0.0,
+    "to_s": 35.08,
+    "at_s": 3125.56
+   },
+   {
+    "video": "918MNEGO",
+    "from_s": 0.0,
+    "to_s": 30.96,
+    "at_s": 3220.64
+   },
+   {
+    "video": "ZGWRYEGO",
+    "from_s": 0.0,
+    "to_s": 31.46,
+    "at_s": 3311.6
+   },
+   {
+    "video": "B34W3EGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 3403.06
+   },
+   {
+    "video": "2CTBWEGO",
+    "from_s": 0.0,
+    "to_s": 40.08,
+    "at_s": 3493.64
+   },
+   {
+    "video": "WCB0LEGO",
+    "from_s": 0.0,
+    "to_s": 31.83,
+    "at_s": 3593.72
+   },
+   {
+    "video": "LRYMBEGO",
+    "from_s": 0.0,
+    "to_s": 39.0,
+    "at_s": 3685.55
+   },
+   {
+    "video": "5T8VHEGO",
+    "from_s": 0.0,
+    "to_s": 32.58,
+    "at_s": 3784.55
+   },
+   {
+    "video": "OQTI6EGO",
+    "from_s": 0.0,
+    "to_s": 43.92,
+    "at_s": 3877.13
+   },
+   {
+    "video": "GYCTQEGO",
+    "from_s": 0.0,
+    "to_s": 30.92,
+    "at_s": 3981.05
+   },
+   {
+    "video": "7BVW9EGO",
+    "from_s": 0.0,
+    "to_s": 33.08,
+    "at_s": 4071.97
+   },
+   {
+    "video": "ZDY4KEGO",
+    "from_s": 0.0,
+    "to_s": 22.71,
+    "at_s": 4165.05
+   },
+   {
+    "video": "S5KXXEGO",
+    "from_s": 0.0,
+    "to_s": 29.92,
+    "at_s": 4247.76
+   },
+   {
+    "video": "YJ1IQEGO",
+    "from_s": 0.0,
+    "to_s": 32.38,
+    "at_s": 4337.68
+   },
+   {
+    "video": "317SJEGO",
+    "from_s": 0.0,
+    "to_s": 22.96,
+    "at_s": 4430.06
+   },
+   {
+    "video": "D3CTTEGO",
+    "from_s": 0.0,
+    "to_s": 33.5,
+    "at_s": 4513.02
+   },
+   {
+    "video": "MKC41EGO",
+    "from_s": 0.0,
+    "to_s": 40.21,
+    "at_s": 4606.52
+   },
+   {
+    "video": "VADJGEGO",
+    "from_s": 0.0,
+    "to_s": 57.5,
+    "at_s": 4706.73
+   },
+   {
+    "video": "JVY7GEGO",
+    "from_s": 0.0,
+    "to_s": 37.62,
+    "at_s": 4824.23
+   },
+   {
+    "video": "EK9ESEGO",
+    "from_s": 0.0,
+    "to_s": 38.83,
+    "at_s": 4921.85
+   },
+   {
+    "video": "6D5DHEGO",
+    "from_s": 0.0,
+    "to_s": 34.5,
+    "at_s": 5020.68
+   },
+   {
+    "video": "A2162EGO",
+    "from_s": 0.0,
+    "to_s": 32.92,
+    "at_s": 5115.18
+   },
+   {
+    "video": "N3IALEGO",
+    "from_s": 0.0,
+    "to_s": 34.29,
+    "at_s": 5208.1
+   },
+   {
+    "video": "E3KZQEGO",
+    "from_s": 0.0,
+    "to_s": 30.79,
+    "at_s": 5302.39
+   },
+   {
+    "video": "WUV68EGO",
+    "from_s": 0.0,
+    "to_s": 56.71,
+    "at_s": 5393.18
+   },
+   {
+    "video": "X03D3EGO",
+    "from_s": 0.0,
+    "to_s": 31.38,
+    "at_s": 5509.89
+   },
+   {
+    "video": "MTLKKEGO",
+    "from_s": 0.0,
+    "to_s": 46.12,
+    "at_s": 5601.27
+   },
+   {
+    "video": "LJ837EGO",
+    "from_s": 0.0,
+    "to_s": 31.75,
+    "at_s": 5707.39
+   },
+   {
+    "video": "WHH41EGO",
+    "from_s": 0.0,
+    "to_s": 36.38,
+    "at_s": 5799.14
+   },
+   {
+    "video": "ZW2RGEGO",
+    "from_s": 0.0,
+    "to_s": 40.75,
+    "at_s": 5895.52
+   },
+   {
+    "video": "ODYYLEGO",
+    "from_s": 0.0,
+    "to_s": 34.92,
+    "at_s": 5996.27
+   },
+   {
+    "video": "KL5AQEGO",
+    "from_s": 0.0,
+    "to_s": 26.38,
+    "at_s": 6091.19
+   },
+   {
+    "video": "6EJIEEGO",
+    "from_s": 0.0,
+    "to_s": 35.12,
+    "at_s": 6177.57
+   }
+  ],
+  "recorded_s": 2312.69,
+  "timeline_s": 6212.69,
+  "camera_off_gaps": [
+   [
+    0.4372,
+    0.4558
+   ],
+   [
+    0.4868,
+    0.5938
+   ],
+   [
+    0.8911,
+    0.9155
+   ]
+  ]
+ },
+ {
+  "id": "charades_V258",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "V258",
+  "parts": [
+   {
+    "video": "1HDWSEGO",
+    "from_s": 0.0,
+    "to_s": 38.83,
+    "at_s": 0.0
+   },
+   {
+    "video": "JOWSNEGO",
+    "from_s": 0.0,
+    "to_s": 11.83,
+    "at_s": 98.83
+   },
+   {
+    "video": "400D6EGO",
+    "from_s": 0.0,
+    "to_s": 23.58,
+    "at_s": 170.66
+   },
+   {
+    "video": "756D3EGO",
+    "from_s": 0.0,
+    "to_s": 26.0,
+    "at_s": 254.24
+   },
+   {
+    "video": "V1S9EEGO",
+    "from_s": 0.0,
+    "to_s": 27.71,
+    "at_s": 340.24
+   },
+   {
+    "video": "ZP8TOEGO",
+    "from_s": 0.0,
+    "to_s": 32.96,
+    "at_s": 427.95
+   },
+   {
+    "video": "LEBAREGO",
+    "from_s": 0.0,
+    "to_s": 34.38,
+    "at_s": 520.91
+   },
+   {
+    "video": "JMEGMEGO",
+    "from_s": 0.0,
+    "to_s": 20.92,
+    "at_s": 615.29
+   },
+   {
+    "video": "LEOSTEGO",
+    "from_s": 0.0,
+    "to_s": 32.46,
+    "at_s": 696.21
+   },
+   {
+    "video": "QL0EAEGO",
+    "from_s": 0.0,
+    "to_s": 49.5,
+    "at_s": 788.67
+   },
+   {
+    "video": "DW4EREGO",
+    "from_s": 0.0,
+    "to_s": 21.21,
+    "at_s": 898.17
+   },
+   {
+    "video": "Y5MTTEGO",
+    "from_s": 0.0,
+    "to_s": 26.12,
+    "at_s": 979.38
+   },
+   {
+    "video": "BLSWFEGO",
+    "from_s": 0.0,
+    "to_s": 18.58,
+    "at_s": 1065.5
+   },
+   {
+    "video": "ID4JMEGO",
+    "from_s": 0.0,
+    "to_s": 23.92,
+    "at_s": 1144.08
+   },
+   {
+    "video": "40L0GEGO",
+    "from_s": 0.0,
+    "to_s": 38.04,
+    "at_s": 1228.0
+   },
+   {
+    "video": "ZKE0BEGO",
+    "from_s": 0.0,
+    "to_s": 26.92,
+    "at_s": 1326.04
+   },
+   {
+    "video": "A8IM0EGO",
+    "from_s": 0.0,
+    "to_s": 23.67,
+    "at_s": 1412.96
+   },
+   {
+    "video": "FLVDYEGO",
+    "from_s": 0.0,
+    "to_s": 37.17,
+    "at_s": 1496.63
+   },
+   {
+    "video": "CC9C3EGO",
+    "from_s": 0.0,
+    "to_s": 11.71,
+    "at_s": 1593.8
+   },
+   {
+    "video": "LYRB4EGO",
+    "from_s": 0.0,
+    "to_s": 33.62,
+    "at_s": 1665.51
+   },
+   {
+    "video": "GZM5XEGO",
+    "from_s": 0.0,
+    "to_s": 28.42,
+    "at_s": 1759.13
+   },
+   {
+    "video": "S8K8FEGO",
+    "from_s": 0.0,
+    "to_s": 37.38,
+    "at_s": 1847.55
+   },
+   {
+    "video": "D3BYGEGO",
+    "from_s": 0.0,
+    "to_s": 39.04,
+    "at_s": 1944.93
+   },
+   {
+    "video": "SFSGSEGO",
+    "from_s": 0.0,
+    "to_s": 23.33,
+    "at_s": 2043.97
+   },
+   {
+    "video": "LXK5XEGO",
+    "from_s": 0.0,
+    "to_s": 21.96,
+    "at_s": 2127.3
+   },
+   {
+    "video": "EUDIMEGO",
+    "from_s": 0.0,
+    "to_s": 11.71,
+    "at_s": 2209.26
+   },
+   {
+    "video": "WSPN1EGO",
+    "from_s": 0.0,
+    "to_s": 58.42,
+    "at_s": 2280.97
+   },
+   {
+    "video": "GB4PSEGO",
+    "from_s": 0.0,
+    "to_s": 31.83,
+    "at_s": 2399.39
+   },
+   {
+    "video": "QNYFOEGO",
+    "from_s": 0.0,
+    "to_s": 12.25,
+    "at_s": 2491.22
+   },
+   {
+    "video": "AUQD5EGO",
+    "from_s": 0.0,
+    "to_s": 18.62,
+    "at_s": 2563.47
+   },
+   {
+    "video": "NU9BQEGO",
+    "from_s": 0.0,
+    "to_s": 27.83,
+    "at_s": 2642.09
+   },
+   {
+    "video": "2LOMLEGO",
+    "from_s": 0.0,
+    "to_s": 17.75,
+    "at_s": 2729.92
+   },
+   {
+    "video": "PK0LLEGO",
+    "from_s": 0.0,
+    "to_s": 18.83,
+    "at_s": 2807.67
+   },
+   {
+    "video": "929WBEGO",
+    "from_s": 0.0,
+    "to_s": 33.04,
+    "at_s": 2886.5
+   },
+   {
+    "video": "15PH0EGO",
+    "from_s": 0.0,
+    "to_s": 18.12,
+    "at_s": 2979.54
+   },
+   {
+    "video": "5X4MNEGO",
+    "from_s": 0.0,
+    "to_s": 20.25,
+    "at_s": 3057.66
+   },
+   {
+    "video": "GZGVDEGO",
+    "from_s": 0.0,
+    "to_s": 38.12,
+    "at_s": 3137.91
+   },
+   {
+    "video": "NZGCREGO",
+    "from_s": 0.0,
+    "to_s": 23.71,
+    "at_s": 3236.03
+   },
+   {
+    "video": "29OLXEGO",
+    "from_s": 0.0,
+    "to_s": 38.62,
+    "at_s": 3319.74
+   },
+   {
+    "video": "QJ1A2EGO",
+    "from_s": 0.0,
+    "to_s": 33.04,
+    "at_s": 3418.36
+   },
+   {
+    "video": "HT52SEGO",
+    "from_s": 0.0,
+    "to_s": 13.5,
+    "at_s": 3511.4
+   },
+   {
+    "video": "Y4EJIEGO",
+    "from_s": 0.0,
+    "to_s": 15.5,
+    "at_s": 3584.9
+   },
+   {
+    "video": "OAXDFEGO",
+    "from_s": 0.0,
+    "to_s": 31.58,
+    "at_s": 3660.4
+   },
+   {
+    "video": "0V733EGO",
+    "from_s": 0.0,
+    "to_s": 22.17,
+    "at_s": 3751.98
+   },
+   {
+    "video": "UB3X1EGO",
+    "from_s": 0.0,
+    "to_s": 60.71,
+    "at_s": 3834.15
+   },
+   {
+    "video": "843IREGO",
+    "from_s": 0.0,
+    "to_s": 12.08,
+    "at_s": 3954.86
+   },
+   {
+    "video": "DTOZPEGO",
+    "from_s": 0.0,
+    "to_s": 18.21,
+    "at_s": 4026.94
+   },
+   {
+    "video": "7OE4JEGO",
+    "from_s": 0.0,
+    "to_s": 32.54,
+    "at_s": 4105.15
+   },
+   {
+    "video": "SFI48EGO",
+    "from_s": 0.0,
+    "to_s": 18.25,
+    "at_s": 4197.69
+   },
+   {
+    "video": "BOQLQEGO",
+    "from_s": 0.0,
+    "to_s": 17.88,
+    "at_s": 4275.94
+   },
+   {
+    "video": "HL3ONEGO",
+    "from_s": 0.0,
+    "to_s": 16.71,
+    "at_s": 4353.82
+   },
+   {
+    "video": "1OH4FEGO",
+    "from_s": 0.0,
+    "to_s": 12.0,
+    "at_s": 4430.53
+   },
+   {
+    "video": "1062AEGO",
+    "from_s": 0.0,
+    "to_s": 32.79,
+    "at_s": 4502.53
+   },
+   {
+    "video": "4QPMTEGO",
+    "from_s": 0.0,
+    "to_s": 37.62,
+    "at_s": 4595.32
+   },
+   {
+    "video": "Z8MKQEGO",
+    "from_s": 0.0,
+    "to_s": 37.79,
+    "at_s": 4692.94
+   },
+   {
+    "video": "LYQ1JEGO",
+    "from_s": 0.0,
+    "to_s": 33.92,
+    "at_s": 4790.73
+   },
+   {
+    "video": "U6677EGO",
+    "from_s": 0.0,
+    "to_s": 12.08,
+    "at_s": 4884.65
+   },
+   {
+    "video": "9E13REGO",
+    "from_s": 0.0,
+    "to_s": 18.08,
+    "at_s": 4956.73
+   },
+   {
+    "video": "L5UQJEGO",
+    "from_s": 0.0,
+    "to_s": 17.54,
+    "at_s": 5034.81
+   },
+   {
+    "video": "137MSEGO",
+    "from_s": 0.0,
+    "to_s": 12.92,
+    "at_s": 5112.35
+   },
+   {
+    "video": "XBSYWEGO",
+    "from_s": 0.0,
+    "to_s": 25.75,
+    "at_s": 5185.27
+   },
+   {
+    "video": "ZUWDLEGO",
+    "from_s": 0.0,
+    "to_s": 13.42,
+    "at_s": 5271.02
+   },
+   {
+    "video": "PHEHKEGO",
+    "from_s": 0.0,
+    "to_s": 41.96,
+    "at_s": 5344.44
+   },
+   {
+    "video": "8WGVMEGO",
+    "from_s": 0.0,
+    "to_s": 29.42,
+    "at_s": 5446.4
+   },
+   {
+    "video": "O94D3EGO",
+    "from_s": 0.0,
+    "to_s": 37.62,
+    "at_s": 5535.82
+   },
+   {
+    "video": "KWCF1EGO",
+    "from_s": 0.0,
+    "to_s": 29.83,
+    "at_s": 5633.44
+   },
+   {
+    "video": "NFVXHEGO",
+    "from_s": 0.0,
+    "to_s": 19.17,
+    "at_s": 5723.27
+   },
+   {
+    "video": "G57LZEGO",
+    "from_s": 0.0,
+    "to_s": 25.83,
+    "at_s": 5802.44
+   },
+   {
+    "video": "7JTD7EGO",
+    "from_s": 0.0,
+    "to_s": 8.67,
+    "at_s": 5888.27
+   },
+   {
+    "video": "63QSBEGO",
+    "from_s": 0.0,
+    "to_s": 33.58,
+    "at_s": 5956.94
+   },
+   {
+    "video": "NV8AIEGO",
+    "from_s": 0.0,
+    "to_s": 10.0,
+    "at_s": 6050.52
+   },
+   {
+    "video": "8UCWVEGO",
+    "from_s": 0.0,
+    "to_s": 22.75,
+    "at_s": 6120.52
+   },
+   {
+    "video": "FK1PAEGO",
+    "from_s": 0.0,
+    "to_s": 9.92,
+    "at_s": 6203.27
+   },
+   {
+    "video": "ISGXFEGO",
+    "from_s": 0.0,
+    "to_s": 8.33,
+    "at_s": 6273.19
+   },
+   {
+    "video": "NC5J8EGO",
+    "from_s": 0.0,
+    "to_s": 14.33,
+    "at_s": 6341.52
+   },
+   {
+    "video": "1LT95EGO",
+    "from_s": 0.0,
+    "to_s": 45.75,
+    "at_s": 6415.85
+   },
+   {
+    "video": "V6F1OEGO",
+    "from_s": 0.0,
+    "to_s": 11.62,
+    "at_s": 6521.6
+   }
+  ],
+  "recorded_s": 1973.22,
+  "timeline_s": 6533.22,
+  "camera_off_gaps": [
+   [
+    0.1795,
+    0.2865
+   ],
+   [
+    0.6668,
+    0.6846
+   ],
+   [
+    0.7769,
+    0.802
+   ]
+  ]
+ },
+ {
+  "id": "charades_VQ30",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "VQ30",
+  "parts": [
+   {
+    "video": "EY2W7EGO",
+    "from_s": 0.0,
+    "to_s": 33.29,
+    "at_s": 0.0
+   }
+  ],
+  "recorded_s": 33.29,
+  "timeline_s": 33.29,
+  "camera_off_gaps": [
+   [
+    0.5822,
+    0.6388
+   ],
+   [
+    0.7765,
+    0.8699
+   ]
+  ]
+ },
+ {
+  "id": "charades_VT5W",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "VT5W",
+  "parts": [
+   {
+    "video": "9KHRVEGO",
+    "from_s": 0.0,
+    "to_s": 32.08,
+    "at_s": 0.0
+   },
+   {
+    "video": "7UQOIEGO",
+    "from_s": 0.0,
+    "to_s": 33.08,
+    "at_s": 92.08
+   },
+   {
+    "video": "NBBBUEGO",
+    "from_s": 0.0,
+    "to_s": 33.75,
+    "at_s": 185.16
+   },
+   {
+    "video": "YMW3JEGO",
+    "from_s": 0.0,
+    "to_s": 33.25,
+    "at_s": 278.91
+   },
+   {
+    "video": "TYV3JEGO",
+    "from_s": 0.0,
+    "to_s": 30.25,
+    "at_s": 372.16
+   },
+   {
+    "video": "7M6V5EGO",
+    "from_s": 0.0,
+    "to_s": 32.58,
+    "at_s": 462.41
+   },
+   {
+    "video": "X28BIEGO",
+    "from_s": 0.0,
+    "to_s": 30.92,
+    "at_s": 554.99
+   },
+   {
+    "video": "AOF10EGO",
+    "from_s": 0.0,
+    "to_s": 30.04,
+    "at_s": 645.91
+   },
+   {
+    "video": "JWYN0EGO",
+    "from_s": 0.0,
+    "to_s": 32.46,
+    "at_s": 735.95
+   },
+   {
+    "video": "76JV7EGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 828.41
+   },
+   {
+    "video": "2JE57EGO",
+    "from_s": 0.0,
+    "to_s": 31.12,
+    "at_s": 918.83
+   },
+   {
+    "video": "ZBX48EGO",
+    "from_s": 0.0,
+    "to_s": 32.54,
+    "at_s": 1009.95
+   },
+   {
+    "video": "O0DH5EGO",
+    "from_s": 0.0,
+    "to_s": 31.08,
+    "at_s": 1102.49
+   },
+   {
+    "video": "OKM8EEGO",
+    "from_s": 0.0,
+    "to_s": 31.67,
+    "at_s": 1193.57
+   },
+   {
+    "video": "TFD4HEGO",
+    "from_s": 0.0,
+    "to_s": 31.46,
+    "at_s": 1285.24
+   },
+   {
+    "video": "VOPRUEGO",
+    "from_s": 0.0,
+    "to_s": 33.21,
+    "at_s": 1376.7
+   },
+   {
+    "video": "LHEDEEGO",
+    "from_s": 0.0,
+    "to_s": 30.29,
+    "at_s": 1469.91
+   },
+   {
+    "video": "MNFKBEGO",
+    "from_s": 0.0,
+    "to_s": 33.04,
+    "at_s": 1560.2
+   },
+   {
+    "video": "JA9TQEGO",
+    "from_s": 0.0,
+    "to_s": 33.21,
+    "at_s": 1653.24
+   },
+   {
+    "video": "65Y57EGO",
+    "from_s": 0.0,
+    "to_s": 30.08,
+    "at_s": 1746.45
+   },
+   {
+    "video": "CZNQTEGO",
+    "from_s": 0.0,
+    "to_s": 33.25,
+    "at_s": 1836.53
+   },
+   {
+    "video": "2S4YXEGO",
+    "from_s": 0.0,
+    "to_s": 30.96,
+    "at_s": 1929.78
+   },
+   {
+    "video": "C6Y8CEGO",
+    "from_s": 0.0,
+    "to_s": 31.29,
+    "at_s": 2020.74
+   },
+   {
+    "video": "LGN5HEGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 2112.03
+   },
+   {
+    "video": "EA2C9EGO",
+    "from_s": 0.0,
+    "to_s": 33.46,
+    "at_s": 2203.45
+   },
+   {
+    "video": "5ZOIPEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 2296.91
+   },
+   {
+    "video": "0IYEUEGO",
+    "from_s": 0.0,
+    "to_s": 31.08,
+    "at_s": 2387.49
+   },
+   {
+    "video": "R5PRPEGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 2478.57
+   },
+   {
+    "video": "FZ58ZEGO",
+    "from_s": 0.0,
+    "to_s": 30.12,
+    "at_s": 2569.99
+   },
+   {
+    "video": "LPV48EGO",
+    "from_s": 0.0,
+    "to_s": 32.33,
+    "at_s": 2660.11
+   },
+   {
+    "video": "TVYB4EGO",
+    "from_s": 0.0,
+    "to_s": 30.17,
+    "at_s": 2752.44
+   },
+   {
+    "video": "4941FEGO",
+    "from_s": 0.0,
+    "to_s": 32.04,
+    "at_s": 2842.61
+   },
+   {
+    "video": "IN9J9EGO",
+    "from_s": 0.0,
+    "to_s": 31.38,
+    "at_s": 2934.65
+   },
+   {
+    "video": "WVLMYEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 3026.03
+   },
+   {
+    "video": "SVT23EGO",
+    "from_s": 0.0,
+    "to_s": 31.62,
+    "at_s": 3116.45
+   },
+   {
+    "video": "T6A8NEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 3208.07
+   },
+   {
+    "video": "FLY2FEGO",
+    "from_s": 0.0,
+    "to_s": 31.58,
+    "at_s": 3298.49
+   },
+   {
+    "video": "2Y042EGO",
+    "from_s": 0.0,
+    "to_s": 31.21,
+    "at_s": 3390.07
+   },
+   {
+    "video": "V876TEGO",
+    "from_s": 0.0,
+    "to_s": 32.08,
+    "at_s": 3481.28
+   },
+   {
+    "video": "7RL6SEGO",
+    "from_s": 0.0,
+    "to_s": 32.25,
+    "at_s": 3573.36
+   },
+   {
+    "video": "BUEF7EGO",
+    "from_s": 0.0,
+    "to_s": 30.04,
+    "at_s": 3665.61
+   },
+   {
+    "video": "XUT23EGO",
+    "from_s": 0.0,
+    "to_s": 31.12,
+    "at_s": 3755.65
+   },
+   {
+    "video": "HW4GNEGO",
+    "from_s": 0.0,
+    "to_s": 30.08,
+    "at_s": 3846.77
+   },
+   {
+    "video": "TJIMIEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 3936.85
+   },
+   {
+    "video": "I7UPEEGO",
+    "from_s": 0.0,
+    "to_s": 32.42,
+    "at_s": 4027.43
+   },
+   {
+    "video": "P957FEGO",
+    "from_s": 0.0,
+    "to_s": 30.67,
+    "at_s": 4119.85
+   },
+   {
+    "video": "W6856EGO",
+    "from_s": 0.0,
+    "to_s": 30.79,
+    "at_s": 4210.52
+   },
+   {
+    "video": "04DU1EGO",
+    "from_s": 0.0,
+    "to_s": 32.25,
+    "at_s": 4301.31
+   },
+   {
+    "video": "6JHMXEGO",
+    "from_s": 0.0,
+    "to_s": 31.46,
+    "at_s": 4393.56
+   },
+   {
+    "video": "POIS1EGO",
+    "from_s": 0.0,
+    "to_s": 30.79,
+    "at_s": 4485.02
+   },
+   {
+    "video": "9JQOSEGO",
+    "from_s": 0.0,
+    "to_s": 36.42,
+    "at_s": 4575.81
+   },
+   {
+    "video": "W0QDFEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 4672.23
+   },
+   {
+    "video": "7XQ7IEGO",
+    "from_s": 0.0,
+    "to_s": 34.79,
+    "at_s": 4762.65
+   },
+   {
+    "video": "P3BZBEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 4857.44
+   },
+   {
+    "video": "6LBNDEGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 4948.02
+   }
+  ],
+  "recorded_s": 1739.44,
+  "timeline_s": 4979.44,
+  "camera_off_gaps": [
+   [
+    0.3881,
+    0.4829
+   ],
+   [
+    0.6212,
+    0.6565
+   ],
+   [
+    0.8272,
+    0.8471
+   ]
+  ]
+ },
+ {
+  "id": "charades_VTWD",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "VTWD",
+  "parts": [
+   {
+    "video": "OY7H0EGO",
+    "from_s": 0.0,
+    "to_s": 46.79,
+    "at_s": 0.0
+   }
+  ],
+  "recorded_s": 46.79,
+  "timeline_s": 46.79,
+  "camera_off_gaps": [
+   [
+    0.3577,
+    0.5077
+   ]
+  ]
+ },
+ {
+  "id": "charades_W4E6",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "W4E6",
+  "parts": [
+   {
+    "video": "V6RK6EGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 0.0
+   },
+   {
+    "video": "361HSEGO",
+    "from_s": 0.0,
+    "to_s": 32.12,
+    "at_s": 90.42
+   },
+   {
+    "video": "H50ESEGO",
+    "from_s": 0.0,
+    "to_s": 42.79,
+    "at_s": 182.54
+   },
+   {
+    "video": "M9Q0HEGO",
+    "from_s": 0.0,
+    "to_s": 45.75,
+    "at_s": 285.33
+   },
+   {
+    "video": "Q6504EGO",
+    "from_s": 0.0,
+    "to_s": 34.92,
+    "at_s": 391.08
+   },
+   {
+    "video": "XFEZOEGO",
+    "from_s": 0.0,
+    "to_s": 29.67,
+    "at_s": 486.0
+   },
+   {
+    "video": "O4A9IEGO",
+    "from_s": 0.0,
+    "to_s": 32.96,
+    "at_s": 575.67
+   },
+   {
+    "video": "I3B0EEGO",
+    "from_s": 0.0,
+    "to_s": 28.75,
+    "at_s": 668.63
+   },
+   {
+    "video": "H2M4IEGO",
+    "from_s": 0.0,
+    "to_s": 31.46,
+    "at_s": 757.38
+   },
+   {
+    "video": "GQT75EGO",
+    "from_s": 0.0,
+    "to_s": 30.83,
+    "at_s": 848.84
+   },
+   {
+    "video": "AGSUBEGO",
+    "from_s": 0.0,
+    "to_s": 30.38,
+    "at_s": 939.67
+   },
+   {
+    "video": "SLDGPEGO",
+    "from_s": 0.0,
+    "to_s": 28.83,
+    "at_s": 1030.05
+   },
+   {
+    "video": "DCFIQEGO",
+    "from_s": 0.0,
+    "to_s": 37.17,
+    "at_s": 1118.88
+   },
+   {
+    "video": "CCHD2EGO",
+    "from_s": 0.0,
+    "to_s": 31.83,
+    "at_s": 1216.05
+   },
+   {
+    "video": "L0JLYEGO",
+    "from_s": 0.0,
+    "to_s": 31.71,
+    "at_s": 1307.88
+   },
+   {
+    "video": "HJEFEEGO",
+    "from_s": 0.0,
+    "to_s": 37.58,
+    "at_s": 1399.59
+   },
+   {
+    "video": "7SVS4EGO",
+    "from_s": 0.0,
+    "to_s": 31.71,
+    "at_s": 1497.17
+   },
+   {
+    "video": "CANHSEGO",
+    "from_s": 0.0,
+    "to_s": 33.46,
+    "at_s": 1588.88
+   },
+   {
+    "video": "N0TYJEGO",
+    "from_s": 0.0,
+    "to_s": 33.75,
+    "at_s": 1682.34
+   }
+  ],
+  "recorded_s": 636.09,
+  "timeline_s": 1716.09,
+  "camera_off_gaps": [
+   [
+    0.2829,
+    0.3669
+   ],
+   [
+    0.3988,
+    0.4465
+   ],
+   [
+    0.8052,
+    0.8234
+   ]
+  ]
+ },
+ {
+  "id": "charades_Z241",
+  "role": "test",
+  "dataset": "Charades-Ego",
+  "person": "Z241",
+  "parts": [
+   {
+    "video": "IFWPQEGO",
+    "from_s": 0.0,
+    "to_s": 25.42,
+    "at_s": 0.0
+   },
+   {
+    "video": "SFHKPEGO",
+    "from_s": 0.0,
+    "to_s": 25.67,
+    "at_s": 85.42
+   },
+   {
+    "video": "6P66MEGO",
+    "from_s": 0.0,
+    "to_s": 31.71,
+    "at_s": 171.09
+   },
+   {
+    "video": "FRWBVEGO",
+    "from_s": 0.0,
+    "to_s": 17.5,
+    "at_s": 262.8
+   },
+   {
+    "video": "XVFWGEGO",
+    "from_s": 0.0,
+    "to_s": 24.83,
+    "at_s": 340.3
+   },
+   {
+    "video": "VT19XEGO",
+    "from_s": 0.0,
+    "to_s": 26.08,
+    "at_s": 425.13
+   },
+   {
+    "video": "V16S0EGO",
+    "from_s": 0.0,
+    "to_s": 21.71,
+    "at_s": 511.21
+   },
+   {
+    "video": "8N416EGO",
+    "from_s": 0.0,
+    "to_s": 23.46,
+    "at_s": 592.92
+   },
+   {
+    "video": "77BPZEGO",
+    "from_s": 0.0,
+    "to_s": 31.46,
+    "at_s": 676.38
+   },
+   {
+    "video": "3Q2ECEGO",
+    "from_s": 0.0,
+    "to_s": 27.79,
+    "at_s": 767.84
+   },
+   {
+    "video": "X4LWQEGO",
+    "from_s": 0.0,
+    "to_s": 31.0,
+    "at_s": 855.63
+   },
+   {
+    "video": "C1YUIEGO",
+    "from_s": 0.0,
+    "to_s": 28.67,
+    "at_s": 946.63
+   },
+   {
+    "video": "D6JJ2EGO",
+    "from_s": 0.0,
+    "to_s": 28.54,
+    "at_s": 1035.3
+   },
+   {
+    "video": "PINBDEGO",
+    "from_s": 0.0,
+    "to_s": 26.42,
+    "at_s": 1123.84
+   },
+   {
+    "video": "QII95EGO",
+    "from_s": 0.0,
+    "to_s": 32.46,
+    "at_s": 1210.26
+   },
+   {
+    "video": "W4BIMEGO",
+    "from_s": 0.0,
+    "to_s": 23.42,
+    "at_s": 1302.72
+   },
+   {
+    "video": "YVGZQEGO",
+    "from_s": 0.0,
+    "to_s": 31.75,
+    "at_s": 1386.14
+   },
+   {
+    "video": "I7BSOEGO",
+    "from_s": 0.0,
+    "to_s": 19.79,
+    "at_s": 1477.89
+   },
+   {
+    "video": "GHL6GEGO",
+    "from_s": 0.0,
+    "to_s": 25.08,
+    "at_s": 1557.68
+   },
+   {
+    "video": "EG30BEGO",
+    "from_s": 0.0,
+    "to_s": 21.79,
+    "at_s": 1642.76
+   },
+   {
+    "video": "ZLYISEGO",
+    "from_s": 0.0,
+    "to_s": 34.46,
+    "at_s": 1724.55
+   },
+   {
+    "video": "LPKMEEGO",
+    "from_s": 0.0,
+    "to_s": 25.83,
+    "at_s": 1819.01
+   },
+   {
+    "video": "ULWGWEGO",
+    "from_s": 0.0,
+    "to_s": 21.5,
+    "at_s": 1904.84
+   },
+   {
+    "video": "L4TIYEGO",
+    "from_s": 0.0,
+    "to_s": 32.5,
+    "at_s": 1986.34
+   },
+   {
+    "video": "DI2PBEGO",
+    "from_s": 0.0,
+    "to_s": 28.29,
+    "at_s": 2078.84
+   },
+   {
+    "video": "TWFIGEGO",
+    "from_s": 0.0,
+    "to_s": 29.54,
+    "at_s": 2167.13
+   },
+   {
+    "video": "B23VEEGO",
+    "from_s": 0.0,
+    "to_s": 29.58,
+    "at_s": 2256.67
+   },
+   {
+    "video": "483AFEGO",
+    "from_s": 0.0,
+    "to_s": 29.96,
+    "at_s": 2346.25
+   },
+   {
+    "video": "BVTWZEGO",
+    "from_s": 0.0,
+    "to_s": 26.38,
+    "at_s": 2436.21
+   },
+   {
+    "video": "G2LR2EGO",
+    "from_s": 0.0,
+    "to_s": 32.25,
+    "at_s": 2522.59
+   },
+   {
+    "video": "JJUBUEGO",
+    "from_s": 0.0,
+    "to_s": 22.25,
+    "at_s": 2614.84
+   },
+   {
+    "video": "AMF2UEGO",
+    "from_s": 0.0,
+    "to_s": 30.29,
+    "at_s": 2697.09
+   },
+   {
+    "video": "TDDWEEGO",
+    "from_s": 0.0,
+    "to_s": 31.29,
+    "at_s": 2787.38
+   },
+   {
+    "video": "MSWUIEGO",
+    "from_s": 0.0,
+    "to_s": 28.04,
+    "at_s": 2878.67
+   },
+   {
+    "video": "7B4GPEGO",
+    "from_s": 0.0,
+    "to_s": 22.08,
+    "at_s": 2966.71
+   },
+   {
+    "video": "LVG66EGO",
+    "from_s": 0.0,
+    "to_s": 20.58,
+    "at_s": 3048.79
+   },
+   {
+    "video": "3JKBFEGO",
+    "from_s": 0.0,
+    "to_s": 31.88,
+    "at_s": 3129.37
+   },
+   {
+    "video": "GH7MYEGO",
+    "from_s": 0.0,
+    "to_s": 38.21,
+    "at_s": 3221.25
+   },
+   {
+    "video": "XWKQNEGO",
+    "from_s": 0.0,
+    "to_s": 18.71,
+    "at_s": 3319.46
+   },
+   {
+    "video": "CAGH9EGO",
+    "from_s": 0.0,
+    "to_s": 14.25,
+    "at_s": 3398.17
+   },
+   {
+    "video": "N8VOGEGO",
+    "from_s": 0.0,
+    "to_s": 29.0,
+    "at_s": 3472.42
+   },
+   {
+    "video": "XKAEJEGO",
+    "from_s": 0.0,
+    "to_s": 27.92,
+    "at_s": 3561.42
+   },
+   {
+    "video": "P9SOAEGO",
+    "from_s": 0.0,
+    "to_s": 33.33,
+    "at_s": 3649.34
+   },
+   {
+    "video": "FIXKNEGO",
+    "from_s": 0.0,
+    "to_s": 34.38,
+    "at_s": 3742.67
+   },
+   {
+    "video": "D0YNUEGO",
+    "from_s": 0.0,
+    "to_s": 40.25,
+    "at_s": 3837.05
+   },
+   {
+    "video": "RPAZJEGO",
+    "from_s": 0.0,
+    "to_s": 27.38,
+    "at_s": 3937.3
+   },
+   {
+    "video": "LNFLPEGO",
+    "from_s": 0.0,
+    "to_s": 42.0,
+    "at_s": 4024.68
+   },
+   {
+    "video": "8HYI7EGO",
+    "from_s": 0.0,
+    "to_s": 23.21,
+    "at_s": 4126.68
+   },
+   {
+    "video": "2TCM7EGO",
+    "from_s": 0.0,
+    "to_s": 22.92,
+    "at_s": 4209.89
+   },
+   {
+    "video": "IWIMWEGO",
+    "from_s": 0.0,
+    "to_s": 31.62,
+    "at_s": 4292.81
+   },
+   {
+    "video": "S0YCWEGO",
+    "from_s": 0.0,
+    "to_s": 30.83,
+    "at_s": 4384.43
+   },
+   {
+    "video": "BL96UEGO",
+    "from_s": 0.0,
+    "to_s": 23.83,
+    "at_s": 4475.26
+   },
+   {
+    "video": "AH7H1EGO",
+    "from_s": 0.0,
+    "to_s": 22.71,
+    "at_s": 4559.09
+   },
+   {
+    "video": "FRUP1EGO",
+    "from_s": 0.0,
+    "to_s": 17.83,
+    "at_s": 4641.8
+   },
+   {
+    "video": "2R805EGO",
+    "from_s": 0.0,
+    "to_s": 23.5,
+    "at_s": 4719.63
+   },
+   {
+    "video": "Z93ONEGO",
+    "from_s": 0.0,
+    "to_s": 20.58,
+    "at_s": 4803.13
+   },
+   {
+    "video": "CPPVIEGO",
+    "from_s": 0.0,
+    "to_s": 20.08,
+    "at_s": 4883.71
+   },
+   {
+    "video": "OZE21EGO",
+    "from_s": 0.0,
+    "to_s": 28.96,
+    "at_s": 4963.79
+   },
+   {
+    "video": "WPU2YEGO",
+    "from_s": 0.0,
+    "to_s": 25.67,
+    "at_s": 5052.75
+   },
+   {
+    "video": "PJ4JOEGO",
+    "from_s": 0.0,
+    "to_s": 21.08,
+    "at_s": 5138.42
+   },
+   {
+    "video": "AXM99EGO",
+    "from_s": 0.0,
+    "to_s": 18.5,
+    "at_s": 5219.5
+   },
+   {
+    "video": "JBC1PEGO",
+    "from_s": 0.0,
+    "to_s": 26.88,
+    "at_s": 5298.0
+   },
+   {
+    "video": "PRLU5EGO",
+    "from_s": 0.0,
+    "to_s": 26.08,
+    "at_s": 5384.88
+   },
+   {
+    "video": "3OME0EGO",
+    "from_s": 0.0,
+    "to_s": 26.88,
+    "at_s": 5470.96
+   },
+   {
+    "video": "HDL4NEGO",
+    "from_s": 0.0,
+    "to_s": 29.08,
+    "at_s": 5557.84
+   },
+   {
+    "video": "D7RRWEGO",
+    "from_s": 0.0,
+    "to_s": 22.96,
+    "at_s": 5646.92
+   },
+   {
+    "video": "0HP97EGO",
+    "from_s": 0.0,
+    "to_s": 38.67,
+    "at_s": 5729.88
+   },
+   {
+    "video": "XQ4YQEGO",
+    "from_s": 0.0,
+    "to_s": 19.42,
+    "at_s": 5828.55
+   },
+   {
+    "video": "88T2XEGO",
+    "from_s": 0.0,
+    "to_s": 22.62,
+    "at_s": 5907.97
+   },
+   {
+    "video": "6SW8EEGO",
+    "from_s": 0.0,
+    "to_s": 26.38,
+    "at_s": 5990.59
+   },
+   {
+    "video": "44TEYEGO",
+    "from_s": 0.0,
+    "to_s": 32.12,
+    "at_s": 6076.97
+   },
+   {
+    "video": "D5309EGO",
+    "from_s": 0.0,
+    "to_s": 16.0,
+    "at_s": 6169.09
+   },
+   {
+    "video": "B78XTEGO",
+    "from_s": 0.0,
+    "to_s": 29.92,
+    "at_s": 6245.09
+   },
+   {
+    "video": "K8041EGO",
+    "from_s": 0.0,
+    "to_s": 27.96,
+    "at_s": 6335.01
+   },
+   {
+    "video": "Q0VJPEGO",
+    "from_s": 0.0,
+    "to_s": 26.17,
+    "at_s": 6422.97
+   },
+   {
+    "video": "CBFVTEGO",
+    "from_s": 0.0,
+    "to_s": 28.21,
+    "at_s": 6509.14
+   },
+   {
+    "video": "PMWUGEGO",
+    "from_s": 0.0,
+    "to_s": 19.25,
+    "at_s": 6597.35
+   },
+   {
+    "video": "7HU7REGO",
+    "from_s": 0.0,
+    "to_s": 37.21,
+    "at_s": 6676.6
+   },
+   {
+    "video": "X4QY0EGO",
+    "from_s": 0.0,
+    "to_s": 20.88,
+    "at_s": 6773.81
+   },
+   {
+    "video": "PP6DLEGO",
+    "from_s": 0.0,
+    "to_s": 25.58,
+    "at_s": 6854.69
+   },
+   {
+    "video": "SJX6OEGO",
+    "from_s": 0.0,
+    "to_s": 30.04,
+    "at_s": 6940.27
+   },
+   {
+    "video": "OKJCOEGO",
+    "from_s": 0.0,
+    "to_s": 39.88,
+    "at_s": 7030.31
+   },
+   {
+    "video": "F54CHEGO",
+    "from_s": 0.0,
+    "to_s": 24.58,
+    "at_s": 7130.19
+   },
+   {
+    "video": "ZB1ZBEGO",
+    "from_s": 0.0,
+    "to_s": 33.5,
+    "at_s": 7214.77
+   },
+   {
+    "video": "33SPCEGO",
+    "from_s": 0.0,
+    "to_s": 23.38,
+    "at_s": 7308.27
+   },
+   {
+    "video": "EKBEDEGO",
+    "from_s": 0.0,
+    "to_s": 37.33,
+    "at_s": 7391.65
+   },
+   {
+    "video": "FWA4QEGO",
+    "from_s": 0.0,
+    "to_s": 18.21,
+    "at_s": 7488.98
+   },
+   {
+    "video": "UH8G0EGO",
+    "from_s": 0.0,
+    "to_s": 19.04,
+    "at_s": 7567.19
+   },
+   {
+    "video": "WOS3WEGO",
+    "from_s": 0.0,
+    "to_s": 29.17,
+    "at_s": 7646.23
+   },
+   {
+    "video": "3OHCPEGO",
+    "from_s": 0.0,
+    "to_s": 19.04,
+    "at_s": 7735.4
+   },
+   {
+    "video": "F4OV6EGO",
+    "from_s": 0.0,
+    "to_s": 21.92,
+    "at_s": 7814.44
+   },
+   {
+    "video": "F1C7SEGO",
+    "from_s": 0.0,
+    "to_s": 23.38,
+    "at_s": 7896.36
+   },
+   {
+    "video": "3LU8KEGO",
+    "from_s": 0.0,
+    "to_s": 31.88,
+    "at_s": 7979.74
+   },
+   {
+    "video": "FN34IEGO",
+    "from_s": 0.0,
+    "to_s": 30.96,
+    "at_s": 8071.62
+   },
+   {
+    "video": "SPU8GEGO",
+    "from_s": 0.0,
+    "to_s": 30.25,
+    "at_s": 8162.58
+   },
+   {
+    "video": "BARH8EGO",
+    "from_s": 0.0,
+    "to_s": 27.75,
+    "at_s": 8252.83
+   },
+   {
+    "video": "IE2A3EGO",
+    "from_s": 0.0,
+    "to_s": 22.58,
+    "at_s": 8340.58
+   },
+   {
+    "video": "219IWEGO",
+    "from_s": 0.0,
+    "to_s": 32.71,
+    "at_s": 8423.16
+   },
+   {
+    "video": "XDI1BEGO",
+    "from_s": 0.0,
+    "to_s": 23.21,
+    "at_s": 8515.87
+   },
+   {
+    "video": "Q14HWEGO",
+    "from_s": 0.0,
+    "to_s": 25.5,
+    "at_s": 8599.08
+   },
+   {
+    "video": "MTH5JEGO",
+    "from_s": 0.0,
+    "to_s": 34.25,
+    "at_s": 8684.58
+   },
+   {
+    "video": "4IUIFEGO",
+    "from_s": 0.0,
+    "to_s": 32.46,
+    "at_s": 8778.83
+   },
+   {
+    "video": "WCRTDEGO",
+    "from_s": 0.0,
+    "to_s": 29.67,
+    "at_s": 8871.29
+   },
+   {
+    "video": "9H4IGEGO",
+    "from_s": 0.0,
+    "to_s": 33.42,
+    "at_s": 8960.96
+   },
+   {
+    "video": "78YXTEGO",
+    "from_s": 0.0,
+    "to_s": 16.29,
+    "at_s": 9054.38
+   },
+   {
+    "video": "UNB3NEGO",
+    "from_s": 0.0,
+    "to_s": 22.92,
+    "at_s": 9130.67
+   },
+   {
+    "video": "A4ZEDEGO",
+    "from_s": 0.0,
+    "to_s": 29.67,
+    "at_s": 9213.59
+   },
+   {
+    "video": "P4IVYEGO",
+    "from_s": 0.0,
+    "to_s": 30.75,
+    "at_s": 9303.26
+   },
+   {
+    "video": "E3B6FEGO",
+    "from_s": 0.0,
+    "to_s": 28.92,
+    "at_s": 9394.01
+   },
+   {
+    "video": "AAAWHEGO",
+    "from_s": 0.0,
+    "to_s": 29.21,
+    "at_s": 9482.93
+   },
+   {
+    "video": "MW7P5EGO",
+    "from_s": 0.0,
+    "to_s": 32.83,
+    "at_s": 9572.14
+   },
+   {
+    "video": "YJ25VEGO",
+    "from_s": 0.0,
+    "to_s": 28.79,
+    "at_s": 9664.97
+   },
+   {
+    "video": "4VCG4EGO",
+    "from_s": 0.0,
+    "to_s": 27.04,
+    "at_s": 9753.76
+   },
+   {
+    "video": "ISCCFEGO",
+    "from_s": 0.0,
+    "to_s": 19.75,
+    "at_s": 9840.8
+   },
+   {
+    "video": "30WBSEGO",
+    "from_s": 0.0,
+    "to_s": 29.92,
+    "at_s": 9920.55
+   },
+   {
+    "video": "MJ5HKEGO",
+    "from_s": 0.0,
+    "to_s": 28.58,
+    "at_s": 10010.47
+   },
+   {
+    "video": "XOHGMEGO",
+    "from_s": 0.0,
+    "to_s": 31.58,
+    "at_s": 10099.05
+   },
+   {
+    "video": "Y33J6EGO",
+    "from_s": 0.0,
+    "to_s": 24.04,
+    "at_s": 10190.63
+   },
+   {
+    "video": "B2UZ1EGO",
+    "from_s": 0.0,
+    "to_s": 22.29,
+    "at_s": 10274.67
+   },
+   {
+    "video": "GJDYYEGO",
+    "from_s": 0.0,
+    "to_s": 32.92,
+    "at_s": 10356.96
+   },
+   {
+    "video": "D6ZSTEGO",
+    "from_s": 0.0,
+    "to_s": 32.46,
+    "at_s": 10449.88
+   },
+   {
+    "video": "J3MN6EGO",
+    "from_s": 0.0,
+    "to_s": 21.12,
+    "at_s": 10542.34
+   },
+   {
+    "video": "E64MVEGO",
+    "from_s": 0.0,
+    "to_s": 26.92,
+    "at_s": 10623.46
+   },
+   {
+    "video": "8VILHEGO",
+    "from_s": 0.0,
+    "to_s": 26.04,
+    "at_s": 10710.38
+   },
+   {
+    "video": "BMWFOEGO",
+    "from_s": 0.0,
+    "to_s": 29.92,
+    "at_s": 10796.42
+   },
+   {
+    "video": "7QL3KEGO",
+    "from_s": 0.0,
+    "to_s": 27.92,
+    "at_s": 10886.34
+   },
+   {
+    "video": "EYNA0EGO",
+    "from_s": 0.0,
+    "to_s": 22.5,
+    "at_s": 10974.26
+   },
+   {
+    "video": "M8XJGEGO",
+    "from_s": 0.0,
+    "to_s": 25.96,
+    "at_s": 11056.76
+   },
+   {
+    "video": "BMF4JEGO",
+    "from_s": 0.0,
+    "to_s": 19.88,
+    "at_s": 11142.72
+   },
+   {
+    "video": "SDBSJEGO",
+    "from_s": 0.0,
+    "to_s": 18.08,
+    "at_s": 11222.6
+   },
+   {
+    "video": "08GOZEGO",
+    "from_s": 0.0,
+    "to_s": 30.62,
+    "at_s": 11300.68
+   },
+   {
+    "video": "AGYPTEGO",
+    "from_s": 0.0,
+    "to_s": 20.17,
+    "at_s": 11391.3
+   },
+   {
+    "video": "89SD6EGO",
+    "from_s": 0.0,
+    "to_s": 25.96,
+    "at_s": 11471.47
+   },
+   {
+    "video": "FJC11EGO",
+    "from_s": 0.0,
+    "to_s": 33.12,
+    "at_s": 11557.43
+   },
+   {
+    "video": "46BIUEGO",
+    "from_s": 0.0,
+    "to_s": 26.92,
+    "at_s": 11650.55
+   },
+   {
+    "video": "RFL8FEGO",
+    "from_s": 0.0,
+    "to_s": 25.46,
+    "at_s": 11737.47
+   },
+   {
+    "video": "RNGA7EGO",
+    "from_s": 0.0,
+    "to_s": 28.25,
+    "at_s": 11822.93
+   },
+   {
+    "video": "ZVD8LEGO",
+    "from_s": 0.0,
+    "to_s": 5.29,
+    "at_s": 11911.18
+   }
+  ],
+  "recorded_s": 3696.47,
+  "timeline_s": 11916.47,
+  "camera_off_gaps": [
+   [
+    0.4611,
+    0.6111
+   ]
+  ]
+ },
+ {
+  "id": "charades_0AC0",
+  "role": "val",
+  "dataset": "Charades-Ego",
+  "person": "0AC0",
+  "parts": [
+   {
+    "video": "3KRZOEGO",
+    "from_s": 0.0,
+    "to_s": 51.25,
+    "at_s": 0.0
+   },
+   {
+    "video": "OEHDREGO",
+    "from_s": 0.0,
+    "to_s": 23.75,
+    "at_s": 111.25
+   },
+   {
+    "video": "MIN5IEGO",
+    "from_s": 0.0,
+    "to_s": 39.42,
+    "at_s": 195.0
+   },
+   {
+    "video": "19MX4EGO",
+    "from_s": 0.0,
+    "to_s": 32.71,
+    "at_s": 294.42
+   },
+   {
+    "video": "5XUZ1EGO",
+    "from_s": 0.0,
+    "to_s": 22.92,
+    "at_s": 387.13
+   },
+   {
+    "video": "S74YNEGO",
+    "from_s": 0.0,
+    "to_s": 34.58,
+    "at_s": 470.05
+   },
+   {
+    "video": "3UML4EGO",
+    "from_s": 0.0,
+    "to_s": 26.75,
+    "at_s": 564.63
+   },
+   {
+    "video": "13N62EGO",
+    "from_s": 0.0,
+    "to_s": 27.21,
+    "at_s": 651.38
+   },
+   {
+    "video": "YH7DFEGO",
+    "from_s": 0.0,
+    "to_s": 26.04,
+    "at_s": 738.59
+   },
+   {
+    "video": "HMRZYEGO",
+    "from_s": 0.0,
+    "to_s": 29.75,
+    "at_s": 824.63
+   },
+   {
+    "video": "WB94LEGO",
+    "from_s": 0.0,
+    "to_s": 20.33,
+    "at_s": 914.38
+   },
+   {
+    "video": "Z1AZ7EGO",
+    "from_s": 0.0,
+    "to_s": 24.71,
+    "at_s": 994.71
+   },
+   {
+    "video": "DNFIEEGO",
+    "from_s": 0.0,
+    "to_s": 27.79,
+    "at_s": 1079.42
+   },
+   {
+    "video": "DAZFREGO",
+    "from_s": 0.0,
+    "to_s": 27.75,
+    "at_s": 1167.21
+   },
+   {
+    "video": "NV3VZEGO",
+    "from_s": 0.0,
+    "to_s": 28.75,
+    "at_s": 1254.96
+   },
+   {
+    "video": "ESIQYEGO",
+    "from_s": 0.0,
+    "to_s": 31.21,
+    "at_s": 1343.71
+   },
+   {
+    "video": "NKGG6EGO",
+    "from_s": 0.0,
+    "to_s": 25.79,
+    "at_s": 1434.92
+   },
+   {
+    "video": "GRY92EGO",
+    "from_s": 0.0,
+    "to_s": 27.42,
+    "at_s": 1520.71
+   },
+   {
+    "video": "GDQAWEGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 1608.13
+   },
+   {
+    "video": "19YEFEGO",
+    "from_s": 0.0,
+    "to_s": 32.38,
+    "at_s": 1699.55
+   },
+   {
+    "video": "2AK4HEGO",
+    "from_s": 0.0,
+    "to_s": 34.29,
+    "at_s": 1791.93
+   },
+   {
+    "video": "XJPKWEGO",
+    "from_s": 0.0,
+    "to_s": 34.0,
+    "at_s": 1886.22
+   },
+   {
+    "video": "TSJF2EGO",
+    "from_s": 0.0,
+    "to_s": 36.92,
+    "at_s": 1980.22
+   },
+   {
+    "video": "POBS2EGO",
+    "from_s": 0.0,
+    "to_s": 37.42,
+    "at_s": 2077.14
+   },
+   {
+    "video": "J5YBDEGO",
+    "from_s": 0.0,
+    "to_s": 30.0,
+    "at_s": 2174.56
+   },
+   {
+    "video": "5AV6EEGO",
+    "from_s": 0.0,
+    "to_s": 28.29,
+    "at_s": 2264.56
+   },
+   {
+    "video": "0NKF0EGO",
+    "from_s": 0.0,
+    "to_s": 30.21,
+    "at_s": 2352.85
+   },
+   {
+    "video": "N6G3SEGO",
+    "from_s": 0.0,
+    "to_s": 26.33,
+    "at_s": 2443.06
+   },
+   {
+    "video": "YJY0WEGO",
+    "from_s": 0.0,
+    "to_s": 35.21,
+    "at_s": 2529.39
+   },
+   {
+    "video": "JFJC5EGO",
+    "from_s": 0.0,
+    "to_s": 23.04,
+    "at_s": 2624.6
+   },
+   {
+    "video": "NQ1MHEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 2707.64
+   },
+   {
+    "video": "9NSWAEGO",
+    "from_s": 0.0,
+    "to_s": 34.88,
+    "at_s": 2798.22
+   }
+  ],
+  "recorded_s": 973.1,
+  "timeline_s": 2833.1,
+  "camera_off_gaps": [
+   [
+    0.2806,
+    0.3496
+   ],
+   [
+    0.5064,
+    0.5874
+   ]
+  ]
+ },
+ {
+  "id": "charades_40JH",
+  "role": "val",
+  "dataset": "Charades-Ego",
+  "person": "40JH",
+  "parts": [
+   {
+    "video": "VL0LVEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 0.0
+   },
+   {
+    "video": "G5CCUEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 90.58
+   },
+   {
+    "video": "Q37T5EGO",
+    "from_s": 0.0,
+    "to_s": 30.75,
+    "at_s": 181.0
+   },
+   {
+    "video": "F5CAGEGO",
+    "from_s": 0.0,
+    "to_s": 30.83,
+    "at_s": 271.75
+   },
+   {
+    "video": "VZCD2EGO",
+    "from_s": 0.0,
+    "to_s": 30.62,
+    "at_s": 362.58
+   },
+   {
+    "video": "MX99PEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 453.2
+   },
+   {
+    "video": "YO2HGEGO",
+    "from_s": 0.0,
+    "to_s": 30.46,
+    "at_s": 543.78
+   },
+   {
+    "video": "Y8YW9EGO",
+    "from_s": 0.0,
+    "to_s": 30.54,
+    "at_s": 634.24
+   },
+   {
+    "video": "V665YEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 724.78
+   },
+   {
+    "video": "51KKXEGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 815.36
+   },
+   {
+    "video": "FQFZJEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 905.86
+   },
+   {
+    "video": "FO0ZIEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 996.44
+   },
+   {
+    "video": "T2YE6EGO",
+    "from_s": 0.0,
+    "to_s": 31.29,
+    "at_s": 1086.86
+   },
+   {
+    "video": "WOLYQEGO",
+    "from_s": 0.0,
+    "to_s": 30.92,
+    "at_s": 1178.15
+   },
+   {
+    "video": "B9NF2EGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 1269.07
+   },
+   {
+    "video": "37WE4EGO",
+    "from_s": 0.0,
+    "to_s": 31.04,
+    "at_s": 1359.57
+   },
+   {
+    "video": "2X63DEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 1450.61
+   },
+   {
+    "video": "YNOPGEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 1541.03
+   },
+   {
+    "video": "K228ZEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 1631.61
+   },
+   {
+    "video": "AOHM8EGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 1722.19
+   },
+   {
+    "video": "OPWNHEGO",
+    "from_s": 0.0,
+    "to_s": 30.62,
+    "at_s": 1812.77
+   },
+   {
+    "video": "93WNNEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 1903.39
+   },
+   {
+    "video": "9NXQFEGO",
+    "from_s": 0.0,
+    "to_s": 30.67,
+    "at_s": 1993.81
+   },
+   {
+    "video": "5DXPUEGO",
+    "from_s": 0.0,
+    "to_s": 30.54,
+    "at_s": 2084.48
+   },
+   {
+    "video": "BLF7IEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 2175.02
+   },
+   {
+    "video": "JCVASEGO",
+    "from_s": 0.0,
+    "to_s": 30.62,
+    "at_s": 2265.6
+   },
+   {
+    "video": "P186FEGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 2356.22
+   },
+   {
+    "video": "LSEDAEGO",
+    "from_s": 0.0,
+    "to_s": 30.62,
+    "at_s": 2446.72
+   },
+   {
+    "video": "5GWUOEGO",
+    "from_s": 0.0,
+    "to_s": 30.92,
+    "at_s": 2537.34
+   },
+   {
+    "video": "5PJH4EGO",
+    "from_s": 0.0,
+    "to_s": 30.92,
+    "at_s": 2628.26
+   },
+   {
+    "video": "RXT1VEGO",
+    "from_s": 0.0,
+    "to_s": 30.25,
+    "at_s": 2719.18
+   },
+   {
+    "video": "ZF80GEGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 2809.43
+   },
+   {
+    "video": "GNB75EGO",
+    "from_s": 0.0,
+    "to_s": 30.46,
+    "at_s": 2899.93
+   },
+   {
+    "video": "FGUYBEGO",
+    "from_s": 0.0,
+    "to_s": 29.62,
+    "at_s": 2990.39
+   },
+   {
+    "video": "WCZ9QEGO",
+    "from_s": 0.0,
+    "to_s": 30.62,
+    "at_s": 3080.01
+   },
+   {
+    "video": "M25PJEGO",
+    "from_s": 0.0,
+    "to_s": 30.46,
+    "at_s": 3170.63
+   },
+   {
+    "video": "1KNR3EGO",
+    "from_s": 0.0,
+    "to_s": 30.54,
+    "at_s": 3261.09
+   },
+   {
+    "video": "U3TBREGO",
+    "from_s": 0.0,
+    "to_s": 31.29,
+    "at_s": 3351.63
+   },
+   {
+    "video": "Z6Q2YEGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 3442.92
+   },
+   {
+    "video": "PY7K8EGO",
+    "from_s": 0.0,
+    "to_s": 30.46,
+    "at_s": 3533.42
+   },
+   {
+    "video": "E5D81EGO",
+    "from_s": 0.0,
+    "to_s": 30.54,
+    "at_s": 3623.88
+   },
+   {
+    "video": "1NOSJEGO",
+    "from_s": 0.0,
+    "to_s": 30.92,
+    "at_s": 3714.42
+   },
+   {
+    "video": "CFBS4EGO",
+    "from_s": 0.0,
+    "to_s": 30.33,
+    "at_s": 3805.34
+   },
+   {
+    "video": "HX88HEGO",
+    "from_s": 0.0,
+    "to_s": 30.46,
+    "at_s": 3895.67
+   },
+   {
+    "video": "V0JVEEGO",
+    "from_s": 0.0,
+    "to_s": 30.71,
+    "at_s": 3986.13
+   },
+   {
+    "video": "96DLXEGO",
+    "from_s": 0.0,
+    "to_s": 30.54,
+    "at_s": 4076.84
+   },
+   {
+    "video": "NONRUEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 4167.38
+   },
+   {
+    "video": "AD6IFEGO",
+    "from_s": 0.0,
+    "to_s": 31.88,
+    "at_s": 4257.96
+   },
+   {
+    "video": "011MVEGO",
+    "from_s": 0.0,
+    "to_s": 30.92,
+    "at_s": 4349.84
+   },
+   {
+    "video": "X2JPTEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 4440.76
+   },
+   {
+    "video": "2CVZXEGO",
+    "from_s": 0.0,
+    "to_s": 30.79,
+    "at_s": 4531.34
+   },
+   {
+    "video": "ZVHZ1EGO",
+    "from_s": 0.0,
+    "to_s": 30.54,
+    "at_s": 4622.13
+   },
+   {
+    "video": "TE1BLEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 4712.67
+   },
+   {
+    "video": "66U9OEGO",
+    "from_s": 0.0,
+    "to_s": 30.88,
+    "at_s": 4803.09
+   },
+   {
+    "video": "F5677EGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 4893.97
+   },
+   {
+    "video": "SNJXWEGO",
+    "from_s": 0.0,
+    "to_s": 30.75,
+    "at_s": 4984.47
+   },
+   {
+    "video": "MUSMOEGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 5075.22
+   },
+   {
+    "video": "JC7PSEGO",
+    "from_s": 0.0,
+    "to_s": 30.54,
+    "at_s": 5165.72
+   },
+   {
+    "video": "WRNVQEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 5256.26
+   },
+   {
+    "video": "MBNSCEGO",
+    "from_s": 0.0,
+    "to_s": 31.04,
+    "at_s": 5346.84
+   },
+   {
+    "video": "D8PGFEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 5437.88
+   },
+   {
+    "video": "2S5ZFEGO",
+    "from_s": 0.0,
+    "to_s": 32.88,
+    "at_s": 5528.3
+   },
+   {
+    "video": "WWD6SEGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 5621.18
+   },
+   {
+    "video": "OBQKAEGO",
+    "from_s": 0.0,
+    "to_s": 33.67,
+    "at_s": 5711.68
+   },
+   {
+    "video": "2DSTLEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 5805.35
+   },
+   {
+    "video": "ZOO0CEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 5895.93
+   },
+   {
+    "video": "W8S35EGO",
+    "from_s": 0.0,
+    "to_s": 30.75,
+    "at_s": 5986.51
+   },
+   {
+    "video": "SMUILEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 6077.26
+   },
+   {
+    "video": "66881EGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 6167.84
+   },
+   {
+    "video": "2DYZDEGO",
+    "from_s": 0.0,
+    "to_s": 31.96,
+    "at_s": 6258.34
+   },
+   {
+    "video": "C76ETEGO",
+    "from_s": 0.0,
+    "to_s": 31.54,
+    "at_s": 6350.3
+   },
+   {
+    "video": "EPQONEGO",
+    "from_s": 0.0,
+    "to_s": 30.71,
+    "at_s": 6441.84
+   },
+   {
+    "video": "ZY08DEGO",
+    "from_s": 0.0,
+    "to_s": 30.79,
+    "at_s": 6532.55
+   },
+   {
+    "video": "QMMEUEGO",
+    "from_s": 0.0,
+    "to_s": 31.12,
+    "at_s": 6623.34
+   },
+   {
+    "video": "R4ZSBEGO",
+    "from_s": 0.0,
+    "to_s": 30.62,
+    "at_s": 6714.46
+   },
+   {
+    "video": "ZVVGEEGO",
+    "from_s": 0.0,
+    "to_s": 30.71,
+    "at_s": 6805.08
+   },
+   {
+    "video": "IGU3GEGO",
+    "from_s": 0.0,
+    "to_s": 30.46,
+    "at_s": 6895.79
+   },
+   {
+    "video": "IS02GEGO",
+    "from_s": 0.0,
+    "to_s": 32.75,
+    "at_s": 6986.25
+   },
+   {
+    "video": "F7LVBEGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 7079.0
+   },
+   {
+    "video": "7B4I9EGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 7169.5
+   },
+   {
+    "video": "Q4XYIEGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 7260.08
+   },
+   {
+    "video": "5NH3XEGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 7350.58
+   },
+   {
+    "video": "7W6K3EGO",
+    "from_s": 0.0,
+    "to_s": 30.79,
+    "at_s": 7441.08
+   },
+   {
+    "video": "B1R5UEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 7531.87
+   }
+  ],
+  "recorded_s": 2582.45,
+  "timeline_s": 7562.45,
+  "camera_off_gaps": [
+   [
+    0.0993,
+    0.2305
+   ],
+   [
+    0.7725,
+    0.7914
+   ]
+  ]
+ },
+ {
+  "id": "charades_EA2K",
+  "role": "val",
+  "dataset": "Charades-Ego",
+  "person": "EA2K",
+  "parts": [
+   {
+    "video": "U3GLVEGO",
+    "from_s": 0.0,
+    "to_s": 32.54,
+    "at_s": 0.0
+   },
+   {
+    "video": "TX1ZGEGO",
+    "from_s": 0.0,
+    "to_s": 35.83,
+    "at_s": 92.54
+   },
+   {
+    "video": "O0S80EGO",
+    "from_s": 0.0,
+    "to_s": 37.46,
+    "at_s": 188.37
+   },
+   {
+    "video": "L12G8EGO",
+    "from_s": 0.0,
+    "to_s": 34.04,
+    "at_s": 285.83
+   },
+   {
+    "video": "210SKEGO",
+    "from_s": 0.0,
+    "to_s": 33.83,
+    "at_s": 379.87
+   },
+   {
+    "video": "6O263EGO",
+    "from_s": 0.0,
+    "to_s": 32.62,
+    "at_s": 473.7
+   },
+   {
+    "video": "549MJEGO",
+    "from_s": 0.0,
+    "to_s": 31.0,
+    "at_s": 566.32
+   },
+   {
+    "video": "LSII1EGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 657.32
+   },
+   {
+    "video": "8DU78EGO",
+    "from_s": 0.0,
+    "to_s": 46.0,
+    "at_s": 748.74
+   },
+   {
+    "video": "D7EVXEGO",
+    "from_s": 0.0,
+    "to_s": 32.75,
+    "at_s": 854.74
+   },
+   {
+    "video": "A3CTOEGO",
+    "from_s": 0.0,
+    "to_s": 33.79,
+    "at_s": 947.49
+   },
+   {
+    "video": "JF6UQEGO",
+    "from_s": 0.0,
+    "to_s": 35.67,
+    "at_s": 1041.28
+   },
+   {
+    "video": "O7W4PEGO",
+    "from_s": 0.0,
+    "to_s": 34.5,
+    "at_s": 1136.95
+   },
+   {
+    "video": "OILSQEGO",
+    "from_s": 0.0,
+    "to_s": 33.17,
+    "at_s": 1231.45
+   },
+   {
+    "video": "X988PEGO",
+    "from_s": 0.0,
+    "to_s": 32.33,
+    "at_s": 1324.62
+   },
+   {
+    "video": "BRDDDEGO",
+    "from_s": 0.0,
+    "to_s": 35.79,
+    "at_s": 1416.95
+   }
+  ],
+  "recorded_s": 552.74,
+  "timeline_s": 1452.74,
+  "camera_off_gaps": [
+   [
+    0.3876,
+    0.5183
+   ],
+   [
+    0.7543,
+    0.7737
+   ]
+  ]
+ },
+ {
+  "id": "charades_INIE",
+  "role": "val",
+  "dataset": "Charades-Ego",
+  "person": "INIE",
+  "parts": [
+   {
+    "video": "JH342EGO",
+    "from_s": 0.0,
+    "to_s": 32.46,
+    "at_s": 0.0
+   },
+   {
+    "video": "ONGPAEGO",
+    "from_s": 0.0,
+    "to_s": 30.38,
+    "at_s": 92.46
+   }
+  ],
+  "recorded_s": 62.84,
+  "timeline_s": 122.84,
+  "camera_off_gaps": [
+   [
+    0.1691,
+    0.186
+   ],
+   [
+    0.5252,
+    0.5421
+   ],
+   [
+    0.6897,
+    0.8059
+   ]
+  ]
+ },
+ {
+  "id": "charades_OUKK",
+  "role": "val",
+  "dataset": "Charades-Ego",
+  "person": "OUKK",
+  "parts": [
+   {
+    "video": "H3YMOEGO",
+    "from_s": 0.0,
+    "to_s": 34.83,
+    "at_s": 0.0
+   },
+   {
+    "video": "R3AJPEGO",
+    "from_s": 0.0,
+    "to_s": 36.62,
+    "at_s": 94.83
+   },
+   {
+    "video": "E9PV0EGO",
+    "from_s": 0.0,
+    "to_s": 29.58,
+    "at_s": 191.45
+   },
+   {
+    "video": "N63Q0EGO",
+    "from_s": 0.0,
+    "to_s": 34.54,
+    "at_s": 281.03
+   },
+   {
+    "video": "FBYEXEGO",
+    "from_s": 0.0,
+    "to_s": 30.29,
+    "at_s": 375.57
+   },
+   {
+    "video": "NPAUJEGO",
+    "from_s": 0.0,
+    "to_s": 38.04,
+    "at_s": 465.86
+   },
+   {
+    "video": "5WAXHEGO",
+    "from_s": 0.0,
+    "to_s": 38.58,
+    "at_s": 563.9
+   },
+   {
+    "video": "13OSCEGO",
+    "from_s": 0.0,
+    "to_s": 42.25,
+    "at_s": 662.48
+   },
+   {
+    "video": "7OUEBEGO",
+    "from_s": 0.0,
+    "to_s": 24.17,
+    "at_s": 764.73
+   },
+   {
+    "video": "3SWEQEGO",
+    "from_s": 0.0,
+    "to_s": 36.54,
+    "at_s": 848.9
+   },
+   {
+    "video": "JL970EGO",
+    "from_s": 0.0,
+    "to_s": 39.5,
+    "at_s": 945.44
+   },
+   {
+    "video": "A41O0EGO",
+    "from_s": 0.0,
+    "to_s": 35.5,
+    "at_s": 1044.94
+   },
+   {
+    "video": "ROLPYEGO",
+    "from_s": 0.0,
+    "to_s": 41.67,
+    "at_s": 1140.44
+   },
+   {
+    "video": "GSG2FEGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 1242.11
+   },
+   {
+    "video": "NHB6UEGO",
+    "from_s": 0.0,
+    "to_s": 45.12,
+    "at_s": 1333.53
+   },
+   {
+    "video": "6KNM7EGO",
+    "from_s": 0.0,
+    "to_s": 20.12,
+    "at_s": 1438.65
+   },
+   {
+    "video": "NEKPZEGO",
+    "from_s": 0.0,
+    "to_s": 44.38,
+    "at_s": 1518.77
+   },
+   {
+    "video": "VH0WFEGO",
+    "from_s": 0.0,
+    "to_s": 36.67,
+    "at_s": 1623.15
+   },
+   {
+    "video": "XEB57EGO",
+    "from_s": 0.0,
+    "to_s": 32.75,
+    "at_s": 1719.82
+   },
+   {
+    "video": "QJHYVEGO",
+    "from_s": 0.0,
+    "to_s": 39.12,
+    "at_s": 1812.57
+   },
+   {
+    "video": "KF5RIEGO",
+    "from_s": 0.0,
+    "to_s": 29.71,
+    "at_s": 1911.69
+   },
+   {
+    "video": "Z4CM8EGO",
+    "from_s": 0.0,
+    "to_s": 36.25,
+    "at_s": 2001.4
+   },
+   {
+    "video": "8O63TEGO",
+    "from_s": 0.0,
+    "to_s": 39.79,
+    "at_s": 2097.65
+   },
+   {
+    "video": "TRQDMEGO",
+    "from_s": 0.0,
+    "to_s": 44.88,
+    "at_s": 2197.44
+   },
+   {
+    "video": "UL9Z5EGO",
+    "from_s": 0.0,
+    "to_s": 25.04,
+    "at_s": 2302.32
+   },
+   {
+    "video": "1YQF0EGO",
+    "from_s": 0.0,
+    "to_s": 34.25,
+    "at_s": 2387.36
+   },
+   {
+    "video": "J76RYEGO",
+    "from_s": 0.0,
+    "to_s": 26.75,
+    "at_s": 2481.61
+   },
+   {
+    "video": "28DG6EGO",
+    "from_s": 0.0,
+    "to_s": 22.96,
+    "at_s": 2568.36
+   },
+   {
+    "video": "AQQJVEGO",
+    "from_s": 0.0,
+    "to_s": 31.54,
+    "at_s": 2651.32
+   },
+   {
+    "video": "WE0SSEGO",
+    "from_s": 0.0,
+    "to_s": 54.0,
+    "at_s": 2742.86
+   },
+   {
+    "video": "FH2C9EGO",
+    "from_s": 0.0,
+    "to_s": 28.38,
+    "at_s": 2856.86
+   },
+   {
+    "video": "VI0X2EGO",
+    "from_s": 0.0,
+    "to_s": 42.04,
+    "at_s": 2945.24
+   },
+   {
+    "video": "I1DG7EGO",
+    "from_s": 0.0,
+    "to_s": 23.71,
+    "at_s": 3047.28
+   },
+   {
+    "video": "AC8EXEGO",
+    "from_s": 0.0,
+    "to_s": 40.33,
+    "at_s": 3130.99
+   },
+   {
+    "video": "CP4EKEGO",
+    "from_s": 0.0,
+    "to_s": 36.25,
+    "at_s": 3231.32
+   },
+   {
+    "video": "P2HQ8EGO",
+    "from_s": 0.0,
+    "to_s": 25.38,
+    "at_s": 3327.57
+   },
+   {
+    "video": "6FY0IEGO",
+    "from_s": 0.0,
+    "to_s": 30.08,
+    "at_s": 3412.95
+   },
+   {
+    "video": "VZYDMEGO",
+    "from_s": 0.0,
+    "to_s": 31.54,
+    "at_s": 3503.03
+   },
+   {
+    "video": "3HQBHEGO",
+    "from_s": 0.0,
+    "to_s": 31.62,
+    "at_s": 3594.57
+   },
+   {
+    "video": "130YFEGO",
+    "from_s": 0.0,
+    "to_s": 34.21,
+    "at_s": 3686.19
+   },
+   {
+    "video": "FEA1FEGO",
+    "from_s": 0.0,
+    "to_s": 35.83,
+    "at_s": 3780.4
+   },
+   {
+    "video": "VKBL4EGO",
+    "from_s": 0.0,
+    "to_s": 30.75,
+    "at_s": 3876.23
+   },
+   {
+    "video": "6PHSCEGO",
+    "from_s": 0.0,
+    "to_s": 33.12,
+    "at_s": 3966.98
+   },
+   {
+    "video": "S3NQHEGO",
+    "from_s": 0.0,
+    "to_s": 36.79,
+    "at_s": 4060.1
+   },
+   {
+    "video": "3Z16HEGO",
+    "from_s": 0.0,
+    "to_s": 18.08,
+    "at_s": 4156.89
+   },
+   {
+    "video": "VF0HDEGO",
+    "from_s": 0.0,
+    "to_s": 38.62,
+    "at_s": 4234.97
+   },
+   {
+    "video": "BOCR8EGO",
+    "from_s": 0.0,
+    "to_s": 30.54,
+    "at_s": 4333.59
+   },
+   {
+    "video": "YGEVIEGO",
+    "from_s": 0.0,
+    "to_s": 25.75,
+    "at_s": 4424.13
+   },
+   {
+    "video": "D2S5EEGO",
+    "from_s": 0.0,
+    "to_s": 27.5,
+    "at_s": 4509.88
+   },
+   {
+    "video": "70WU3EGO",
+    "from_s": 0.0,
+    "to_s": 31.75,
+    "at_s": 4597.38
+   },
+   {
+    "video": "2S4JKEGO",
+    "from_s": 0.0,
+    "to_s": 54.46,
+    "at_s": 4689.13
+   },
+   {
+    "video": "2EA4VEGO",
+    "from_s": 0.0,
+    "to_s": 37.92,
+    "at_s": 4803.59
+   },
+   {
+    "video": "JCSSVEGO",
+    "from_s": 0.0,
+    "to_s": 44.46,
+    "at_s": 4901.51
+   },
+   {
+    "video": "8TL0PEGO",
+    "from_s": 0.0,
+    "to_s": 34.46,
+    "at_s": 5005.97
+   },
+   {
+    "video": "U7GRXEGO",
+    "from_s": 0.0,
+    "to_s": 32.5,
+    "at_s": 5100.43
+   },
+   {
+    "video": "3637WEGO",
+    "from_s": 0.0,
+    "to_s": 55.79,
+    "at_s": 5192.93
+   },
+   {
+    "video": "Q5KSBEGO",
+    "from_s": 0.0,
+    "to_s": 38.58,
+    "at_s": 5308.72
+   },
+   {
+    "video": "Q4CE5EGO",
+    "from_s": 0.0,
+    "to_s": 28.96,
+    "at_s": 5407.3
+   },
+   {
+    "video": "F77YCEGO",
+    "from_s": 0.0,
+    "to_s": 41.17,
+    "at_s": 5496.26
+   },
+   {
+    "video": "VW25PEGO",
+    "from_s": 0.0,
+    "to_s": 25.58,
+    "at_s": 5597.43
+   },
+   {
+    "video": "6VGVFEGO",
+    "from_s": 0.0,
+    "to_s": 33.75,
+    "at_s": 5683.01
+   },
+   {
+    "video": "NC2ZZEGO",
+    "from_s": 0.0,
+    "to_s": 28.88,
+    "at_s": 5776.76
+   },
+   {
+    "video": "E0NWTEGO",
+    "from_s": 0.0,
+    "to_s": 30.29,
+    "at_s": 5865.64
+   },
+   {
+    "video": "K9ZJKEGO",
+    "from_s": 0.0,
+    "to_s": 46.0,
+    "at_s": 5955.93
+   },
+   {
+    "video": "RQ5ZUEGO",
+    "from_s": 0.0,
+    "to_s": 86.46,
+    "at_s": 6061.93
+   },
+   {
+    "video": "08NTQEGO",
+    "from_s": 0.0,
+    "to_s": 30.54,
+    "at_s": 6208.39
+   },
+   {
+    "video": "QH8UQEGO",
+    "from_s": 0.0,
+    "to_s": 31.62,
+    "at_s": 6298.93
+   },
+   {
+    "video": "LIHI1EGO",
+    "from_s": 0.0,
+    "to_s": 25.58,
+    "at_s": 6390.55
+   },
+   {
+    "video": "25RVDEGO",
+    "from_s": 0.0,
+    "to_s": 31.92,
+    "at_s": 6476.13
+   },
+   {
+    "video": "YQ4B3EGO",
+    "from_s": 0.0,
+    "to_s": 37.54,
+    "at_s": 6568.05
+   },
+   {
+    "video": "2GFOJEGO",
+    "from_s": 0.0,
+    "to_s": 32.54,
+    "at_s": 6665.59
+   },
+   {
+    "video": "9I3ZIEGO",
+    "from_s": 0.0,
+    "to_s": 46.79,
+    "at_s": 6758.13
+   },
+   {
+    "video": "L1M54EGO",
+    "from_s": 0.0,
+    "to_s": 33.46,
+    "at_s": 6864.92
+   },
+   {
+    "video": "T631PEGO",
+    "from_s": 0.0,
+    "to_s": 38.0,
+    "at_s": 6958.38
+   },
+   {
+    "video": "YLLXGEGO",
+    "from_s": 0.0,
+    "to_s": 32.92,
+    "at_s": 7056.38
+   },
+   {
+    "video": "BH33KEGO",
+    "from_s": 0.0,
+    "to_s": 34.42,
+    "at_s": 7149.3
+   },
+   {
+    "video": "RON16EGO",
+    "from_s": 0.0,
+    "to_s": 29.75,
+    "at_s": 7243.72
+   },
+   {
+    "video": "2W9B8EGO",
+    "from_s": 0.0,
+    "to_s": 32.75,
+    "at_s": 7333.47
+   },
+   {
+    "video": "EZ5HTEGO",
+    "from_s": 0.0,
+    "to_s": 34.54,
+    "at_s": 7426.22
+   },
+   {
+    "video": "EVXKUEGO",
+    "from_s": 0.0,
+    "to_s": 28.54,
+    "at_s": 7520.76
+   },
+   {
+    "video": "T0IKGEGO",
+    "from_s": 0.0,
+    "to_s": 30.08,
+    "at_s": 7609.3
+   },
+   {
+    "video": "D2LB2EGO",
+    "from_s": 0.0,
+    "to_s": 34.83,
+    "at_s": 7699.38
+   },
+   {
+    "video": "DL4UUEGO",
+    "from_s": 0.0,
+    "to_s": 38.54,
+    "at_s": 7794.21
+   },
+   {
+    "video": "DXRFZEGO",
+    "from_s": 0.0,
+    "to_s": 36.12,
+    "at_s": 7892.75
+   },
+   {
+    "video": "PFX3SEGO",
+    "from_s": 0.0,
+    "to_s": 33.83,
+    "at_s": 7988.87
+   },
+   {
+    "video": "7MPXEEGO",
+    "from_s": 0.0,
+    "to_s": 23.04,
+    "at_s": 8082.7
+   },
+   {
+    "video": "T5UOQEGO",
+    "from_s": 0.0,
+    "to_s": 37.54,
+    "at_s": 8165.74
+   },
+   {
+    "video": "LBU5OEGO",
+    "from_s": 0.0,
+    "to_s": 27.42,
+    "at_s": 8263.28
+   },
+   {
+    "video": "LRSD3EGO",
+    "from_s": 0.0,
+    "to_s": 31.0,
+    "at_s": 8350.7
+   },
+   {
+    "video": "SJM7XEGO",
+    "from_s": 0.0,
+    "to_s": 42.08,
+    "at_s": 8441.7
+   },
+   {
+    "video": "LAOQOEGO",
+    "from_s": 0.0,
+    "to_s": 40.21,
+    "at_s": 8543.78
+   },
+   {
+    "video": "QGX6UEGO",
+    "from_s": 0.0,
+    "to_s": 31.96,
+    "at_s": 8643.99
+   },
+   {
+    "video": "1ZXYSEGO",
+    "from_s": 0.0,
+    "to_s": 35.58,
+    "at_s": 8735.95
+   },
+   {
+    "video": "VJ6BXEGO",
+    "from_s": 0.0,
+    "to_s": 34.83,
+    "at_s": 8831.53
+   },
+   {
+    "video": "IL4VAEGO",
+    "from_s": 0.0,
+    "to_s": 30.62,
+    "at_s": 8926.36
+   },
+   {
+    "video": "0QMMNEGO",
+    "from_s": 0.0,
+    "to_s": 28.08,
+    "at_s": 9016.98
+   },
+   {
+    "video": "3QS9NEGO",
+    "from_s": 0.0,
+    "to_s": 36.58,
+    "at_s": 9105.06
+   },
+   {
+    "video": "SDZ5GEGO",
+    "from_s": 0.0,
+    "to_s": 27.29,
+    "at_s": 9201.64
+   },
+   {
+    "video": "1GBKZEGO",
+    "from_s": 0.0,
+    "to_s": 63.92,
+    "at_s": 9288.93
+   },
+   {
+    "video": "5L3F2EGO",
+    "from_s": 0.0,
+    "to_s": 39.21,
+    "at_s": 9412.85
+   },
+   {
+    "video": "ACKDWEGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 9512.06
+   },
+   {
+    "video": "3RL8OEGO",
+    "from_s": 0.0,
+    "to_s": 30.21,
+    "at_s": 9603.48
+   },
+   {
+    "video": "F37VLEGO",
+    "from_s": 0.0,
+    "to_s": 35.42,
+    "at_s": 9693.69
+   },
+   {
+    "video": "E34CPEGO",
+    "from_s": 0.0,
+    "to_s": 23.5,
+    "at_s": 9789.11
+   },
+   {
+    "video": "VHBM2EGO",
+    "from_s": 0.0,
+    "to_s": 32.67,
+    "at_s": 9872.61
+   },
+   {
+    "video": "7TXOAEGO",
+    "from_s": 0.0,
+    "to_s": 31.62,
+    "at_s": 9965.28
+   },
+   {
+    "video": "GMF67EGO",
+    "from_s": 0.0,
+    "to_s": 35.75,
+    "at_s": 10056.9
+   },
+   {
+    "video": "7E466EGO",
+    "from_s": 0.0,
+    "to_s": 28.12,
+    "at_s": 10152.65
+   },
+   {
+    "video": "RC5UTEGO",
+    "from_s": 0.0,
+    "to_s": 54.12,
+    "at_s": 10240.77
+   },
+   {
+    "video": "OHLJPEGO",
+    "from_s": 0.0,
+    "to_s": 36.38,
+    "at_s": 10354.89
+   },
+   {
+    "video": "MHU88EGO",
+    "from_s": 0.0,
+    "to_s": 34.58,
+    "at_s": 10451.27
+   },
+   {
+    "video": "7ZMNUEGO",
+    "from_s": 0.0,
+    "to_s": 35.17,
+    "at_s": 10545.85
+   },
+   {
+    "video": "ACF9DEGO",
+    "from_s": 0.0,
+    "to_s": 37.67,
+    "at_s": 10641.02
+   },
+   {
+    "video": "8WEJ5EGO",
+    "from_s": 0.0,
+    "to_s": 37.25,
+    "at_s": 10738.69
+   },
+   {
+    "video": "2XAVSEGO",
+    "from_s": 0.0,
+    "to_s": 21.17,
+    "at_s": 10835.94
+   },
+   {
+    "video": "IKS5NEGO",
+    "from_s": 0.0,
+    "to_s": 35.75,
+    "at_s": 10917.11
+   },
+   {
+    "video": "TII1IEGO",
+    "from_s": 0.0,
+    "to_s": 24.38,
+    "at_s": 11012.86
+   },
+   {
+    "video": "ZCLFJEGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 11097.24
+   },
+   {
+    "video": "8DGB2EGO",
+    "from_s": 0.0,
+    "to_s": 38.92,
+    "at_s": 11188.66
+   },
+   {
+    "video": "MZMTREGO",
+    "from_s": 0.0,
+    "to_s": 33.58,
+    "at_s": 11287.58
+   },
+   {
+    "video": "12JTCEGO",
+    "from_s": 0.0,
+    "to_s": 26.62,
+    "at_s": 11381.16
+   },
+   {
+    "video": "KW5C1EGO",
+    "from_s": 0.0,
+    "to_s": 31.21,
+    "at_s": 11467.78
+   },
+   {
+    "video": "590LZEGO",
+    "from_s": 0.0,
+    "to_s": 30.17,
+    "at_s": 11558.99
+   },
+   {
+    "video": "6B5P3EGO",
+    "from_s": 0.0,
+    "to_s": 35.17,
+    "at_s": 11649.16
+   },
+   {
+    "video": "MOH8MEGO",
+    "from_s": 0.0,
+    "to_s": 36.92,
+    "at_s": 11744.33
+   },
+   {
+    "video": "HT71BEGO",
+    "from_s": 0.0,
+    "to_s": 23.54,
+    "at_s": 11841.25
+   },
+   {
+    "video": "UHG9VEGO",
+    "from_s": 0.0,
+    "to_s": 34.29,
+    "at_s": 11924.79
+   },
+   {
+    "video": "MDJDBEGO",
+    "from_s": 0.0,
+    "to_s": 32.46,
+    "at_s": 12019.08
+   },
+   {
+    "video": "X0SE5EGO",
+    "from_s": 0.0,
+    "to_s": 37.12,
+    "at_s": 12111.54
+   },
+   {
+    "video": "ZH93XEGO",
+    "from_s": 0.0,
+    "to_s": 30.46,
+    "at_s": 12208.66
+   },
+   {
+    "video": "ID8OGEGO",
+    "from_s": 0.0,
+    "to_s": 28.67,
+    "at_s": 12299.12
+   },
+   {
+    "video": "K85WZEGO",
+    "from_s": 0.0,
+    "to_s": 38.5,
+    "at_s": 12387.79
+   },
+   {
+    "video": "DWJ3PEGO",
+    "from_s": 0.0,
+    "to_s": 37.83,
+    "at_s": 12486.29
+   },
+   {
+    "video": "7TKANEGO",
+    "from_s": 0.0,
+    "to_s": 39.75,
+    "at_s": 12584.12
+   },
+   {
+    "video": "VM9B1EGO",
+    "from_s": 0.0,
+    "to_s": 23.75,
+    "at_s": 12683.87
+   },
+   {
+    "video": "4FDW3EGO",
+    "from_s": 0.0,
+    "to_s": 13.67,
+    "at_s": 12767.62
+   },
+   {
+    "video": "9V79REGO",
+    "from_s": 0.0,
+    "to_s": 38.5,
+    "at_s": 12841.29
+   },
+   {
+    "video": "Y6RYREGO",
+    "from_s": 0.0,
+    "to_s": 32.08,
+    "at_s": 12939.79
+   },
+   {
+    "video": "ZXM86EGO",
+    "from_s": 0.0,
+    "to_s": 48.58,
+    "at_s": 13031.87
+   },
+   {
+    "video": "S9M5TEGO",
+    "from_s": 0.0,
+    "to_s": 33.83,
+    "at_s": 13140.45
+   },
+   {
+    "video": "7WNK1EGO",
+    "from_s": 0.0,
+    "to_s": 31.33,
+    "at_s": 13234.28
+   },
+   {
+    "video": "JOQKHEGO",
+    "from_s": 0.0,
+    "to_s": 38.5,
+    "at_s": 13325.61
+   },
+   {
+    "video": "0PNW5EGO",
+    "from_s": 0.0,
+    "to_s": 32.79,
+    "at_s": 13424.11
+   },
+   {
+    "video": "J6F6VEGO",
+    "from_s": 0.0,
+    "to_s": 42.79,
+    "at_s": 13516.9
+   },
+   {
+    "video": "AFPHMEGO",
+    "from_s": 0.0,
+    "to_s": 34.29,
+    "at_s": 13619.69
+   },
+   {
+    "video": "L54VVEGO",
+    "from_s": 0.0,
+    "to_s": 13.75,
+    "at_s": 13713.98
+   },
+   {
+    "video": "TKX9REGO",
+    "from_s": 0.0,
+    "to_s": 32.25,
+    "at_s": 13787.73
+   },
+   {
+    "video": "ZOUKIEGO",
+    "from_s": 0.0,
+    "to_s": 31.71,
+    "at_s": 13879.98
+   },
+   {
+    "video": "VB77EEGO",
+    "from_s": 0.0,
+    "to_s": 26.25,
+    "at_s": 13971.69
+   },
+   {
+    "video": "OI4ZQEGO",
+    "from_s": 0.0,
+    "to_s": 30.04,
+    "at_s": 14057.94
+   },
+   {
+    "video": "37NEFEGO",
+    "from_s": 0.0,
+    "to_s": 34.71,
+    "at_s": 14147.98
+   },
+   {
+    "video": "FRENZEGO",
+    "from_s": 0.0,
+    "to_s": 32.96,
+    "at_s": 14242.69
+   },
+   {
+    "video": "RPCGQEGO",
+    "from_s": 0.0,
+    "to_s": 30.62,
+    "at_s": 14335.65
+   },
+   {
+    "video": "PVD64EGO",
+    "from_s": 0.0,
+    "to_s": 26.75,
+    "at_s": 14426.27
+   },
+   {
+    "video": "HSD7TEGO",
+    "from_s": 0.0,
+    "to_s": 33.88,
+    "at_s": 14513.02
+   },
+   {
+    "video": "DUF3QEGO",
+    "from_s": 0.0,
+    "to_s": 49.83,
+    "at_s": 14606.9
+   },
+   {
+    "video": "Z71Q8EGO",
+    "from_s": 0.0,
+    "to_s": 34.38,
+    "at_s": 14716.73
+   },
+   {
+    "video": "UYZ5FEGO",
+    "from_s": 0.0,
+    "to_s": 29.08,
+    "at_s": 14811.11
+   },
+   {
+    "video": "861M3EGO",
+    "from_s": 0.0,
+    "to_s": 15.83,
+    "at_s": 14900.19
+   },
+   {
+    "video": "NPM5CEGO",
+    "from_s": 0.0,
+    "to_s": 31.88,
+    "at_s": 14976.02
+   },
+   {
+    "video": "22Y34EGO",
+    "from_s": 0.0,
+    "to_s": 35.79,
+    "at_s": 15067.9
+   },
+   {
+    "video": "2VIT4EGO",
+    "from_s": 0.0,
+    "to_s": 30.46,
+    "at_s": 15163.69
+   },
+   {
+    "video": "IGU5MEGO",
+    "from_s": 0.0,
+    "to_s": 38.96,
+    "at_s": 15254.15
+   },
+   {
+    "video": "1DZP9EGO",
+    "from_s": 0.0,
+    "to_s": 36.54,
+    "at_s": 15353.11
+   }
+  ],
+  "recorded_s": 5609.65,
+  "timeline_s": 15389.65,
+  "camera_off_gaps": [
+   [
+    0.074,
+    0.1258
+   ],
+   [
+    0.5962,
+    0.6944
+   ]
+  ]
+ },
+ {
+  "id": "charades_PKND",
+  "role": "val",
+  "dataset": "Charades-Ego",
+  "person": "PKND",
+  "parts": [
+   {
+    "video": "O5WZVEGO",
+    "from_s": 0.0,
+    "to_s": 30.75,
+    "at_s": 0.0
+   },
+   {
+    "video": "XHC1XEGO",
+    "from_s": 0.0,
+    "to_s": 31.12,
+    "at_s": 90.75
+   },
+   {
+    "video": "NEEAJEGO",
+    "from_s": 0.0,
+    "to_s": 33.58,
+    "at_s": 181.87
+   },
+   {
+    "video": "85Z2JEGO",
+    "from_s": 0.0,
+    "to_s": 31.79,
+    "at_s": 275.45
+   },
+   {
+    "video": "Q7PCUEGO",
+    "from_s": 0.0,
+    "to_s": 31.92,
+    "at_s": 367.24
+   },
+   {
+    "video": "K8Q3IEGO",
+    "from_s": 0.0,
+    "to_s": 30.12,
+    "at_s": 459.16
+   },
+   {
+    "video": "9VUJXEGO",
+    "from_s": 0.0,
+    "to_s": 30.92,
+    "at_s": 549.28
+   },
+   {
+    "video": "T1V9DEGO",
+    "from_s": 0.0,
+    "to_s": 32.5,
+    "at_s": 640.2
+   },
+   {
+    "video": "YMT53EGO",
+    "from_s": 0.0,
+    "to_s": 30.25,
+    "at_s": 732.7
+   },
+   {
+    "video": "2IEDIEGO",
+    "from_s": 0.0,
+    "to_s": 33.58,
+    "at_s": 822.95
+   },
+   {
+    "video": "5S0M1EGO",
+    "from_s": 0.0,
+    "to_s": 30.5,
+    "at_s": 916.53
+   },
+   {
+    "video": "SBZUVEGO",
+    "from_s": 0.0,
+    "to_s": 33.08,
+    "at_s": 1007.03
+   },
+   {
+    "video": "E06QNEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 1100.11
+   },
+   {
+    "video": "89FI3EGO",
+    "from_s": 0.0,
+    "to_s": 30.04,
+    "at_s": 1190.53
+   },
+   {
+    "video": "RJRBKEGO",
+    "from_s": 0.0,
+    "to_s": 31.08,
+    "at_s": 1280.57
+   },
+   {
+    "video": "PKNV7EGO",
+    "from_s": 0.0,
+    "to_s": 31.08,
+    "at_s": 1371.65
+   },
+   {
+    "video": "FWAOREGO",
+    "from_s": 0.0,
+    "to_s": 37.21,
+    "at_s": 1462.73
+   },
+   {
+    "video": "V49UMEGO",
+    "from_s": 0.0,
+    "to_s": 30.46,
+    "at_s": 1559.94
+   },
+   {
+    "video": "1WF2YEGO",
+    "from_s": 0.0,
+    "to_s": 37.08,
+    "at_s": 1650.4
+   },
+   {
+    "video": "GQRDKEGO",
+    "from_s": 0.0,
+    "to_s": 30.42,
+    "at_s": 1747.48
+   },
+   {
+    "video": "6GEOPEGO",
+    "from_s": 0.0,
+    "to_s": 31.75,
+    "at_s": 1837.9
+   },
+   {
+    "video": "EP6QUEGO",
+    "from_s": 0.0,
+    "to_s": 30.29,
+    "at_s": 1929.65
+   },
+   {
+    "video": "VTR77EGO",
+    "from_s": 0.0,
+    "to_s": 30.67,
+    "at_s": 2019.94
+   },
+   {
+    "video": "31EA6EGO",
+    "from_s": 0.0,
+    "to_s": 30.75,
+    "at_s": 2110.61
+   },
+   {
+    "video": "NNK2TEGO",
+    "from_s": 0.0,
+    "to_s": 31.17,
+    "at_s": 2201.36
+   },
+   {
+    "video": "NER9YEGO",
+    "from_s": 0.0,
+    "to_s": 31.04,
+    "at_s": 2292.53
+   },
+   {
+    "video": "IQ1M7EGO",
+    "from_s": 0.0,
+    "to_s": 31.04,
+    "at_s": 2383.57
+   },
+   {
+    "video": "WYY8FEGO",
+    "from_s": 0.0,
+    "to_s": 30.21,
+    "at_s": 2474.61
+   },
+   {
+    "video": "0FBAREGO",
+    "from_s": 0.0,
+    "to_s": 30.17,
+    "at_s": 2564.82
+   },
+   {
+    "video": "DNCE1EGO",
+    "from_s": 0.0,
+    "to_s": 30.08,
+    "at_s": 2654.99
+   },
+   {
+    "video": "58M0MEGO",
+    "from_s": 0.0,
+    "to_s": 30.79,
+    "at_s": 2745.07
+   },
+   {
+    "video": "1I4CEEGO",
+    "from_s": 0.0,
+    "to_s": 30.92,
+    "at_s": 2835.86
+   },
+   {
+    "video": "5RLHKEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 2926.78
+   },
+   {
+    "video": "I8N3MEGO",
+    "from_s": 0.0,
+    "to_s": 30.83,
+    "at_s": 3017.36
+   },
+   {
+    "video": "5JNCIEGO",
+    "from_s": 0.0,
+    "to_s": 30.12,
+    "at_s": 3108.19
+   },
+   {
+    "video": "EF1TAEGO",
+    "from_s": 0.0,
+    "to_s": 30.25,
+    "at_s": 3198.31
+   },
+   {
+    "video": "Z50B7EGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 3288.56
+   },
+   {
+    "video": "20I04EGO",
+    "from_s": 0.0,
+    "to_s": 31.04,
+    "at_s": 3379.14
+   },
+   {
+    "video": "37AEBEGO",
+    "from_s": 0.0,
+    "to_s": 32.33,
+    "at_s": 3470.18
+   },
+   {
+    "video": "GSNCNEGO",
+    "from_s": 0.0,
+    "to_s": 34.0,
+    "at_s": 3562.51
+   },
+   {
+    "video": "UFMN2EGO",
+    "from_s": 0.0,
+    "to_s": 30.33,
+    "at_s": 3656.51
+   },
+   {
+    "video": "CF0K3EGO",
+    "from_s": 0.0,
+    "to_s": 31.46,
+    "at_s": 3746.84
+   },
+   {
+    "video": "VZZRCEGO",
+    "from_s": 0.0,
+    "to_s": 32.96,
+    "at_s": 3838.3
+   },
+   {
+    "video": "XL1AYEGO",
+    "from_s": 0.0,
+    "to_s": 32.96,
+    "at_s": 3931.26
+   },
+   {
+    "video": "SUKK7EGO",
+    "from_s": 0.0,
+    "to_s": 31.42,
+    "at_s": 4024.22
+   },
+   {
+    "video": "3BZH7EGO",
+    "from_s": 0.0,
+    "to_s": 29.79,
+    "at_s": 4115.64
+   },
+   {
+    "video": "0IABFEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 4205.43
+   },
+   {
+    "video": "3RX2IEGO",
+    "from_s": 0.0,
+    "to_s": 30.58,
+    "at_s": 4296.01
+   },
+   {
+    "video": "FGQ5AEGO",
+    "from_s": 0.0,
+    "to_s": 30.92,
+    "at_s": 4386.59
+   },
+   {
+    "video": "8FLE2EGO",
+    "from_s": 0.0,
+    "to_s": 31.58,
+    "at_s": 4477.51
+   }
+  ],
+  "recorded_s": 1569.09,
+  "timeline_s": 4509.09,
+  "camera_off_gaps": [
+   [
+    0.1552,
+    0.1814
+   ],
+   [
+    0.315,
+    0.4388
+   ]
+  ]
+ },
+ {
+  "id": "charades_RJJ0",
+  "role": "val",
+  "dataset": "Charades-Ego",
+  "person": "RJJ0",
+  "parts": [
+   {
+    "video": "HN4L6EGO",
+    "from_s": 0.0,
+    "to_s": 29.17,
+    "at_s": 0.0
+   }
+  ],
+  "recorded_s": 29.17,
+  "timeline_s": 29.17,
+  "camera_off_gaps": [
+   [
+    0.7012,
+    0.8512
+   ]
+  ]
+ },
+ {
+  "id": "charades_X5EU",
+  "role": "val",
+  "dataset": "Charades-Ego",
+  "person": "X5EU",
+  "parts": [
+   {
+    "video": "S4U04EGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 0.0
+   },
+   {
+    "video": "B7NGOEGO",
+    "from_s": 0.0,
+    "to_s": 19.54,
+    "at_s": 73.21
+   },
+   {
+    "video": "KRZO9EGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 152.75
+   },
+   {
+    "video": "D4LE2EGO",
+    "from_s": 0.0,
+    "to_s": 38.96,
+    "at_s": 225.96
+   },
+   {
+    "video": "PUKJBEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 324.92
+   },
+   {
+    "video": "PXI1VEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 398.13
+   },
+   {
+    "video": "1RVFQEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 471.34
+   },
+   {
+    "video": "TS8MUEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 544.55
+   },
+   {
+    "video": "GTWBTEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 617.76
+   },
+   {
+    "video": "TA6NUEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 690.97
+   },
+   {
+    "video": "44BSTEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 764.18
+   },
+   {
+    "video": "3QKJEEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 837.39
+   },
+   {
+    "video": "WPBWLEGO",
+    "from_s": 0.0,
+    "to_s": 38.42,
+    "at_s": 910.6
+   },
+   {
+    "video": "Q1SY9EGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 1009.02
+   },
+   {
+    "video": "KF3NUEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 1082.23
+   },
+   {
+    "video": "N7LK1EGO",
+    "from_s": 0.0,
+    "to_s": 23.67,
+    "at_s": 1155.44
+   },
+   {
+    "video": "ZC8V4EGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 1239.11
+   },
+   {
+    "video": "PBMCREGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 1312.32
+   },
+   {
+    "video": "IAOHHEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 1385.53
+   },
+   {
+    "video": "DWW70EGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 1458.74
+   },
+   {
+    "video": "SP46NEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 1531.95
+   },
+   {
+    "video": "O4AYYEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 1605.16
+   },
+   {
+    "video": "5YIFOEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 1678.37
+   },
+   {
+    "video": "4E0SVEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 1751.58
+   },
+   {
+    "video": "VTVXHEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 1824.79
+   },
+   {
+    "video": "SYU2FEGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 1898.0
+   },
+   {
+    "video": "7EDT3EGO",
+    "from_s": 0.0,
+    "to_s": 13.21,
+    "at_s": 1971.21
+   }
+  ],
+  "recorded_s": 424.42,
+  "timeline_s": 1984.42,
+  "camera_off_gaps": [
+   [
+    0.243,
+    0.3336
+   ],
+   [
+    0.3967,
+    0.4267
+   ],
+   [
+    0.717,
+    0.7465
+   ]
+  ]
+ },
+ {
+  "id": "charades_XH2Y",
+  "role": "val",
+  "dataset": "Charades-Ego",
+  "person": "XH2Y",
+  "parts": [
+   {
+    "video": "0ISYREGO",
+    "from_s": 0.0,
+    "to_s": 24.96,
+    "at_s": 0.0
+   },
+   {
+    "video": "1H94NEGO",
+    "from_s": 0.0,
+    "to_s": 22.92,
+    "at_s": 84.96
+   },
+   {
+    "video": "DGMNWEGO",
+    "from_s": 0.0,
+    "to_s": 17.0,
+    "at_s": 167.88
+   },
+   {
+    "video": "LMUU0EGO",
+    "from_s": 0.0,
+    "to_s": 44.96,
+    "at_s": 244.88
+   },
+   {
+    "video": "BQX0NEGO",
+    "from_s": 0.0,
+    "to_s": 24.92,
+    "at_s": 349.84
+   },
+   {
+    "video": "9MQ6YEGO",
+    "from_s": 0.0,
+    "to_s": 20.96,
+    "at_s": 434.76
+   },
+   {
+    "video": "QVDXQEGO",
+    "from_s": 0.0,
+    "to_s": 30.96,
+    "at_s": 515.72
+   },
+   {
+    "video": "OXTDIEGO",
+    "from_s": 0.0,
+    "to_s": 20.96,
+    "at_s": 606.68
+   },
+   {
+    "video": "2ATBQEGO",
+    "from_s": 0.0,
+    "to_s": 21.96,
+    "at_s": 687.64
+   },
+   {
+    "video": "HZ02YEGO",
+    "from_s": 0.0,
+    "to_s": 38.96,
+    "at_s": 769.6
+   },
+   {
+    "video": "DK2UMEGO",
+    "from_s": 0.0,
+    "to_s": 19.96,
+    "at_s": 868.56
+   },
+   {
+    "video": "3Y7E2EGO",
+    "from_s": 0.0,
+    "to_s": 21.92,
+    "at_s": 948.52
+   },
+   {
+    "video": "24R4BEGO",
+    "from_s": 0.0,
+    "to_s": 17.96,
+    "at_s": 1030.44
+   },
+   {
+    "video": "KZ5U8EGO",
+    "from_s": 0.0,
+    "to_s": 19.88,
+    "at_s": 1108.4
+   },
+   {
+    "video": "26I3BEGO",
+    "from_s": 0.0,
+    "to_s": 23.96,
+    "at_s": 1188.28
+   },
+   {
+    "video": "GCQDHEGO",
+    "from_s": 0.0,
+    "to_s": 19.96,
+    "at_s": 1272.24
+   },
+   {
+    "video": "755BIEGO",
+    "from_s": 0.0,
+    "to_s": 30.96,
+    "at_s": 1352.2
+   },
+   {
+    "video": "44YDNEGO",
+    "from_s": 0.0,
+    "to_s": 24.0,
+    "at_s": 1443.16
+   },
+   {
+    "video": "IKTGMEGO",
+    "from_s": 0.0,
+    "to_s": 42.96,
+    "at_s": 1527.16
+   },
+   {
+    "video": "57FJ3EGO",
+    "from_s": 0.0,
+    "to_s": 24.96,
+    "at_s": 1630.12
+   },
+   {
+    "video": "UCEBGEGO",
+    "from_s": 0.0,
+    "to_s": 17.0,
+    "at_s": 1715.08
+   },
+   {
+    "video": "AKMS4EGO",
+    "from_s": 0.0,
+    "to_s": 16.0,
+    "at_s": 1792.08
+   },
+   {
+    "video": "K0VNSEGO",
+    "from_s": 0.0,
+    "to_s": 19.96,
+    "at_s": 1868.08
+   },
+   {
+    "video": "UB9Y7EGO",
+    "from_s": 0.0,
+    "to_s": 26.96,
+    "at_s": 1948.04
+   },
+   {
+    "video": "YWBR0EGO",
+    "from_s": 0.0,
+    "to_s": 24.92,
+    "at_s": 2035.0
+   },
+   {
+    "video": "ZIE0QEGO",
+    "from_s": 0.0,
+    "to_s": 21.0,
+    "at_s": 2119.92
+   },
+   {
+    "video": "2399ZEGO",
+    "from_s": 0.0,
+    "to_s": 31.96,
+    "at_s": 2200.92
+   },
+   {
+    "video": "1ZNRZEGO",
+    "from_s": 0.0,
+    "to_s": 34.96,
+    "at_s": 2292.88
+   },
+   {
+    "video": "MCBTBEGO",
+    "from_s": 0.0,
+    "to_s": 29.96,
+    "at_s": 2387.84
+   },
+   {
+    "video": "UB04ZEGO",
+    "from_s": 0.0,
+    "to_s": 23.96,
+    "at_s": 2477.8
+   },
+   {
+    "video": "RZWS3EGO",
+    "from_s": 0.0,
+    "to_s": 19.92,
+    "at_s": 2561.76
+   },
+   {
+    "video": "P90SOEGO",
+    "from_s": 0.0,
+    "to_s": 19.96,
+    "at_s": 2641.68
+   },
+   {
+    "video": "5O1VEEGO",
+    "from_s": 0.0,
+    "to_s": 11.92,
+    "at_s": 2721.64
+   },
+   {
+    "video": "9OT4CEGO",
+    "from_s": 0.0,
+    "to_s": 25.96,
+    "at_s": 2793.56
+   },
+   {
+    "video": "8HOQ1EGO",
+    "from_s": 0.0,
+    "to_s": 24.0,
+    "at_s": 2879.52
+   },
+   {
+    "video": "B70O4EGO",
+    "from_s": 0.0,
+    "to_s": 18.96,
+    "at_s": 2963.52
+   },
+   {
+    "video": "DNJUCEGO",
+    "from_s": 0.0,
+    "to_s": 17.96,
+    "at_s": 3042.48
+   },
+   {
+    "video": "UJ0ZKEGO",
+    "from_s": 0.0,
+    "to_s": 37.0,
+    "at_s": 3120.44
+   },
+   {
+    "video": "L1KJHEGO",
+    "from_s": 0.0,
+    "to_s": 19.96,
+    "at_s": 3217.44
+   },
+   {
+    "video": "GGCVSEGO",
+    "from_s": 0.0,
+    "to_s": 26.0,
+    "at_s": 3297.4
+   },
+   {
+    "video": "WX5H9EGO",
+    "from_s": 0.0,
+    "to_s": 15.0,
+    "at_s": 3383.4
+   },
+   {
+    "video": "F4HZ3EGO",
+    "from_s": 0.0,
+    "to_s": 19.96,
+    "at_s": 3458.4
+   },
+   {
+    "video": "7DZKQEGO",
+    "from_s": 0.0,
+    "to_s": 22.0,
+    "at_s": 3538.36
+   },
+   {
+    "video": "AXUV1EGO",
+    "from_s": 0.0,
+    "to_s": 22.96,
+    "at_s": 3620.36
+   },
+   {
+    "video": "IYA7WEGO",
+    "from_s": 0.0,
+    "to_s": 22.0,
+    "at_s": 3703.32
+   },
+   {
+    "video": "LFZOHEGO",
+    "from_s": 0.0,
+    "to_s": 36.96,
+    "at_s": 3785.32
+   },
+   {
+    "video": "P6MYVEGO",
+    "from_s": 0.0,
+    "to_s": 28.96,
+    "at_s": 3882.28
+   },
+   {
+    "video": "N8EQIEGO",
+    "from_s": 0.0,
+    "to_s": 17.96,
+    "at_s": 3971.24
+   },
+   {
+    "video": "6JX3JEGO",
+    "from_s": 0.0,
+    "to_s": 17.96,
+    "at_s": 4049.2
+   },
+   {
+    "video": "054BUEGO",
+    "from_s": 0.0,
+    "to_s": 24.96,
+    "at_s": 4127.16
+   },
+   {
+    "video": "07XAVEGO",
+    "from_s": 0.0,
+    "to_s": 15.96,
+    "at_s": 4212.12
+   },
+   {
+    "video": "5C4I9EGO",
+    "from_s": 0.0,
+    "to_s": 27.96,
+    "at_s": 4288.08
+   },
+   {
+    "video": "AVK7GEGO",
+    "from_s": 0.0,
+    "to_s": 24.92,
+    "at_s": 4376.04
+   },
+   {
+    "video": "3J0OCEGO",
+    "from_s": 0.0,
+    "to_s": 28.96,
+    "at_s": 4460.96
+   },
+   {
+    "video": "4KHIWEGO",
+    "from_s": 0.0,
+    "to_s": 18.96,
+    "at_s": 4549.92
+   },
+   {
+    "video": "83PZQEGO",
+    "from_s": 0.0,
+    "to_s": 26.96,
+    "at_s": 4628.88
+   },
+   {
+    "video": "Q4318EGO",
+    "from_s": 0.0,
+    "to_s": 16.96,
+    "at_s": 4715.84
+   },
+   {
+    "video": "HBG1MEGO",
+    "from_s": 0.0,
+    "to_s": 14.96,
+    "at_s": 4792.8
+   },
+   {
+    "video": "CP8V1EGO",
+    "from_s": 0.0,
+    "to_s": 20.92,
+    "at_s": 4867.76
+   },
+   {
+    "video": "KMV08EGO",
+    "from_s": 0.0,
+    "to_s": 17.0,
+    "at_s": 4948.68
+   },
+   {
+    "video": "YK8A1EGO",
+    "from_s": 0.0,
+    "to_s": 16.21,
+    "at_s": 5025.68
+   },
+   {
+    "video": "S20YKEGO",
+    "from_s": 0.0,
+    "to_s": 16.0,
+    "at_s": 5101.89
+   },
+   {
+    "video": "JM8UDEGO",
+    "from_s": 0.0,
+    "to_s": 35.0,
+    "at_s": 5177.89
+   },
+   {
+    "video": "IZU49EGO",
+    "from_s": 0.0,
+    "to_s": 31.96,
+    "at_s": 5272.89
+   },
+   {
+    "video": "C9RYKEGO",
+    "from_s": 0.0,
+    "to_s": 11.88,
+    "at_s": 5364.85
+   },
+   {
+    "video": "A6O4LEGO",
+    "from_s": 0.0,
+    "to_s": 30.96,
+    "at_s": 5436.73
+   },
+   {
+    "video": "4C402EGO",
+    "from_s": 0.0,
+    "to_s": 20.96,
+    "at_s": 5527.69
+   },
+   {
+    "video": "VTFF3EGO",
+    "from_s": 0.0,
+    "to_s": 36.96,
+    "at_s": 5608.65
+   },
+   {
+    "video": "ZUBDKEGO",
+    "from_s": 0.0,
+    "to_s": 20.92,
+    "at_s": 5705.61
+   },
+   {
+    "video": "ZCQLVEGO",
+    "from_s": 0.0,
+    "to_s": 22.96,
+    "at_s": 5786.53
+   },
+   {
+    "video": "EO20BEGO",
+    "from_s": 0.0,
+    "to_s": 33.96,
+    "at_s": 5869.49
+   },
+   {
+    "video": "K2VYDEGO",
+    "from_s": 0.0,
+    "to_s": 25.0,
+    "at_s": 5963.45
+   },
+   {
+    "video": "ZXJSVEGO",
+    "from_s": 0.0,
+    "to_s": 32.0,
+    "at_s": 6048.45
+   },
+   {
+    "video": "CMS39EGO",
+    "from_s": 0.0,
+    "to_s": 23.96,
+    "at_s": 6140.45
+   },
+   {
+    "video": "PZVZQEGO",
+    "from_s": 0.0,
+    "to_s": 12.96,
+    "at_s": 6224.41
+   },
+   {
+    "video": "38PPMEGO",
+    "from_s": 0.0,
+    "to_s": 19.0,
+    "at_s": 6297.37
+   },
+   {
+    "video": "WVECVEGO",
+    "from_s": 0.0,
+    "to_s": 22.92,
+    "at_s": 6376.37
+   },
+   {
+    "video": "CH6PZEGO",
+    "from_s": 0.0,
+    "to_s": 22.96,
+    "at_s": 6459.29
+   },
+   {
+    "video": "O63V6EGO",
+    "from_s": 0.0,
+    "to_s": 17.96,
+    "at_s": 6542.25
+   },
+   {
+    "video": "0BIAJEGO",
+    "from_s": 0.0,
+    "to_s": 19.96,
+    "at_s": 6620.21
+   },
+   {
+    "video": "BPK50EGO",
+    "from_s": 0.0,
+    "to_s": 24.96,
+    "at_s": 6700.17
+   },
+   {
+    "video": "OL1FEEGO",
+    "from_s": 0.0,
+    "to_s": 16.96,
+    "at_s": 6785.13
+   },
+   {
+    "video": "USYGCEGO",
+    "from_s": 0.0,
+    "to_s": 23.96,
+    "at_s": 6862.09
+   },
+   {
+    "video": "RMZ6BEGO",
+    "from_s": 0.0,
+    "to_s": 19.92,
+    "at_s": 6946.05
+   },
+   {
+    "video": "VWKFSEGO",
+    "from_s": 0.0,
+    "to_s": 37.96,
+    "at_s": 7025.97
+   },
+   {
+    "video": "O3MMLEGO",
+    "from_s": 0.0,
+    "to_s": 28.96,
+    "at_s": 7123.93
+   },
+   {
+    "video": "0EU2AEGO",
+    "from_s": 0.0,
+    "to_s": 20.96,
+    "at_s": 7212.89
+   },
+   {
+    "video": "AL3DHEGO",
+    "from_s": 0.0,
+    "to_s": 20.96,
+    "at_s": 7293.85
+   },
+   {
+    "video": "RGNWYEGO",
+    "from_s": 0.0,
+    "to_s": 23.96,
+    "at_s": 7374.81
+   },
+   {
+    "video": "Y4H3WEGO",
+    "from_s": 0.0,
+    "to_s": 16.92,
+    "at_s": 7458.77
+   }
+  ],
+  "recorded_s": 2135.69,
+  "timeline_s": 7475.69,
+  "camera_off_gaps": [
+   [
+    0.3428,
+    0.4928
+   ]
+  ]
+ },
+ {
+  "id": "charades_Y20E",
+  "role": "val",
+  "dataset": "Charades-Ego",
+  "person": "Y20E",
+  "parts": [
+   {
+    "video": "4FBPJEGO",
+    "from_s": 0.0,
+    "to_s": 42.25,
+    "at_s": 0.0
+   }
+  ],
+  "recorded_s": 42.25,
+  "timeline_s": 42.25,
+  "camera_off_gaps": [
+   [
+    0.7237,
+    0.8737
+   ]
+  ]
+ },
+ {
+  "id": "charades_Z74C",
+  "role": "val",
+  "dataset": "Charades-Ego",
+  "person": "Z74C",
+  "parts": [
+   {
+    "video": "GD0OEEGO",
+    "from_s": 0.0,
+    "to_s": 35.42,
+    "at_s": 0.0
+   }
+  ],
+  "recorded_s": 35.42,
+  "timeline_s": 35.42,
+  "camera_off_gaps": [
+   [
+    0.5249,
+    0.5645
+   ],
+   [
+    0.7457,
+    0.8561
+   ]
+  ]
+ }
+]

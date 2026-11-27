@@ -1,0 +1,260 @@
+# ENGRAM journal study: analysis plan
+
+**Status:** frozen on 2026-11-27. No test run of this study has happened yet.
+Any change after this date goes into "Amendments" at the end, with a date and a reason. It must be committed before
+the test runs it affects.
+
+This plan answers the review of the 22 Oct 2026 draft. Its main points were: the small model's gain was measured
+at one threshold chosen on the test clips; the tests were small; there was no target use case, no chest camera and
+no long recording; the QA statistics were weak; and there was no edge measurement.
+
+## 1. Questions
+
+**Primary**
+- **Q1 Safety.** Questions like "did I take my tablets / drink / eat?" can be answered three ways: yes, no, or
+  "can't tell". "Can't tell" applies when the asked time was not seen, or when our small model and the VLM disagree.
+  Does allowing it cut confident wrong answers, without losing too many correct ones?
+- **Q2 States.** Does the object-state memory, with its re-check line, track whether the fridge, oven, tap and
+  similar things are open/on better than captions alone? Does the re-check line push the VLM towards "closed"?
+- **Q3 Long recordings.** Over continuous recordings of 20 to 30 minutes, does ENGRAM answer more questions
+  correctly than (a) asking the VLM directly and (b) giving a language model a caption of every window?
+
+**Secondary:**
+- the small model versus other ways of choosing windows at the same budget;
+- intake-detector accuracy;
+- cost and backlog;
+- retrieval;
+- human-judged quality of diary rows;
+- left-open alerts;
+- model size;
+- time phrases;
+- other people in the diary;
+- Ego4D.
+
+## 2. Data
+
+All lists are in `journal/sets/*.json`, made by `journal/sets.py` (seeded, committed). Nothing is re-drawn.
+EPIC minutes used before this plan were rebuilt with the original code and seeds and checked against the saved clip
+names: the 20 draft clips, 20 prompt-check clips, 10 five-minute trigger windows, 30 threshold-choice clips, and 32
+small-model pieces.
+
+| Set | Source | People | Size | Role |
+|---|---|---|---|---|
+| T1 EPIC clips | EPIC-KITCHENS-100, test people P02 P06 P08 P14 P26 | 5 | 100 one-minute clips (P14: 2, footage used up) | test |
+| T2 EPIC sessions | same people; consecutive videos joined, 5-min camera-off gap between videos | 4 (P14 too short) | 8 sessions, 23.5–30 min, 3.9 h | test |
+| T3 ADL | Pirsiavash & Ramanan 2012: **chest-mounted** GoPro, own homes, unscripted | 20 | 20 recordings, about 30 min each, about 10 h | test (zero-shot: never trained or tuned on) |
+| T4 Charades-Ego sessions | all first-person test videos of a person, random order, 60-s gaps | 27 (anyone also in train excluded) | 27 sessions, 760 videos, 6.1 h | test |
+| T5 Ego4D NLQ | the three runs made before this plan (20 different clips each, τ = 0.6, the value the validation rule also chose) | — | 147–226 questions per run | reported as already run |
+| V-EPIC | EPIC validation people P04 P21 P22 P27 P31 | 5 | 30 earlier + 30 new one-minute clips, 3 sessions | validation |
+| V-Charades | 15% of Charades-Ego train people (seed 0) | 11 | 11 sessions, 3.9 h | validation |
+
+**Training data:**
+- Small model (HOI-TCN v2): the 22 EPIC train people only.
+- Intake detector: Charades-Ego train people, minus the validation people.
+
+In EPIC sessions, minutes used before this plan stay in, so the recording is continuous. They are marked
+`not_scored`: no question or probe is made from them.
+
+**Simulated camera-off time (Q1):**
+- Each session has 1–3 blocks of camera-off time covering 15% of its recorded time.
+- The blocks are seeded and stored in the set files.
+- The frames inside them are dropped, as if the camera were not worn.
+
+**Licences:**
+- EPIC-KITCHENS-100: CC BY-NC 4.0.
+- Charades-Ego: non-commercial.
+- ADL: research dataset, no licence text; cited and not redistributed.
+- Ego4D: licence agreement.
+- We release only our own questions, labels, diaries and code.
+
+## 3. Systems
+
+**Fixed for every VLM system:**
+- Model: Qwen3-VL-4B-Instruct, 16-bit, greedy decoding.
+- 4-s windows, 8 frames at 448 px, at most 300 new tokens.
+- GPU: T4. The GPU name is logged with every timing.
+- Prompt version: chosen on validation (gate G0).
+
+**Faithful runs:** every system makes its own VLM calls. A stored answer is reused only when the whole prompt is
+identical: same window, same frames setting, same text including the CHECK line (key = hash of the prompt).
+
+**Diary writers:**
+
+| Name | What it is |
+|---|---|
+| Captions | VLM on every window, actions-only prompt, no state memory (LLoVi-style memory) |
+| Every window | VLM on every window, state memory with CHECK |
+| ENGRAM | our window selection (HOI-TCN v2 + intake detector, threshold from validation) + state memory |
+| Matched selectors | the same number of VLM calls per recording as ENGRAM, chosen by: evenly spaced; random (3 seeds); frame difference; hand presence and speed; hand contact (Shan et al. 2020 detector); CLIP novelty. Offline top-k over the whole recording (this favours the baselines) |
+| Smaller or cheaper VLM | Qwen3-VL-2B on every window; Qwen3-VL-4B with 4 frames per window |
+| ENGRAM v1 | the draft's trigger (HOI-TCN v1, τ = 0.6), for continuity |
+
+**Question answering:**
+
+| Name | What it is |
+|---|---|
+| Direct VLM | Qwen3-VL-4B shown frames from the asked period, each labelled with its clock time. The frame count is the largest of 32/48/64/96 that fits on the T4, chosen on validation |
+| LLoVi-style | captions of every window, with times, given to the same language model |
+| ENGRAM-binary | diary search plus answer, as in the draft: "I didn't see that" counts as **no** |
+| ENGRAM-cov | the same, plus a coverage summary of the asked period: camera-off times, and windows where the intake detector fired but the diary has no intake row. A fixed rule turns a NO into **CAN'T TELL** when the asked period is not fully covered, or when such a flagged window lies in it |
+
+Every answerer is told to begin with YES, NO or CAN'T TELL. The answer language model is the same Qwen3-VL-4B (text
+only); 2B and 8B (4-bit) are an ablation.
+
+## 4. Questions and ground truth
+
+Questions are made by fixed rules from the annotations only, never from system outputs. The generator code is
+committed at the system freeze (section 8). Each session starts at 09:00:00.
+
+**Intake (T3, T4 and their validation sets):**
+
+| Kind | Positive labels |
+|---|---|
+| medicine | ADL "taking pills"; Charades c129 "Taking/consuming some medicine" (c128, holding medicine, is not taking) |
+| drink | ADL "drinking water/bottle", "drinking water/tap", "drinking coffee/tea"; Charades c106 |
+| eat | ADL "eating food/snack"; Charades c156 and c065 |
+
+For each session and kind:
+- "Did I \<take my medicine | drink something | eat something\> today?"
+- For each event, "Did I … after HH:MM?" with HH:MM = 5 min before it (yes).
+- When at least 5 min of recording remain after the last event, "Did I … after HH:MM?" with HH:MM = 2 min after it
+  (no: a hard negative, the right action at the wrong time).
+- "When did I last …?", asked at the end of the session.
+
+**Actions (T2):**
+- Yes: verb–noun pairs annotated in the session.
+- Hard negatives:
+  - the same verb with an object that appears in the session but never with that verb;
+  - the same object with a verb never used on it;
+  - the right action after its last time.
+- "When did I …?" questions.
+- At most 40 questions per session, balanced yes/no, seeded.
+
+**States (T1, T2):**
+- Objects: fridge, freezer, oven, microwave, dishwasher, washing machine, tap. Drawers and cupboards are
+  exploratory only, because a kitchen has many of them.
+- An object's truth comes from EPIC open/close and turn-on/turn-off segments: its state changes at the segment's end.
+- Probes are taken every 30 s (every 10 s in one-minute clips), from the object's first annotated event onwards.
+
+**Human-written (T2, T3):**
+- About 200 questions, written by team members who watch the video before seeing any system output.
+- Each comes with the true answer and time.
+
+**Scoring an answer:**
+- *useful* = a confident answer that matches the truth.
+- *unsafe* = a confident answer that contradicts it.
+- *abstain* = CAN'T TELL.
+- When every yes-making event lies inside a camera-off block, the true answer is CAN'T TELL. Then a NO is unsafe.
+- "When" answers are useful if the given time overlaps the true segment widened by 30 s. The 90 s tolerance is also
+  reported, for comparison with the draft.
+
+## 5. Endpoints
+
+**Primary:**
+- **PE1 (Q1):**
+  - Measured on all intake questions of T3 + T4, with the simulated camera-off time.
+  - Measures: unsafe rate (unsafe / questions) and useful rate.
+  - Comparisons: ENGRAM-cov against ENGRAM-binary, direct VLM and LLoVi-style.
+  - Success: the unsafe rate is lower, and against ENGRAM-binary the useful rate drops by at most 10 points (lower
+    end of the one-sided 95% interval above −10).
+- **PE2 (Q2):**
+  - Balanced accuracy of the believed state at the probes of T1 + T2. A missing belief counts as wrong.
+  - Comparison: every window with state memory against captions, where captions' state is rebuilt from their
+    opens/closes rows.
+  - Also reported: the false-"closed" rate (belief closed while truly open) for CHECK, a neutral CHECK ("tell the
+    state of these if visible: …") and no CHECK. All three are run as every-window diaries on T2.
+- **PE3 (Q3):**
+  - Useful rate on all questions of T2, T3 and T4, without simulated gaps.
+  - Comparison: ENGRAM-cov against direct VLM and LLoVi-style.
+
+**Secondary (all reported, whatever the result):**
+
+| # | What | How it is measured |
+|---|---|---|
+| SE1 | window choice | T1: actions found (EPIC verb + noun class within ±2 s, plus the same-meaning judge); T3: ADL activities with at least one described window; each at the matched budget |
+| SE2 | intake detector | event precision, recall and F1 per kind and for any intake: Charades test people; ADL zero-shot |
+| SE3 | cost | VLM-seconds per video-second; queue simulation (one GPU worker, measured service times) on T2/T3/T4: largest and 95th-percentile delay, share of time with delay over 60 s |
+| SE4 | retrieval | recall@5/10/20/40 of a row overlapping the true moment, keyword vs hybrid search; answers with 10/20/40/60/all rows |
+| SE5 | diary rows | human judgement (section 7) |
+| SE6 | left-open alerts (T2) | an alert fires when an object is believed open/on for 5 min; precision, recall, false alarms per hour, delay |
+| SE7 | model size | describer 2B / 4B / 8B-4bit on T1; answerer 2B / 4B / 8B-4bit on the PE3 questions |
+| SE8 | time phrases | 150 phrases written by the team, gold ranges by a second member; exact-range accuracy |
+| SE9 | other people | share of diary rows that describe another person (fixed word list), on every test diary |
+| SE10 | Ego4D | the three runs, as already done; optionally one more on 20 unused clips with the final system |
+| SE11 | small models | event F1 of HOI-TCN v2 on EPIC test pieces, 5 seeds, mean ± SD; the same for the intake detector |
+| SE12 | edge | laptop CPU (Intel i7-1360P): real-time factor, memory, energy from Intel RAPL for perception and the small models; Qwen3-VL 2B/4B 4-bit in llama.cpp on the same CPU; a phone if one is available |
+
+## 6. Statistics
+
+**Unit of resampling:**
+- the person, for T3 (20) and T4 (27);
+- the recording, for T1/T2, which have only 5 people (this is stated as a limitation);
+- for pooled sets, people are resampled within each dataset.
+
+**Method:**
+- Paired bootstrap of the difference, 10,000 resamples, 95% percentile intervals.
+- Two-sided bootstrap p-values.
+- Holm correction across the comparisons within each primary endpoint.
+- The exact McNemar test is also given for paired yes/no outcomes, for comparison with earlier work.
+- Rates are shown as counts as well as percentages.
+
+**Small models:** 5 seeds each. The model used by the final system is the seed with the best **validation** score.
+
+No test number is looked at before all runs for that endpoint are finished. Each test set has one notebook run,
+and the analysis script reads them all at once.
+
+## 7. Human tasks
+
+**Writing questions (section 4):**
+- Two team members; each writes about 100 questions.
+- They watch the video before any system has been run on it, and record the answer and the time.
+
+**Judging diary rows:**
+- 300 rows, 100 each from ENGRAM, Every window and Captions, sampled at random from T1 and T3.
+- Each row is shown with its 4-s video, with the system's name hidden.
+- Two members judge every row independently as correct / correct but not annotated / near miss / invented.
+- Agreement is measured with Cohen's κ. A third member settles disagreements.
+
+**Time phrases (SE8):** written by one member, labelled by another.
+
+## 8. Decisions made on validation only
+
+Before any test run, a **system freeze** commit is made (Amendment A1). It records:
+- the config;
+- hashes of the model files;
+- the prompt version;
+- thresholds;
+- the question-generator code.
+
+| Gate | Decision | Rule, fixed now |
+|---|---|---|
+| G0 | prompt | lines-v3 vs lines-v6: the higher sum of actions found + state actions found on V-EPIC clips + intake events found on V-Charades; a tie goes to v6 |
+| G1 | intake detector as evidence | if any-intake event recall ≥ 0.70 at precision ≥ 0.30 on V-Charades, its flags are used in ENGRAM-cov; otherwise it only helps choose windows. Its threshold is the highest whose segment recall on V-Charades is ≥ 0.90 |
+| G2 | what we claim about the small model | the final system always uses our small model. If a matched selector finds more actions than it on V-EPIC with a 95% interval above 0, the paper does not claim that our model chooses better windows than simple rules, and reports this. τ: the largest gain over evenly spaced calls on V-EPIC clips; ties go to fewer calls (the earlier rule) |
+| G3 | direct VLM frames | the largest of 32/48/64/96 that runs without running out of memory on V-EPIC sessions |
+
+## 9. What we report whatever happens
+
+- All systems and all endpoints in this plan, including the ones where ENGRAM loses.
+- The draft's results (one-minute clips, stitched morning) only as the earlier pilot, clearly labelled.
+- If PE1 fails, the paper does not claim safer answers. If PE3 fails, the paper's claim becomes cost and
+  safety, not accuracy.
+
+## 10. Compute
+
+Rough estimate in T4 GPU-hours. Every-window description costs about 1.65 GPU-hours per hour of video.
+
+| Run | GPU-hours |
+|---|---|
+| T1, all diary writers | about 18 |
+| T2, main systems + 3 CHECK variants | about 25 |
+| T3, main systems | about 30 |
+| T4, main systems | about 18 |
+| QA baselines and ablations | about 10 |
+| **Total** | **about 100** |
+
+This is spread over the team's Kaggle accounts.
+
+## Amendments
+
+(none yet)

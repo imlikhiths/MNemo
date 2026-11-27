@@ -35,16 +35,24 @@ def read_csv(path: str) -> list[dict]:
     return out
 
 
+def people_split(subjects, val_fraction: float, rng: random.Random) -> tuple[list[str], list[str]]:
+    """(train people, val people) of the official train list: a shuffled val_fraction of its people is val.
+    The journal sets (journal/sets.py) call this with random.Random(0), like plan() with seed 0."""
+    people = sorted(subjects)
+    rng.shuffle(people)
+    n_val = max(1, round(val_fraction * len(people)))
+    return sorted(people[n_val:]), sorted(people[:n_val])
+
+
 def plan(ann_dir: str, negatives: float = 0.6, val_fraction: float = 0.15, seed: int = 0) -> list[dict]:
     """The videos to extract, each with "split" in train / val / test. All videos with drinking or eating, plus
     negatives = this fraction of their number (per split), drawn at random."""
     rng = random.Random(seed)
     train = read_csv(f"{ann_dir}/{TRAIN_CSV}")
     test = read_csv(f"{ann_dir}/{TEST_CSV}")
-    train_people = sorted({v["subject"] for v in train})
-    rng.shuffle(train_people)
-    val_people = set(train_people[:max(1, round(val_fraction * len(train_people)))])
-    test = [v for v in test if v["subject"] not in set(train_people)]          # unseen people only
+    train_people, val_list = people_split({v["subject"] for v in train}, val_fraction, rng)
+    val_people = set(val_list)
+    test = [v for v in test if v["subject"] not in set(train_people) | val_people]   # unseen people only
     chosen = []
     for split, vids in (("train", [v for v in train if v["subject"] not in val_people]),
                         ("val", [v for v in train if v["subject"] in val_people]), ("test", test)):

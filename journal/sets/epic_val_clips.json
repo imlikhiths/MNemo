@@ -1,0 +1,272 @@
+[
+ {
+  "name": "P04_116_w403",
+  "video": "P04_116",
+  "start": 403.0,
+  "length": 60.0,
+  "person": "P04",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P21_03_w498",
+  "video": "P21_03",
+  "start": 498.0,
+  "length": 60.0,
+  "person": "P21",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P22_116_w172",
+  "video": "P22_116",
+  "start": 172.0,
+  "length": 60.0,
+  "person": "P22",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P27_04_w183",
+  "video": "P27_04",
+  "start": 183.0,
+  "length": 60.0,
+  "person": "P27",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P31_03_w96",
+  "video": "P31_03",
+  "start": 96.0,
+  "length": 60.0,
+  "person": "P31",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P04_14_w21",
+  "video": "P04_14",
+  "start": 21.0,
+  "length": 60.0,
+  "person": "P04",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P21_01_w2",
+  "video": "P21_01",
+  "start": 2.0,
+  "length": 60.0,
+  "person": "P21",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P22_117_w213",
+  "video": "P22_117",
+  "start": 213.0,
+  "length": 60.0,
+  "person": "P22",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P27_101_w147",
+  "video": "P27_101",
+  "start": 147.0,
+  "length": 60.0,
+  "person": "P27",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P31_05_w295",
+  "video": "P31_05",
+  "start": 295.0,
+  "length": 60.0,
+  "person": "P31",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P04_113_w89",
+  "video": "P04_113",
+  "start": 89.0,
+  "length": 60.0,
+  "person": "P04",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P21_01_w217",
+  "video": "P21_01",
+  "start": 217.0,
+  "length": 60.0,
+  "person": "P21",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P22_117_w566",
+  "video": "P22_117",
+  "start": 566.0,
+  "length": 60.0,
+  "person": "P22",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P27_103_w168",
+  "video": "P27_103",
+  "start": 168.0,
+  "length": 60.0,
+  "person": "P27",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P31_13_w168",
+  "video": "P31_13",
+  "start": 168.0,
+  "length": 60.0,
+  "person": "P31",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P04_114_w39",
+  "video": "P04_114",
+  "start": 39.0,
+  "length": 60.0,
+  "person": "P04",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P21_04_w281",
+  "video": "P21_04",
+  "start": 281.0,
+  "length": 60.0,
+  "person": "P21",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P22_113_w401",
+  "video": "P22_113",
+  "start": 401.0,
+  "length": 60.0,
+  "person": "P22",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P27_07_w673",
+  "video": "P27_07",
+  "start": 673.0,
+  "length": 60.0,
+  "person": "P27",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P31_03_w26",
+  "video": "P31_03",
+  "start": 26.0,
+  "length": 60.0,
+  "person": "P31",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P04_16_w141",
+  "video": "P04_16",
+  "start": 141.0,
+  "length": 60.0,
+  "person": "P04",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P21_01_w85",
+  "video": "P21_01",
+  "start": 85.0,
+  "length": 60.0,
+  "person": "P21",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P22_112_w9",
+  "video": "P22_112",
+  "start": 9.0,
+  "length": 60.0,
+  "person": "P22",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P27_06_w23",
+  "video": "P27_06",
+  "start": 23.0,
+  "length": 60.0,
+  "person": "P27",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P31_01_w291",
+  "video": "P31_01",
+  "start": 291.0,
+  "length": 60.0,
+  "person": "P31",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P04_101_w205",
+  "video": "P04_101",
+  "start": 205.0,
+  "length": 60.0,
+  "person": "P04",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P21_04_w497",
+  "video": "P21_04",
+  "start": 497.0,
+  "length": 60.0,
+  "person": "P21",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P22_12_w482",
+  "video": "P22_12",
+  "start": 482.0,
+  "length": 60.0,
+  "person": "P22",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P27_04_w81",
+  "video": "P27_04",
+  "start": 81.0,
+  "length": 60.0,
+  "person": "P27",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ },
+ {
+  "name": "P31_01_w177",
+  "video": "P31_01",
+  "start": 177.0,
+  "length": 60.0,
+  "person": "P31",
+  "role": "val",
+  "dataset": "EPIC-KITCHENS-100"
+ }
+]
