@@ -48,32 +48,47 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True, help="folder with epic_55_splits.csv")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--workers", type=int, default=4, help="pieces at a time (the server drops connections when "
+                                                          "too many are open)")
+    ap.add_argument("--passes", type=int, default=3, help="passes over the pieces that failed")
     ap.add_argument("--only", choices=["clips", "sessions", "train"], default=None)
     a = ap.parse_args()
     with open(os.path.join(a.data, "epic_55_splits.csv")) as f:
         split55 = {r["video_id"]: r["split"] for r in csv.DictReader(f)}
-    todo = [j for j in jobs() if (a.only is None or j[0] == a.only)
-            and not os.path.exists(os.path.join(a.out, j[0], j[1] + ".mp4"))]
     for sub in ("clips", "sessions", "train"):
         os.makedirs(os.path.join(a.out, sub), exist_ok=True)
-    total_min = sum(j[4] for j in todo) / 60
-    print(f"{len(todo)} pieces to fetch ({total_min:.0f} min of video), {a.workers} at a time", flush=True)
-    t_start, done, failed = time.time(), 0, []
-    with ThreadPoolExecutor(max_workers=a.workers) as ex:
-        futs = {ex.submit(fetch, video_url(video, split55), start, length, os.path.join(a.out, sub, name + ".mp4"),
-                          3600): (sub, name) for sub, name, video, start, length in todo}
-        for fut in as_completed(futs):
-            ok = fut.result()
-            done += ok
-            if not ok:
-                failed.append(futs[fut][1])
-            if (done + len(failed)) % 25 == 0 or not ok:
-                el = (time.time() - t_start) / 60
-                print(f"  {done + len(failed)}/{len(todo)} | {el:.0f} min | failed {len(failed)}", flush=True)
-    print(f"done: {done} fetched, {len(failed)} failed {failed[:20]}")
-    if failed:
-        print("Run the same command again to retry the failed pieces.")
+    t_start = time.time()
+    failed = []
+    for p in range(1, a.passes + 1):
+        todo = [j for j in jobs() if (a.only is None or j[0] == a.only)
+                and not os.path.exists(os.path.join(a.out, j[0], j[1] + ".mp4"))]
+        if not todo:
+            break
+        if p > 1:
+            print(f"pass {p}: retrying {len(todo)} pieces after a 2-minute pause", flush=True)
+            time.sleep(120)
+        print(f"pass {p}: {len(todo)} pieces to fetch ({sum(j[4] for j in todo) / 60:.0f} min of video), "
+              f"{a.workers} at a time", flush=True)
+        done, failed = 0, []
+        with ThreadPoolExecutor(max_workers=a.workers) as ex:
+            futs = {ex.submit(fetch, video_url(video, split55), start, length,
+                              os.path.join(a.out, sub, name + ".mp4"), 3600): (sub, name)
+                    for sub, name, video, start, length in todo}
+            for fut in as_completed(futs):
+                if fut.result():
+                    done += 1
+                else:
+                    failed.append("/".join(futs[fut]))
+                if (done + len(failed)) % 25 == 0:
+                    print(f"  {done + len(failed)}/{len(todo)} | {(time.time() - t_start) / 60:.0f} min | "
+                          f"failed {len(failed)}", flush=True)
+        print(f"pass {p}: {done} fetched, {len(failed)} failed", flush=True)
+    with open(os.path.join(a.out, "missing.txt"), "w") as f:
+        f.write("\n".join(sorted(failed)) + ("\n" if failed else ""))
+    total = {sub: len([j for j in jobs() if j[0] == sub]) for sub in ("clips", "sessions", "train")}
+    have = {sub: len([f for f in os.listdir(os.path.join(a.out, sub)) if f.endswith(".mp4") and ".part" not in f])
+            for sub in total}
+    print(f"have {have} of {total}; still missing: {len(failed)} (listed in missing.txt)", flush=True)
 
 
 if __name__ == "__main__":

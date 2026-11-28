@@ -106,19 +106,37 @@ def window_segments(segs: list[tuple], t0: float, window_s: float) -> list[tuple
     return [(max(0.0, s - t0), e - t0, a, o) for s, e, a, o in segs if t0 <= e <= t0 + window_s]
 
 
-def fetch(src: str, t0: float, window_s: float, out_path: str, timeout_s: int = 1800) -> bool:
+def duration(path: str) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def fetch(src: str, t0: float, window_s: float, out_path: str, timeout_s: int = 1800, attempts: int = 4) -> bool:
+    """One piece, shrunk to 640 px / 10 fps. The server drops connections under load, so ffmpeg reconnects by
+    itself, a failed piece is retried after a pause, and a piece only counts when its length is right (a dropped
+    connection can otherwise end in a SHORTER file and exit code 0)."""
     tmp = out_path + ".part.mp4"
-    cmd = ["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.3f}", "-t", f"{window_s:.3f}", "-i", src,
+    net = ["-reconnect", "1", "-reconnect_streamed", "1", "-reconnect_on_network_error", "1",
+           "-reconnect_delay_max", "30", "-rw_timeout", "60000000"] if src.startswith("http") else []
+    cmd = ["ffmpeg", "-v", "error", "-y", *net, "-ss", f"{t0:.3f}", "-t", f"{window_s:.3f}", "-i", src,
            "-vf", "scale=640:-2,fps=10", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", tmp]
-    for attempt in range(2):
+    for attempt in range(attempts):
+        if attempt:
+            time.sleep(min(120, 15 * 2 ** (attempt - 1)))
         try:
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s)
-            if r.returncode == 0 and os.path.getsize(tmp) > 0:
+            got = duration(tmp) if r.returncode == 0 and os.path.exists(tmp) else 0.0
+            if r.returncode == 0 and got >= window_s - 1.5:
                 os.replace(tmp, out_path)       # only finished files get the final name (safe resume)
                 return True
-            print(f"    ffmpeg failed (attempt {attempt + 1}): {r.stderr.strip()[-300:]}")
+            why = f"only {got:.1f} of {window_s:.1f} s" if r.returncode == 0 else r.stderr.strip()[-300:]
+            print(f"    {os.path.basename(out_path)} failed (attempt {attempt + 1}): {why}", flush=True)
         except subprocess.TimeoutExpired:
-            print(f"    timed out after {timeout_s}s (attempt {attempt + 1})")
+            print(f"    {os.path.basename(out_path)} timed out after {timeout_s}s (attempt {attempt + 1})", flush=True)
     if os.path.exists(tmp):
         os.remove(tmp)
     return False
