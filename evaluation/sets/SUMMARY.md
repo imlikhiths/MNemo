@@ -1,4 +1,4 @@
-# Frozen sets (journal/sets.py)
+# Frozen sets (evaluation/sets.py)
 
 - **epic_previously_used**: 112 items, 1 people, 2.5 h recorded ()
 - **epic_test_clips**: 100 items, 5 people, 1.7 h recorded (P02, P06, P08, P14, P26)

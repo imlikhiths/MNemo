@@ -1,8 +1,8 @@
-# journal/recording.py: sessions, simulated camera-off blocks, frames in session time, windows.
+# evaluation/recording.py: sessions, simulated camera-off blocks, frames in session time, windows.
 import cv2
 import numpy as np
 
-from journal.recording import (Part, Recording, _subtract, after_off, frames, load_recording, recorded_to_session,
+from evaluation.recording import (Part, Recording, _subtract, after_off, frames, load_recording, recorded_to_session,
                                windows)
 
 

@@ -1,16 +1,15 @@
-# journal/sets/*.json: the frozen validation and test sets of the journal study keep their promises.
+# evaluation/sets/*.json: the frozen validation and test sets of the evaluation keep their promises.
 import json
 import os
 
 import pytest
 
-from journal.sets import GAP_SHARE, SESSION_MAX_S, SESSION_MIN_S, simulated_gaps
+from evaluation.sets import SETS_DIR, GAP_SHARE, SESSION_MAX_S, SESSION_MIN_S, simulated_gaps
 
-SETS = os.path.join(os.path.dirname(__file__), "..", "journal", "sets")
 
 
 def _load(name):
-    with open(os.path.join(SETS, f"{name}.json")) as f:
+    with open(os.path.join(SETS_DIR, f"{name}.json")) as f:
         return json.load(f)
 
 
@@ -77,7 +76,7 @@ def test_train_pieces_only_from_train_people_and_never_overlap():
 
 
 def test_fetch_list_covers_every_epic_piece_once():
-    from journal.fetch_epic import jobs
+    from tools.fetch_epic_sets import jobs
     j = jobs()
     assert len({(sub, name) for sub, name, *_ in j}) == len(j)
     n_parts = sum(len(s["parts"]) for s in _load("epic_sessions"))

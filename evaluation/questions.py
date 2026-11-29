@@ -1,4 +1,4 @@
-# journal/questions.py
+# evaluation/questions.py
 # Questions and their true answers, made by fixed rules from the annotations only (analysis plan, section 4).
 # The same questions are asked with and without the simulated camera-off blocks; only the EXPECTED answer changes
 # (expected_answer): a yes whose events were all off camera becomes CAN'T TELL.
@@ -21,8 +21,8 @@ import math
 import random
 from dataclasses import asdict, dataclass, field
 
-from journal.recording import CLOCK0, Recording
-from journal.truth import Event
+from evaluation.recording import CLOCK0, Recording
+from evaluation.truth import Event
 
 SEED = 2027
 PHRASE = {"medicine": "take my medicine", "drink": "drink anything", "eat": "eat anything"}

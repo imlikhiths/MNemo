@@ -1,9 +1,9 @@
-# journal/kaggle_run.py
+# evaluation/run_diaries.py
 # Run diary jobs on a GPU (Kaggle T4): each job = one system on one recording under one camera-off condition
-# (journal/jobs.py writes the job files on the laptop). Answers are cached per model under the exact prompt
-# (journal/runner.py), so a stopped run continues and identical prompts are never asked twice.
+# (evaluation/jobs.py writes the job files on the laptop). Answers are cached per model under the exact prompt
+# (evaluation/diary_runner.py), so a stopped run continues and identical prompts are never asked twice.
 #
-#   python -m journal.kaggle_run --jobs jobs.json --roots roots.json --out OUT [--shard 0/3]
+#   python -m evaluation.run_diaries --jobs jobs.json --roots roots.json --out OUT [--shard 0/3]
 #
 # Output: OUT/diaries/<system>/<recording>__<nogap|gaps>.json  {windows, rows, stats}
 #         OUT/cache/<model>.jsonl                              the prompt cache
@@ -13,8 +13,8 @@ import json
 import os
 import time
 
-from journal.recording import load_recording
-from journal.runner import PromptCache, gpu_name, rows_to_json, run_diary, windows_to_json
+from evaluation.recording import load_recording
+from evaluation.diary_runner import PromptCache, gpu_name, rows_to_json, run_diary, windows_to_json
 
 
 class FakeDescriber:

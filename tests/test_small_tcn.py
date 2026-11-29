@@ -1,8 +1,8 @@
-# journal/small_model.py: multi-head causal TCN; it learns a simple signal and never looks at future frames.
+# model/small_tcn.py: multi-head causal TCN; it learns a simple signal and never looks at future frames.
 import numpy as np
 import torch
 
-from journal.small_model import SmallTCN, crops, load, save, train, window_ap
+from model.small_tcn import SmallTCN, crops, load, save, train, window_ap
 
 GROUPS = {"hands": (0, 4), "object": (4, 6), "ego": (6, 8)}
 
@@ -51,8 +51,8 @@ def test_crops_pad_short_videos_at_the_start():
 
 
 def test_items_from_a_perception_store_align_labels_with_frames(tmp_path):
-    from journal.perceive import save as save_store
-    from journal.train_small import INTAKE_HEADS, items_for
+    from model.perception_store import save as save_store
+    from model.train_small import INTAKE_HEADS, items_for
     from intake.features import IntakeFeatures
     hdr = "id,subject,scene,quality,relevance,verified,script,objects,descriptions,actions,length,egocentric,charades_video\n"
     (tmp_path / "CharadesEgo_v1_train_only1st.csv").write_text(hdr + "V1EGO,P1,K,7,7,Yes,s,o,d,c106 1.0 2.0;c129 3.0 3.5,5,Yes,X\n")
@@ -70,7 +70,7 @@ def test_items_from_a_perception_store_align_labels_with_frames(tmp_path):
     entry = {"id": "charades_train_V1EGO", "dataset": "Charades-Ego", "person": "P1", "role": "train",
              "parts": [{"video": "V1EGO", "from_s": 0.0, "to_s": 5.0, "at_s": 0.0}], "timeline_s": 5.0,
              "camera_off_gaps": []}
-    from journal.truth import charades_events
+    from evaluation.truth import charades_events
     items, times, missing = items_for([entry], str(tmp_path / "stores"), lambda r: charades_events(r, str(tmp_path)),
                                       INTAKE_HEADS, IntakeFeatures)
     assert missing == 0 and len(items) == 1

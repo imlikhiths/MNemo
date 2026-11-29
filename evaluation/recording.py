@@ -1,6 +1,6 @@
-# journal/recording.py
-# A recording of the journal study: one EPIC clip, or a session made of several videos with camera-off time
-# between them (journal/sets/*.json). Everything downstream works in SESSION TIME (seconds since the session
+# evaluation/recording.py
+# A recording of the evaluation: one EPIC clip, or a session made of several videos with camera-off time
+# between them (evaluation/sets/*.json). Everything downstream works in SESSION TIME (seconds since the session
 # started) and clock time (CLOCK0 + session time).
 #
 #   rec = load_recording(entry, roots, gaps=True)   # entry from a sets file; gaps=True drops the simulated
@@ -152,7 +152,7 @@ def load_recording(entry: dict, roots: dict, gaps: bool = False) -> Recording:
                       entry["length"], 0.0, entry["start"])]
         timeline, blocks, not_scored = entry["length"], [], []
     elif ds == "EPIC-KITCHENS-100":
-        from journal.fetch_epic import part_name
+        from tools.fetch_epic_sets import part_name
         parts = [Part(p["video"], os.path.join(roots["epic"], "sessions", part_name(p) + ".mp4"), p["from_s"],
                       p["to_s"], p["at_s"]) for p in entry["parts"]]
         timeline, blocks, not_scored = entry["timeline_s"], entry["camera_off_gaps"], entry["not_scored"]

@@ -1,5 +1,5 @@
-# journal/small_model.py
-# The journal study's small models (analysis plan, section 3). Same backbone as HOI-TCN (model/architecture.py):
+# model/small_tcn.py
+# Mnemo's small models v2 (docs/evaluation_plan.md, section 3). Same backbone as HOI-TCN (model/architecture.py):
 # one encoder per feature group, a 1x1 projection, four causal residual blocks (kernel 3, dilations 1-2-4-8,
 # receptive field 61 frames ≈ 6 s at 10 fps). New: several SIGMOID heads, each saying "an action of this type is
 # happening in this frame" (occupancy of the annotated segments). A window's score is the max over its frames and
@@ -9,7 +9,7 @@
 #   intake       Charades-Ego train people, heads: medicine (c129), drink (c106), eat (c156, c065);
 #                110-d features (intake.features: + what kind of thing is near the hand)
 #
-# Causal: the same model runs live, and a camera-off gap simply restarts it (journal.masks.model_scores).
+# Causal: the same model runs live, and a camera-off gap simply restarts it (evaluation.selectors.model_scores).
 
 import numpy as np
 import torch

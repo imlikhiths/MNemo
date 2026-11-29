@@ -1,4 +1,4 @@
-# journal/states.py
+# evaluation/state_probes.py
 # PE2: is the fridge (freezer, oven, microwave, dishwasher, washing machine) open, is the tap on, at time t?
 #
 # Truth (EPIC-KITCHENS-100): "open X" / "close X" and "turn-on tap" / "turn-off tap" segments; the state changes at
@@ -13,7 +13,7 @@
 
 import numpy as np
 
-from journal.truth import Event
+from evaluation.truth import Event
 from modules.vlm_logger import canon_state, parse_output
 
 DOOR_NOUNS = {"fridge": "fridge", "freezer": "freezer", "oven": "oven", "microwave": "microwave",

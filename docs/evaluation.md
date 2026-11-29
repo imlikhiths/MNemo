@@ -1,0 +1,39 @@
+# How ENGRAM is evaluated
+
+The plan is in `docs/evaluation_plan.md`. It was frozen on 2026-11-27, before any test run, and lists the questions,
+data, systems, endpoints, statistics, and the decisions made on validation data only. Later changes are listed in it
+as dated amendments.
+
+## Where the parts are
+
+| Part | File |
+|---|---|
+| Frozen validation and test sets (seeded, committed, never re-drawn) | `evaluation/sets.py` → `evaluation/sets/*.json` |
+| Recordings and sessions in session time, simulated camera-off blocks | `evaluation/recording.py` |
+| Ground truth from EPIC-KITCHENS-100, Charades-Ego and ADL annotations | `evaluation/truth.py` |
+| Questions, expected answers, useful / unsafe / abstain scoring | `evaluation/questions.py` |
+| Which windows each system describes (ENGRAM and the matched baselines) | `evaluation/selectors.py` |
+| One diary per system with its own VLM calls (prompt-keyed cache) | `evaluation/diary_runner.py` |
+| GPU job lists and the runner used on Kaggle | `evaluation/jobs.py`, `evaluation/run_diaries.py` |
+| Object-state probes and beliefs (is the fridge open at time t?) | `evaluation/state_probes.py` |
+| Answers with the coverage rule ("can't tell" when the time was not seen) | `query/coverage_qa.py` |
+| Baselines: LLoVi-style captions, the VLM asked directly | `evaluation/qa_baselines.py` |
+| Small models v2 (HOI-TCN v2, intake detector) and their training | `model/small_tcn.py`, `model/train_small.py` |
+| Perception stored per recording (features for any camera-off condition) | `model/perception_store.py` |
+| Fetching the EPIC pieces | `tools/fetch_epic_sets.py` |
+| Scoring the runs (gate G0 so far) | `evaluation/analyze.py` |
+| Kaggle notebooks | `colab/epic_fetch.ipynb` (CPU), `colab/diaries.ipynb` (GPU) |
+
+## Rebuild the sets and check that they are unchanged
+
+```
+python -m evaluation.sets --epic data/demo --charades data/charades_ann/CharadesEgo \
+    --adl ~/Documents/Engram/datasets/ADL/ADL_annotations --checkpoint models/hoi_tcn.pt
+git diff --stat evaluation/sets      # must be empty
+python -m pytest tests/test_eval_sets.py
+```
+
+The data is not in the repository:
+- EPIC-KITCHENS-100 annotations: GitHub `epic-kitchens/epic-kitchens-100-annotations`.
+- Charades-Ego: AI2.
+- ADL: `web.cs.ucdavis.edu/~hpirsiav/papers/ADLdataset/`.

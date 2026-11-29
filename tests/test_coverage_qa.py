@@ -1,11 +1,11 @@
-# journal/answer.py and journal/states.py: answer parsing, the coverage rule, state probes and beliefs.
+# query/coverage_qa.py and evaluation/state_probes.py: answer parsing, the coverage rule, state probes and beliefs.
 from datetime import timedelta
 
-from journal.answer import engram, parse
-from journal.questions import Question
-from journal.recording import CLOCK0, Part, Recording, _subtract
-from journal.states import probes, reports, state_scores, truth_changes
-from journal.truth import Event
+from query.coverage_qa import engram, parse
+from evaluation.questions import Question
+from evaluation.recording import CLOCK0, Part, Recording, _subtract
+from evaluation.state_probes import probes, reports, state_scores, truth_changes
+from evaluation.truth import Event
 
 
 def _rec(off=()):

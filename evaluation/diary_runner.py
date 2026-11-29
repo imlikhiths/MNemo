@@ -1,4 +1,4 @@
-# journal/runner.py
+# evaluation/diary_runner.py
 # Builds one diary for one system on one recording, with the system's OWN VLM calls (analysis plan, section 3).
 #
 # A system = which windows are described (`call`, None = every window) + the prompt style:
@@ -16,7 +16,7 @@ import os
 import time
 
 import config as C
-from journal.recording import WINDOW_S, windows
+from evaluation.recording import WINDOW_S, windows
 from modules.vlm_logger import StateTracker, build_prompt, ingest
 
 STYLES = ("actions", "states", "states-neutral", "states-nocheck")

@@ -1,7 +1,7 @@
-# journal/masks.py: ENGRAM's window decisions and the matched selectors.
+# evaluation/selectors.py: ENGRAM's window decisions and the matched selectors.
 import numpy as np
 
-from journal.masks import clip_novelty, gate, random_pick, top_k, uniform
+from evaluation.selectors import clip_novelty, gate, random_pick, top_k, uniform
 
 
 def test_gate_threshold_heartbeat_and_after_camera_off():

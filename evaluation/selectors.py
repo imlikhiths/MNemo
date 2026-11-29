@@ -1,8 +1,8 @@
-# journal/masks.py
+# evaluation/selectors.py
 # Which windows each system sends to the VLM (analysis plan, section 3).
 #
-# Per-window signals are computed from the perception store (journal/perceive.py) for one recording under one
-# camera-off condition. Only windows that the runner will see (at least 2 VLM frames, journal.recording.windows)
+# Per-window signals are computed from the perception store (model/perception_store.py) for one recording under one
+# camera-off condition. Only windows that the runner will see (at least 2 VLM frames, evaluation.recording.windows)
 # get a decision; windows inside camera-off time do not exist.
 #
 #   ENGRAM            window score >= threshold, or the heartbeat (20 s without a call), or the first window
@@ -17,7 +17,7 @@ import random
 import numpy as np
 
 import config as C
-from journal.recording import WINDOW_S
+from evaluation.recording import WINDOW_S
 
 HEARTBEAT_WINDOWS = max(1, round(C.GATE_HEARTBEAT_S / WINDOW_S))
 
@@ -25,7 +25,7 @@ HEARTBEAT_WINDOWS = max(1, round(C.GATE_HEARTBEAT_S / WINDOW_S))
 def gate(ks: list[int], score: dict[int, float], threshold: float, forced: set[int],
          heartbeat: int = HEARTBEAT_WINDOWS) -> dict[int, bool]:
     """ENGRAM's decision per window k (in order). heartbeat counts windows that exist, so camera-off time does not
-    use up the heartbeat; `forced` (journal.recording.after_off) always calls."""
+    use up the heartbeat; `forced` (evaluation.recording.after_off) always calls."""
     out, since = {}, heartbeat
     for k in ks:
         call = k in forced or score.get(k, 0.0) >= threshold or since >= heartbeat
@@ -108,7 +108,7 @@ def clip_novelty(store: dict, ks: list[int]) -> dict[int, float]:
 def model_scores(model, stretches: list[tuple], store: dict, kind: str = "hoi") -> dict[int, float]:
     """Per-window max of a small model's frame score, the model run separately on each visible stretch (a fresh
     start after camera-off time, as live). kind="hoi": 1 - P(none) of HOI-TCN; kind="intake": max over intake
-    heads of journal.intake_model."""
+    heads of the intake detector (model/small_tcn.py)."""
     from model.train import predict_activity
     per = []
     for _, f in stretches:

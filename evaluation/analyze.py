@@ -1,7 +1,7 @@
-# journal/analyze.py
-# Scores the diaries that journal/kaggle_run.py produced, on the laptop.
+# evaluation/analyze.py
+# Scores the diaries that evaluation/run_diaries.py produced, on the laptop.
 #
-#   python -m journal.analyze g0 --diaries <folder with diaries/> [--out journal/results]
+#   python -m evaluation.analyze g0 --diaries <folder with diaries/> [--out evaluation/results]
 #
 # g0 (gate G0, analysis plan section 8): lines-v3 vs lines-v6 by the sum of
 #   EPIC actions found + EPIC state actions found (validation clips; EPIC verb + noun class within ±2 s, the draft's
@@ -12,7 +12,7 @@ import argparse
 import json
 import os
 
-from journal.answer import INTAKE_WORDS
+from query.coverage_qa import INTAKE_WORDS
 from query.llm_qa import norm_tokens
 
 TOL_S = 2.0
@@ -57,8 +57,8 @@ def intake_found(rows: list[dict], events) -> tuple[int, int]:
 
 
 def charades_intake_scores(diaries: dict, entries: list[dict], charades_ann: str) -> dict:
-    from journal.train_small import _rec_meta
-    from journal.truth import charades_events
+    from model.train_small import _rec_meta
+    from evaluation.truth import charades_events
     by_kind = {k: [0, 0] for k in INTAKE_WORDS}
     n = 0
     for e in entries:
@@ -77,7 +77,7 @@ def charades_intake_scores(diaries: dict, entries: list[dict], charades_ann: str
 
 def g0(diary_root: str, epic_ann: str, charades_ann: str) -> tuple[str, dict]:
     from evaluation.log_accuracy import EpicVocab
-    from journal.jobs import load_set
+    from evaluation.jobs import load_set
     vocab = EpicVocab(os.path.join(epic_ann, "EPIC_100_verb_classes.csv"),
                       os.path.join(epic_ann, "EPIC_100_noun_classes.csv"))
     clips = load_set("epic_val_clips")
@@ -116,7 +116,7 @@ def main():
     ap.add_argument("--diaries", required=True)
     ap.add_argument("--epic-ann", default="data/demo")
     ap.add_argument("--charades-ann", default="data/charades_ann/CharadesEgo")
-    ap.add_argument("--out", default="journal/results")
+    ap.add_argument("--out", default="evaluation/results")
     a = ap.parse_args()
     md, res = g0(a.diaries, a.epic_ann, a.charades_ann)
     os.makedirs(a.out, exist_ok=True)

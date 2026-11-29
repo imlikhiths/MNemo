@@ -1,8 +1,8 @@
-# journal/jobs.py
-# Job files for journal/kaggle_run.py, written on the laptop from the frozen sets (and, for gated systems, the
-# window decisions of journal/masks.py).
+# evaluation/jobs.py
+# Job files for evaluation/run_diaries.py, written on the laptop from the frozen sets (and, for gated systems, the
+# window decisions of evaluation/selectors.py).
 #
-#   python -m journal.jobs g0 --out journal/jobs/g0.json      validation, gate G0: every window, lines-v3 vs lines-v6
+#   python -m evaluation.jobs g0 --out evaluation/jobs/g0.json      validation, gate G0: every window, lines-v3 vs lines-v6
 #
 # A job: {"rec": set entry, "gaps": bool, "system": name, "style": prompt style, "call": {k: bool} | null,
 #         "model": VLM id, "frames": frames per window, "version": prompt version}
@@ -12,14 +12,14 @@ import json
 import os
 
 import config as C
-from journal.fetch_epic import SETS
+from evaluation.sets import SETS_DIR
 
 MODEL_4B = "Qwen/Qwen3-VL-4B-Instruct"
 MODEL_2B = "Qwen/Qwen3-VL-2B-Instruct"
 
 
 def load_set(name: str) -> list[dict]:
-    with open(os.path.join(SETS, f"{name}.json")) as f:
+    with open(os.path.join(SETS_DIR, f"{name}.json")) as f:
         return json.load(f)
 
 

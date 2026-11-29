@@ -37,7 +37,7 @@ def read_csv(path: str) -> list[dict]:
 
 def people_split(subjects, val_fraction: float, rng: random.Random) -> tuple[list[str], list[str]]:
     """(train people, val people) of the official train list: a shuffled val_fraction of its people is val.
-    The journal sets (journal/sets.py) call this with random.Random(0), like plan() with seed 0."""
+    The evaluation sets (evaluation/sets.py) call this with random.Random(0), like plan() with seed 0."""
     people = sorted(subjects)
     rng.shuffle(people)
     n_val = max(1, round(val_fraction * len(people)))

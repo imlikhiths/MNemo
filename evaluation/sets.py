@@ -1,10 +1,10 @@
-# journal/sets.py
-# Freezes the data of the journal study (journal/analysis_plan.md): which recordings are for validation and which
+# evaluation/sets.py
+# Freezes the data of the ENGRAM evaluation (docs/evaluation_plan.md): which recordings are for validation and which
 # for test, how sessions are put together, and where the simulated camera-off gaps go. Run it once and commit the
-# output. Nothing is re-drawn later: the notebooks and the analysis read journal/sets/*.json.
+# output. Nothing is re-drawn later: the notebooks and the analysis read evaluation/sets/*.json.
 #
-#   python -m journal.sets --epic data/demo --charades data/charades_ann/CharadesEgo \
-#       --adl ~/Documents/Engram/datasets/ADL/ADL_annotations --checkpoint models/hoi_tcn.pt --out journal/sets
+#   python -m evaluation.sets --epic data/demo --charades data/charades_ann/CharadesEgo \
+#       --adl ~/Documents/Engram/datasets/ADL/ADL_annotations --checkpoint models/hoi_tcn.pt --out evaluation/sets
 #
 # Every draw is seeded, so the same inputs give the same files.
 #
@@ -17,6 +17,8 @@ import json
 import os
 import random
 from collections import defaultdict
+
+SETS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sets")   # the frozen files
 
 EPIC_TEST = ["P02", "P06", "P08", "P14", "P26"]
 EPIC_VAL = ["P04", "P21", "P22", "P27", "P31"]
@@ -315,7 +317,7 @@ def simulated_gaps(session_id: str, share: float = GAP_SHARE) -> list[list[float
 
 
 def summary(sets: dict) -> str:
-    lines = ["# Frozen sets (journal/sets.py)", ""]
+    lines = ["# Frozen sets (evaluation/sets.py)", ""]
     for name, items in sets.items():
         if not isinstance(items, list) or not items:
             continue
@@ -333,7 +335,7 @@ def main():
     ap.add_argument("--charades", required=True, help="folder with the Charades-Ego CSV files")
     ap.add_argument("--adl", required=True, help="ADL_annotations folder")
     ap.add_argument("--checkpoint", default="models/hoi_tcn.pt", help="small model (lists its pieces)")
-    ap.add_argument("--out", default="journal/sets")
+    ap.add_argument("--out", default=SETS_DIR)
     a = ap.parse_args()
 
     durations, annotated = epic_inputs(a.epic)

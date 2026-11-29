@@ -1,8 +1,8 @@
-# journal/fetch_epic.py
-# Fetch every EPIC-KITCHENS-100 piece of the journal study (journal/sets/*.json), shrunk on the fly to 640 px and
+# tools/fetch_epic_sets.py
+# Fetch every EPIC-KITCHENS-100 piece of the evaluation (evaluation/sets/*.json), shrunk on the fly to 640 px and
 # 10 fps (tools.fetch_epic_windows.fetch: HTTP range requests, so only the needed part is read).
 #
-#   python -m journal.fetch_epic --data <folder with EPIC_100_video_info.csv + epic_55_splits.csv> --out <folder>
+#   python -m tools.fetch_epic_sets --data <folder with EPIC_100_video_info.csv + epic_55_splits.csv> --out <folder>
 #
 # Output:
 #   <out>/clips/<video>_w<start>.mp4      test + validation clips (60 s)
@@ -17,9 +17,9 @@ import os
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+from evaluation.sets import SETS_DIR
 from tools.fetch_epic_windows import fetch, video_url
 
-SETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sets")
 
 
 def part_name(part: dict) -> str:
@@ -28,7 +28,7 @@ def part_name(part: dict) -> str:
     return f"{part['video']}_e{part['to_s']:.2f}"
 
 
-def jobs(sets_dir: str = SETS) -> list[tuple[str, str, float, float]]:
+def jobs(sets_dir: str = SETS_DIR) -> list[tuple[str, str, float, float]]:
     """[(sub-folder, name, start, length)] for every EPIC piece in the frozen sets, without duplicates."""
     def load(name):
         with open(os.path.join(sets_dir, f"{name}.json")) as f:
@@ -52,6 +52,7 @@ def main():
                                                           "too many are open)")
     ap.add_argument("--passes", type=int, default=3, help="passes over the pieces that failed")
     ap.add_argument("--only", choices=["clips", "sessions", "train"], default=None)
+    ap.add_argument("--limit", type=int, default=None, help="only the first N pieces of each kind (for a test)")
     a = ap.parse_args()
     with open(os.path.join(a.data, "epic_55_splits.csv")) as f:
         split55 = {r["video_id"]: r["split"] for r in csv.DictReader(f)}
@@ -59,9 +60,11 @@ def main():
         os.makedirs(os.path.join(a.out, sub), exist_ok=True)
     t_start = time.time()
     failed = []
+    wanted = [j for j in jobs() if a.only is None or j[0] == a.only]
+    if a.limit:
+        wanted = [j for sub in ("clips", "sessions", "train") for j in [x for x in wanted if x[0] == sub][:a.limit]]
     for p in range(1, a.passes + 1):
-        todo = [j for j in jobs() if (a.only is None or j[0] == a.only)
-                and not os.path.exists(os.path.join(a.out, j[0], j[1] + ".mp4"))]
+        todo = [j for j in wanted if not os.path.exists(os.path.join(a.out, j[0], j[1] + ".mp4"))]
         if not todo:
             break
         if p > 1:
@@ -85,7 +88,7 @@ def main():
         print(f"pass {p}: {done} fetched, {len(failed)} failed", flush=True)
     with open(os.path.join(a.out, "missing.txt"), "w") as f:
         f.write("\n".join(sorted(failed)) + ("\n" if failed else ""))
-    total = {sub: len([j for j in jobs() if j[0] == sub]) for sub in ("clips", "sessions", "train")}
+    total = {sub: len([j for j in wanted if j[0] == sub]) for sub in ("clips", "sessions", "train")}
     have = {sub: len([f for f in os.listdir(os.path.join(a.out, sub)) if f.endswith(".mp4") and ".part" not in f])
             for sub in total}
     print(f"have {have} of {total}; still missing: {len(failed)} (listed in missing.txt)", flush=True)

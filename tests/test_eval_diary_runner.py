@@ -1,9 +1,9 @@
-# journal/runner.py: each system makes its own VLM calls; answers are shared only for identical prompts.
+# evaluation/diary_runner.py: each system makes its own VLM calls; answers are shared only for identical prompts.
 import cv2
 import numpy as np
 
-from journal.recording import Part, Recording, _subtract
-from journal.runner import PromptCache, prompt_text, run_diary
+from evaluation.recording import Part, Recording, _subtract
+from evaluation.diary_runner import PromptCache, prompt_text, run_diary
 
 
 def _video(path, seconds=20, fps=10):

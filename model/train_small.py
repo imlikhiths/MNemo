@@ -1,10 +1,10 @@
-# journal/train_small.py
-# Train the journal study's small models from perception stores (journal/perceive.py), 5 seeds each. The seed with
+# model/train_small.py
+# Train the evaluation's small models from perception stores (model/perception_store.py), 5 seeds each. The seed with
 # the best VALIDATION mean window AP becomes the model the system uses (analysis plan, sections 6 and 8).
 #
-#   python -m journal.train_small gate   --stores <perceive out> --epic-ann data/demo --out models/journal
-#   python -m journal.train_small intake --stores <perceive out> --charades-ann data/charades_ann/CharadesEgo \
-#       --out models/journal
+#   python -m model.train_small gate   --stores <perceive out> --epic-ann data/demo --out models/small
+#   python -m model.train_small intake --stores <perceive out> --charades-ann data/charades_ann/CharadesEgo \
+#       --out models/small
 #
 # gate (HOI-TCN v2): train = epic_train_pieces, validation = epic_val_clips + validation EPIC sessions.
 #   heads: pickput (EPIC verb classes take, put), state (open, close, turn-on, turn-off), any object.
@@ -17,8 +17,8 @@ import os
 
 import numpy as np
 
-from journal.sets import charades_people
-from journal.truth import charades_events, epic_events
+from evaluation.sets import charades_people
+from evaluation.truth import charades_events, epic_events
 
 GATE_HEADS = {"pickput": {"take", "put"}, "state": {"open", "close", "turn-on", "turn-off"}}
 INTAKE_HEADS = {"medicine": {"c129"}, "drink": {"c106"}, "eat": {"c156", "c065"}}
@@ -45,7 +45,7 @@ def charades_train_entries(ann_dir: str) -> list[dict]:
 
 def items_for(entries: list[dict], store_dir: str, events_fn, heads: dict, extractor_cls=None):
     """[(features, labels)] and [times] per visible stretch of each recording that has a perception store."""
-    from journal.perceive import features_for, load
+    from model.perception_store import features_for, load
     items, times, missing = [], [], 0
     for e in entries:
         rec_id = e.get("id") or f"epic_{e['name']}"
@@ -65,7 +65,7 @@ def items_for(entries: list[dict], store_dir: str, events_fn, heads: dict, extra
 
 def _rec_meta(entry: dict):
     """A Recording built from the set entry alone (no video file needed: features come from the store)."""
-    from journal.recording import Part, Recording
+    from evaluation.recording import Part, Recording
     if "parts" in entry:
         parts = [Part(p["video"], "", p["from_s"], p["to_s"], p["at_s"]) for p in entry["parts"]]
         timeline = entry["timeline_s"]
@@ -81,18 +81,18 @@ def _rec_meta(entry: dict):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("which", choices=["gate", "intake"])
-    ap.add_argument("--stores", required=True, help="journal.perceive output folder (one sub-folder per set)")
+    ap.add_argument("--stores", required=True, help="model.perception_store output folder (one sub-folder per set)")
     ap.add_argument("--epic-ann", default="data/demo")
     ap.add_argument("--charades-ann", default="data/charades_ann/CharadesEgo")
-    ap.add_argument("--out", default="models/journal")
+    ap.add_argument("--out", default="models/small")
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--epochs", type=int, default=40)
     a = ap.parse_args()
-    from journal.fetch_epic import SETS
-    from journal.small_model import save, train
+    from evaluation.sets import SETS_DIR
+    from model.small_tcn import save, train
 
     def load_set(name):
-        with open(os.path.join(SETS, f"{name}.json")) as f:
+        with open(os.path.join(SETS_DIR, f"{name}.json")) as f:
             return json.load(f)
 
     os.makedirs(a.out, exist_ok=True)

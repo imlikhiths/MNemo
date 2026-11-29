@@ -1,5 +1,5 @@
-# journal/truth.py
-# Annotated events of a recording in SESSION time (journal/recording.py), from the dataset annotations only:
+# evaluation/truth.py
+# Annotated events of a recording in SESSION time (evaluation/recording.py), from the dataset annotations only:
 #   EPIC-KITCHENS-100   every narrated action: verb class + noun class (EPIC_100_train.csv)
 #   Charades-Ego        the actions of each video (CharadesEgo_v1_*_only1st.csv): codes c000-c156
 #   ADL                 activity segments (ADL_annotations/action_annotation/P_XX.txt): labels 1-32
@@ -12,7 +12,7 @@ import csv
 import os
 from dataclasses import dataclass
 
-from journal.recording import Recording
+from evaluation.recording import Recording
 
 ADL_KIND = {21: "medicine", 14: "drink", 15: "drink", 31: "drink", 18: "eat"}
 CHARADES_KIND = {"c129": "medicine", "c106": "drink", "c156": "eat", "c065": "eat"}

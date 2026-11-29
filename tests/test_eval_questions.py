@@ -1,8 +1,8 @@
-# journal/truth.py + journal/questions.py: questions from annotations; expected answers under camera-off time.
-from journal.questions import (Question, action_questions, clock_text, expected_answer, intake_questions, noun_text,
+# evaluation/truth.py + evaluation/questions.py: questions from annotations; expected answers under camera-off time.
+from evaluation.questions import (Question, action_questions, clock_text, expected_answer, intake_questions, noun_text,
                                score)
-from journal.recording import Part, Recording, _subtract
-from journal.truth import Event, _place
+from evaluation.recording import Part, Recording, _subtract
+from evaluation.truth import Event, _place
 
 
 def _rec(dur=1800.0, off=(), not_scored=()):

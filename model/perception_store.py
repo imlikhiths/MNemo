@@ -1,4 +1,4 @@
-# journal/perceive.py
+# model/perception_store.py
 # One perception pass per recording (laptop CPU), stored so that every later step can be computed without the
 # video. Per frame at 10 fps:
 #   t, hands (up to 2: present, left?, score, 21 landmarks), detections (COCO class, conf, box), camera motion,
@@ -10,7 +10,7 @@
 # store (features_for): reset at the start of every visible stretch, with the first frame's motion set to zero,
 # just as a fresh run would do.
 #
-#   python -m journal.perceive --set adl_sessions --roots roots.json --out <folder> [--shard 0/4]
+#   python -m model.perception_store --set adl_sessions --roots roots.json --out <folder> [--shard 0/4]
 
 import argparse
 import json
@@ -20,7 +20,7 @@ import time
 import numpy as np
 
 import config as C
-from journal.recording import WINDOW_S, Recording, frames, load_recording
+from evaluation.recording import WINDOW_S, Recording, frames, load_recording
 
 FPS = C.PROCESS_FPS
 
@@ -154,7 +154,7 @@ def window_mean(store: dict, idx: np.ndarray, values: np.ndarray) -> dict[int, f
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", required=True, help="a journal/sets file name (adl_sessions, charades_sessions, ...), or "
+    ap.add_argument("--set", required=True, help="a evaluation/sets file name (adl_sessions, charades_sessions, ...), or "
                     "charades_train (the train people's videos, for the intake detector)")
     ap.add_argument("--charades-ann", default="data/charades_ann/CharadesEgo")
     ap.add_argument("--roots", required=True, help='JSON file: {"epic": ..., "charades": ..., "adl": ...}')
@@ -168,12 +168,12 @@ def main():
     import torch
     torch.set_num_threads(a.threads)
     cv2.setNumThreads(1)
-    from journal.fetch_epic import SETS
+    from evaluation.sets import SETS_DIR
     if a.set == "charades_train":
-        from journal.train_small import charades_train_entries
+        from model.train_small import charades_train_entries
         entries = charades_train_entries(a.charades_ann)
     else:
-        with open(os.path.join(SETS, f"{a.set}.json")) as f:
+        with open(os.path.join(SETS_DIR, f"{a.set}.json")) as f:
             entries = json.load(f)
     with open(a.roots) as f:
         roots = json.load(f)

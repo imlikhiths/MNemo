@@ -1,4 +1,4 @@
-# ENGRAM journal study: analysis plan
+# ENGRAM evaluation plan
 
 **Status:** frozen on 2026-11-27. No test run of this study has happened yet.
 Any change after this date goes into "Amendments" at the end, with a date and a reason. It must be committed before
@@ -33,7 +33,7 @@ no long recording; the QA statistics were weak; and there was no edge measuremen
 
 ## 2. Data
 
-All lists are in `journal/sets/*.json`, made by `journal/sets.py` (seeded, committed). Nothing is re-drawn.
+All lists are in `evaluation/sets/*.json`, made by `evaluation/sets.py` (seeded, committed). Nothing is re-drawn.
 EPIC minutes used before this plan were rebuilt with the original code and seeds and checked against the saved clip
 names: the 20 draft clips, 20 prompt-check clips, 10 five-minute trigger windows, 30 threshold-choice clips, and 32
 small-model pieces.
