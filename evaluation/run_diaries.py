@@ -40,6 +40,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--shard", default="0/1", help="i/n: this run does every n-th recording, starting at i")
     ap.add_argument("--fake", action="store_true", help="dry run without a GPU: a fake model answers every window")
+    ap.add_argument("--deadline-min", type=float, default=None,
+                    help="no new job starts after this many minutes (Kaggle stops a run at 12 h)")
     a = ap.parse_args()
     with open(a.jobs) as f:
         jobs = json.load(f)["jobs"]
@@ -56,6 +58,10 @@ def main():
     os.makedirs(os.path.join(a.out, "cache"), exist_ok=True)
     t_start = time.time()
     for k, job in enumerate(sorted(todo, key=lambda j: (j["model"], j["system"])), 1):
+        if a.deadline_min is not None and (time.time() - t_start) / 60 > a.deadline_min:
+            print(f"DEADLINE: {len(todo) - k + 1} jobs not started; run once more (finished diaries are kept)",
+                  flush=True)
+            break
         model = job["model"]
         if model not in describers:
             describers.clear()                                    # one model in GPU memory at a time
