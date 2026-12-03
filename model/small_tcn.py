@@ -1,7 +1,7 @@
 # model/small_tcn.py
 # Mnemo's small models v2 (docs/evaluation_plan.md, section 3). Same backbone as HOI-TCN (model/architecture.py):
 # one encoder per feature group, a 1x1 projection, four causal residual blocks (kernel 3, dilations 1-2-4-8,
-# receptive field 61 frames ≈ 6 s at 10 fps). New: several SIGMOID heads, each saying "an action of this type is
+# receptive field 61 frames ≈ 12 s at 5 fps). New: several SIGMOID heads, each saying "an action of this type is
 # happening in this frame" (occupancy of the annotated segments). A window's score is the max over its frames and
 # heads, which is exactly what the trigger asks: is there something to describe here?
 #
@@ -138,7 +138,7 @@ def window_ap(model: SmallTCN, items: list, times: list, window_s: float = 4.0) 
     return out
 
 
-def train(train_items, val_items, val_times, groups, heads, seed=0, epochs=40, window=128, batch=32,
+def train(train_items, val_items, val_times, groups, heads, seed=0, epochs=40, window=64, batch=32,
           steps_per_epoch=125, lr=1e-3, weight_decay=1e-3, patience=10, log=print):
     """→ (best model by validation mean window AP, history)."""
     torch.manual_seed(seed)

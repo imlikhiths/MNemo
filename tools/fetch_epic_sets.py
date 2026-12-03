@@ -64,6 +64,31 @@ def jobs(sets_dir: str = SETS_DIR) -> list[tuple]:
     return [(p["sub"], p["name"], p["video"], p["start"], p["length"]) for p in pieces(sets_dir)]
 
 
+def link_pieces(src: str, dest: str) -> int:
+    """Find the pieces anywhere under src (Kaggle mounts a notebook's output as folders, as an unpacked zip, or as a
+    zip) and link them into dest/clips, dest/sessions, dest/train. Returns how many pieces dest now has."""
+    import zipfile
+    want = {p["name"] + ".mp4": p["sub"] for p in pieces()}
+    for sub in ("clips", "sessions", "train"):
+        os.makedirs(os.path.join(dest, sub), exist_ok=True)
+    zips = []
+    for root, _, files in os.walk(src, followlinks=True):
+        for f in files:
+            if f in want and not os.path.exists(os.path.join(dest, want[f], f)):
+                os.symlink(os.path.join(root, f), os.path.join(dest, want[f], f))
+            elif f.startswith("epic_") and f.endswith(".zip"):
+                zips.append(os.path.join(root, f))
+    for z in zips:
+        with zipfile.ZipFile(z) as zf:
+            for n in zf.namelist():
+                f = os.path.basename(n)
+                if f in want and not os.path.exists(os.path.join(dest, want[f], f)):
+                    with zf.open(n) as a, open(os.path.join(dest, want[f], f), "wb") as b:
+                        while chunk := a.read(1 << 20):
+                            b.write(chunk)
+    return sum(os.path.exists(os.path.join(dest, sub, f)) for f, sub in want.items())
+
+
 def chunks_of(p: dict) -> list[dict]:
     """1-minute chunks of a piece. A piece of one chunk is written straight to its final file."""
     n = max(1, math.ceil(p["length"] / CHUNK_S - 1e-9))

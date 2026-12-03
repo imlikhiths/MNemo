@@ -1,0 +1,64 @@
+{
+ "choice": "lines-v3",
+ "complete": true,
+ "results": {
+  "lines-v3": {
+   "epic": {
+    "clips": 30,
+    "found": 129,
+    "true_actions": 486,
+    "state_found": 48,
+    "state_true": 106,
+    "precision": 0.13283828382838284
+   },
+   "charades": {
+    "sessions": 11,
+    "medicine": {
+     "found": 1,
+     "events": 22
+    },
+    "drink": {
+     "found": 34,
+     "events": 85
+    },
+    "eat": {
+     "found": 63,
+     "events": 166
+    },
+    "found": 98,
+    "events": 273
+   },
+   "total": 275,
+   "vlm_per_video_second": 1.143
+  },
+  "lines-v6": {
+   "epic": {
+    "clips": 30,
+    "found": 110,
+    "true_actions": 486,
+    "state_found": 29,
+    "state_true": 106,
+    "precision": 0.12166488794023479
+   },
+   "charades": {
+    "sessions": 11,
+    "medicine": {
+     "found": 0,
+     "events": 22
+    },
+    "drink": {
+     "found": 11,
+     "events": 85
+    },
+    "eat": {
+     "found": 10,
+     "events": 166
+    },
+    "found": 21,
+    "events": 273
+   },
+   "total": 160,
+   "vlm_per_video_second": 0.897
+  }
+ }
+}

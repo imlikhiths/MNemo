@@ -1,6 +1,6 @@
 # model/perception_store.py
 # One perception pass per recording (laptop CPU), stored so that every later step can be computed without the
-# video. Per frame at 10 fps:
+# video. Per frame at 5 fps:
 #   t, hands (up to 2: present, left?, score, 21 landmarks), detections (COCO class, conf, box), camera motion,
 #   frame difference (mean absolute change of a 64x36 grey image since the previous frame of the same stretch)
 # Per 4-s window: CLIP vector of its middle frame (for the "CLIP novelty" window selector).
@@ -10,9 +10,10 @@
 # store (features_for): reset at the start of every visible stretch, with the first frame's motion set to zero,
 # just as a fresh run would do.
 #
-#   python -m model.perception_store --set adl_sessions --roots roots.json --out <folder> [--shard 0/4]
+#   python -m model.perception_store --stage dev --roots roots.json --out <folder> --share 0/2 --proc 0/4
 
 import argparse
+import faulthandler
 import json
 import os
 import time
@@ -22,7 +23,8 @@ import numpy as np
 import config as C
 from evaluation.recording import WINDOW_S, Recording, frames, load_recording
 
-FPS = C.PROCESS_FPS
+FPS = 5          # frames per second for the v2 small models. On the old EPIC features, validation people only, 5 frames/s
+                 # scored 0.601 +- 0.025 against 0.620 +- 0.030 at 10 (4 seeds): no clear loss, half the work
 
 
 def _gray_small(image):
@@ -152,56 +154,103 @@ def window_mean(store: dict, idx: np.ndarray, values: np.ndarray) -> dict[int, f
     return {k: float(np.mean(v)) for k, v in out.items()}
 
 
+# ── the run ──
+# dev   what training and the validation decisions need; test   only for the final test runs
+# (set name, which roles, CLIP window vectors needed for the CLIP-novelty baseline?)
+STAGES = {"dev": [("epic_train_pieces", {"train"}, False), ("epic_val_clips", {"val"}, True),
+                  ("epic_sessions", {"val"}, False), ("charades_train", {"train"}, False),
+                  ("charades_sessions", {"val"}, False)],
+          "test": [("epic_test_clips", {"test"}, True), ("epic_sessions", {"test"}, False),
+                   ("charades_sessions", {"test"}, False), ("adl_sessions", {"test"}, True)]}
+
+
+def seconds(entry: dict) -> float:
+    return float(entry.get("recorded_s") or entry.get("length") or entry.get("timeline_s") or 1800.0)
+
+
+def stage_entries(stage: str, charades_ann: str) -> list[dict]:
+    """[{set, id, entry, clip}] of a stage."""
+    from evaluation.sets import SETS_DIR
+    out = []
+    for name, roles, clip in STAGES[stage]:
+        if name == "charades_train":
+            from model.train_small import charades_train_entries
+            entries = charades_train_entries(charades_ann)
+        else:
+            with open(os.path.join(SETS_DIR, f"{name}.json")) as f:
+                entries = json.load(f)
+        out += [{"set": name, "id": e.get("id") or f"epic_{e['name']}", "entry": e, "clip": clip}
+                for e in entries if e["role"] in roles]
+    return out
+
+
+def split(items: list[dict], n: int, i: int) -> list[dict]:
+    """Share i of n, balanced by video length (longest first to the least-loaded share; deterministic)."""
+    load, mine = [0.0] * n, []
+    for it in sorted(items, key=lambda x: (-seconds(x["entry"]), x["set"], x["id"])):
+        k = min(range(n), key=lambda j: (load[j], j))
+        load[k] += seconds(it["entry"])
+        if k == i:
+            mine.append(it)
+    return mine
+
+
+def videos_needed(items: list[dict]) -> dict:
+    """{"charades": [ids], "adl": [files]} to download for these recordings."""
+    ch = sorted({p["video"] for x in items if x["entry"]["dataset"] == "Charades-Ego" for p in x["entry"]["parts"]})
+    return {"charades": ch, "adl": sorted({x["entry"]["video"] for x in items if x["entry"]["dataset"] == "ADL"})}
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", required=True, help="a evaluation/sets file name (adl_sessions, charades_sessions, ...), or "
-                    "charades_train (the train people's videos, for the intake detector)")
-    ap.add_argument("--charades-ann", default="data/charades_ann/CharadesEgo")
+    ap.add_argument("--stage", choices=list(STAGES), required=True)
     ap.add_argument("--roots", required=True, help='JSON file: {"epic": ..., "charades": ..., "adl": ...}')
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--shard", default="0/1")
-    ap.add_argument("--no-clip", action="store_true", help="skip CLIP window vectors (training data)")
-    ap.add_argument("--threads", type=int, default=4,
-                    help="torch threads per worker (YOLO on the i7-1360P: 4 threads 40 ms/frame, 12 threads 66 ms)")
+    ap.add_argument("--out", required=True, help="one sub-folder per set")
+    ap.add_argument("--share", default="0/1", help="i/n: this run's share of the stage")
+    ap.add_argument("--proc", default="0/1", help="i/n: this process's part of the share")
+    ap.add_argument("--charades-ann", default="data/charades_ann/CharadesEgo")
+    ap.add_argument("--threads", type=int, default=1, help="torch threads of this process")
+    ap.add_argument("--deadline-min", type=float, default=None, help="no new recording starts after this")
+    ap.add_argument("--limit", type=int, default=None, help="only the N shortest recordings (for a test)")
     a = ap.parse_args()
+    faulthandler.enable()                                      # a crash inside a C library still prints where
     import cv2
     import torch
     torch.set_num_threads(a.threads)
     cv2.setNumThreads(1)
-    from evaluation.sets import SETS_DIR
-    if a.set == "charades_train":
-        from model.train_small import charades_train_entries
-        entries = charades_train_entries(a.charades_ann)
-    else:
-        with open(os.path.join(SETS_DIR, f"{a.set}.json")) as f:
-            entries = json.load(f)
+    if os.environ.get("MNEMO_NO_MKLDNN"):
+        torch.backends.mkldnn.enabled = False
     with open(a.roots) as f:
         roots = json.load(f)
-    i, n = map(int, a.shard.split("/"))
+    i, n = map(int, a.share.split("/"))
+    p, m = map(int, a.proc.split("/"))
+    todo = split(split(stage_entries(a.stage, a.charades_ann), n, i), m, p)
+    if a.limit:
+        todo = sorted(todo, key=lambda x: seconds(x["entry"]))[:a.limit]
     from modules.perception import Perception
     perception = Perception(any_object=True, own_hands_only=False)     # public data: any hand, any COCO object
-    clip = None
-    if not a.no_clip:
-        from modules.landmarks import ClipEmbedder
-        clip = ClipEmbedder()
-    todo = entries[i::n]
-    print(f"{a.set} shard {a.shard}: {len(todo)} recordings", flush=True)
-    for e in todo:
-        rec_id = e.get("id") or f"epic_{e['name']}"
-        path = os.path.join(a.out, a.set, rec_id + ".npz")
+    clip, t_start, frames_done = None, time.time(), 0
+    for k, it in enumerate(todo, 1):
+        path = os.path.join(a.out, it["set"], it["id"] + ".npz")
         if os.path.exists(path):
             continue
+        if a.deadline_min is not None and (time.time() - t_start) / 60 > a.deadline_min:
+            print(f"DEADLINE: {len(todo) - k + 1} recordings not started", flush=True)
+            break
         try:
-            rec = load_recording(e, roots)
-        except FileNotFoundError as err:
-            print(f"  {rec_id}: missing video ({err})", flush=True)
+            rec = load_recording(it["entry"], roots)
+            if it["clip"] and clip is None:
+                from modules.landmarks import ClipEmbedder
+                clip = ClipEmbedder()
+            store = perceive(rec, perception, clip if it["clip"] else None)
+        except Exception as err:                               # noqa: BLE001 (one broken video must not stop the run)
+            print(f"MISSING {it['set']}/{it['id']}: {type(err).__name__}: {err}", flush=True)
             continue
-        t0 = time.time()
-        store = perceive(rec, perception, clip)
         save(store, path)
-        dur = sum(p.length for p in rec.visible)
-        print(f"  {rec_id}: {len(store['t'])} frames, {dur / 60:.1f} min of video in {(time.time() - t0) / 60:.1f} min",
-              flush=True)
+        frames_done += len(store["t"])
+        print(f"done {it['set']}/{it['id']} {len(store['t'])} frames | "
+              f"{frames_done / (time.time() - t_start):.1f} frames/s", flush=True)
+    print("FINISHED", flush=True)
 
 
 if __name__ == "__main__":

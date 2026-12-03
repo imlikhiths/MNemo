@@ -260,3 +260,9 @@ This is spread over the team's Kaggle accounts.
 **A0 (2026-11-27, before any run).** Session videos are now joined back to back. The draft of this plan put 5 min (EPIC) or 60 s (Charades-Ego) of camera-off time between joined videos. That was a side effect of joining separate videos into one session, not a test condition. For Charades-Ego it is about two thirds of the timeline. With it, ENGRAM-cov would answer CAN'T TELL to almost every "no" question for an artificial reason, and PE1 would measure the joins rather than the method.
 
 Camera-off time is now only the simulated blocks of section 2, as intended. The sessions still contain the same videos in the same order, with the same simulated blocks, so only `at_s` and `timeline_s` changed.
+
+## Gate results (validation data only)
+
+**G0, prompt (2026-12-03): lines-v3.** Sum of EPIC actions found + EPIC state actions found + intake events found: 275 for lines-v3 (129 + 48 + 98), 160 for lines-v6 (110 + 29 + 21). All 30 validation clips and 11 validation sessions were complete. Full table: `evaluation/gate_results/g0.md`.
+
+Seen while checking G0, on validation data: lines-v3 found 34 of 85 drinking events and 63 of 166 eating events, but only 1 of 22 medicine events. Shifting the true events in time drops drinking and eating to chance, so the timing is right. In most of the medicine clips looked at, the tablet cannot be seen. Any claim about medicine therefore depends on the intake detector (G1).

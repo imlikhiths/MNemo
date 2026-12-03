@@ -33,14 +33,20 @@ def frame_labels(times: np.ndarray, events, heads: dict) -> np.ndarray:
     return y
 
 
-def charades_train_entries(ann_dir: str) -> list[dict]:
-    """Every first-person training video of the train people, each as a one-video recording (training data only)."""
+def charades_train_entries(ann_dir: str, negatives: float = 0.6, seed: int = 0) -> list[dict]:
+    """First-person videos of the train people for the intake detector, each as a one-video recording: every video
+    with medicine, drinking or eating, plus `negatives` times as many without (drawn at random, seeded)."""
+    import random
     train_people, _, _, _, train_rows = charades_people(ann_dir)
-    keep = set(train_people)
+    keep, codes = set(train_people), {c for v in INTAKE_HEADS.values() for c in v}
+    rows = [r for r in train_rows if r["subject"] in keep and float(r["length"] or 0) > 0]
+    pos = [r for r in rows if codes & {a.split()[0] for a in (r["actions"] or "").split(";") if a}]
+    neg = sorted((r for r in rows if r not in pos), key=lambda r: r["id"])
+    random.Random(seed).shuffle(neg)
+    chosen = sorted(pos + neg[:round(negatives * len(pos))], key=lambda r: r["id"])
     return [{"id": f"charades_train_{r['id']}", "dataset": "Charades-Ego", "person": r["subject"], "role": "train",
-             "parts": [{"video": r["id"], "from_s": 0.0, "to_s": float(r["length"] or 0), "at_s": 0.0}],
-             "timeline_s": float(r["length"] or 0), "camera_off_gaps": []}
-            for r in train_rows if r["subject"] in keep and float(r["length"] or 0) > 0]
+             "parts": [{"video": r["id"], "from_s": 0.0, "to_s": float(r["length"]), "at_s": 0.0}],
+             "timeline_s": float(r["length"]), "camera_off_gaps": []} for r in chosen]
 
 
 def items_for(entries: list[dict], store_dir: str, events_fn, heads: dict, extractor_cls=None):

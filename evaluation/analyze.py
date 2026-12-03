@@ -116,7 +116,7 @@ def main():
     ap.add_argument("--diaries", required=True)
     ap.add_argument("--epic-ann", default="data/demo")
     ap.add_argument("--charades-ann", default="data/charades_ann/CharadesEgo")
-    ap.add_argument("--out", default="evaluation/results")
+    ap.add_argument("--out", default="evaluation/gate_results")
     a = ap.parse_args()
     md, res = g0(a.diaries, a.epic_ann, a.charades_ann)
     os.makedirs(a.out, exist_ok=True)

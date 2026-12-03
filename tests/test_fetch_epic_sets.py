@@ -54,3 +54,17 @@ def test_join_waits_for_missing_chunks(tmp_path):
     _clip(tmp_path / c0["rel"], 60)
     (tmp_path / "sessions").mkdir()
     assert not join(str(tmp_path), p)
+
+
+def test_link_pieces_finds_them_in_folders_and_in_a_zip(tmp_path):
+    import zipfile
+
+    from tools.fetch_epic_sets import link_pieces
+    clip = next(p for p in pieces() if p["sub"] == "clips")["name"] + ".mp4"
+    train = next(p for p in pieces() if p["sub"] == "train")["name"] + ".mp4"
+    (tmp_path / "in" / "any" / "folder").mkdir(parents=True)
+    (tmp_path / "in" / "any" / "folder" / clip).write_bytes(b"a")
+    with zipfile.ZipFile(tmp_path / "in" / "epic_train_0.zip", "w") as z:
+        z.writestr("train/" + train, b"bb")
+    assert link_pieces(str(tmp_path / "in"), str(tmp_path / "out")) == 2
+    assert (tmp_path / "out" / "clips" / clip).read_bytes() == b"a" and (tmp_path / "out" / "train" / train).read_bytes() == b"bb"
