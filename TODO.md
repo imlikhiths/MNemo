@@ -25,8 +25,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | Prompt for Qwen | chosen (v3) | |
 | Diary lines | read correctly, empty ones left out | |
 | State memory | rewritten, clearly better on the videos we have | **D2: one Kaggle run, then the decision** |
-| Small model that picks the moments to describe | trained on 491 kitchen pieces | M2 |
-| Medicine, drinking, eating | our detector cannot see them yet | I1 |
+| Small model that picks the moments to describe | trained on 491 kitchen pieces, so far no better than simple rules | M3 |
+| Medicine, drinking, eating | hands show almost nothing, pictures a little; the full test is running | I1 |
 | Answering questions, with "can't tell" | written and unit-tested, never run with Qwen | A1 |
 | Judging and questions by people | pages ready, the team can start | H1, H2 |
 | Final tests | not started | E4 |
@@ -36,7 +36,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 1. **D2:** make the state memory trustworthy. The new one is written. It needs one Kaggle run (`colab/diaries.ipynb`, list `val`), because Qwen's old answers were given to a leading question.
 2. **I1, then I3:** find out whether medicine can be seen at all, and decide what the paper promises. The laptop does this during step 1.
-3. **M2, M3, A1 to A3:** the remaining choices, with validation videos only.
+3. **M3, A1 to A3:** the remaining choices, with validation videos only.
 4. **E3:** freeze the system.
 5. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this, so they start now.
 6. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
@@ -54,6 +54,9 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
     - The kitchen labels miss many closings, so part of the old score was wrong too. The test now uses only moments the labels are sure about (evaluation plan, A0.6).
     - The new memory (`modules/state_memory.py`) keeps a probability for each object. It knows that a fridge is open for seconds and a stove is on for minutes. It writes no diary lines and asks no questions.
     - Telling open from closed for doors and taps on 60 validation clips (0.5 is guessing): new memory 0.86, old memory 0.75, diary lines alone 0.51.
+    - **Limits found (4 Dec):** these clips have only 10 moments with an open door, so the new memory has mostly learnt "was it mentioned at all". It cannot yet notice a fridge that is really left open. It must be fitted again with the `val` answers, and the app should say what was seen: "You opened it at 9:14. I did not see you close it."
+    - The old memory also wrote extra diary lines, and some were true. Without them the diary loses about 6 of 38 open/close changes (range 0 to 13). The new memory should write a line when it is sure.
+    - The `val` results are read with one command: `python -m evaluation.analyze val`.
   - **Done when:** the same holds with Qwen's answers to the new question, on all validation videos, and the diary loses no true actions compared with today. Then the numbers go into the plan and the old memory is removed.
 - [x] **D3. Lines that say nothing** (4 Dec)
   - "moves camera", "moves hand" and similar lines are left out: 7% of all lines with prompt v3. The prompt test gives exactly the same numbers, so no true action was lost. "Washes hands" stays.
@@ -87,12 +90,13 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 - [x] **M1. Train it on the downloaded kitchen features** (4 Dec)
   - Five training runs on 491 pieces from 22 people, scored on the five validation people (average precision, mean and spread): picking up and putting down 0.55 ± 0.01 (chance 0.40), opening, closing and switching 0.37 ± 0.01 (chance 0.24), both 0.46 ± 0.005. The best run is kept (`models/small/gate_seed0.pt`).
-- [ ] **M2. Turn its scores into "describe" or "skip" for every video** `P1` (after F1, M1)
-  - **What:** the decision code exists (`evaluation/selectors.py`). The old model is included for comparison. Since D2 the question about a moment no longer depends on earlier moments, so the answers of the `val` run can be used for every rule. This needs no GPU any more.
-  - **Done when:** one command gives the diary of our model at several thresholds, and of every simple rule with the same number of Qwen calls, from the saved answers.
-- [ ] **M3. Choose its threshold and compare it with simple rules** `P1` (after D2, M2)
+- [x] **M2. Turn its scores into "describe" or "skip" for every video** (4 Dec)
+  - `python -m evaluation.choose_windows` compares our model, the old one and five simple rules on the same saved answers, always with the same number of descriptions. No GPU is needed. Tests: `tests/test_choose_windows.py`, `tests/test_eval_found.py`.
+- [ ] **M3. Choose its threshold and compare it with simple rules** `P1` (after D2)
   - **What:** gate G2 of the evaluation plan. The simple rules are evenly spaced, random, picture change, hand movement and new scene.
-  - **Done when:** the table is saved with luck removed, and the plan records the threshold and what we may claim about the model.
+  - **First look (4 Dec, answers of the prompt test, 30 kitchen clips):** our model does **not** choose better moments than simple rules. With 62% of the moments described it finds 62 actions above luck, evenly spaced moments find 60 and "new scene" finds 72. All moments together find 82. Something happens almost all the time in a kitchen, so there is little to choose.
+  - **What it means:** the paper cannot be built on "our small model picks the right moments". Its remaining use is the "can't tell" evidence (I2) and saving time in long, quiet recordings.
+  - **Done when:** the table is made again with the `val` answers, luck removed, and the plan records the threshold and what we may claim about the model.
 - [ ] **M4. Hand-contact detector as a comparison** `P1` `with the team`
   - **What:** the review asks for it by name (Shan et al. 2020).
   - **Done when:** it has run on the validation clips, or the reason it cannot be installed is written in the reply to the review.
@@ -101,6 +105,12 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 - [ ] **I1. Find something that can see them** `P0`
   - **What:** a trial detector was no better than chance for medicine (0.03 against 0.03) and eating (0.10 against 0.09), and slightly better for drinking (0.16 against 0.08). The reason: in these videos a hand is found in only 13 to 19% of the frames, against about 55% in kitchens. Often no hand is in view at all. Qwen also recognised medicine in only 1 of 22 cases. We will compare the hand features with picture features from a small ready-made image model, on the same people. About an hour on the laptop.
+  - **So far (4 Dec):** same 115 training and 95 validation videos for both, 3 training runs each (average precision, chance in brackets). The full comparison with all 1,307 training videos is running.
+
+    | Input | medicine | drinking | eating |
+    |---|---|---|---|
+    | hand features | 0.03 (0.03) | 0.14 (0.08) | 0.11 (0.09) |
+    | picture features | 0.07 (0.03) | 0.15 (0.08) | 0.19 (0.08) |
   - **Watch out:** these videos come from a forehead camera, which tips up when someone drinks. Our camera sits on the chest and does not. The chosen input must also work without camera movement.
   - **Done when:** both inputs are scored on the validation people and the better one is written into the plan with its distance from chance. If nothing beats chance for medicine, that is written down too.
 - [ ] **I2. Train the detector with that input** `P1` (after I1)
@@ -134,6 +144,10 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **A6. Answers are judged by meaning and facts, not by wording** `P1` (before E4)
   - **What:** Mnemo has no prepared questions or answers. It builds each answer from the diary, so its words will differ from ours. The rules are in the evaluation plan (A0.2). Yes, no, can't tell and times are read from the answer automatically. "Where" and "what" answers are judged by people (H5).
   - **Done when:** one scoring module applies these rules with unit tests, and on validation questions asked in two wordings at least 90% get the same verdict both times.
+
+- [ ] **A7. The picture model runs with a wrong setting** `P2`
+  - **What:** the app's picture search uses CLIP with a slightly different activation function than it was trained with (`CLIP_ARCH` in `config.py`), which blurs its picture descriptions. Stored descriptions would have to be made again.
+  - **Done when:** both settings are compared on recognising rooms in the Charades-Ego videos, and the better one is used everywhere.
 
 ## E. Final evaluation
 

@@ -22,6 +22,7 @@ import csv
 import os
 import re
 from datetime import datetime
+from functools import lru_cache
 
 TOL_S = 2.0
 STATE_VERBS = {"open", "close", "turn-on", "turn-off"}
@@ -103,18 +104,24 @@ class EpicVocab:
 def load_truth(ann_csv: str, video: str, t0: float, duration: float) -> list[dict]:
     """True actions of EPIC video `video` inside [t0, t0+duration], times relative to t0."""
     out = []
+    for r in _labels_by_video(ann_csv).get(video, []):
+        s, e = secs(r["start_timestamp"]) - t0, secs(r["stop_timestamp"]) - t0
+        if e <= 0 or s >= duration:
+            continue
+        nouns = {int(x) for x in ast.literal_eval(r["all_noun_classes"])} if r.get("all_noun_classes") else set()
+        out.append({"start": max(0.0, s), "stop": min(duration, e), "narration": r["narration"],
+                    "verb_class": int(r["verb_class"]), "noun_class": int(r["noun_class"]),
+                    "nouns": nouns | {int(r["noun_class"])}})
+    return sorted(out, key=lambda x: x["start"])
+
+
+@lru_cache(maxsize=2)
+def _labels_by_video(ann_csv: str) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
     with open(ann_csv) as f:
         for r in csv.DictReader(f):
-            if r["video_id"] != video:
-                continue
-            s, e = secs(r["start_timestamp"]) - t0, secs(r["stop_timestamp"]) - t0
-            if e <= 0 or s >= duration:
-                continue
-            nouns = {int(x) for x in ast.literal_eval(r["all_noun_classes"])} if r.get("all_noun_classes") else set()
-            out.append({"start": max(0.0, s), "stop": min(duration, e), "narration": r["narration"],
-                        "verb_class": int(r["verb_class"]), "noun_class": int(r["noun_class"]),
-                        "nouns": nouns | {int(r["noun_class"])}})
-    return sorted(out, key=lambda x: x["start"])
+            out.setdefault(r["video_id"], []).append(r)
+    return out
 
 
 def clip_name_parts(name: str) -> tuple[str, float]:
