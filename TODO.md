@@ -6,6 +6,7 @@ This is the single list of what is done, what comes next and what counts as fini
 - We follow "The path" from top to bottom, one task at a time.
 - A box is ticked only after its **Done when** line has been checked. The proof (a test, a number or a commit) is written next to it.
 - A new problem gets its own task as soon as it is found.
+- `with the team` means that a teammate is working on it.
 - `P0` blocks what comes after it. `P1` is needed for the paper's main results. `P2` is needed before we submit. `P3` can wait.
 
 **Words used here**
@@ -88,7 +89,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **M3. Choose its threshold and compare it with simple rules** `P1` (after D2, M2; Kaggle GPU)
   - **What:** gate G2 of the evaluation plan. The simple rules are evenly spaced, random, picture change, hand movement and new scene.
   - **Done when:** the table is saved with luck removed, and the plan records the threshold and what we may claim about the model.
-- [ ] **M4. Hand-contact detector as a comparison** `P1`
+- [ ] **M4. Hand-contact detector as a comparison** `P1` `with the team`
   - **What:** the review asks for it by name (Shan et al. 2020).
   - **Done when:** it has run on the validation clips, or the reason it cannot be installed is written in the reply to the review.
 
@@ -122,9 +123,9 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **A4. Test the diary search** `P2`
   - **What:** a right answer needs the right diary line to be found first.
   - **Done when:** a table shows how often the right line is among the first 5, 10, 20 and 40, for keyword search and for combined search.
-- [ ] **A5. Test time phrases such as "this morning"** `P2` (needs H4)
-  - **What:** "did I drink this morning?" can only be right if the time range is read correctly.
-  - **Done when:** the share of the 150 phrases read exactly right is measured.
+- [ ] **A5. Understand times in questions** `P1` `with the team`
+  - **What:** Mnemo reads "today", "yesterday" and "this morning", but not "after 9:12", "last night" or "on Monday". It then searches the whole day. A new `query/time_phrases.py` reads them.
+  - **Done when:** it passes its 60 test questions, the app and the evaluation use it, and the share of the 150 phrases (H4) read exactly right is measured.
 
 - [ ] **A6. Answers are judged by meaning and facts, not by wording** `P1` (before E4)
   - **What:** Mnemo has no prepared questions or answers. It builds each answer from the diary, so its words will differ from ours. The rules are in the evaluation plan (A0.2). Yes, no, can't tell and times are read from the answer automatically. "Where" and "what" answers are judged by people (H5).
@@ -166,13 +167,13 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## H. Tasks for the team (start early, people need time)
 
-- [ ] **H0. Small copies of the 20 home recordings** `P0` (H1, part of H2, F5 and E4 need them)
+- [ ] **H0. Small copies of the 20 home recordings** `P0` `with the team` (H1, part of H2, F5 and E4 need them)
   - **What:** run `colab/home_videos.ipynb` on Kaggle (no GPU, 1 to 4 hours, nothing to watch) and save its output as the private dataset `engram-adl`.
   - **Done when:** the dataset has P_01.MP4 to P_20.MP4 and the team can open it.
-- [ ] **H1. Write 200 questions** `P1` (after H0, before E4)
+- [ ] **H1. Write 200 questions** `P1` `with the team` (after H0, before E4)
   - **What:** two teammates watch 10 home recordings each and write 10 questions per recording with the true answer and time, before seeing any result of the system. Each question is written in two wordings. The page `questions.html` of the team kit leads through it (`evaluation/human/`).
   - **Done when:** 200 questions are saved and `python -m evaluation.human.kit questions` finds no problem.
-- [ ] **H2. Mark which medicine, drinking and eating moments can be seen at all** `P1` (before E4)
+- [ ] **H2. Mark which medicine, drinking and eating moments can be seen at all** `P1` `with the team` (before E4)
   - **What:** in 8 medicine clips we looked at, the tablet was almost never visible, and a few videos are not first-person. Two teammates mark each of the 365 test events, without seeing any result. We then report all events and the visible ones (evaluation plan, A0.5). The page is `moments.html` of the team kit.
   - **Done when:** every event is marked by two people and `python -m evaluation.human.kit moments` has saved the result with their agreement.
 - [ ] **H3. Judge 300 diary lines as right or wrong** `P2` (after E4)
@@ -206,7 +207,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **APP2. Move the frozen system into the app** `P2` (after E3)
   - **What:** the new small models and the "can't tell" answers exist only in the research code today. D1 and D2 reach the app by themselves, because it uses the same file.
   - **Done when:** the app and the evaluation give the same answers for the same video.
-- [ ] **APP3. Privacy controls** `P2`
+- [ ] **APP3. Privacy controls** `P2` `with the team`
   - **What:** the diary is only text, but it can still say a lot about someone's day and about other people.
   - **Done when:** the diary does not describe other people, storage is encrypted, old entries are deleted automatically, and a caregiver sees only the intake log and alerts.
 - [ ] **APP4. Live mode with a short delay** `P3` (after V1)
@@ -224,7 +225,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **W2. Rewrite the paper around the new results** `P1` (after S1)
   - **What:** the draft rests on the old, small tests. The new paper is built on the three main results and says plainly where Mnemo loses.
   - **Done when:** the guide has read the whole draft, and every number in it can be traced to a result file.
-- [ ] **W3. Update the related work** `P2`
+- [ ] **W3. Update the related work** `P2` `with the team`
   - **What:** read the new 2026 papers in full (SuperMemory-VQA, CapMem, LightMem-Ego, ProactEgoMem, EgoTrigger) and check every citation.
   - **Done when:** every citation has been checked against the paper itself.
 - [ ] **W4. Point-by-point reply to the review** `P1`
