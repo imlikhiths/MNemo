@@ -529,12 +529,13 @@ class VLMDescriber:
         self.model = model.eval()
         self.device = next(self.model.parameters()).device
 
-    def _generate(self, messages, videos=None, metadata=None, max_new_tokens=C.VLM_MAX_NEW_TOKENS,
-                  stop_on_loop: bool = False) -> str:
+    def _generate(self, chats: list[list[dict]], videos=None, metadata=None, max_new_tokens=C.VLM_MAX_NEW_TOKENS,
+                  stop_on_loop: bool = False) -> list[str]:
+        """One answer per chat, all written at the same time: a GPU needs little longer for several than for one."""
         from transformers import StoppingCriteria, StoppingCriteriaList
         from transformers.video_utils import VideoMetadata
-        text = self.processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        kwargs = dict(text=[text], return_tensors="pt")
+        kwargs = dict(text=[self.processor.apply_chat_template(c, tokenize=False, add_generation_prompt=True)
+                            for c in chats], return_tensors="pt", padding=True, padding_side="left")
         if videos is not None:
             kwargs.update(videos=videos, do_sample_frames=False,
                           video_metadata=[VideoMetadata(**m) for m in metadata])
@@ -543,27 +544,46 @@ class VLMDescriber:
 
         class _Loop(StoppingCriteria):
             def __call__(self, input_ids, scores, **kw):
-                done = loop_or_full(proc.decode(input_ids[0, n0:], skip_special_tokens=True))
-                return torch.full((input_ids.shape[0],), done, dtype=torch.bool, device=input_ids.device)
+                texts = proc.batch_decode(input_ids[:, n0:], skip_special_tokens=True)
+                return torch.tensor([loop_or_full(t) for t in texts], device=input_ids.device)
 
         extra = {"stopping_criteria": StoppingCriteriaList([_Loop()])} if stop_on_loop else {}
-        with self.torch.no_grad():
-            out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False, **extra)
-        return self.processor.decode(out[0, n0:], skip_special_tokens=True)
+        try:
+            with torch.no_grad():
+                out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False, **extra)
+        except torch.cuda.OutOfMemoryError:
+            if len(chats) == 1:
+                raise
+            print(f"  {len(chats)} at once do not fit on the GPU: answering them in two halves", flush=True)
+            out = None
+        if out is None:                                       # outside "except", so that the failed try is freed first
+            del inputs
+            torch.cuda.empty_cache()
+            h = len(chats) // 2
+            return [a for x in (slice(None, h), slice(h, None)) for a in self._generate(
+                chats[x], videos and videos[x], metadata and metadata[x], max_new_tokens, stop_on_loop)]
+        return self.processor.batch_decode(out[:, n0:], skip_special_tokens=True)
+
+    def video_calls(self, clips: list[tuple[list[np.ndarray], float, str]], max_new_tokens=C.VLM_MAX_NEW_TOKENS,
+                    stop_on_loop: bool = C.VLM_FORMAT == "lines") -> list[str]:
+        """clips: [(frames, seconds they cover, prompt)] → one answer each."""
+        chats, videos, meta = [], [], []
+        for frames, seconds, prompt in clips:
+            if len(frames) % 2:
+                frames = frames + [frames[-1]]                # the model pairs frames in time
+            h, w = frames[0].shape[:2]
+            size = (C.VLM_FRAME_W, round(h * C.VLM_FRAME_W / w))
+            videos.append(np.stack([cv2.cvtColor(cv2.resize(f, size, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)
+                                    for f in frames]))
+            meta.append({"total_num_frames": len(frames), "fps": len(frames) / max(seconds, 1e-3),
+                         "frames_indices": list(range(len(frames)))})
+            chats.append([{"role": "user", "content": [{"type": "video"}, {"type": "text", "text": prompt}]}])
+        return self._generate(chats, videos, meta, max_new_tokens, stop_on_loop)
 
     def _video_call(self, frames_bgr: list[np.ndarray], seconds: float, prompt_fn, max_new_tokens,
                     stop_on_loop: bool = False) -> str:
-        if len(frames_bgr) % 2:
-            frames_bgr = frames_bgr + [frames_bgr[-1]]          # the model pairs frames in time
-        h, w = frames_bgr[0].shape[:2]
-        size = (C.VLM_FRAME_W, round(h * C.VLM_FRAME_W / w))
-        video = np.stack([cv2.cvtColor(cv2.resize(f, size, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)
-                          for f in frames_bgr])
-        fps = len(frames_bgr) / max(seconds, 1e-3)
-        msgs = [{"role": "user", "content": [{"type": "video"}, {"type": "text", "text": prompt_fn(len(frames_bgr))}]}]
-        meta = {"total_num_frames": len(frames_bgr), "fps": fps, "frames_indices": list(range(len(frames_bgr)))}
-        return self._generate(msgs, videos=[video], metadata=[meta], max_new_tokens=max_new_tokens,
-                              stop_on_loop=stop_on_loop)
+        n = len(frames_bgr) + len(frames_bgr) % 2
+        return self.video_calls([(frames_bgr, seconds, prompt_fn(n))], max_new_tokens, stop_on_loop)[0]
 
     def describe(self, frames_bgr: list[np.ndarray], seconds: float, check: list[str] | None = None,
                  version: str | None = None) -> str:
@@ -586,7 +606,7 @@ class VLMDescriber:
     def chat(self, prompt: str, max_new_tokens: int = 300) -> str:
         """Text-only question (used by stage 2 to answer from the log)."""
         msgs = [{"role": "user", "content": [{"type": "text", "text": prompt}]}]
-        return self._generate(msgs, max_new_tokens=max_new_tokens)
+        return self._generate([msgs], max_new_tokens=max_new_tokens)[0]
 
 
 # ── the logger ──

@@ -3,9 +3,9 @@
 # (evaluation/jobs.py writes the job files on the laptop). Answers are cached per model under the exact prompt
 # (evaluation/diary_runner.py), so a stopped run continues and identical prompts are never asked twice.
 #
-#   python -m evaluation.run_diaries --jobs jobs.json --roots roots.json --out OUT [--shard 0/3]
+#   python -m evaluation.run_diaries --jobs jobs.json --roots roots.json --out OUT [--share 0/2]
 #
-# Output: OUT/diaries/<system>/<recording>__<nogap|gaps>.json  {windows, rows, stats}
+# Output: OUT/diaries/<system>/<recording>__<nogap|gaps>.json  {job, windows, rows, stats, made_with}
 #         OUT/cache/<model>.jsonl                              the prompt cache
 
 import argparse
@@ -13,8 +13,10 @@ import json
 import os
 import time
 
-from evaluation.recording import load_recording
 from evaluation.diary_runner import PromptCache, gpu_name, rows_to_json, run_diary, windows_to_json
+from evaluation.jobs import rec_id, share
+from evaluation.recording import load_recording
+from tools.version import made_with
 
 
 class FakeDescriber:
@@ -23,14 +25,13 @@ class FakeDescriber:
     def __init__(self, model):
         self.model_id = "fake:" + model
 
-    def _video_call(self, images, seconds, fn, max_new_tokens, stop_on_loop=False):
-        fn(len(images) + len(images) % 2)
-        return "PLACE: kitchen\nDID: picks up | cup | -"
+    def video_calls(self, clips):
+        return ["PLACE: kitchen\nDID: picks up | cup | -" for _ in clips]
 
 
 def out_path(out: str, job: dict) -> str:
-    rec_id = job["rec"].get("id") or f"epic_{job['rec']['name']}"
-    return os.path.join(out, "diaries", job["system"], f"{rec_id}__{'gaps' if job['gaps'] else 'nogap'}.json")
+    return os.path.join(out, "diaries", job["system"],
+                        f"{rec_id(job['rec'])}__{'gaps' if job['gaps'] else 'nogap'}.json")
 
 
 def main():
@@ -38,7 +39,8 @@ def main():
     ap.add_argument("--jobs", required=True)
     ap.add_argument("--roots", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--shard", default="0/1", help="i/n: this run does every n-th recording, starting at i")
+    ap.add_argument("--share", default="0/1", help="i/n: this run is number i of n that share the recordings")
+    ap.add_argument("--together", type=int, default=8, help="windows described in one go (styles without a CHECK line)")
     ap.add_argument("--fake", action="store_true", help="dry run without a GPU: a fake model answers every window")
     ap.add_argument("--deadline-min", type=float, default=None,
                     help="no new job starts after this many minutes (Kaggle stops a run at 12 h)")
@@ -47,17 +49,17 @@ def main():
         jobs = json.load(f)["jobs"]
     with open(a.roots) as f:
         roots = json.load(f)
-    i, n = map(int, a.shard.split("/"))
-    recs = sorted({j["rec"].get("id") or f"epic_{j['rec']['name']}" for j in jobs})
-    mine = set(recs[i::n])
-    todo = [j for j in jobs if (j["rec"].get("id") or f"epic_{j['rec']['name']}") in mine
-            and not os.path.exists(out_path(a.out, j))]
-    print(f"{len(jobs)} jobs, {len(todo)} to run in shard {a.shard} on {gpu_name()}", flush=True)
+    mine = share(jobs, *map(int, a.share.split("/")))
+    models = list(dict.fromkeys(j["model"] for j in jobs))
+    todo = sorted((j for j in jobs if rec_id(j["rec"]) in mine and not os.path.exists(out_path(a.out, j))),
+                  key=lambda j: models.index(j["model"]))          # one model at a time, otherwise as listed
+    made = made_with()
+    print(f"{len(jobs)} jobs, {len(todo)} to run in share {a.share} on {gpu_name()} | {made}", flush=True)
     from modules.vlm_logger import VLMDescriber
     describers, caches = {}, {}
     os.makedirs(os.path.join(a.out, "cache"), exist_ok=True)
     t_start = time.time()
-    for k, job in enumerate(sorted(todo, key=lambda j: (j["model"], j["system"])), 1):
+    for k, job in enumerate(todo, 1):
         if a.deadline_min is not None and (time.time() - t_start) / 60 > a.deadline_min:
             print(f"DEADLINE: {len(todo) - k + 1} jobs not started; run once more (finished diaries are kept)",
                   flush=True)
@@ -78,18 +80,18 @@ def main():
             continue
         call = None if job["call"] is None else {int(x): bool(v) for x, v in job["call"].items()}
         t0 = time.time()
-        ws, rows = run_diary(rec, describers[model], job["style"], call, cache, job["version"], job["frames"])
+        ws, rows = run_diary(rec, describers[model], job["style"], call, cache, job["version"], job["frames"], a.together)
         called = [w for w in ws if w["called"]]
         video_s = sum(p.length for p in rec.visible)
         stats = {"windows": len(ws), "calls": len(called), "new_calls": sum(not w["cached"] for w in called),
                  "vlm_seconds": round(sum(w["dt"] for w in called), 1), "video_seconds": round(video_s, 1),
                  "vlm_per_video_second": round(sum(w["dt"] for w in called) / video_s, 3) if video_s else None,
-                 "gpu": gpu_name(), "wall_seconds": round(time.time() - t0, 1)}
+                 "gpu": gpu_name(), "together": a.together, "wall_seconds": round(time.time() - t0, 1)}
         path = out_path(a.out, job)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path + ".part", "w") as f:
             json.dump({"job": {x: job[x] for x in job if x != "call"}, "windows": windows_to_json(ws),
-                       "rows": rows_to_json(rows), "stats": stats}, f)
+                       "rows": rows_to_json(rows), "stats": stats, "made_with": made}, f)
         os.replace(path + ".part", path)
         el = (time.time() - t_start) / 60
         print(f"  [{k}/{len(todo)}] {job['system']:>18s} {rec.id}{' (gaps)' if job['gaps'] else ''}: "

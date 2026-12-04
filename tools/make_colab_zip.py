@@ -11,6 +11,7 @@ import os
 import zipfile
 
 import config as C
+from tools.version import VERSION_FILE, code_version
 
 SKIP_DIRS = {".mnemovenv", "data", ".git", "outputs", "models", "runs", "__pycache__",
              ".pytest_cache", "checkpoints", "evaluation_results", "screenshots", "weights",
@@ -30,6 +31,7 @@ def main(out: str = os.path.join(C.ROOT, "mnemo_code.zip")):
                 path = os.path.join(dirpath, f)
                 z.write(path, os.path.relpath(path, C.ROOT))
                 n += 1
+        z.writestr(VERSION_FILE, code_version())
         for rel in EXTRA_FILES:
             if os.path.exists(os.path.join(C.ROOT, rel)):
                 z.write(os.path.join(C.ROOT, rel), rel)

@@ -20,7 +20,8 @@ import config as C
 from evaluation.recording import WINDOW_S, windows
 from modules.vlm_logger import StateTracker, build_prompt, ingest, replay
 
-STYLES = ("actions", "states", "states-neutral", "states-nocheck")
+CHECK_STYLES = ("states", "states-neutral")
+STYLES = ("actions", "states-nocheck") + CHECK_STYLES
 CHECK_NEUTRAL = """
 CHECK: for each of these, if it is visible in the LAST frame, write a STATE line with its state: {objects}."""
 
@@ -28,7 +29,7 @@ CHECK: for each of these, if it is visible in the LAST frame, write a STATE line
 def prompt_text(style: str, n: int, sec: float, check: list[str], version: str) -> str:
     if style == "actions":
         return build_prompt(n, sec, track_states=False, version=version)
-    if style in ("states-nocheck",) or not check:
+    if style == "states-nocheck" or not check:
         return build_prompt(n, sec, track_states=True, check=None, version=version)
     if style == "states":
         return build_prompt(n, sec, track_states=True, check=check, version=version)
@@ -74,47 +75,54 @@ def gpu_name() -> str:
         return "cpu"
 
 
-def describe(describer, images, seconds: float, prompt: str, n_eff: int) -> str:
-    """One VLM call with exactly this prompt (VLMDescriber pads an odd number of frames, as n_eff assumes)."""
-    def fn(n):
-        assert n == n_eff, (n, n_eff)
-        return prompt
-    return describer._video_call(images, seconds, fn, C.VLM_MAX_NEW_TOKENS, stop_on_loop=C.VLM_FORMAT == "lines")
-
-
 def run_diary(rec, describer, style: str, call: dict | None, cache: PromptCache, version: str,
-              n_frames: int = C.VLM_FRAMES, verbose: bool = False):
+              n_frames: int = C.VLM_FRAMES, together: int = 1, verbose: bool = False):
     """→ (windows, rows). windows: one dict per window with at least 2 frames: k, t, seconds, n, called, check,
     text, dt (VLM seconds, also for answers taken from the cache), cached. rows: the diary (modules.vlm_logger).
-    describer.model_id is part of the cache key, so a 2B and a 4B run never share answers."""
+    describer.model_id is part of the cache key, so a 2B and a 4B run never share answers.
+    together: windows described in one go (their dt is the shared time divided by their number). With a CHECK line the
+    next question depends on the last answer, so those styles always go one by one."""
     assert style in STYLES, style
-    model_id = describer.model_id
-    tracker = None if style == "actions" else StateTracker()
-    out, rows, gpu = [], [], gpu_name()
+    asks = style in CHECK_STYLES
+    tracker = StateTracker() if asks else None
+    out, rows, waiting, gpu = [], [], [], gpu_name()
+
+    def describe_waiting():
+        if not waiting:
+            return
+        t0 = time.time()
+        texts = describer.video_calls([(images, w["seconds"], prompt) for w, images, prompt, _ in waiting])
+        dt = (time.time() - t0) / len(waiting)
+        for (w, _, _, key), text in zip(waiting, texts, strict=True):
+            cache.put(key, text, dt, gpu)
+            w.update(text=text, dt=dt)
+            if verbose:
+                print(f"  [{w['t']:7.1f}s] {dt:4.1f}s | {text[:90]!r}", flush=True)
+        waiting.clear()
+
     for k, fs in windows(rec, fps=n_frames / WINDOW_S):
-        seconds = fs[-1].t - fs[0].t + WINDOW_S / n_frames
-        w = {"k": k, "t": fs[0].t, "ts": fs[0].ts, "seconds": seconds, "n": len(fs),
+        w = {"k": k, "t": fs[0].t, "ts": fs[0].ts, "seconds": fs[-1].t - fs[0].t + WINDOW_S / n_frames, "n": len(fs),
              "called": call is None or bool(call.get(k, False)), "check": [], "text": None, "dt": 0.0,
              "cached": False}
-        if w["called"]:
-            check = tracker.to_check(fs[0].ts) if tracker is not None and style in ("states", "states-neutral") \
-                else []
-            n_eff = len(fs) + len(fs) % 2
-            prompt = prompt_text(style, n_eff, seconds, check, version)
-            key = cache_key(model_id, C.VLM_FRAME_W, rec.id, k, [f.t for f in fs], prompt)
-            hit = cache.get(key)
-            if hit is None:
-                t0 = time.time()
-                text = describe(describer, [f.image for f in fs], seconds, prompt, n_eff)
-                dt = time.time() - t0
-                cache.put(key, text, dt, gpu)
-            else:
-                text, dt = hit["text"], hit["dt"]
-            w.update(check=check, text=text, dt=dt, cached=hit is not None)
-            ingest(w, rows, tracker, None)
-            if verbose:
-                print(f"  [{w['t']:7.1f}s] {'cache' if hit else f'{dt:4.1f}s'} | {text[:90]!r}", flush=True)
         out.append(w)
+        if not w["called"]:
+            continue
+        if asks:
+            w["check"] = tracker.to_check(w["ts"])
+        prompt = prompt_text(style, len(fs) + len(fs) % 2, w["seconds"], w["check"], version)     # frames go in pairs
+        key = cache_key(describer.model_id, C.VLM_FRAME_W, rec.id, k, [f.t for f in fs], prompt)
+        hit = cache.get(key)
+        if hit:
+            w.update(text=hit["text"], dt=hit["dt"], cached=True)
+        else:
+            waiting.append((w, [f.image for f in fs], prompt, key))
+        if asks or len(waiting) >= together:
+            describe_waiting()
+        if asks:
+            ingest(w, rows, tracker, None)
+    describe_waiting()
+    if not asks:
+        rows = replay(out, None, track_states=style != "actions")
     return out, rows
 
 

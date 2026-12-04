@@ -6,6 +6,8 @@ import numpy as np
 
 from evaluation.recording import Part, Recording, _subtract
 from evaluation.diary_runner import PromptCache, prompt_text, rebuild_rows, rows_to_json, run_diary, windows_to_json
+from evaluation.jobs import rec_id, share, val_jobs, validation_recordings
+from tools.version import made_with
 
 
 def _video(path, seconds=20, fps=10):
@@ -23,11 +25,13 @@ class FakeVLM:
     model_id = "fake-4b"
 
     def __init__(self):
-        self.prompts = []
+        self.prompts, self.together = [], []
 
-    def _video_call(self, images, seconds, fn, max_new_tokens, stop_on_loop=False):
-        n = len(images) + len(images) % 2
-        prompt = fn(n)
+    def video_calls(self, clips):
+        self.together.append(len(clips))
+        return [self.answer(images, prompt) for images, _, prompt in clips]
+
+    def answer(self, images, prompt):
         self.prompts.append(prompt)
         k = round(float(images[0][0, 0, 0]) / 50)
         if k == 0:
@@ -55,6 +59,19 @@ def test_captions_never_see_a_check_line_and_miss_the_close(tmp_path):
     _, rows = run_diary(rec, vlm, "actions", None, PromptCache(None), "lines-v3")
     assert not any("CHECK:" in p for p in vlm.prompts)
     assert not any(r["verb"] == "closes" for r in rows)
+
+
+def test_several_windows_at_once_give_the_same_diary(tmp_path):
+    rec = _rec(_video(tmp_path / "v.mp4"))
+    for style in ("actions", "states-nocheck"):
+        one, three = FakeVLM(), FakeVLM()
+        ws1, rows1 = run_diary(rec, one, style, None, PromptCache(None), "lines-v3")
+        ws3, rows3 = run_diary(rec, three, style, None, PromptCache(None), "lines-v3", together=3)
+        assert one.together == [1] * 5 and three.together == [3, 2]
+        assert rows1 == rows3 and [w["text"] for w in ws1] == [w["text"] for w in ws3]
+    check = FakeVLM()                                     # with a CHECK line the next question needs the last answer
+    run_diary(rec, check, "states", None, PromptCache(None), "lines-v3", together=3)
+    assert check.together == [1] * 5
 
 
 def test_answers_are_reused_only_for_the_identical_prompt(tmp_path):
@@ -106,3 +123,17 @@ def test_prompt_styles_differ_only_where_they_should():
     assert a == prompt_text("states-nocheck", 8, 4.0, ["fridge"], "lines-v3")
     assert "CHECK:" in prompt_text("states", 8, 4.0, ["fridge"], "lines-v3")
     assert "STATE" not in prompt_text("actions", 8, 4.0, ["fridge"], "lines-v3").split("Answer")[0][-50:]
+
+
+def test_two_gpus_finish_together_and_never_share_a_recording():
+    jobs = val_jobs()
+    shares = [share(jobs, i, 2) for i in range(2)]
+    assert shares[0] | shares[1] == {rec_id(j["rec"]) for j in jobs} and not shares[0] & shares[1]
+    hours = [sum(r["recorded_s"] if "recorded_s" in r else r["length"] for r in validation_recordings()
+                 if rec_id(r) in s) / 3600 for s in shares]
+    assert sum(hours) > 5 and max(hours) / min(hours) < 1.2
+
+
+def test_results_name_their_code_and_packages():
+    made = made_with()
+    assert made["code"] != "unknown" and made["transformers"] and made["torch"]
