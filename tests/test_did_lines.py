@@ -38,7 +38,7 @@ def actions(line: str) -> list[tuple]:
     ("picks up | box | floor -> holds it", [("picks up", "box", "floor")]),
     ("closes | fridge -> closes", [("closes", "fridge", None)]),
     # plain text
-    ("moves camera -> window", [("moves", "camera", "window")]),
+    ("moves chair -> window", [("moves", "chair", "window")]),
     ("holds phone -> window, puts down phone -> bed", [("holds", "phone", "window"), ("puts down", "phone", "bed")]),
     ("picks up water bottle -> pours water into glass -> puts down water bottle",
      [("picks up", "water bottle", None), ("pours", "water", "glass"), ("puts down", "water bottle", None)]),
@@ -72,3 +72,11 @@ def test_a_loop_of_actions_on_one_line_is_cut():
 def test_walking_through_rooms_keeps_every_room():
     out = parse_output("PLACE: home\nDID: walks | -> kitchen\nDID: walks | -> hallway\nDID: walks | -> kitchen")["actions"]
     assert [a["where"] for a in out] == ["kitchen", "hallway"]
+
+
+def test_lines_about_the_camera_or_a_moving_hand_are_left_out():
+    text = "PLACE: kitchen\n" + "\n".join(f"DID: {x}" for x in (
+        "moves | camera left | -", "moves | hands | -", "holds | camera | -", "moves | hand along table | -",
+        "washes | hands | sink", "picks up | camera | table", "moves | hand mixer | counter", "moves | chair | -"))
+    assert [(a["verb"], a["object"]) for a in parse_output(text)["actions"]] == [
+        ("washes", "hands"), ("picks up", "camera"), ("moves", "hand mixer"), ("moves", "chair")]

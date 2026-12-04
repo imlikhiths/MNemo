@@ -23,7 +23,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 |---|---|---|
 | Evaluation plan, data sets, question rules | done | |
 | Prompt for Qwen | chosen (v3) | |
-| Diary lines | read correctly since 4 December | D3 |
+| Diary lines | read correctly, empty ones left out | |
 | State memory | rewritten, clearly better on the videos we have | **D2: one Kaggle run, then the decision** |
 | Small model that picks the moments to describe | trained on 491 kitchen pieces | M2 |
 | Medicine, drinking, eating | our detector cannot see them yet | I1 |
@@ -55,9 +55,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
     - The new memory (`modules/state_memory.py`) keeps a probability for each object. It knows that a fridge is open for seconds and a stove is on for minutes. It writes no diary lines and asks no questions.
     - Telling open from closed for doors and taps on 60 validation clips (0.5 is guessing): new memory 0.86, old memory 0.75, diary lines alone 0.51.
   - **Done when:** the same holds with Qwen's answers to the new question, on all validation videos, and the diary loses no true actions compared with today. Then the numbers go into the plan and the old memory is removed.
-- [ ] **D3. Lines that say nothing** `P1` (after D1)
-  - **What:** the diary has hundreds of lines such as "moves camera" or "moves hand". They hide the useful ones.
-  - **Done when:** they are gone and the number of true actions found has not dropped.
+- [x] **D3. Lines that say nothing** (4 Dec)
+  - "moves camera", "moves hand" and similar lines are left out: 7% of all lines with prompt v3. The prompt test gives exactly the same numbers, so no true action was lost. "Washes hands" stays.
 - [ ] **D4. Train our own diary writer** `needs your decision`
   - **What:** Qwen as it comes finds 29% of the labelled kitchen actions (10% by luck). We can train a copy of it on 521 kitchen pieces from 22 people (7,869 labelled actions) and on the Charades-Ego homes. It should find more, write shorter lines and so run faster than real time. It would also be our own model, which answers "what is yours if you use Qwen?". Two or three Kaggle runs. Every system we compare would be tested with the same writer, and once more with the original Qwen.
   - **Done when:** on validation people it finds clearly more actions above luck than the original, and the diary stays as good outside kitchens. If not, we keep the original.

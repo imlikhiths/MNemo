@@ -332,6 +332,11 @@ _NOT_A_PLACE = re.compile(r"with\b.*|it\b.*|holds?\b.*|open|closed|on|off|same p
                           r"(?:(?:in|on|to|into|from) )?(?:the )?(?:(?:left|right|both|other|user'?s?) )?"
                           r"(?:hands?|mouth|air|body|fingers?)")
 
+# The camera and the hands move all the time: "moves | camera left", "moves | hands" say nothing about the user's day.
+_IDLE = re.compile(r"(?:moves|pans|adjusts|holds|raises|rests|places) (?:(?:the|left|right|both|user'?s?) )*"
+                   r"(?:camera|hands?|arms?|fingers?|legs?|foot|feet|head|body)"
+                   r"(?: (?:up|down|left|right|around|along|forward|back|away|over|across|to|towards?|from)\b.*)?")
+
 
 class _Action:
     """One action of a DID line while the line is read. field: what the next "|" field is (1 object, 2 and more place)."""
@@ -418,7 +423,8 @@ def _did_actions(body: str) -> list[dict]:
                 cur.places.append(tok)
                 cur.field = 3
         sep = None
-    return [a.row() for a in acts if a.real] + [a for m in more for a in _did_actions(m)]
+    rows = [a.row() for a in acts if a.real] + [a for m in more for a in _did_actions(m)]
+    return [r for r in rows if not _IDLE.fullmatch(f"{r['verb']} {r['object']}")]
 
 
 def _parse_lines(text: str, out: dict) -> dict:
