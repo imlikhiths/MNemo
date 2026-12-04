@@ -307,33 +307,118 @@ def canon_verb(verb: str) -> str:
     return " ".join([w] + words[1:])
 
 
+# ── DID lines ──
+# Asked for: "verb | object | where". What Qwen also writes (14,331 real lines of the prompt test):
+#   picks up | plastic bag -> kitchen counter                  the place after an arrow
+#   picks up | cup | table -> puts down | cup | sink           several actions in a row
+#   picks up bottle -> fridge, pours bottle -> pot             plain text
+#   picks up | box | floor -> holds it                         what the hand does meanwhile: not an action
+#   closes cupboard -> cupboard = closed                       a state inside a DID line
+# One rule covers them all: after an arrow, a verb starts the next action and anything else is a place.
+
+# First words of the verbs that can follow an arrow: the fixed list plus those Qwen uses on its own.
+_NEXT_VERBS = {v.split()[0] for v in _KNOWN_VERBS} | set(
+    "adjusts bends carries covers drops flips folds leans lifts moves places pulls pushes puts reaches removes rinses "
+    "rubs scoops scrolls shakes sits sprays spreads squeezes stands steps sweeps touches turns twists unscrews uses "
+    "walks watches writes".split())
+_PARTICLES = {"up", "down", "away", "forward", "back", "around", "out", "together"}     # "walks away": one verb
+_VERB_PREPS = {("looks", "at"), ("types", "on"), ("writes", "on"), ("writes", "in"), ("plugs", "in")}
+_PREP = (r"(?:on top of|in front of|next to|away from|out of|on|in|into|onto|to|toward|towards|from|at|inside|under|near|"
+         r"behind|beside|above|over|through|across|against)")
+_PREP_ONLY = re.compile(_PREP)
+_PLACE_FIRST = re.compile(rf"(?:{_PREP}|with)\b")                           # "to kitchen", "with left hand"
+_PLACE_INSIDE = re.compile(rf"(.+?)\s+(?:back\s+)?({_PREP}\s+.+)")          # "water into glass"
+_NOT_A_PLACE = re.compile(r"with\b.*|it\b.*|holds?\b.*|open|closed|on|off|same place|not visible|"
+                          r"(?:(?:in|on|to|into|from) )?(?:the )?(?:(?:left|right|both|other|user'?s?) )?"
+                          r"(?:hands?|mouth|air|body|fingers?)")
+
+
+class _Action:
+    """One action of a DID line while the line is read. field: what the next "|" field is (1 object, 2 and more place)."""
+
+    def __init__(self, verb: str, before: "_Action | None"):
+        self.verb, self.object, self.places, self.field = verb, None, [], 1
+        self.last_object = before and (before.object or before.last_object)      # "... | cup -> puts it down": it = the cup
+        self.real = before is None or verb != "holds"                            # "... -> holds it" is not an action
+
+    def name(self, text: str, plain: bool = False):
+        """The object. plain: from plain text, where the place follows the object ("water into glass")."""
+        self.field = 2
+        if _PLACE_FIRST.match(text):
+            self.places.append(text)
+            return
+        m = _PLACE_INSIDE.fullmatch(text) if plain else None
+        if m:
+            text = m.group(1)
+            self.places.append(m.group(2))
+        if text in ("it", "them"):
+            text = self.last_object
+        self.object = ", ".join(x for x in (self.object, text) if x) or None      # "plates, cups" is one object
+
+    def row(self) -> dict:
+        obj = self.object or (self.last_object if self.verb in _KNOWN_VERBS else None)     # "... -> puts down"
+        places = []
+        for p in self.places:
+            if places and _PREP_ONLY.fullmatch(places[-1]):                        # "holds | cracker | on | plate"
+                places[-1] += " " + p
+            else:
+                places.append(p)
+        places = [re.sub(r"^(?:from|to|into) (?:the )?", "", p) for p in places if not _NOT_A_PLACE.fullmatch(p)]
+        places = [p for p in places if p and p != obj and not _PREP_ONLY.fullmatch(p)]
+        where = None
+        if places:                                            # "floor -> table": picked up FROM the first, put ON the last
+            where = places[0] if self.verb.split()[0] in ("picks", "takes", "removes") else places[-1]
+        return {"verb": canon_verb(self.verb), "object": obj, "where": where}
+
+
+def _split_verb(text: str, after_arrow: bool) -> tuple[str, str] | None:
+    """"puts down cup" → ("puts down", "cup"); after an arrow only when it starts with a verb, else None (a place)."""
+    w = text.split()
+    if after_arrow and w[0] not in _NEXT_VERBS:
+        return None
+    if len(w) > 2 and f"{w[0]} {w[-1]}" in _KNOWN_VERBS:                            # "puts food down"
+        return f"{w[0]} {w[-1]}", " ".join(w[1:-1])
+    known = next((v for v in _KNOWN_VERBS if text == v or text.startswith(v + " ")), None)
+    n = len(known.split()) if known else 1
+    while n < len(w) and w[n] in _PARTICLES:
+        n += 1
+    if n < len(w) and (w[n - 1], w[n]) in _VERB_PREPS:
+        n += 1
+    return " ".join(w[:n]), " ".join(w[n:])
+
+
 def _did_actions(body: str) -> list[dict]:
-    """One DID line → actions. The asked format is "verb | object | where", but the model often writes
-    "verb object -> where", sometimes several on one line separated by commas (58% of DID lines once a
-    SEEN line was added, 9% before)."""
-    if "|" in body:
-        parts = [x.strip().lower() for x in body.split("|")] + ["", ""]
-        parts[2] = parts[2].removeprefix("->").removesuffix("->").strip()   # "-> counter": the template's arrow
-        items = [parts[:3]]
-    else:
-        items = []
-        for seg in body.split(","):
-            seg = " ".join(seg.lower().split())
-            if not seg:
-                continue
-            verb = next((v for v in _KNOWN_VERBS if seg == v or seg.startswith(v + " ")), None)
-            if verb is None and items:            # "picks up plates, cups -> sink": a list inside the object
-                what, _, where = seg.partition("->")
-                items[-1][1] = ", ".join(x for x in (items[-1][1], what.strip()) if x)
-                items[-1][2] = where.strip() or items[-1][2]
-                continue
-            if verb is None and "->" not in seg:
-                continue
-            verb = verb or seg.split()[0]             # a verb outside the list ("holds phone -> table")
-            what, _, where = seg[len(verb):].partition("->")
-            items.append([verb, what.strip(), where.strip()])
-    return [{"verb": canon_verb(v), "object": None if o in _NONE else o, "where": None if w in _NONE else w}
-            for v, o, w in items if v not in _NONE]
+    """One DID line → its actions [{verb, object, where}]."""
+    first, *more = re.split(r"(?:->\s*)?\bDID\s*:", body, flags=re.I)                # "... -> DID: holds | pen": a new line
+    body = " ".join(first.lower().split())
+    acts: list[_Action] = []
+    sep = None
+    for tok in re.split(r"(->|\|)" if "|" in body else r"(->|,)", body):
+        tok = tok.strip()
+        if tok in ("->", "|", ","):
+            if sep == tok == "|" and acts:                    # "walks | | kitchen": an empty field
+                acts[-1].field += 1
+            sep = tok
+            continue
+        cur = acts[-1] if acts else None
+        if tok in _NONE or "=" in tok or tok == "not visible":
+            if sep == "|" and cur:
+                cur.field += 1
+        else:
+            may_start = cur is None or sep != "|" or cur.field > 2
+            verb = _split_verb(tok, after_arrow=cur is not None) if may_start else None
+            if verb:
+                cur = _Action(verb[0], cur)
+                acts.append(cur)
+                if verb[1]:
+                    cur.name(verb[1], plain=True)
+            elif sep == "," or cur.field == 1 and (sep == "|" or cur.verb in _KNOWN_VERBS):
+                cur.name(tok)                                 # also "picks up -> bottle -> counter"
+            else:
+                cur.places.append(tok)
+                cur.field = 3
+        sep = None
+    return [a.row() for a in acts if a.real] + [a for m in more for a in _did_actions(m)]
 
 
 def _parse_lines(text: str, out: dict) -> dict:
@@ -358,11 +443,16 @@ def _parse_lines(text: str, out: dict) -> dict:
     return out
 
 
+def _what(a: dict) -> tuple:
+    """What makes two lines the same action: verb and object, or the place when there is no object ("walks")."""
+    return a["verb"], a["object"] or a["where"]
+
+
 def _dedupe(out: dict) -> dict:
-    """Same (verb, object) twice in one window is a generation loop, not two actions: keep the first."""
+    """The same action twice in one window is a generation loop, not two actions: keep the first."""
     seen, acts = set(), []
     for a in out["actions"]:
-        key = (a["verb"], a["object"])
+        key = _what(a)
         if key not in seen:
             seen.add(key)
             acts.append(a)
@@ -603,7 +693,7 @@ def ingest(rec: dict, rows: list[dict], tracker: StateTracker | None, store=None
                "source": a["source"]}
         # same action continuing from the previous window → extend it instead of a new row
         prev = rows[-1] if rows else None
-        if (prev and row["verb"] and prev["verb"] == row["verb"] and prev["object"] == row["object"]
+        if (prev and row["verb"] and _what(prev) == _what(row)
                 and (row["ts_start"] - prev["ts_end"]).total_seconds() <= 1.0):
             prev["ts_end"], prev["t_end"] = ts1, row["t_end"]
             prev["seen"] = _union(prev.get("seen"), row["seen"])

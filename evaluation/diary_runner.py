@@ -14,10 +14,11 @@ import hashlib
 import json
 import os
 import time
+from datetime import datetime
 
 import config as C
 from evaluation.recording import WINDOW_S, windows
-from modules.vlm_logger import StateTracker, build_prompt, ingest
+from modules.vlm_logger import StateTracker, build_prompt, ingest, replay
 
 STYLES = ("actions", "states", "states-neutral", "states-nocheck")
 CHECK_NEUTRAL = """
@@ -124,3 +125,11 @@ def rows_to_json(rows: list[dict]) -> list[dict]:
 
 def windows_to_json(ws: list[dict]) -> list[dict]:
     return [dict(w, ts=w["ts"].isoformat()) for w in ws]
+
+
+def rebuild_rows(diary: dict) -> list[dict]:
+    """The diary lines of a saved run, written again from the VLM's saved answers with today's parser and state memory:
+    old runs are always scored with today's code, without a GPU. What the VLM was asked cannot change (its CHECK lines
+    are those of the original run)."""
+    ws = [dict(w, ts=datetime.fromisoformat(w["ts"])) for w in diary["windows"] if w["called"]]
+    return rows_to_json(replay(ws, None, track_states=diary["job"]["style"] != "actions"))

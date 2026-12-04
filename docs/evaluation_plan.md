@@ -261,8 +261,10 @@ This is spread over the team's Kaggle accounts.
 
 Camera-off time is now only the simulated blocks of section 2, as intended. The sessions still contain the same videos in the same order, with the same simulated blocks, so only `at_s` and `timeline_s` changed.
 
+**A0.1 (2026-12-04, before any test run): luck level.** A diary with more lines also matches more true moments by accident. Every "found" number is therefore shown next to its luck level: the average score of the same diary lines moved to nine wrong times in the same recording (`evaluation/luck.py`). Comparisons that count found actions or events (SE1, SE2, gate G2) use what is above the luck level, with a paired bootstrap over recordings. Reason: the draft's state-memory gain (17 → 30 of 69 state actions) turned out to be mostly luck, because the same lines at wrong times still reach 25.
+
 ## Gate results (validation data only)
 
-**G0, prompt (2026-12-03): lines-v3.** Sum of EPIC actions found + EPIC state actions found + intake events found: 275 for lines-v3 (129 + 48 + 98), 160 for lines-v6 (110 + 29 + 21). All 30 validation clips and 11 validation sessions were complete. Full table: `evaluation/gate_results/g0.md`.
+**G0, prompt (2026-12-03): lines-v3.** Sum of EPIC actions found + EPIC state actions found + intake events found: 275 for lines-v3 (129 + 48 + 98), 160 for lines-v6 (110 + 29 + 21). All 30 validation clips and 11 validation sessions were complete. Recalculated on 2026-12-04 from the same saved answers, after the diary-line parser was corrected: 290 and 163, or 195 and 120 above the luck level. The choice is the same. On the kitchen actions alone the two prompts are not clearly different (+10 above luck, 95% range −8 to +25). Full table: `evaluation/gate_results/g0.md`.
 
 Seen while checking G0, on validation data: lines-v3 found 34 of 85 drinking events and 63 of 166 eating events, but only 1 of 22 medicine events. Shifting the true events in time drops drinking and eating to chance, so the timing is right. In most of the medicine clips looked at, the tablet cannot be seen. Any claim about medicine therefore depends on the intake detector (G1).

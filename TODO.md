@@ -44,9 +44,9 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## D. Diary (Qwen's answers become lines)
 
-- [ ] **D1. Places end up inside the object's name** `P0`
-  - **What:** in 691 of 7,183 diary lines (10%) the object reads like "bottle -> kitchen counter". When Qwen puts two actions on one line, the second is lost. Search, counts, answers and the app all read these lines. Code: `_did_actions` in `modules/vlm_logger.py`.
-  - **Done when:** on the saved Qwen answers from the prompt test, no object contains "->" and a line with two actions gives two diary lines. Real examples are unit tests. The prompt-test scores are recalculated and are not lower. The app's tests still pass.
+- [x] **D1. Places end up inside the object's name** (4 Dec)
+  - **Fixed:** all 14,331 lines Qwen wrote in the prompt test are now read correctly: no object or place contains an arrow, and a line with several actions gives several diary lines. Code: `modules/vlm_logger.py`. 28 real lines are unit tests (`tests/test_did_lines.py`).
+  - **Checked:** the prompt test now finds 290 instead of 275 (luck removed: 195), all 191 research tests and 20 app tests pass. The 24 old lines with this fault in the app's own diary were repaired (backup in `backups/`).
 - [ ] **D2. The state memory invents changes** `P0` (after D1)
   - **What:** it writes about 183 open/close/on/off changes per hour of video, and 13% of those we could check were true. It believes almost everything is open: on validation clips it was right for 17 of 20 open moments but only 2 of 30 closed ones. It also adds "is it still open?" to 96% of the questions we send to Qwen, which costs GPU time.
   - **Done when:** on validation videos it beats both today's version and "no state memory" at telling open from closed (today 46%, a coin flip is 50%) and in the share of its lines that are true. Its gain above luck must stay positive (today about +8 of 106 actions). If it cannot do this, we remove it and say so in the paper.
@@ -60,12 +60,12 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - 625 of 1,872 recordings arrived: all three Kaggle runs reached their safe 9-hour stop. No file is damaged. On the clip we compared, every value is the same as on the laptop.
   - Kitchen part, usable now: 491 of 521 training pieces, 12 of 30 validation clips, 3 of 3 validation sessions.
   - Intake part, not usable yet: 115 of 1,307 training videos and 4 of 11 validation sessions, and the hand features carry almost no signal there (see I1).
-- [ ] **F1. The 18 missing validation clips** `P0`
-  - **What:** the videos are already on the laptop, so this takes about 10 minutes and no Kaggle run.
-  - **Done when:** 30 of 30 clips have features and pass the same check as F0.
+- [x] **F1. The 18 missing validation clips** (4 Dec)
+  - 30 of 30 clips have features. On the 12 clips that Kaggle also made, the laptop gives the same values.
 - [ ] **F2. Parallel feature runs choke themselves** `P1`
   - **What:** the object detector raises its thread count in every process (to 8 on the laptop), so parallel processes fight for the processor. With a hard limit of one thread each, the laptop reached 38 frames per second with 8 processes. This very likely explains the slow Kaggle runs too.
-  - **Done when:** the limit is part of `model/perception_store.py` and the Kaggle notebook, and the normal command reaches at least 35 frames per second with 8 processes.
+  - **So far (4 Dec):** the limit is in `model/perception_store.py`, which the Kaggle notebook also uses. A first run reached 31 frames per second, on battery and with other work running.
+  - **Done when:** the normal command reaches at least 35 frames per second with 8 processes and nothing else running.
 - [ ] **F3. A command that checks feature files** `P1`
   - **What:** F0 was done with a one-off script. The final test features need the same check.
   - **Done when:** one command prints the F0 table and fails on a damaged or missing file, with a unit test.
@@ -127,9 +127,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## E. Final evaluation
 
-- [ ] **E1. Show the luck level next to every "found" number** `P0` (before D2 is judged)
-  - **What:** more diary lines mean more lucky matches. This is how the old state-memory claim became too big (see W1).
-  - **Done when:** the calculation is in `evaluation/`, has tests, and is in the plan as a dated amendment before any test run.
+- [x] **E1. Show the luck level next to every "found" number** (4 Dec)
+  - `evaluation/luck.py`, with tests. The prompt test shows it in every column, and the evaluation plan has it as Amendment A0.1.
 - [ ] **E2. Even GPU shares and traceable results** `P1`
   - **What:** in the prompt test one GPU worked 371 minutes and the other 177, because videos were shared by number and not by length. Results also do not record which code and package versions made them.
   - **Done when:** both GPUs finish within 20% of each other, and every result file names its code version and packages.

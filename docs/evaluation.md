@@ -22,6 +22,7 @@ as dated amendments.
 | Perception stored per recording (features for any camera-off condition) | `model/perception_store.py` |
 | Fetching the EPIC pieces | `tools/fetch_epic_sets.py` |
 | Scoring the runs (gate G0 so far) | `evaluation/analyze.py` |
+| Luck level: what the same diary lines find at wrong times | `evaluation/luck.py` |
 | Kaggle notebooks | `colab/epic_fetch.ipynb` (CPU), `colab/diaries.ipynb` (GPU) |
 
 ## Rebuild the sets and check that they are unchanged

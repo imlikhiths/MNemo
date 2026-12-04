@@ -16,6 +16,7 @@ import argparse
 import faulthandler
 import json
 import os
+import sys
 import time
 
 import numpy as np
@@ -168,11 +169,15 @@ def seconds(entry: dict) -> float:
     return float(entry.get("recorded_s") or entry.get("length") or entry.get("timeline_s") or 1800.0)
 
 
-def stage_entries(stage: str, charades_ann: str) -> list[dict]:
-    """[{set, id, entry, clip}] of a stage."""
+def stage_entries(stage: str, charades_ann: str, only: list[str] | None = None) -> list[dict]:
+    """[{set, id, entry, clip}] of a stage (only: just these sets)."""
     from evaluation.sets import SETS_DIR
+    if unknown := set(only or []) - {name for name, _, _ in STAGES[stage]}:
+        raise ValueError(f"not part of stage {stage}: {sorted(unknown)}")
     out = []
     for name, roles, clip in STAGES[stage]:
+        if only and name not in only:
+            continue
         if name == "charades_train":
             from model.train_small import charades_train_entries
             entries = charades_train_entries(charades_ann)
@@ -206,6 +211,7 @@ def main():
     ap.add_argument("--stage", choices=list(STAGES), required=True)
     ap.add_argument("--roots", required=True, help='JSON file: {"epic": ..., "charades": ..., "adl": ...}')
     ap.add_argument("--out", required=True, help="one sub-folder per set")
+    ap.add_argument("--sets", nargs="+", default=None, help="only these sets of the stage, e.g. epic_val_clips")
     ap.add_argument("--share", default="0/1", help="i/n: this run's share of the stage")
     ap.add_argument("--proc", default="0/1", help="i/n: this process's part of the share")
     ap.add_argument("--charades-ann", default="data/charades_ann/CharadesEgo")
@@ -214,6 +220,10 @@ def main():
     ap.add_argument("--limit", type=int, default=None, help="only the N shortest recordings (for a test)")
     a = ap.parse_args()
     faulthandler.enable()                                      # a crash inside a C library still prints where
+    # A hard limit, read when torch loads. torch.set_num_threads is not enough: the detector (ultralytics) raises it
+    # again to 8 in every process, and parallel processes then fight for the processor.
+    os.environ["OMP_THREAD_LIMIT"] = os.environ["OMP_NUM_THREADS"] = str(a.threads)
+    assert "torch" not in sys.modules, "torch is already loaded, so the thread limit would have no effect"
     import cv2
     import torch
     torch.set_num_threads(a.threads)
@@ -224,7 +234,7 @@ def main():
         roots = json.load(f)
     i, n = map(int, a.share.split("/"))
     p, m = map(int, a.proc.split("/"))
-    todo = split(split(stage_entries(a.stage, a.charades_ann), n, i), m, p)
+    todo = split(split(stage_entries(a.stage, a.charades_ann, a.sets), n, i), m, p)
     if a.limit:
         todo = sorted(todo, key=lambda x: seconds(x["entry"]))[:a.limit]
     from modules.perception import Perception

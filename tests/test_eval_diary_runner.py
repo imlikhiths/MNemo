@@ -1,9 +1,11 @@
 # evaluation/diary_runner.py: each system makes its own VLM calls; answers are shared only for identical prompts.
+import json
+
 import cv2
 import numpy as np
 
 from evaluation.recording import Part, Recording, _subtract
-from evaluation.diary_runner import PromptCache, prompt_text, run_diary
+from evaluation.diary_runner import PromptCache, prompt_text, rebuild_rows, rows_to_json, run_diary, windows_to_json
 
 
 def _video(path, seconds=20, fps=10):
@@ -89,6 +91,14 @@ def test_windows_inside_camera_off_time_are_never_described(tmp_path):
     rec, vlm = _rec(_video(tmp_path / "v.mp4"), off=[(4.0, 12.0)]), FakeVLM()
     ws, _ = run_diary(rec, vlm, "states", None, PromptCache(None), "lines-v3")
     assert [w["k"] for w in ws] == [0, 3, 4]
+
+
+def test_saved_answers_give_the_same_diary_again(tmp_path):
+    for style in ("states", "actions"):
+        rec = _rec(_video(tmp_path / f"{style}.mp4"))
+        ws, rows = run_diary(rec, FakeVLM(), style, None, PromptCache(None), "lines-v3")
+        saved = json.loads(json.dumps({"job": {"style": style}, "windows": windows_to_json(ws), "rows": rows_to_json(rows)}))
+        assert rebuild_rows(saved) == saved["rows"] and saved["rows"]
 
 
 def test_prompt_styles_differ_only_where_they_should():
