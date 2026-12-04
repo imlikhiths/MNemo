@@ -22,22 +22,23 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 |---|---|---|
 | Evaluation plan, data sets, question rules | done | |
 | Prompt for Qwen | chosen (v3) | |
-| Diary lines | 10% have a wrong object | **D1, the next task** |
-| State memory | helps a little, but most of its lines are false | D2 |
-| Small model that picks the moments to describe | kitchen features ready, model not trained | M1 |
+| Diary lines | read correctly since 4 December | D3 |
+| State memory | helps a little, but most of its lines are false | **D2, the next task** |
+| Small model that picks the moments to describe | training on the kitchen features | M1 |
 | Medicine, drinking, eating | our detector cannot see them yet | I1 |
 | Answering questions, with "can't tell" | written and unit-tested, never run with Qwen | A1 |
+| Judging and questions by people | pages ready, the team can start | H1, H2 |
 | Final tests | not started | E4 |
 | Paper | to be rewritten; one headline claim is mostly luck | W1 |
 
 ## The path
 
-1. **D1, E1, D2:** make the diary correct. Every later run reads it, and this needs no GPU.
-2. **F1, M1:** train the small model on the kitchen features we downloaded. It runs on the laptop by itself during step 1.
+1. **D2:** make the state memory trustworthy. Every later run reads the diary, and this needs no GPU. (D1 and E1 are done.)
+2. **M1:** train the small model on the kitchen features we downloaded. It runs on the laptop by itself during step 1.
 3. **I1, then I3:** find out whether medicine can be seen at all, and decide what the paper promises.
 4. **M2, M3, A1 to A3:** the remaining choices, on Kaggle, with validation videos only.
 5. **E3:** freeze the system.
-6. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this, so they start early.
+6. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this, so they start now.
 7. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
 
 ---
@@ -46,7 +47,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 - [x] **D1. Places end up inside the object's name** (4 Dec)
   - **Fixed:** all 14,331 lines Qwen wrote in the prompt test are now read correctly: no object or place contains an arrow, and a line with several actions gives several diary lines. Code: `modules/vlm_logger.py`. 28 real lines are unit tests (`tests/test_did_lines.py`).
-  - **Checked:** the prompt test now finds 290 instead of 275 (luck removed: 195), all 191 research tests and 20 app tests pass. The 24 old lines with this fault in the app's own diary were repaired (backup in `backups/`).
+  - **Checked:** with the same saved answers the prompt test finds 15 more true actions than before, all 191 research tests and 20 app tests pass. The 24 old lines with this fault in the app's own diary were repaired (backup in `backups/`).
 - [ ] **D2. The state memory invents changes** `P0` (after D1)
   - **What:** it writes about 183 open/close/on/off changes per hour of video, and 13% of those we could check were true. It believes almost everything is open: on validation clips it was right for 17 of 20 open moments but only 2 of 30 closed ones. It also adds "is it still open?" to 96% of the questions we send to Qwen, which costs GPU time.
   - **Done when:** on validation videos it beats both today's version and "no state memory" at telling open from closed (today 46%, a coin flip is 50%) and in the share of its lines that are true. Its gain above luck must stay positive (today about +8 of 106 actions). If it cannot do this, we remove it and say so in the paper.
@@ -72,7 +73,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **F4. The remaining intake features** `on hold until I1`
   - **What:** 1,192 training videos and 7 validation sessions, 13 hours of video, about 2 hours on the laptop after F2. They are not worth running until I1 has chosen what the detector should look at.
   - **Done when:** all 1,872 recordings have features, or the plan says which ones are not needed.
-- [ ] **F5. Features for the test videos** `P1` (after E3)
+- [ ] **F5. Features for the test videos** `P1` (after E3, H0)
   - **What:** 22 hours of video, on Kaggle. The notebook refuses to start if any test video is missing, which also checks the `engram-epic-test` dataset.
   - **Done when:** every test recording has features and F3 passes.
 
@@ -125,10 +126,16 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **What:** "did I drink this morning?" can only be right if the time range is read correctly.
   - **Done when:** the share of the 150 phrases read exactly right is measured.
 
+- [ ] **A6. Answers are judged by meaning and facts, not by wording** `P1` (before E4)
+  - **What:** Mnemo has no prepared questions or answers. It builds each answer from the diary, so its words will differ from ours. The rules are in the evaluation plan (A0.2). Yes, no, can't tell and times are read from the answer automatically. "Where" and "what" answers are judged by people (H5).
+  - **Done when:** one scoring module applies these rules with unit tests, and on validation questions asked in two wordings at least 90% get the same verdict both times.
+
 ## E. Final evaluation
 
 - [x] **E1. Show the luck level next to every "found" number** (4 Dec)
   - `evaluation/luck.py`, with tests. The prompt test shows it in every column, and the evaluation plan has it as Amendment A0.1.
+- [x] **E6. One meal is one event** (4 Dec)
+  - The test videos label many meals twice, so "eating" had 176 events instead of 117. They are merged in `evaluation/truth.py` with a unit test, and the prompt test was recalculated: v3 finds 261 and v6 156, or 175 and 114 without luck.
 - [ ] **E2. Even GPU shares and traceable results** `P1`
   - **What:** in the prompt test one GPU worked 371 minutes and the other 177, because videos were shared by number and not by length. Results also do not record which code and package versions made them.
   - **Done when:** both GPUs finish within 20% of each other, and every result file names its code version and packages.
@@ -159,18 +166,24 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## H. Tasks for the team (start early, people need time)
 
-- [ ] **H1. Write 200 questions** `P1` (before E4)
-  - **What:** two teammates watch test videos and write questions with the true answer and time, before seeing any result of the system.
-  - **Done when:** a one-page guide and a form exist, and 200 questions are saved.
+- [ ] **H0. Small copies of the 20 home recordings** `P0` (H1, part of H2, F5 and E4 need them)
+  - **What:** run `colab/home_videos.ipynb` on Kaggle (no GPU, 1 to 4 hours, nothing to watch) and save its output as the private dataset `engram-adl`.
+  - **Done when:** the dataset has P_01.MP4 to P_20.MP4 and the team can open it.
+- [ ] **H1. Write 200 questions** `P1` (after H0, before E4)
+  - **What:** two teammates watch 10 home recordings each and write 10 questions per recording with the true answer and time, before seeing any result of the system. Each question is written in two wordings. The page `questions.html` of the team kit leads through it (`evaluation/human/`).
+  - **Done when:** 200 questions are saved and `python -m evaluation.human.kit questions` finds no problem.
 - [ ] **H2. Mark which medicine, drinking and eating moments can be seen at all** `P1` (before E4)
-  - **What:** in 8 medicine clips we looked at, the tablet was almost never visible, and a few videos are not first-person. Two teammates mark each of the 437 test events, without seeing any result. We then report all events and the visible ones.
-  - **Done when:** every event is marked by two people, their agreement is calculated, and the plan has the amendment.
+  - **What:** in 8 medicine clips we looked at, the tablet was almost never visible, and a few videos are not first-person. Two teammates mark each of the 365 test events, without seeing any result. We then report all events and the visible ones (evaluation plan, A0.5). The page is `moments.html` of the team kit.
+  - **Done when:** every event is marked by two people and `python -m evaluation.human.kit moments` has saved the result with their agreement.
 - [ ] **H3. Judge 300 diary lines as right or wrong** `P2` (after E4)
   - **What:** two teammates see a line with its 4 seconds of video, without knowing which system wrote it. They mark it as right, right but not annotated, almost right, or invented.
   - **Done when:** both have judged 300 lines and their agreement is calculated.
 - [ ] **H4. Write 150 time phrases with their exact times** `P2`
   - **What:** one teammate writes phrases such as "after lunch", and another notes the exact time range each one means.
   - **Done when:** 150 phrases with their ranges are saved.
+- [ ] **H5. Judge the "where" and "what" answers** `P2` (after E4)
+  - **What:** about 40 questions need a place, a thing or a number as the answer. Two teammates compare each system's answer with the true one by meaning, without knowing which system wrote it.
+  - **Done when:** both have judged all of them and their agreement is calculated.
 
 ## V. Speed and devices
 
@@ -188,7 +201,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 ## APP. The Mnemo app (`software` repository)
 
 - [ ] **APP1. Use the better prompt** `P1` (after D1, D2)
-  - **What:** the app still uses v6 by default. At home, v3 finds clearly more (194 against 121, luck removed).
+  - **What:** the app still uses v6 by default. At home, v3 finds clearly more (175 against 114, luck removed).
   - **Done when:** the default is v3, the tests pass, and one real recording has gone through with Qwen.
 - [ ] **APP2. Move the frozen system into the app** `P2` (after E3)
   - **What:** the new small models and the "can't tell" answers exist only in the research code today. D1 and D2 reach the app by themselves, because it uses the same file.
@@ -205,6 +218,9 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **W1. Correct the "17 to 30" claim** `P1`
   - **What:** the draft says the state memory raised the state actions found from 17 to 30 of 69. The same lines at wrong times still give 25. The real gain is about 5, and it could be zero (range -0.6 to +13.3). On the new validation videos it is about 8 and clearly above zero (+2.9 to +14.1). The old number is in the README, on the website, in the paper draft, and in the Phase-2 report and slides that were already submitted.
   - **Done when:** README, website and draft show the corrected number.
+- [ ] **W5. Links to the renamed GitHub account** `P2`
+  - **What:** the account is now `imlikhiths`. The old links in the README, on the website and in the paper still work, but only until someone else takes the old name.
+  - **Done when:** no file and no git remote uses the old name.
 - [ ] **W2. Rewrite the paper around the new results** `P1` (after S1)
   - **What:** the draft rests on the old, small tests. The new paper is built on the three main results and says plainly where Mnemo loses.
   - **Done when:** the guide has read the whole draft, and every number in it can be traced to a result file.
@@ -217,9 +233,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## R. Repository
 
-- [ ] **R1. A second copy of this work** `P0`
-  - **What:** the history of all evaluation work since 27 November exists only on this laptop, which restarts often.
-  - **Done when:** the branch `evaluation` is on GitHub (public), or its backup file is on another disk or a private drive.
+- [x] **R1. A second copy of this work** (4 Dec)
+  - The branch `evaluation` is on GitHub and is pushed after every finished task.
 - [ ] **R2. Merge into `main` and update the README** `P2` (after E3)
   - **What:** `main` is what visitors see on GitHub, and it still shows the old state.
   - **Done when:** `main` contains the evaluation, all tests pass, and the README has the new numbers.
@@ -234,10 +249,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Decisions we need
 
-1. **You:** where should the second copy of the code go: GitHub (public) or a private place? (R1)
-2. **You:** which teammates take H1 and H2?
-3. **You and the guide:** what does the paper promise about medicine? (I3, after I1)
-4. **The guide:** is a small questionnaire with caregivers or doctors possible, with ethics approval? Without it we aim for Expert Systems with Applications and keep every claim non-clinical.
+1. **You and the guide:** what does the paper promise about medicine? (I3, after I1)
+2. **The guide:** is a small questionnaire with caregivers or doctors possible, with ethics approval? Without it we aim for Expert Systems with Applications and keep every claim non-clinical.
 
 ## Done and verified
 
@@ -245,7 +258,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [x] Training, validation and test videos chosen once and locked. They rebuild identically (`tests/test_eval_sets.py`).
 - [x] EPIC videos on Kaggle: validation (38 of 38 in the log) and training (the feature notebook refuses to start if one is missing, and it started). The test part is checked in F5.
 - [x] Every system gets its own Qwen run: 82 diaries made on Kaggle without an error (3 Dec).
-- [x] Prompt chosen on validation videos: v3, also with luck removed, 194 against 121 (`evaluation/gate_results/g0.md`, luck check 4 Dec).
+- [x] Prompt chosen on validation videos: v3, also with luck removed, 175 against 114 (`evaluation/gate_results/g0.md`, 4 Dec).
 - [x] Research code: 158 tests pass (3 Dec, `6252f1e`). Mnemo app: 20 of 20 tests pass, with PostgreSQL (4 Dec).
 
 ## Review of 25 November: where each point is handled
@@ -254,7 +267,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 |---|---|
 | 1. The small model wins at one setting only; weak comparisons; few training pieces | M1 to M4, V1, S2 |
 | 2. Small tests, reused outputs, a leading question, strict scoring | locked data sets and own runs (done), D2, E1, E4, H3 |
-| 3. Too few questions, weak comparisons, easy "no" questions | A1, A3, H1, S1 |
+| 3. Too few questions, weak comparisons, easy "no" questions | A1, A3, A6, H1, S1 |
 | 4. Medicine, stove and fridge never tested; "no" mixed up with "not seen"; only kitchens | I1 to I3, H2, A1, S3, E4, E5 |
 | 5. "Wearable" is not shown | V1 to V3 |
 | 6. No clear contribution, old related work | I3, W2, W3 |
@@ -264,6 +277,6 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
-- **4 Dec 2026:** tracker created. Found while checking: D1, D2, F2, the cause behind I1, W1, A2.
+- **4 Dec 2026:** tracker created. Found while checking: D1, D2, F2, the cause behind I1, W1, A2, E6. D1, E1, E6, F1 and R1 finished. The team kit for H1 and H2 is ready.
 - **3 Dec 2026:** prompt v3 chosen.
 - **27 Nov 2026:** evaluation plan fixed.

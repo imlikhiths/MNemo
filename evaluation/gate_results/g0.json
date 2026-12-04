@@ -324,21 +324,21 @@
      "events": 22
     },
     "drink": {
-     "found": 34,
-     "luck": 7.333333333333334,
-     "events": 85
+     "found": 30,
+     "luck": 6.666666666666668,
+     "events": 74
     },
     "eat": {
-     "found": 65,
-     "luck": 21.0,
-     "events": 166
+     "found": 40,
+     "luck": 13.444444444444443,
+     "events": 105
     },
-    "found": 100,
-    "luck": 30.22222222222222,
-    "events": 273
+    "found": 71,
+    "luck": 22.0,
+    "events": 201
    },
-   "total": 290,
-   "total_luck": 94.66666666666666,
+   "total": 261,
+   "total_luck": 86.44444444444444,
    "vlm_per_video_second": 1.143
   },
   "lines-v6": {
@@ -663,21 +663,21 @@
      "events": 22
     },
     "drink": {
-     "found": 11,
+     "found": 8,
      "luck": 2.0,
-     "events": 85
+     "events": 74
     },
     "eat": {
-     "found": 10,
-     "luck": 3.2222222222222223,
-     "events": 166
+     "found": 6,
+     "luck": 2.3333333333333335,
+     "events": 105
     },
-    "found": 21,
-    "luck": 5.333333333333333,
-    "events": 273
+    "found": 14,
+    "luck": 4.444444444444445,
+    "events": 201
    },
-   "total": 163,
-   "total_luck": 43.333333333333336,
+   "total": 156,
+   "total_luck": 42.44444444444444,
    "vlm_per_video_second": 0.897
   },
   "v3_minus_v6_epic_actions_above_luck": {

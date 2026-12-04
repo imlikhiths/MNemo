@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write questions</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #stage { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 18px; align-items: start; }
+  #stage video { width: 100%; max-height: 62vh; }
+  #clock { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  #kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #kinds button { text-align: left; }
+  #kinds .soft { display: block; font-size: 14px; }
+  .time { width: 92px !important; font-variant-numeric: tabular-nums; }
+  #times button { padding-left: 10px; padding-right: 10px; }
+  #list .said { display: block; }
+  @media (max-width: 900px) { #stage { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main id="start">
+  <h1>Write questions about a morning at home</h1>
+  <p>You watch 10 recordings of about 30 minutes. Each one shows a person's morning through a camera on the chest. You then
+  write 10 questions per recording that this person could really ask later. Mnemo has to answer them, and you are the one who
+  knows the true answers.</p>
+  <ol>
+    <li>Ask as the person in the video, at the end of the morning: "Did I brush my teeth?", "Where did I leave my glasses?"</li>
+    <li>Only ask about things you can see in the video.</li>
+    <li>Use your own words, and write each question a second time <b>in different words</b>. Mnemo should understand both.</li>
+    <li>For a "no" question, pick something that could easily have happened but did not.</li>
+    <li>Work alone, and do not look at any result of Mnemo for these videos.</li>
+    <li>You can stop at any time. Your questions are saved on this computer.</li>
+  </ol>
+  <label for="name">Your first name</label>
+  <input type="text" id="name" autocomplete="given-name" style="max-width: 300px">
+  <label>Which half is yours? <span class="soft">The team lead tells you.</span></label>
+  <div class="row"><button class="main" data-half="1">Recordings 1 to 10</button><button class="main" data-half="2">Recordings 11 to 20</button></div>
+  <p style="margin-top: 14px"><button id="load">Continue from a file I downloaded before</button></p>
+</main>
+<main id="menu" hidden>
+  <div class="row bar"><h1 style="margin: 0">Your recordings</h1><button class="main" id="save">Download my questions</button></div>
+  <p id="nosave" class="warn" hidden>This browser cannot save on this computer. Download your questions before you close the page.</p>
+  <p class="soft">Send the file to the team lead when all ten say 10 of 10. You can also send it earlier, as a backup.</p>
+  <table class="card"><tbody id="recs"></tbody></table>
+</main>
+<main id="work" hidden>
+  <div class="row bar"><button id="tomenu">All recordings</button><span id="title" class="soft"></span></div>
+  <div id="stage">
+    <div><video id="v" controls muted playsinline></video>
+      <p id="missing" class="warn" hidden>This video is not in the folder "home" yet (the read-me says where to get it).
+        <button id="pick">Choose the video file</button></p>
+      <div class="row" style="margin-top: 10px"><span id="clock">09:00:00</span>
+      <button data-jump="-10">10 s back</button><button data-jump="10">10 s on</button><span id="speeds" class="row"></span></div>
+      <h2 style="margin-top: 20px">Questions so far</h2><div id="list"></div></div>
+    <form class="card" id="form">
+      <h2>New question</h2>
+      <div id="kinds"></div>
+      <label for="q">Question</label><input type="text" id="q">
+      <label for="q2">The same question in different words</label><input type="text" id="q2">
+      <label for="a">The true answer <span class="soft">as you would tell the person</span></label><input type="text" id="a">
+      <div id="times"><label>When can the answer be seen?</label>
+        <div class="row"><input type="text" class="time" id="t0" placeholder="09:00:00" aria-label="from"><button type="button" data-now="t0">now</button>
+        <span>to</span><input type="text" class="time" id="t1" placeholder="09:00:00" aria-label="to"><button type="button" data-now="t1">now</button></div></div>
+      <p id="wrong" class="warn" hidden style="margin-top: 12px"></p>
+      <div class="row" style="margin-top: 16px"><button class="main" id="add">Save question</button><button type="button" id="cancel" hidden>Cancel</button></div>
+    </form>
+  </div>
+</main>
+<script src="events.js"></script>
+<script src="common.js"></script>
+<script>
+"use strict";
+const KINDS = [
+  ["yes", 3, "It happened", "The answer is yes.", "Did I wash my hands before I cooked?"],
+  ["no", 3, "It did not happen", "The answer is no.", "Did I water the plants?"],
+  ["when", 2, "When?", "The answer is a time.", "When did I last drink something?"],
+  ["what", 2, "Where, what, how many?", "The answer is a place, a thing or a number.", "Where did I leave my glasses?"]];
+const PER = KINDS.reduce((n, k) => n + k[1], 0);
+const v = $("v");
+let name = "", half = 1, data = {}, rec = null, kind = "yes", editing = -1;
+const key = () => "mnemo-questions-" + slug(name);
+const show = (id) => ["start", "menu", "work"].forEach((x) => { $(x).hidden = x !== id; });
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pad = (n) => String(n).padStart(2, "0");
+const clock = (t) => { t = Math.floor(t + 9 * 3600); return `${pad(Math.floor(t / 3600))}:${pad(Math.floor(t / 60) % 60)}:${pad(t % 60)}`; };
+function seconds(text) {                                        // "09:12:30" → seconds since 09:00, or null
+  const m = text.trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  if (!m) return null;
+  const t = (+m[1] - 9) * 3600 + +m[2] * 60 + +(m[3] || 0);
+  return t >= 0 ? t : null;
+}
+const mine = () => RECORDINGS.filter((r, i) => (i < RECORDINGS.length / 2) === (half === 1));
+const of = (r) => data[r.id] || (data[r.id] = []);
+const left = (r, k) => KINDS.find((x) => x[0] === k)[1] - of(r).filter((q) => q.kind === k).length;
+
+function begin(n, h, old) { name = n; half = h; data = old || (Saved.get(key()) || {}).data || {}; menu(); }
+function menu() {
+  v.pause(); show("menu");
+  $("recs").innerHTML = "";
+  for (const r of mine()) {
+    const tr = document.createElement("tr"), n = of(r).length;
+    tr.innerHTML = `<td><button>${r.file.replace(".MP4", "")}</button></td><td>${n >= PER ? "<b>" : ""}${n} of ${PER} questions${n >= PER ? "</b>" : ""}</td>`;
+    tr.querySelector("button").onclick = () => open(r);
+    $("recs").append(tr);
+  }
+}
+function open(r) {
+  rec = r; show("work"); $("missing").hidden = true;
+  $("title").textContent = `Recording ${r.file.replace(".MP4", "")}`;
+  v.src = "home/" + r.file;
+  reset(); draw();
+}
+function draw() {
+  const qs = of(rec);
+  $("list").innerHTML = qs.length ? "" : '<p class="soft">None yet. Watch first, then write.</p>';
+  qs.forEach((q, i) => {
+    const d = document.createElement("p");
+    d.innerHTML = `<b>${esc(q.question)}</b> <span class="said">${esc(q.answer)}</span><span class="soft">${q.from == null ? "" : clock(q.from) + " to " + clock(q.to)}</span> `;
+    const edit = document.createElement("button"), del = document.createElement("button");
+    edit.textContent = "Change"; del.textContent = "Delete";
+    edit.onclick = () => fill(q, i);
+    del.onclick = () => { if (confirm("Delete this question?")) { qs.splice(i, 1); keep(); reset(); draw(); } };
+    d.append(edit, " ", del); $("list").append(d);
+  });
+  $("kinds").innerHTML = "";
+  for (const [k, , title, text] of KINDS) {
+    const b = document.createElement("button"), n = left(rec, k);
+    b.type = "button"; b.setAttribute("aria-pressed", k === kind);
+    b.innerHTML = `${title}<span class="soft">${text} ${n > 0 ? `<b>${n} to go</b>` : "Done"}</span>`;
+    b.onclick = () => { kind = k; draw(); };
+    $("kinds").append(b);
+  }
+  $("q").placeholder = KINDS.find((x) => x[0] === kind)[4];
+  $("times").hidden = kind === "no";
+}
+function reset() {
+  editing = -1; $("cancel").hidden = true; $("wrong").hidden = true;
+  for (const id of ["q", "q2", "a", "t0", "t1"]) $(id).value = "";
+  if (left(rec, kind) <= 0) kind = (KINDS.find(([k]) => left(rec, k) > 0) || [kind])[0];
+}
+function fill(q, i) {
+  editing = i; kind = q.kind; $("cancel").hidden = false; $("wrong").hidden = true;
+  $("q").value = q.question; $("q2").value = q.other_words; $("a").value = q.answer;
+  $("t0").value = q.from == null ? "" : clock(q.from); $("t1").value = q.to == null ? "" : clock(q.to);
+  draw(); $("q").focus();
+}
+function keep() { Saved.set(key(), { half, data }); $("nosave").hidden = Saved.works; }
+function problem(q) {
+  if (!q.question || !q.other_words || !q.answer) return "Please fill in the question, the second wording and the answer.";
+  if (!q.question.endsWith("?") || !q.other_words.endsWith("?")) return "Both wordings must end with a question mark.";
+  if (q.question.toLowerCase() === q.other_words.toLowerCase()) return "The second wording is the same. Please use different words.";
+  if (q.kind === "no") return "";
+  if (q.from == null || q.to == null) return "Please give both times, for example 09:12:30. The \"now\" buttons fill them in.";
+  if (q.to < q.from) return "The second time is before the first one.";
+  if (v.duration && q.from > v.duration) return "The video is shorter than that time.";
+  return "";
+}
+$("form").onsubmit = (e) => {
+  e.preventDefault();
+  const text = (id) => $(id).value.trim().replace(/\s+/g, " ");
+  const q = { kind, question: text("q"), other_words: text("q2"), answer: text("a"),
+              from: kind === "no" ? null : seconds($("t0").value), to: kind === "no" ? null : seconds($("t1").value) };
+  const p = problem(q);
+  $("wrong").textContent = p; $("wrong").hidden = !p;
+  if (p) return;
+  if (editing >= 0) of(rec)[editing] = q; else of(rec).push(q);
+  keep(); reset(); draw(); $("q").focus();
+};
+for (const s of [1, 1.5, 2, 4]) {
+  const b = document.createElement("button");
+  b.textContent = s + "x"; b.setAttribute("aria-pressed", s === 1);
+  b.onclick = () => { v.playbackRate = v.defaultPlaybackRate = s; [...$("speeds").children].forEach((x) => x.setAttribute("aria-pressed", x === b)); };
+  $("speeds").append(b);
+}
+document.querySelectorAll("[data-jump]").forEach((b) => { b.onclick = () => { v.currentTime += +b.dataset.jump; }; });
+document.querySelectorAll("[data-now]").forEach((b) => { b.onclick = () => { $(b.dataset.now).value = clock(v.currentTime); }; });
+document.querySelectorAll("[data-half]").forEach((b) => { b.onclick = () => {
+  if (slug($("name").value)) begin($("name").value.trim(), +b.dataset.half); else $("name").focus(); }; });
+v.ontimeupdate = () => { $("clock").textContent = clock(v.currentTime); };
+v.onerror = () => { $("missing").hidden = false; };
+v.onloadedmetadata = () => { $("missing").hidden = true; };
+$("pick").onclick = () => pickFile("video/*,.MP4", (f) => { v.src = URL.createObjectURL(f); });
+$("cancel").onclick = () => { reset(); draw(); };
+$("tomenu").onclick = menu;
+$("save").onclick = () => download(`questions_${slug(name)}.json`, { task: "questions", name, half, saved: new Date().toISOString(), data });
+$("load").onclick = () => pickFile(".json", async (f) => {
+  const d = JSON.parse(await f.text());
+  if (d.task !== "questions") { alert("This is not a file from this page."); return; }
+  begin(d.name, d.half, d.data);
+});
+</script>
+</body>
+</html>

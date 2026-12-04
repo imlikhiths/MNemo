@@ -58,6 +58,26 @@ def _place(rec: Recording, video: str, v0: float, v1: float) -> tuple[float, flo
     return None
 
 
+def event_id(rec: Recording, e: Event) -> str:
+    """The name people's judgements are stored under (evaluation/human/)."""
+    return f"{rec.id}/{e.kind}/{e.start:.1f}"
+
+
+def _one_per_act(events: list[Event]) -> list[Event]:
+    """Overlapping events of the same intake kind in one video are one event. Charades-Ego labels many meals twice
+    ("eating something" and "eating a sandwich")."""
+    out, last = [], {}
+    for e in sorted(events, key=lambda e: (e.start, e.end)):
+        same = last.get(e.kind) if e.kind else None
+        if same and e.start < same.end:
+            same.end = max(same.end, e.end)
+            same.label += "; " + e.label
+            continue
+        out.append(e)
+        last[e.kind] = e
+    return out
+
+
 def _mark_scored(rec: Recording, events: list[Event]) -> list[Event]:
     for e in events:
         e.scored = not any(e.start < b and a < e.end for a, b in rec.not_scored)
@@ -91,6 +111,7 @@ def charades_events(rec: Recording, ann_dir: str) -> list[Event]:
             for r in csv.DictReader(f):
                 if r["id"] not in videos:
                     continue
+                acts = []
                 for a in (r["actions"] or "").split(";"):
                     bits = a.split()
                     if len(bits) != 3:
@@ -98,7 +119,8 @@ def charades_events(rec: Recording, ann_dir: str) -> list[Event]:
                     code, s, e = bits[0], float(bits[1]), float(bits[2])
                     span = _place(rec, r["id"], s, e) if e > s else None
                     if span:
-                        out.append(Event(span[0], span[1], code, None, CHARADES_KIND.get(code), a))
+                        acts.append(Event(span[0], span[1], code, None, CHARADES_KIND.get(code), a))
+                out += _one_per_act(acts)
     return _mark_scored(rec, out)
 
 
@@ -117,7 +139,7 @@ def adl_events(rec: Recording, adl_ann_dir: str) -> list[Event]:
             span = _place(rec, video, s, e) if e > s else None
             if span:
                 out.append(Event(span[0], span[1], str(lab), None, ADL_KIND.get(lab), line.strip()))
-    return _mark_scored(rec, out)
+    return _mark_scored(rec, _one_per_act(out))
 
 
 def events_for(rec: Recording, roots: dict) -> list[Event]:

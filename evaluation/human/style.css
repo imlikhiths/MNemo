@@ -1,0 +1,31 @@
+/* shared by moments.html and questions.html */
+:root { --ink: #1c2321; --soft: #5b6764; --line: #d5dcda; --page: #f5f7f6; --card: #fff; --main: #0f6b5c; --main-ink: #fff; --warn: #9a3b12; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e8eeec; --soft: #a3b0ac; --line: #35403d; --page: #141918; --card: #1d2422; --main: #4cc2ab; --main-ink: #08211c; --warn: #f0a27a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; }
+[hidden] { display: none !important; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 18px; margin: 0 0 8px; }
+p, ol, ul { margin: 0 0 12px; max-width: 68ch; }
+li { margin: 4px 0; }
+.soft { color: var(--soft); }
+.warn { color: var(--warn); font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bar { justify-content: space-between; margin-bottom: 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+button:hover { border-color: var(--main); }
+button:focus-visible, input:focus-visible, textarea:focus-visible, video:focus-visible { outline: 3px solid var(--main); outline-offset: 1px; }
+button.main { background: var(--main); color: var(--main-ink); border-color: var(--main); font-weight: 600; }
+button[aria-pressed="true"] { border-color: var(--main); box-shadow: inset 0 0 0 1px var(--main); }
+input[type=text], textarea { width: 100%; background: var(--page); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+label .soft { font-weight: 400; }
+video { display: block; background: #000; border-radius: 10px; max-width: 100%; }
+kbd { border: 1px solid var(--line); border-radius: 5px; padding: 0 7px; font: 600 14px/1.6 ui-monospace, monospace; }
+table { border-collapse: collapse; width: 100%; }
+td, th { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you see it?</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #stage { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+  #stage video { width: 100%; max-height: 72vh; }
+  #choices { display: grid; gap: 10px; }
+  #choices button { text-align: left; padding: 12px 14px; }
+  #choices b { display: block; }
+  @media (max-width: 800px) { #stage { grid-template-columns: 1fr; } #stage video { max-height: 52vh; } }
+</style>
+</head>
+<body>
+<main id="start">
+  <h1>Can you see it?</h1>
+  <p>You will see short first-person clips of people taking medicine, drinking or eating. For each one, say whether a
+  viewer could notice it <b>from the picture alone</b>. That tells us which moments Mnemo can be blamed for missing.</p>
+  <ol>
+    <li>Judge only what you see. Do not guess from the question.</li>
+    <li>Do not talk about single clips with the other person who does this. We need two separate opinions.</li>
+    <li>Use the number keys <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd>. Most clips take 5 seconds.</li>
+    <li>You can stop at any time. Your answers are saved on this computer.</li>
+    <li>At the end, press <b>Download my answers</b> and send the file to the team lead.</li>
+  </ol>
+  <label for="name">Your first name</label>
+  <div class="row" style="max-width: 420px"><input type="text" id="name" autocomplete="given-name" style="flex: 1; width: auto">
+  <button class="main" id="go">Start</button></div>
+  <p style="margin-top: 14px"><button id="load">Continue from a file I downloaded before</button></p>
+</main>
+<main id="work" hidden>
+  <div class="row bar"><span id="count"></span><span class="row">
+    <button id="back">Back</button><button id="save">Download my answers</button></span></div>
+  <p id="nosave" class="warn" hidden>This browser cannot save on this computer. Download your answers before you close the page.</p>
+  <div id="stage">
+    <div><video id="v" muted playsinline></video>
+      <div class="row" style="margin-top: 10px"><button id="again">Play again</button><span class="soft">Speed</span>
+      <span id="speeds" class="row"></span></div>
+      <p id="missing" class="warn" hidden></p></div>
+    <div class="card"><h2 id="question"></h2><div id="choices"></div></div>
+  </div>
+</main>
+<main id="end" hidden>
+  <h1>All done, thank you!</h1>
+  <p>Please download your answers now and send the file to the team lead.</p>
+  <p><button class="main" id="save2">Download my answers</button> <button id="check">Look at my answers again</button></p>
+</main>
+<script src="events.js"></script>
+<script src="common.js"></script>
+<script>
+"use strict";
+const ASK = { medicine: "take medicine", drink: "drink something", eat: "eat something" };
+const CHOICES = [
+  ["clear", "Yes, I can see it", "The tablet, cup or food is lifted to the face."],
+  ["hint", "Only a hint", "I see the tablets, the cup or the food, but not the moment itself."],
+  ["no", "No", "Nothing in the picture shows it."],
+  ["other", "Filmed by someone else", "It is not what the person sees, or the video is broken."]];
+const v = $("v");
+let name = "", list = [], at = 0, answers = {}, from = 0, to = 0, speed = 1;
+const key = () => "mnemo-moments-" + slug(name);
+const show = (id) => ["start", "work", "end"].forEach((x) => { $(x).hidden = x !== id; });
+
+CHOICES.forEach(([value, title, text], i) => {
+  const b = document.createElement("button");
+  b.dataset.value = value;
+  b.innerHTML = `<b><kbd>${i + 1}</kbd> ${title}</b><span class="soft">${text}</span>`;
+  b.onclick = () => answer(value);
+  $("choices").append(b);
+});
+for (const s of [1, 2, 4]) {
+  const b = document.createElement("button");
+  b.textContent = s + "x"; b.setAttribute("aria-pressed", s === 1);
+  b.onclick = () => { speed = s; v.playbackRate = s; [...$("speeds").children].forEach((x) => x.setAttribute("aria-pressed", x === b)); };
+  $("speeds").append(b);
+}
+function begin(n, old) {
+  name = n;
+  answers = old || Saved.get(key()) || {};
+  // the clips in this folder first, the long home videos last and grouped, because they need their own files
+  list = shuffled(EVENTS.filter((e) => e.set !== "adl"), slug(name)).concat(EVENTS.filter((e) => e.set === "adl"));
+  at = list.findIndex((e) => !answers[e.id]);
+  if (at < 0) { at = list.length - 1; show("end"); return; }
+  show("work"); draw();
+}
+function draw() {
+  const e = list[at];
+  $("count").textContent = `Clip ${at + 1} of ${list.length} · ${Object.keys(answers).length} answered`;
+  $("question").textContent = `Can you see the person ${ASK[e.kind]}?`;
+  [...$("choices").children].forEach((b) => b.setAttribute("aria-pressed", answers[e.id] === b.dataset.value));
+  $("back").disabled = at === 0;
+  $("missing").hidden = true;
+  const src = (e.set === "adl" ? "home/" : "videos/") + e.file;
+  from = Math.max(0, e.from - 1); to = e.to + 1;
+  if (v.getAttribute("src") !== src) { v.src = src; } else { play(); }
+}
+function play() { v.currentTime = from; v.playbackRate = speed; v.play().catch(() => {}); }
+v.onloadedmetadata = () => { to = Math.min(to, v.duration - 0.05); play(); };
+v.ontimeupdate = () => { if (v.currentTime >= to) play(); };
+v.onended = play;
+v.onerror = () => {
+  const e = list[at];
+  $("missing").textContent = e.set === "adl"
+    ? `The home video ${e.file} is not in the folder "home" yet. The read-me says where to get it. You can continue later: everything is saved.`
+    : `The video ${e.file} is missing. Is this page still inside its folder, next to the folder "videos"?`;
+  $("missing").hidden = false;
+};
+function answer(value) {
+  answers[list[at].id] = value;
+  Saved.set(key(), answers);
+  $("nosave").hidden = Saved.works;
+  const next = list.findIndex((e, i) => i > at && !answers[e.id]);
+  const open = next >= 0 ? next : list.findIndex((e) => !answers[e.id]);
+  if (open < 0) { v.pause(); show("end"); return; }
+  at = open; draw();
+}
+const save = () => download(`moments_${slug(name)}.json`, { task: "moments", name, saved: new Date().toISOString(), answers });
+$("go").onclick = () => { if (slug($("name").value)) begin($("name").value.trim()); else $("name").focus(); };
+$("name").onkeydown = (e) => { if (e.key === "Enter") $("go").click(); };
+$("load").onclick = () => pickFile(".json", async (f) => {
+  const d = JSON.parse(await f.text());
+  if (d.task !== "moments") { alert("This is not a file from this page."); return; }
+  begin(d.name, { ...(Saved.get("mnemo-moments-" + slug(d.name)) || {}), ...d.answers });
+});
+$("back").onclick = () => { if (at > 0) { at--; draw(); } };
+$("again").onclick = play;
+$("save").onclick = $("save2").onclick = save;
+$("check").onclick = () => { at = 0; show("work"); draw(); };
+document.onkeydown = (e) => {
+  if ($("work").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+  const i = "1234".indexOf(e.key);
+  if (i >= 0) answer(CHOICES[i][0]);
+  else if (e.key === " ") { e.preventDefault(); play(); }
+  else if (e.key === "ArrowLeft" || e.key === "Backspace") $("back").click();
+};
+</script>
+</body>
+</html>
