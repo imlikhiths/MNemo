@@ -1,0 +1,95 @@
+{
+ "habits": {
+  "fridge": {
+   "open_s": 8.4,
+   "per_hour": 8.31
+  },
+  "freezer": {
+   "open_s": 13.7,
+   "per_hour": 0.53
+  },
+  "oven": {
+   "open_s": 11.4,
+   "per_hour": 0.87
+  },
+  "microwave": {
+   "open_s": 7.6,
+   "per_hour": 0.43
+  },
+  "dishwasher": {
+   "open_s": 95.5,
+   "per_hour": 0.55
+  },
+  "washing machine": {
+   "open_s": 34.9,
+   "per_hour": 0.25
+  },
+  "drawer": {
+   "open_s": 6.0,
+   "per_hour": 9.36
+  },
+  "cupboard": {
+   "open_s": 9.0,
+   "per_hour": 14.49
+  },
+  "door": {
+   "open_s": 10.0,
+   "per_hour": 0.02
+  },
+  "tap": {
+   "open_s": 19.0,
+   "per_hour": 21.21
+  },
+  "stove": {
+   "open_s": 518.8,
+   "per_hour": 2.4
+  },
+  "light": {
+   "open_s": 1069.7,
+   "per_hour": 0.62
+  },
+  "tv": {
+   "open_s": 600.0,
+   "per_hour": 0.05
+  },
+  "oven power": {
+   "open_s": 530.0,
+   "per_hour": 0.53
+  },
+  "microwave power": {
+   "open_s": 110.8,
+   "per_hour": 0.23
+  },
+  "dishwasher power": {
+   "open_s": 600.0,
+   "per_hour": 0.02
+  },
+  "washing machine power": {
+   "open_s": 600.0,
+   "per_hour": 0.3
+  }
+ },
+ "tells": {
+  "door": {
+   "opens": 43.589,
+   "closes": 32.677,
+   "open": 26.624,
+   "closed": 8.99,
+   "nothing": 0.007
+  },
+  "tap": {
+   "opens": 377.094,
+   "closes": 15.569,
+   "open": 6.556,
+   "closed": 3.929,
+   "nothing": 0.008
+  },
+  "power": {
+   "opens": 20.0,
+   "closes": 0.05,
+   "open": 1.0,
+   "closed": 1.0,
+   "nothing": 1.0
+  }
+ }
+}

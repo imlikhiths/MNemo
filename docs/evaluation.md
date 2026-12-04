@@ -15,7 +15,8 @@ as dated amendments.
 | Which windows each system describes (ENGRAM and the matched baselines) | `evaluation/selectors.py` |
 | One diary per system with its own VLM calls (prompt-keyed cache) | `evaluation/diary_runner.py` |
 | GPU job lists and the runner used on Kaggle | `evaluation/jobs.py`, `evaluation/run_diaries.py` |
-| Object-state probes and beliefs (is the fridge open at time t?) | `evaluation/state_probes.py` |
+| What is open or switched on: the true state, and how a memory is scored | `evaluation/state_probes.py` |
+| The state memory (a probability per object) and how it is fitted | `modules/state_memory.py`, `evaluation/fit_state_memory.py` |
 | Answers with the coverage rule ("can't tell" when the time was not seen) | `query/coverage_qa.py` |
 | Baselines: LLoVi-style captions, the VLM asked directly | `evaluation/qa_baselines.py` |
 | Small models v2 (HOI-TCN v2, intake detector) and their training | `model/small_tcn.py`, `model/train_small.py` |
@@ -23,6 +24,7 @@ as dated amendments.
 | Fetching the EPIC pieces | `tools/fetch_epic_sets.py` |
 | Scoring the runs (gate G0 so far) | `evaluation/analyze.py` |
 | Luck level: what the same diary lines find at wrong times | `evaluation/luck.py` |
+| Which code and packages made a result | `tools/version.py` |
 | What people judge and write: visible moments, questions with true answers | `evaluation/human/` |
 | Kaggle notebooks | `colab/epic_fetch.ipynb` and `colab/home_videos.ipynb` (CPU), `colab/diaries.ipynb` (GPU) |
 

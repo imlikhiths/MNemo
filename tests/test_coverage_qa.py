@@ -1,11 +1,9 @@
-# query/coverage_qa.py and evaluation/state_probes.py: answer parsing, the coverage rule, state probes and beliefs.
+# query/coverage_qa.py: answer parsing and the coverage rule.
 from datetime import timedelta
 
 from query.coverage_qa import engram, parse
 from evaluation.questions import Question
 from evaluation.recording import CLOCK0, Part, Recording, _subtract
-from evaluation.state_probes import probes, reports, state_scores, truth_changes
-from evaluation.truth import Event
 
 
 def _rec(off=()):
@@ -73,22 +71,3 @@ def test_prompt_contains_only_rows_of_the_asked_period():
     llm = LLM("YES")
     engram(q, _rec(), [_row(100, "drinks", "tea"), _row(700, "drinks", "water")], llm)
     assert "water" in llm.prompts[0] and "tea" not in llm.prompts[0]
-
-
-def test_state_truth_probes_and_beliefs():
-    evs = [Event(10, 12, "open", "fridge", None, ""), Event(60, 62, "close", "fridge", None, ""),
-           Event(20, 21, "turn-on", "tap", None, ""), Event(30, 31, "turn-off", "tap", None, ""),
-           Event(40, 41, "open", "drawer", None, "")]
-    ch = truth_changes(evs)
-    assert ch == {"fridge": [(12, "open"), (62, "closed")], "tap": [(21, "on"), (31, "off")]}
-    rec = Recording("c", "EPIC-KITCHENS-100", "p", "test", [Part("v", "f", 0, 100, 0)], [Part("v", "f", 0, 100, 0)], 100)
-    pr = probes(rec, ch, step=10)
-    assert ("fridge", 22, "open") in pr and ("fridge", 72, "closed") in pr and not any(t == 62 for _, t, _ in pr)
-    # captions: "opens fridge" row only; state memory: also a STATE line "fridge = closed" at 64 s
-    rows = [{"t": 8, "t_end": 12, "verb": "opens", "object": "fridge"}]
-    win = [{"called": True, "text": "STATE: fridge = closed", "t": 60, "seconds": 4.0}]
-    cap, mem = reports([], rows), reports(win, rows)
-    fridge = [p for p in pr if p[0] == "fridge"]
-    assert state_scores(fridge, cap)["recall_closed_off"] == 0.0              # never learns that it was closed
-    assert state_scores(fridge, mem)["balanced_accuracy"] == 1.0
-    assert state_scores(fridge, cap)["false_closed"] == 0.0

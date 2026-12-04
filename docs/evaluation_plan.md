@@ -275,6 +275,13 @@ Camera-off time is now only the simulated blocks of section 2, as intended. The 
 
 **A0.5 (2026-12-04, before any test run): can the moment be seen at all?** In many medicine clips the tablet is never in view. Two people judge all 365 test events, without seeing any result. Scores are reported for all events, and again for those that both people could see at least a hint of. The main results stay on all events.
 
+**A0.6 (2026-12-04, before any test run): the truth about open and closed (PE2).** Many closings have no label in EPIC-KITCHENS: 113 of 605 fridge openings are followed by another opening. The rule of section 4 would call such a fridge open for minutes. Changes:
+- Only stretches that the order of the labels leaves no doubt about count: open between an opening and the closing that follows it, closed between a closing and the next opening, before a first opening and after a last closing (`evaluation/state_probes.py`).
+- Probes are the ends of all 4-second windows with footage, in clips and sessions alike.
+- An object a system never mentioned counts as closed or off, for every system. Before, it counted as wrong, which no real answer would do.
+- The stove is added, because it is the one people worry about.
+- Besides balanced accuracy we report how often an open moment gets a higher probability than a closed one. That number needs no threshold.
+
 ## Gate results (validation data only)
 
 **G0, prompt (2026-12-03): lines-v3.** Sum of EPIC actions found + EPIC state actions found + intake events found: 275 for lines-v3 (129 + 48 + 98), 160 for lines-v6 (110 + 29 + 21). All 30 validation clips and 11 validation sessions were complete. Recalculated on 2026-12-04 from the same saved answers, after the diary-line parser was corrected and doubly labelled meals were merged (A0.4): 261 and 156, or 175 and 114 above the luck level. The choice is the same. On the kitchen actions alone the two prompts are not clearly different (+10 above luck, 95% range −8 to +25). Full table: `evaluation/gate_results/g0.md`.
