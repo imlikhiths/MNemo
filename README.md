@@ -71,17 +71,13 @@ components.
 | HOI-TCN pick-up / put-down events, held-out people (±1 s) | F1 0.529 (precision 0.45, recall 0.65) |
 | Trigger vs. evenly spaced calls, same budget (74% of windows) | **86 vs. 75** actions kept (gain +11, 95% CI +2 to +20) |
 | VLM time per second of video | 1.64 s → **1.22 s** |
-| Object-state memory: open / close / on / off actions found | **17 → 30** of 69 |
 | Questions about a whole 2.4-hour morning | **76%** correct vs. 66% for the VLM shown the whole morning |
 | Invented events (questions about things that never happened) | **0 of 14** vs. 1 of 14 |
 | "When did I …?" answered with the right clock time | **15 of 24** (the direct VLM cannot tell time) |
 
 <p align="center">
   <img src="docs/figures/fig_trigger.png" alt="Actions found vs share of VLM calls" width="49%">
-  <img src="docs/figures/fig_states.png" alt="Effect of the object-state memory" width="49%">
-</p>
-<p align="center">
-  <img src="docs/figures/fig_timespan.png" alt="Question accuracy over one minute vs a whole morning" width="62%">
+  <img src="docs/figures/fig_timespan.png" alt="Question accuracy over one minute vs a whole morning" width="49%">
 </p>
 
 **Where Mnemo does not win.** These results are reported too:
@@ -90,6 +86,8 @@ components.
 - **Tight budgets.** Below about 60% of calls, evenly spaced calls find as many actions as the trigger or a
   few more (both confidence intervals include zero). The threshold τ = 0.6 was chosen at the knee of this
   curve on the same clips, so the benchmark reports every threshold.
+- **Object-state memory.** With it, the diary found 30 of 69 open, close, on and off actions, against 17 without. Most
+  of that was luck: the same lines moved to wrong times still match 25. A new version is being tested.
 - **"Any action" trigger.** A head trained on the busiest EPIC minutes did not beat the pick-up / put-down
   trigger (`model/train_interaction.py`, kept as a negative result).
 
@@ -116,7 +114,7 @@ The coffee being poured is recorded, but the cup being picked up is not. That is
 
 ### Install
 ```bash
-git clone https://github.com/slikhithreddy22/MNemo.git
+git clone https://github.com/imlikhiths/MNemo.git
 cd MNemo
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
@@ -250,7 +248,7 @@ The paper citation will be added once it is published. Until then:
   title  = {Mnemo: a wearable memory assistant with an interaction-triggered reference diary},
   author = {{The Mnemo authors}},
   year   = {2026},
-  url    = {https://github.com/slikhithreddy22/MNemo}
+  url    = {https://github.com/imlikhiths/MNemo}
 }
 ```
 

@@ -82,7 +82,6 @@ def main():
     qs = [{"q": m["q"], "expect": m["expect"], "mnemo": m["answer"], "mnemo_yes": m["yes"],
            "direct": d["answer"], "direct_yes": d["yes"]} for m, d in zip(lq["questions"]["mnemo"], lq["questions"][direct])]
     full = merge_scores([r["systems"]["+ states"]["score"] for r in results])
-    plain = merge_scores([r["systems"]["captions"]["score"] for r in results])
     m_long, d_long = score_answers(lq["questions"]["mnemo"]), score_answers(lq["questions"][direct])
     data = {
         "morning": {"start": START.strftime("%H:%M"), "clips": len(clips), "gap_min": lq["gap_s"] / 60,
@@ -92,7 +91,6 @@ def main():
         "when": [{"q": w["q"], "answer": w["answer"], "correct": w["correct"]} for w in lq["when"]],
         "example": clip_example(cache, a.clip, a.annotations, vocab),
         "numbers": {"clips": len(results), "true_actions": full["true_actions"],
-                    "state_plain": plain["state_found"], "state_ours": full["state_found"], "state_total": full["state_true"],
                     "morning_acc_mnemo": m_long["accuracy"], "morning_acc_direct": d_long["accuracy"],
                     "morning_invented_mnemo": m_long["no_answered_yes"], "morning_invented_direct": d_long["no_answered_yes"],
                     "morning_no_q": m_long["no_questions"],

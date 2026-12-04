@@ -184,7 +184,6 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line)
     <h2 id="results">What the numbers show</h2>
     <div class="figs">
       <figure><img src="fig_timespan.png" alt="Accuracy over 1 minute versus a 2.4-hour morning. Asking the model directly drops from 88% to 66%; Mnemo stays at 76%."><figcaption>For one minute, the big model can see almost everything in 32 frames. Over a morning it sees one frame every few minutes, while Mnemo’s diary keeps every moment with its time.</figcaption></figure>
-      <figure><img src="fig_states.png" alt="State memory raises opens and closes found from 25% to 43%, all actions from 26% to 31%, and question accuracy from 77% to 80%."><figcaption>Same model answers with and without our state memory. On no clip did it find fewer opens or closes (95% bootstrap range of the gain: +4 to +24).</figcaption></figure>
       <figure><img src="fig_trigger.png" alt="Actions found versus share of model calls. At 74% of calls the trigger finds 86 actions, a fixed rate 75."><figcaption>Every point compares the trigger with evenly spaced windows using the same number of model calls. The trigger wins at about a quarter of calls saved (95% range of the gain: +2 to +20 actions); with bigger savings the fixed rate is better.</figcaption></figure>
     </div>
     <ul class="notes small muted">
@@ -212,7 +211,6 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line)
 
   $('findings').innerHTML = [
     [pct(N.morning_acc_mnemo), `vs ${pct(N.morning_acc_direct)}`, 'of questions about a whole morning answered right, against asking the model directly'],
-    [`${N.state_ours}`, `vs ${N.state_plain} of ${N.state_total}`, 'opens, closes, on/off found with our state memory, against plain captions'],
     [`${N.when_ok}/${N.when_total}`, 'right time', '“When did I …?” questions answered with the correct clock time; the direct model cannot tell time'],
   ].map(([a, b, c]) => `<div class="finding"><span class="num">${a} <small>${b}</small></span><span class="small muted">${c}</span></div>`).join('');
 

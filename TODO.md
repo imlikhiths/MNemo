@@ -30,7 +30,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | Answering questions, with "can't tell" | written and unit-tested, never run with Qwen | A1 |
 | Judging and questions by people | pages ready, the team can start | H1, H2 |
 | Final tests | not started | E4 |
-| Paper | to be rewritten; one headline claim is mostly luck | W1 |
+| Paper | to be rewritten around the new results | W2 |
 
 ## The path
 
@@ -222,12 +222,10 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## W. Paper and public claims
 
-- [ ] **W1. Correct the "17 to 30" claim** `P1`
-  - **What:** the draft says the state memory raised the state actions found from 17 to 30 of 69. The same lines at wrong times still give 25. The real gain is about 5, and it could be zero (range -0.6 to +13.3). On the new validation videos it is about 8 and clearly above zero (+2.9 to +14.1). The old number is in the README, on the website, in the paper draft, and in the Phase-2 report and slides that were already submitted.
-  - **Done when:** README, website and draft show the corrected number.
-- [ ] **W5. Links to the renamed GitHub account** `P2`
-  - **What:** the account is now `imlikhiths`. The old links in the README, on the website and in the paper still work, but only until someone else takes the old name.
-  - **Done when:** no file and no git remote uses the old name.
+- [x] **W1. Correct the "17 to 30" claim** (4 Dec)
+  - The same diary lines at wrong times still match 25 of 69, so the real gain is about 5 and could be zero. The README, the old demo page and the paper draft now say so. The website is corrected too, but not uploaded yet (your decision). The Phase-2 report and slides were already submitted and still have the old number.
+- [x] **W5. Links to the renamed GitHub account** (4 Dec)
+  - README, website, the app's Kaggle notebook and all git remotes use `imlikhiths`.
 - [ ] **W2. Rewrite the paper around the new results** `P1` (after S1)
   - **What:** the draft rests on the old, small tests. The new paper is built on the three main results and says plainly where Mnemo loses.
   - **Done when:** the guide has read the whole draft, and every number in it can be traced to a result file.
