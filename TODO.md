@@ -1,0 +1,270 @@
+# Mnemo: development tracker
+
+This is the single list of what is done, what comes next and what counts as finished. Last updated: **4 December 2026**.
+
+**Rules**
+- We follow "The path" from top to bottom, one task at a time.
+- A box is ticked only after its **Done when** line has been checked. The proof (a test, a number or a commit) is written next to it.
+- A new problem gets its own task as soon as it is found.
+- `P0` blocks what comes after it. `P1` is needed for the paper's main results. `P2` is needed before we submit. `P3` can wait.
+
+**Words used here**
+- **Diary:** the time-stamped lines Mnemo writes, such as "09:14 drinks water".
+- **State memory:** the part that remembers what is open or switched on.
+- **Validation videos:** used for making decisions. **Test videos:** used once, at the very end.
+- **Luck level:** the score the same diary lines get when they are moved to wrong times. Only what is above it counts.
+
+## Where we are
+
+The app works. The paper draft was judged not ready for a Q1 journal on 25 November, because its tests were small and its main claims were not proven. Since then we have built a larger and fairer evaluation. We are now making the remaining decisions on validation videos. **No final test has been run yet, on purpose.**
+
+| Part | State | Next |
+|---|---|---|
+| Evaluation plan, data sets, question rules | done | |
+| Prompt for Qwen | chosen (v3) | |
+| Diary lines | 10% have a wrong object | **D1, the next task** |
+| State memory | helps a little, but most of its lines are false | D2 |
+| Small model that picks the moments to describe | kitchen features ready, model not trained | M1 |
+| Medicine, drinking, eating | our detector cannot see them yet | I1 |
+| Answering questions, with "can't tell" | written and unit-tested, never run with Qwen | A1 |
+| Final tests | not started | E4 |
+| Paper | to be rewritten; one headline claim is mostly luck | W1 |
+
+## The path
+
+1. **D1, E1, D2:** make the diary correct. Every later run reads it, and this needs no GPU.
+2. **F1, M1:** train the small model on the kitchen features we downloaded. It runs on the laptop by itself during step 1.
+3. **I1, then I3:** find out whether medicine can be seen at all, and decide what the paper promises.
+4. **M2, M3, A1 to A3:** the remaining choices, on Kaggle, with validation videos only.
+5. **E3:** freeze the system.
+6. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this, so they start early.
+7. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
+
+---
+
+## D. Diary (Qwen's answers become lines)
+
+- [ ] **D1. Places end up inside the object's name** `P0`
+  - **What:** in 691 of 7,183 diary lines (10%) the object reads like "bottle -> kitchen counter". When Qwen puts two actions on one line, the second is lost. Search, counts, answers and the app all read these lines. Code: `_did_actions` in `modules/vlm_logger.py`.
+  - **Done when:** on the saved Qwen answers from the prompt test, no object contains "->" and a line with two actions gives two diary lines. Real examples are unit tests. The prompt-test scores are recalculated and are not lower. The app's tests still pass.
+- [ ] **D2. The state memory invents changes** `P0` (after D1)
+  - **What:** it writes about 183 open/close/on/off changes per hour of video, and 13% of those we could check were true. It believes almost everything is open: on validation clips it was right for 17 of 20 open moments but only 2 of 30 closed ones. It also adds "is it still open?" to 96% of the questions we send to Qwen, which costs GPU time.
+  - **Done when:** on validation videos it beats both today's version and "no state memory" at telling open from closed (today 46%, a coin flip is 50%) and in the share of its lines that are true. Its gain above luck must stay positive (today about +8 of 106 actions). If it cannot do this, we remove it and say so in the paper.
+- [ ] **D3. Lines that say nothing** `P1` (after D1)
+  - **What:** the diary has hundreds of lines such as "moves camera" or "moves hand". They hide the useful ones.
+  - **Done when:** they are gone and the number of true actions found has not dropped.
+
+## F. Features (hands and objects found in the videos)
+
+- [x] **F0. Check the downloaded feature files** (4 Dec)
+  - 625 of 1,872 recordings arrived: all three Kaggle runs reached their safe 9-hour stop. No file is damaged. On the clip we compared, every value is the same as on the laptop.
+  - Kitchen part, usable now: 491 of 521 training pieces, 12 of 30 validation clips, 3 of 3 validation sessions.
+  - Intake part, not usable yet: 115 of 1,307 training videos and 4 of 11 validation sessions, and the hand features carry almost no signal there (see I1).
+- [ ] **F1. The 18 missing validation clips** `P0`
+  - **What:** the videos are already on the laptop, so this takes about 10 minutes and no Kaggle run.
+  - **Done when:** 30 of 30 clips have features and pass the same check as F0.
+- [ ] **F2. Parallel feature runs choke themselves** `P1`
+  - **What:** the object detector raises its thread count in every process (to 8 on the laptop), so parallel processes fight for the processor. With a hard limit of one thread each, the laptop reached 38 frames per second with 8 processes. This very likely explains the slow Kaggle runs too.
+  - **Done when:** the limit is part of `model/perception_store.py` and the Kaggle notebook, and the normal command reaches at least 35 frames per second with 8 processes.
+- [ ] **F3. A command that checks feature files** `P1`
+  - **What:** F0 was done with a one-off script. The final test features need the same check.
+  - **Done when:** one command prints the F0 table and fails on a damaged or missing file, with a unit test.
+- [ ] **F4. The remaining intake features** `on hold until I1`
+  - **What:** 1,192 training videos and 7 validation sessions, 13 hours of video, about 2 hours on the laptop after F2. They are not worth running until I1 has chosen what the detector should look at.
+  - **Done when:** all 1,872 recordings have features, or the plan says which ones are not needed.
+- [ ] **F5. Features for the test videos** `P1` (after E3)
+  - **What:** 22 hours of video, on Kaggle. The notebook refuses to start if any test video is missing, which also checks the `engram-epic-test` dataset.
+  - **Done when:** every test recording has features and F3 passes.
+
+## M. Small model that picks the moments worth describing
+
+- [ ] **M1. Train it on the downloaded kitchen features** `P0`
+  - **What:** the old model learned from 68 pieces and knew only pick-up and put-down. The new one has 491 pieces from 22 people and also learns open, close and switch. A short trial beat chance: 0.55 against 0.40, and 0.37 against 0.24. Needs about an hour on the laptop. Code: `model/train_small.py`.
+  - **Done when:** 5 training runs are scored on the validation people, their average and spread are written here, and the best one on validation is saved.
+- [ ] **M2. Turn its scores into "describe" or "skip" for every video** `P1` (after F1, M1)
+  - **What:** the decision code exists (`evaluation/selectors.py`). The Kaggle job lists for this stage do not. The old model is included for comparison.
+  - **Done when:** the job list covers our model at several thresholds and every simple rule with the same number of Qwen calls, and a dry run on the laptop passes.
+- [ ] **M3. Choose its threshold and compare it with simple rules** `P1` (after D2, M2; Kaggle GPU)
+  - **What:** gate G2 of the evaluation plan. The simple rules are evenly spaced, random, picture change, hand movement and new scene.
+  - **Done when:** the table is saved with luck removed, and the plan records the threshold and what we may claim about the model.
+- [ ] **M4. Hand-contact detector as a comparison** `P1`
+  - **What:** the review asks for it by name (Shan et al. 2020).
+  - **Done when:** it has run on the validation clips, or the reason it cannot be installed is written in the reply to the review.
+
+## I. Medicine, drinking and eating
+
+- [ ] **I1. Find something that can see them** `P0`
+  - **What:** a trial detector was no better than chance for medicine (0.03 against 0.03) and eating (0.10 against 0.09), and slightly better for drinking (0.16 against 0.08). The reason: in these videos a hand is found in only 13 to 19% of the frames, against about 55% in kitchens. Often no hand is in view at all. Qwen also recognised medicine in only 1 of 22 cases. We will compare the hand features with picture features from a small ready-made image model, on the same people. About an hour on the laptop.
+  - **Watch out:** these videos come from a forehead camera, which tips up when someone drinks. Our camera sits on the chest and does not. The chosen input must also work without camera movement.
+  - **Done when:** both inputs are scored on the validation people and the better one is written into the plan with its distance from chance. If nothing beats chance for medicine, that is written down too.
+- [ ] **I2. Train the detector with that input** `P1` (after I1)
+  - **What:** 5 training runs, and the best one on validation is kept. Its alarms also feed the "can't tell" answers.
+  - **Done when:** gate G1 is decided: at least 70% of events found, with at least 30% of its alarms correct.
+- [ ] **I3. Decide what the paper promises about medicine** `P1` (after I1; you and the guide)
+  - **What:** "Did I take my tablets?" is the example the paper opens with. If medicine cannot be detected, the paper has to lead with drinking, eating and appliances, and report medicine as an open problem.
+  - **Done when:** the decision and the paper's title are written in the plan.
+- [ ] **I4. Look for clearer medicine clips in Ego4D** `P2`
+  - **What:** its written descriptions can be searched for "pill" and "medicine", and its videos may show the hands better. The access keys may need renewing.
+  - **Done when:** we know how many there are and whether they are worth adding to the training.
+
+## A. Answering questions
+
+- [ ] **A1. Run the answering with the real Qwen** `P1` (after D2; Kaggle GPU)
+  - **What:** three systems have to answer the same questions: Mnemo with "can't tell", captions plus a language model, and Qwen asked directly. They are written and unit-tested (`query/coverage_qa.py`, `evaluation/qa_baselines.py`) but have never run with Qwen. The Kaggle runner is missing.
+  - **Done when:** all three answer the validation questions on Kaggle and at least 98% of the answers can be read automatically.
+- [ ] **A2. One way of answering for the app and the paper** `P1` (before E3)
+  - **What:** the app answers with its own rules (`software/services/api/answers.py`) and the evaluation with another module. The paper has to test what the app really does.
+  - **Done when:** both use the same module and both test suites pass.
+- [ ] **A3. How many frames "Qwen asked directly" can take** `P1` (gate G3)
+  - **What:** this comparison has to see as much of the video as the GPU allows, or the reviewer will call it unfair.
+  - **Done when:** the largest of 32, 48, 64 or 96 frames that fits on the GPU is written in the plan.
+- [ ] **A4. Test the diary search** `P2`
+  - **What:** a right answer needs the right diary line to be found first.
+  - **Done when:** a table shows how often the right line is among the first 5, 10, 20 and 40, for keyword search and for combined search.
+- [ ] **A5. Test time phrases such as "this morning"** `P2` (needs H4)
+  - **What:** "did I drink this morning?" can only be right if the time range is read correctly.
+  - **Done when:** the share of the 150 phrases read exactly right is measured.
+
+## E. Final evaluation
+
+- [ ] **E1. Show the luck level next to every "found" number** `P0` (before D2 is judged)
+  - **What:** more diary lines mean more lucky matches. This is how the old state-memory claim became too big (see W1).
+  - **Done when:** the calculation is in `evaluation/`, has tests, and is in the plan as a dated amendment before any test run.
+- [ ] **E2. Even GPU shares and traceable results** `P1`
+  - **What:** in the prompt test one GPU worked 371 minutes and the other 177, because videos were shared by number and not by length. Results also do not record which code and package versions made them.
+  - **Done when:** both GPUs finish within 20% of each other, and every result file names its code version and packages.
+- [ ] **E3. Freeze the system** `P0` (after D2, M3, I2, A1 to A3)
+  - **What:** after this point nothing is tuned any more. It protects us from "you adjusted it on the test data", one of the review's main points.
+  - **Done when:** one commit lists the prompt, the thresholds, the model files with their fingerprints and the question code, as the evaluation plan requires.
+- [ ] **E4. Final test runs** `P1` (after E3, F5, H1, H2; Kaggle GPU)
+  - **What:** about 85 GPU-hours, or five 9-hour runs on "T4 x2". This is an estimate from the prompt test's speed, and D2 should lower it.
+  - **Done when:** every system has a diary and answers for every test recording. Nobody looks at a score before all of them are complete.
+- [ ] **E5. One full day of one person** `P2`
+  - **What:** the review asks for a long recording and ours are 20 to 30 minutes. EgoLife has whole days.
+  - **Done when:** one day is processed and scored, or the reason for leaving it out is in the reply to the review.
+
+## S. Results and statistics
+
+- [ ] **S1. Score the three main results** `P1`
+  - **What:** dangerous wrong answers, open or closed, and answers over long recordings. With ranges that respect "same person", correction for several comparisons, and the standard test for two systems on the same questions.
+  - **Done when:** the calculation gives the known answer on made-up data in unit tests, then runs on validation, then on test.
+- [ ] **S2. The other results in the plan** `P2`
+  - **What:** cost and waiting time, model size, diary quality, lines that describe other people, and Ego4D.
+  - **Done when:** each item in section 5 of the plan has a table or a written reason.
+- [ ] **S3. "Left open" alerts** `P2` (after D2)
+  - **What:** Mnemo warns when something was left open or switched on. This has never been tested.
+  - **Done when:** correct alerts, missed ones, false alarms per hour and delay are measured.
+- [ ] **S4. Typical mistakes** `P2`
+  - **What:** the review asks what kinds of mistakes Mnemo makes, beyond one good example.
+  - **Done when:** the paper has tables per action and per object, and examples where Mnemo fails.
+
+## H. Tasks for the team (start early, people need time)
+
+- [ ] **H1. Write 200 questions** `P1` (before E4)
+  - **What:** two teammates watch test videos and write questions with the true answer and time, before seeing any result of the system.
+  - **Done when:** a one-page guide and a form exist, and 200 questions are saved.
+- [ ] **H2. Mark which medicine, drinking and eating moments can be seen at all** `P1` (before E4)
+  - **What:** in 8 medicine clips we looked at, the tablet was almost never visible, and a few videos are not first-person. Two teammates mark each of the 437 test events, without seeing any result. We then report all events and the visible ones.
+  - **Done when:** every event is marked by two people, their agreement is calculated, and the plan has the amendment.
+- [ ] **H3. Judge 300 diary lines as right or wrong** `P2` (after E4)
+  - **What:** two teammates see a line with its 4 seconds of video, without knowing which system wrote it. They mark it as right, right but not annotated, almost right, or invented.
+  - **Done when:** both have judged 300 lines and their agreement is calculated.
+- [ ] **H4. Write 150 time phrases with their exact times** `P2`
+  - **What:** one teammate writes phrases such as "after lunch", and another notes the exact time range each one means.
+  - **Done when:** 150 phrases with their ranges are saved.
+
+## V. Speed and devices
+
+- [ ] **V1. Make Qwen faster** `P2` (after D2)
+  - **What:** it needs 1.14 seconds per second of video, so it is slower than real time. Options: the 2B model, 4 pictures instead of 8, 4-bit weights, several windows per call.
+  - **Done when:** a table shows speed against quality on validation videos, and one setting runs below 1.0 with at most 5% fewer actions found.
+- [ ] **V2. Speed, memory and energy on the laptop** `P2`
+  - **What:** the review says "wearable" is not shown. We measure the laptop, since buying a device is not an option.
+  - **Blocked:** the laptop's power counters need a one-time administrator permission.
+  - **Done when:** the small models and a small Qwen are in one table.
+- [ ] **V3. The small model on a phone** `P3`
+  - **What:** on a phone we already own. No recording and nothing to buy.
+  - **Done when:** its speed and memory use are in the V2 table.
+
+## APP. The Mnemo app (`software` repository)
+
+- [ ] **APP1. Use the better prompt** `P1` (after D1, D2)
+  - **What:** the app still uses v6 by default. At home, v3 finds clearly more (194 against 121, luck removed).
+  - **Done when:** the default is v3, the tests pass, and one real recording has gone through with Qwen.
+- [ ] **APP2. Move the frozen system into the app** `P2` (after E3)
+  - **What:** the new small models and the "can't tell" answers exist only in the research code today. D1 and D2 reach the app by themselves, because it uses the same file.
+  - **Done when:** the app and the evaluation give the same answers for the same video.
+- [ ] **APP3. Privacy controls** `P2`
+  - **What:** the diary is only text, but it can still say a lot about someone's day and about other people.
+  - **Done when:** the diary does not describe other people, storage is encrypted, old entries are deleted automatically, and a caregiver sees only the intake log and alerts.
+- [ ] **APP4. Live mode with a short delay** `P3` (after V1)
+  - **What:** live mode exists in the backend, but it has to skip many moments because Qwen is too slow.
+  - **Done when:** a 10-minute live test never lags more than 45 seconds and describes at least 90% of the moments the small model picks.
+
+## W. Paper and public claims
+
+- [ ] **W1. Correct the "17 to 30" claim** `P1`
+  - **What:** the draft says the state memory raised the state actions found from 17 to 30 of 69. The same lines at wrong times still give 25. The real gain is about 5, and it could be zero (range -0.6 to +13.3). On the new validation videos it is about 8 and clearly above zero (+2.9 to +14.1). The old number is in the README, on the website, in the paper draft, and in the Phase-2 report and slides that were already submitted.
+  - **Done when:** README, website and draft show the corrected number.
+- [ ] **W2. Rewrite the paper around the new results** `P1` (after S1)
+  - **What:** the draft rests on the old, small tests. The new paper is built on the three main results and says plainly where Mnemo loses.
+  - **Done when:** the guide has read the whole draft, and every number in it can be traced to a result file.
+- [ ] **W3. Update the related work** `P2`
+  - **What:** read the new 2026 papers in full (SuperMemory-VQA, CapMem, LightMem-Ego, ProactEgoMem, EgoTrigger) and check every citation.
+  - **Done when:** every citation has been checked against the paper itself.
+- [ ] **W4. Point-by-point reply to the review** `P1`
+  - **What:** the table at the end of this file is its start.
+  - **Done when:** every point of the review has an answer that points to a number or a section.
+
+## R. Repository
+
+- [ ] **R1. A second copy of this work** `P0`
+  - **What:** the history of all evaluation work since 27 November exists only on this laptop, which restarts often.
+  - **Done when:** the branch `evaluation` is on GitHub (public), or its backup file is on another disk or a private drive.
+- [ ] **R2. Merge into `main` and update the README** `P2` (after E3)
+  - **What:** `main` is what visitors see on GitHub, and it still shows the old state.
+  - **Done when:** `main` contains the evaluation, all tests pass, and the README has the new numbers.
+- [ ] **R3. Remove replaced code** `P3` (after I1)
+  - **What:** `intake/extract.py` and `colab/intake_features.ipynb` were replaced by the new feature run. Old code that still looks usable leads to mistakes.
+  - **Done when:** they are gone and all tests pass.
+- [ ] **R4. Run the tests automatically on GitHub** `P3`
+  - **What:** today the tests run only when someone remembers to.
+  - **Done when:** every push shows pass or fail on GitHub.
+
+---
+
+## Decisions we need
+
+1. **You:** where should the second copy of the code go: GitHub (public) or a private place? (R1)
+2. **You:** which teammates take H1 and H2?
+3. **You and the guide:** what does the paper promise about medicine? (I3, after I1)
+4. **The guide:** is a small questionnaire with caregivers or doctors possible, with ethics approval? Without it we aim for Expert Systems with Applications and keep every claim non-clinical.
+
+## Done and verified
+
+- [x] Evaluation plan fixed before any test: `docs/evaluation_plan.md` (27 Nov, `ae3b8a6`).
+- [x] Training, validation and test videos chosen once and locked. They rebuild identically (`tests/test_eval_sets.py`).
+- [x] EPIC videos on Kaggle: validation (38 of 38 in the log) and training (the feature notebook refuses to start if one is missing, and it started). The test part is checked in F5.
+- [x] Every system gets its own Qwen run: 82 diaries made on Kaggle without an error (3 Dec).
+- [x] Prompt chosen on validation videos: v3, also with luck removed, 194 against 121 (`evaluation/gate_results/g0.md`, luck check 4 Dec).
+- [x] Research code: 158 tests pass (3 Dec, `6252f1e`). Mnemo app: 20 of 20 tests pass, with PostgreSQL (4 Dec).
+
+## Review of 25 November: where each point is handled
+
+| Review point | Tasks |
+|---|---|
+| 1. The small model wins at one setting only; weak comparisons; few training pieces | M1 to M4, V1, S2 |
+| 2. Small tests, reused outputs, a leading question, strict scoring | locked data sets and own runs (done), D2, E1, E4, H3 |
+| 3. Too few questions, weak comparisons, easy "no" questions | A1, A3, H1, S1 |
+| 4. Medicine, stove and fridge never tested; "no" mixed up with "not seen"; only kitchens | I1 to I3, H2, A1, S3, E4, E5 |
+| 5. "Wearable" is not shown | V1 to V3 |
+| 6. No clear contribution, old related work | I3, W2, W3 |
+| 7. Search not tested | A4, A5 |
+| 8. Privacy | APP3, W2 |
+| Smaller points | W1, W2, S4 |
+
+## Log
+
+- **4 Dec 2026:** tracker created. Found while checking: D1, D2, F2, the cause behind I1, W1, A2.
+- **3 Dec 2026:** prompt v3 chosen.
+- **27 Nov 2026:** evaluation plan fixed.
