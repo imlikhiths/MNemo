@@ -50,3 +50,66 @@ def test_the_job_file_holds_no_truth():
     assert {k for j in jobs for q in j["questions"] for k in q} == {"id", "rec", "topic", "family", "kind", "text",
                                                                      "other_words", "asked_at", "since"}
     assert {j["gaps"] for j in jobs} == {False, True}
+
+
+def test_captions_too_long_for_the_gpu_are_halved_and_the_size_is_kept():
+    import torch
+
+    from evaluation.run_answers import answer_llovi
+
+    class Small(FakeModel):
+        def chats(self, prompts, max_new_tokens=60):
+            if len(prompts[0]) > 30_000:
+                raise torch.OutOfMemoryError("too long")
+            return super().chats(prompts, max_new_tokens)
+
+    rows = [_row(t) for t in range(0, 1800, 4)] * 6                       # about 50,000 characters of captions
+    answers, chars = answer_llovi([_q(), _q()], rows, Small(), max_chars=80_000)
+    assert chars == 20_000 and all(a["chars"] < 30_000 for a in answers) and len(answers) == 2
+
+
+def test_a_failing_job_leaves_the_others_running(tmp_path, monkeypatch, capsys):
+    import json
+    import sys
+
+    import evaluation.run_answers as ra
+    recs = [{"id": f"rec{i}", "dataset": "Charades-Ego"} for i in range(2)]
+    (tmp_path / "jobs.json").write_text(json.dumps({"jobs": [{"rec": r, "gaps": False, "model": "m", "questions": []} for r in recs]}))
+    (tmp_path / "roots.json").write_text("{}")
+    for r in recs:
+        (tmp_path / "diaries" / "diaries" / "states").mkdir(parents=True, exist_ok=True)
+        (tmp_path / "diaries" / "diaries" / "states" / f"{r['id']}__nogap.json").write_text("{}")
+    monkeypatch.setattr(ra, "diary_rows", lambda diary: [])
+
+    def answer(system, qs, rows, model, embedder, together):
+        if model.prompts == []:
+            model.prompts.append("first job")
+            raise RuntimeError("something broke")
+        return []
+    monkeypatch.setattr(ra, "answer_text", answer)
+    monkeypatch.setattr(sys, "argv", ["run_answers", "--jobs", str(tmp_path / "jobs.json"), "--roots",
+                                      str(tmp_path / "roots.json"), "--diaries", str(tmp_path / "diaries"),
+                                      "--out", str(tmp_path / "out"), "--systems", "engram", "--fake"])
+    ra.main()
+    done = sorted(p.name for p in (tmp_path / "out" / "answers" / "engram").iterdir())
+    assert len(done) == 1 and "FAILED" in capsys.readouterr().out
+
+
+def test_memory_saving_attention_gives_the_same_answer(monkeypatch):
+    import torch
+    import transformers.integrations.sdpa_attention as sdpa
+    from transformers import Qwen3Config, Qwen3ForCausalLM
+
+    from modules.vlm_logger import memory_saving_attention
+    torch.manual_seed(0)
+    cfg = Qwen3Config(vocab_size=64, hidden_size=64, intermediate_size=128, num_hidden_layers=2, num_attention_heads=4,
+                      num_key_value_heads=2, head_dim=16, attn_implementation="sdpa")
+    model, ids = Qwen3ForCausalLM(cfg).eval(), torch.randint(0, 64, (1, 40))
+    with torch.no_grad():
+        before = model(ids).logits
+        monkeypatch.setattr(sdpa, "use_gqa_in_sdpa", sdpa.use_gqa_in_sdpa)      # put back after the test
+        assert sdpa.use_gqa_in_sdpa(None, ids)                                 # one prompt: grouped keys were asked for
+        memory_saving_attention()
+        assert not sdpa.use_gqa_in_sdpa(None, ids)
+        after = model(ids).logits
+    assert torch.allclose(before, after, atol=1e-5)

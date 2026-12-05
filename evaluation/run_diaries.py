@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import time
+import traceback
 
 from evaluation.diary_runner import PromptCache, gpu_name, rows_to_json, run_diary, windows_to_json
 from evaluation.jobs import claim, largest_first, rec_id, share
@@ -69,7 +70,7 @@ def main():
     from modules.vlm_logger import VLMDescriber
     describers, caches = {}, {}
     os.makedirs(os.path.join(a.out, "cache"), exist_ok=True)
-    t_start = time.time()
+    t_start, failed = time.time(), 0
     of = "" if a.claims else f"/{len(todo)}"
     for k, job in enumerate(mine_now(), 1):
         if a.deadline_min is not None and (time.time() - t_start) / 60 > a.deadline_min:
@@ -90,25 +91,33 @@ def main():
         except FileNotFoundError as e:
             print(f"  [{k}{of}] {job['system']} {job['rec'].get('id')}: MISSING VIDEO {e}", flush=True)
             continue
-        call = None if job["call"] is None else {int(x): bool(v) for x, v in job["call"].items()}
-        t0 = time.time()
-        ws, rows = run_diary(rec, describers[model], job["style"], call, cache, job["version"], job["frames"], a.together)
-        called = [w for w in ws if w["called"]]
-        video_s = sum(p.length for p in rec.visible)
-        stats = {"windows": len(ws), "calls": len(called), "new_calls": sum(not w["cached"] for w in called),
-                 "vlm_seconds": round(sum(w["dt"] for w in called), 1), "video_seconds": round(video_s, 1),
-                 "vlm_per_video_second": round(sum(w["dt"] for w in called) / video_s, 3) if video_s else None,
-                 "gpu": gpu_name(), "together": a.together, "wall_seconds": round(time.time() - t0, 1)}
-        path = out_path(a.out, job)
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path + ".part", "w") as f:
-            json.dump({"job": {x: job[x] for x in job if x != "call"}, "windows": windows_to_json(ws),
-                       "rows": rows_to_json(rows), "stats": stats, "made_with": made}, f)
-        os.replace(path + ".part", path)
-        el = (time.time() - t_start) / 60
-        print(f"  [{k}{of}] {job['system']:>18s} {rec.id}{' (gaps)' if job['gaps'] else ''}: "
-              f"{stats['calls']}/{stats['windows']} calls, {stats['new_calls']} new, "
-              f"{stats['vlm_per_video_second']} VLM s/s | {el:.0f} min", flush=True)
+        try:
+            call = None if job["call"] is None else {int(x): bool(v) for x, v in job["call"].items()}
+            t0 = time.time()
+            ws, rows = run_diary(rec, describers[model], job["style"], call, cache, job["version"], job["frames"], a.together)
+            called = [w for w in ws if w["called"]]
+            video_s = sum(p.length for p in rec.visible)
+            stats = {"windows": len(ws), "calls": len(called), "new_calls": sum(not w["cached"] for w in called),
+                     "vlm_seconds": round(sum(w["dt"] for w in called), 1), "video_seconds": round(video_s, 1),
+                     "vlm_per_video_second": round(sum(w["dt"] for w in called) / video_s, 3) if video_s else None,
+                     "gpu": gpu_name(), "together": a.together, "wall_seconds": round(time.time() - t0, 1)}
+            path = out_path(a.out, job)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path + ".part", "w") as f:
+                json.dump({"job": {x: job[x] for x in job if x != "call"}, "windows": windows_to_json(ws),
+                           "rows": rows_to_json(rows), "stats": stats, "made_with": made}, f)
+            os.replace(path + ".part", path)
+            el = (time.time() - t_start) / 60
+            print(f"  [{k}{of}] {job['system']:>18s} {rec.id}{' (gaps)' if job['gaps'] else ''}: "
+                  f"{stats['calls']}/{stats['windows']} calls, {stats['new_calls']} new, "
+                  f"{stats['vlm_per_video_second']} VLM s/s | {el:.0f} min", flush=True)
+        except Exception as e:                    # the other recordings go on; the next run repeats this one
+            failed += 1
+            print(f"  [{k}{of}] {job['system']} {rec_id(job['rec'])}: FAILED, left for the next run: "
+                  f"{type(e).__name__}: {str(e)[:300]}", flush=True)
+            traceback.print_exc()
+    if failed:
+        print(f"{failed} jobs FAILED (see above); run once more to repeat them", flush=True)
     print("done", flush=True)
 
 

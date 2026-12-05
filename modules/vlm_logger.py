@@ -515,6 +515,15 @@ def _parse_any(text: str) -> dict:
 
 # ── the model ──
 
+def memory_saving_attention():
+    """GPUs older than the A100 (the T4 too) have no fast attention kernel for grouped keys. For a single prompt
+    transformers asks for one anyway, and PyTorch then builds the whole word-by-word table: 32 x n x n numbers, 16 GB
+    for 16,000 words (the answering run of 5 Dec ran out of memory this way). With the keys repeated, PyTorch's
+    memory-saving kernel runs instead, as it already does for padded batches. Same answers, memory grows with n only."""
+    import transformers.integrations.sdpa_attention as sdpa
+    sdpa.use_gqa_in_sdpa = lambda attention_mask, key: False
+
+
 class VLMDescriber:
     """Wraps a Hugging Face vision-language model (Qwen3-VL by default)."""
 
@@ -526,8 +535,10 @@ class VLMDescriber:
         self.model_id = model_id
         self.track_states = track_states
         self.processor = processor or AutoProcessor.from_pretrained(model_id)
+        cuda = torch.cuda.is_available()
+        if cuda and torch.cuda.get_device_capability()[0] < 8:
+            memory_saving_attention()
         if model is None:
-            cuda = torch.cuda.is_available()
             # float16 on GPU (the T4 has no bfloat16 support); float32 on CPU
             model = AutoModelForImageTextToText.from_pretrained(
                 model_id, dtype=torch.float16 if cuda else torch.float32,
