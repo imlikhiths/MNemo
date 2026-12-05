@@ -56,7 +56,12 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - "moves camera", "moves hand" and similar lines are left out: 7% of all lines with prompt v3. The prompt test gives exactly the same numbers, so no true action was lost. "Washes hands" stays.
 - [ ] **D4. Train our own diary writer** `P1` (you said yes on 5 Dec)
   - **What:** Qwen as it comes finds 32% of the labelled kitchen actions on validation (6% by luck), and the 2B model only a third of that. We train a copy on the kitchen videos of the 22 training people (and on the Charades-Ego homes, so it keeps working outside kitchens). Every system is then tested with our writer, and once more with the original Qwen.
-  - **Done when:** on validation people it finds clearly more actions above luck than the original, and the diary stays as good outside kitchens. If not, we keep the original.
+  - **Done when:** on validation people it finds clearly more actions above luck than the original, and the diary stays as good outside kitchens. If not, we keep the original. The exact rule and all training settings were fixed before training: plan, amendment A0.8.
+  - **Steps:**
+    1. *Teacher pass (Kaggle, two accounts), ready 5 Dec:* the original Qwen describes every window of the training recordings (`evaluation/jobs/writer-teacher.json`: 521 EPIC pieces and 962 Charades-Ego videos of training people, 8.7 h of video per account). Its PLACE and STATE lines become part of the targets. Checked: no validation or test person, dry run passes.
+    2. *Targets (laptop):* teacher lines plus labelled actions, as A0.8 says. Check: the targets alone must find nearly all labelled actions, at a low luck level.
+    3. *Training (Kaggle):* `writer/train.py` and its notebook, tried first with a tiny model on the laptop.
+    4. *Validation run with the writer (Kaggle), then the decision by A0.8.*
 
 ## F. Features (hands and objects found in the videos)
 

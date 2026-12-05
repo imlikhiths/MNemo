@@ -6,6 +6,8 @@
 #   python -m evaluation.jobs g0      gate G0, the prompt: every window, lines-v3 vs lines-v6
 #   python -m evaluation.jobs val     validation answers without the CHECK line (state memory, gate G2, speed)
 #   python -m evaluation.jobs val-answers   every answering system on the validation questions (evaluation/run_answers.py)
+#   python -m evaluation.jobs writer-teacher   the original Qwen describes every window of the training recordings of
+#                                              our own diary writer (writer/data.py)
 #
 # A job: {"rec": set entry, "gaps": bool, "system": name, "style": prompt style, "call": {k: bool} | null,
 #         "model": VLM id, "frames": frames per window, "version": prompt version}
@@ -62,6 +64,12 @@ def val_jobs() -> list[dict]:
 ASK = ("id", "rec", "topic", "family", "kind", "text", "other_words", "asked_at", "since")
 
 
+def writer_teacher_jobs() -> list[dict]:
+    """Every window of the writer's training recordings, with the diary's prompt (TODO D4)."""
+    from writer.data import training_recordings
+    return [job(r, "teacher", "states-nocheck", "lines-v3") for r in training_recordings()]
+
+
 def answer_jobs(recs: list[dict], epic_ann: str = "data/demo",
                 charades_ann: str = "data/charades_ann/CharadesEgo") -> list[dict]:
     """One job per recording and camera-off condition. The questions are made here from the labels, and only what is
@@ -89,7 +97,8 @@ def rec_id(rec: dict) -> str:
 def _work(j: dict) -> float:
     """Expected GPU time of a job, in seconds of video. A style with a CHECK line answers one window at a time, which
     takes about three times as long. Answering: about 10 s per question and system, plus reading the video once."""
-    seconds = j["rec"].get("recorded_s") or j["rec"].get("length") or 1800.0              # ADL: about half an hour
+    r = j["rec"]
+    seconds = r.get("recorded_s") or r.get("length") or r.get("timeline_s") or 1800.0     # ADL: about half an hour
     if "questions" in j:
         return 10.0 * len(j["questions"]) + 0.05 * seconds
     described = sum(j["call"].values()) / len(j["call"]) if j["call"] else 1.0
@@ -136,7 +145,7 @@ def largest_first(jobs: list[dict]) -> list[tuple[str, str]]:
 
 
 def main():
-    stages = {"g0": g0_jobs, "val": val_jobs, "val-answers": val_answer_jobs}
+    stages = {"g0": g0_jobs, "val": val_jobs, "val-answers": val_answer_jobs, "writer-teacher": writer_teacher_jobs}
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=stages)
     a = ap.parse_args()
