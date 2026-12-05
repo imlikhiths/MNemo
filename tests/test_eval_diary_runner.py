@@ -134,6 +134,18 @@ def test_two_gpus_finish_together_and_never_share_a_recording():
     assert sum(hours) > 5 and max(hours) / min(hours) < 1.2
 
 
+def test_gpus_of_one_machine_take_recordings_as_they_become_free(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from evaluation.jobs import claim, largest_first
+    jobs = val_jobs()
+    order = largest_first(jobs)
+    assert order[0] == ("Qwen/Qwen3-VL-4B-Instruct", "charades_OUKK")            # the longest first
+    assert [m for m, _ in order] == sorted((m for m, _ in order), key=lambda m: "2B" in m)   # one model after the other
+    with ThreadPoolExecutor(8) as pool:                                            # eight processes ask at the same time
+        won = list(pool.map(lambda i: [x for x in order if claim(str(tmp_path), f"{x[0]}__{x[1]}")], range(8)))
+    assert sorted(x for w in won for x in w) == sorted(order)                     # each pair taken exactly once
+
+
 def test_results_name_their_code_and_packages():
     made = made_with()
     assert made["code"] != "unknown" and made["transformers"] and made["torch"]

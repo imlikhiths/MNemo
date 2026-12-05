@@ -2,11 +2,12 @@
 # The question-answering systems ENGRAM is compared with (docs/evaluation_plan.md, section 3). They get the same
 # YES / NO / CAN'T TELL instruction as ENGRAM (query/coverage_qa.py) and are scored the same way.
 #
-#   llovi         LLoVi-style: ALL caption rows of the asked period, with times, to the same language model.
+#   llovi         LLoVi-style: ALL caption rows of the asked period, with times, to the same language model (a very long
+#                 log keeps its most recent rows, as many as fit next to the model on a T4).
 #   direct        the VLM sees frames of the asked period (visible footage only), each labelled with its clock time.
 
 from evaluation.questions import Question
-from evaluation.recording import Part, Recording, frames
+from evaluation.recording import Recording, frames
 from query.coverage_qa import _INTRO, _WHEN, _YESNO, _llm, clock, parse, period_rows
 from query.llm_qa import fmt_row
 
@@ -21,60 +22,57 @@ _DIRECT_WHEN = """Begin your answer with exactly one of:
 - CAN'T TELL if you cannot decide.
 Then add one short sentence."""
 
-def llovi(q: Question, caption_rows: list[dict], llm) -> dict:
+LLOVI_MAX_CHARS = 80_000                 # about 22,000 tokens: what a T4 holds next to the 4B model
+
+
+def llovi_prompt(q: Question, caption_rows: list[dict], max_chars: int = LLOVI_MAX_CHARS) -> tuple[str, int]:
+    """All caption rows of the asked period, with times. A very long log keeps its most recent rows.
+    → (prompt, number of rows)."""
     rows = sorted(period_rows(caption_rows, q.since, q.asked_at), key=lambda r: r["t"])
-    log = "\n".join(fmt_row(r) for r in rows) or "(nothing recorded)"
+    lines, size = [], 0
+    for r in reversed(rows):
+        line = fmt_row(r)
+        if size + len(line) + 1 > max_chars:
+            break
+        lines.append(line)
+        size += len(line) + 1
+    log = "\n".join(reversed(lines)) or "(nothing recorded)"
     period = f"{clock(q.since)} to {clock(q.asked_at)}"
     prompt = f"{_INTRO}\n\nLOG ({period}):\n{log}\n\nQUESTION: {q.text}\n\n{_YESNO if q.kind == 'yesno' else _WHEN}"
+    return prompt, len(lines)
+
+
+def llovi(q: Question, caption_rows: list[dict], llm) -> dict:
+    prompt, n = llovi_prompt(q, caption_rows)
     raw = _llm(llm, prompt)
-    return {"raw": raw, "rows": len(rows), **parse(raw, q.kind)}
+    return {"raw": raw, "rows": n, **parse(raw, q.kind)}
 
 
-def restrict(rec: Recording, a: float, b: float) -> Recording:
-    """The visible footage of rec inside [a, b)."""
-    vis = []
-    for p in rec.visible:
-        s, e = max(a, p.at), min(b, p.at + p.length)
-        if e > s:
-            vis.append(Part(p.video, p.file, p.file_from + (s - p.at), p.file_from + (e - p.at), s, p.offset))
-    return Recording(rec.id, rec.dataset, rec.person, rec.role, rec.parts, vis, rec.timeline_s, rec.camera_off,
-                     rec.not_scored, rec.gaps)
+class Shots:
+    """The pictures of a recording's visible footage, read once (two a second, kept in memory as JPEG), so that many
+    questions about the same recording do not read the video again."""
+
+    def __init__(self, rec: Recording, fps: float = 2.0, width: int = 448):
+        import cv2
+        self.items = [(f.t, cv2.imencode(".jpg", f.image, [cv2.IMWRITE_JPEG_QUALITY, 90])[1])
+                      for f in frames(rec, fps, width)]
+
+    def between(self, a: float, b: float, n: int) -> list[tuple[float, "object"]]:
+        """At most n pictures of [a, b), evenly spaced: [(session time, BGR image)]."""
+        import cv2
+        sel = [x for x in self.items if a <= x[0] < b]
+        if len(sel) > n:
+            keep = sorted({round(i * (len(sel) - 1) / (n - 1)) for i in range(n)}) if n > 1 else [0]
+            sel = [sel[i] for i in keep]
+        return [(t, cv2.imdecode(jpg, cv2.IMREAD_COLOR)) for t, jpg in sel]
 
 
-def direct_frames(rec: Recording, a: float, b: float, n: int) -> list:
-    sub = restrict(rec, a, b)
-    seen = sum(p.length for p in sub.visible)
-    if seen <= 0:
-        return []
-    fs = list(frames(sub, fps=n / seen))
-    if len(fs) > n:
-        keep = {round(i * (len(fs) - 1) / (n - 1)) for i in range(n)} if n > 1 else {0}
-        fs = [f for i, f in enumerate(fs) if i in keep]
-    return fs
-
-
-def direct(q: Question, rec: Recording, describer, n_frames: int, width: int = 448) -> dict:
-    """The VLM shown n_frames frames of the asked period (visible footage only), each with its clock time."""
-    import cv2
-    import numpy as np
-    from PIL import Image
-    fs = direct_frames(rec, q.since, q.asked_at, n_frames)
+def direct(q: Question, shots: Shots, model, n_frames: int) -> dict:
+    """The VLM shown at most n_frames pictures of the asked period (visible footage only), each with its clock time."""
+    fs = shots.between(q.since, q.asked_at, n_frames)
     if not fs:
         return {"raw": "", "frames": 0, "answer": "cant_tell", "parsed": False}
-    content, images = [], []
-    for f in fs:
-        h, w = f.image.shape[:2]
-        im = cv2.resize(f.image, (width, round(h * width / w)), interpolation=cv2.INTER_AREA)
-        images.append(Image.fromarray(np.ascontiguousarray(im[:, :, ::-1])))
-        content += [{"type": "text", "text": f"[{clock(f.t)}]"}, {"type": "image"}]
     instr = _DIRECT_YESNO if q.kind == "yesno" else _DIRECT_WHEN
-    content.append({"type": "text", "text": f"{_DIRECT_INTRO.format(n=len(fs))}\n\nQUESTION: {q.text}\n\n{instr}"})
-    msgs = [{"role": "user", "content": content}]
-    proc, model, torch = describer.processor, describer.model, describer.torch
-    text = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
-    inputs = proc(text=[text], images=images, return_tensors="pt").to(describer.device)
-    n0 = inputs["input_ids"].shape[1]
-    with torch.no_grad():
-        out = model.generate(**inputs, max_new_tokens=60, do_sample=False)
-    raw = proc.decode(out[0, n0:], skip_special_tokens=True).strip()
-    return {"raw": raw, "frames": len(fs), "tokens": int(n0), **parse(raw, q.kind)}
+    prompt = f"{_DIRECT_INTRO.format(n=len(fs))}\n\nQUESTION: {q.text}\n\n{instr}"
+    raw = model.look([im for _, im in fs], [f"[{clock(t)}]" for t, _ in fs], prompt, max_new_tokens=60)
+    return {"raw": raw, "frames": len(fs), **parse(raw, q.kind)}

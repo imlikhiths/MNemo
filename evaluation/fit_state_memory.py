@@ -15,6 +15,7 @@ from collections import Counter, defaultdict
 import numpy as np
 
 import config as C
+from evaluation.recording import load_recording
 from evaluation.state_probes import DOORS, OBJECTS, SWITCHES, LastReport, believed, open_labels, probes, score
 from modules.state_memory import PARAMS_FILE, StateMemory, group, said
 from modules.vlm_logger import parse_output
@@ -88,13 +89,12 @@ def thresholds(keys: list[str], is_open: np.ndarray, p: np.ndarray) -> dict[str,
 
 
 def load(root: str, system: str, epic_ann: str) -> list[tuple]:
-    from model.train_small import _rec_meta
     labels, out = open_labels(epic_ann), []
     folder = os.path.join(root, "diaries", system)
     for f in sorted(os.listdir(folder)):
         with open(os.path.join(folder, f)) as fh:
             d = json.load(fh)
-        rec = _rec_meta(d["job"]["rec"])
+        rec = load_recording(d["job"]["rec"])
         if rec.dataset == "EPIC-KITCHENS-100":
             out.append((rec.person, d["windows"], probes(rec, labels)))
     return out

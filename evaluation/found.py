@@ -17,6 +17,7 @@ import numpy as np
 
 from evaluation.log_accuracy import STATE_VERBS, TOL_S, EpicVocab, load_truth
 from evaluation.luck import moves
+from evaluation.recording import load_recording
 from evaluation.truth import charades_events
 from query.coverage_qa import INTAKE_WORDS
 from query.llm_qa import norm_tokens
@@ -89,8 +90,7 @@ class Labels:
         return [m for m in out if not any(m[0] < b and a < m[1] for a, b in used_before)]
 
     def _charades(self, entry: dict) -> list:
-        from model.train_small import _rec_meta
-        return [(e.start, e.end, e.kind) for e in charades_events(_rec_meta(entry), self.charades_ann) if e.kind]
+            return [(e.start, e.end, e.kind) for e in charades_events(load_recording(entry), self.charades_ann) if e.kind]
 
     def match(self, entry: dict, rows: list[dict]) -> Matches:
         """rows: diary lines with t, t_end (seconds), verb and object."""

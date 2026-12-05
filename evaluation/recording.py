@@ -142,27 +142,29 @@ def recorded_to_session(parts: list[Part], fractions: list[list[float]]) -> list
     return out
 
 
-def load_recording(entry: dict, roots: dict, gaps: bool = False) -> Recording:
-    """entry: one item of epic_test_clips / epic_val_clips / epic_sessions / charades_sessions / adl_sessions.
-    roots: {"epic": folder with clips/ and sessions/, "charades": folder with <id>.mp4, "adl": ADL folder}."""
+def load_recording(entry: dict, roots: dict | None = None, gaps: bool = False) -> Recording:
+    """entry: one item of epic_test_clips / epic_val_clips / epic_train_pieces / epic_sessions / charades_sessions /
+    adl_sessions. roots: {"epic": folder with clips/ and sessions/, "charades": folder with <id>.mp4, "adl": ADL folder}.
+    roots=None: without the video files, which is enough for labels, questions and features (an ADL recording then needs
+    "length_s" in its entry, because its length is read from the video)."""
     ds = entry["dataset"]
     if "parts" not in entry and ds == "EPIC-KITCHENS-100":           # one-minute clip or training piece
         folder = "train" if entry["role"] == "train" else "clips"
-        parts = [Part(entry["video"], os.path.join(roots["epic"], folder, entry["name"] + ".mp4"), 0.0,
+        parts = [Part(entry["video"], roots and os.path.join(roots["epic"], folder, entry["name"] + ".mp4") or "", 0.0,
                       entry["length"], 0.0, entry["start"])]
         timeline, blocks, not_scored = entry["length"], [], []
     elif ds == "EPIC-KITCHENS-100":
         from tools.fetch_epic_sets import part_name
-        parts = [Part(p["video"], os.path.join(roots["epic"], "sessions", part_name(p) + ".mp4"), p["from_s"],
-                      p["to_s"], p["at_s"]) for p in entry["parts"]]
+        parts = [Part(p["video"], roots and os.path.join(roots["epic"], "sessions", part_name(p) + ".mp4") or "",
+                      p["from_s"], p["to_s"], p["at_s"]) for p in entry["parts"]]
         timeline, blocks, not_scored = entry["timeline_s"], entry["camera_off_gaps"], entry["not_scored"]
     elif ds == "Charades-Ego":
-        parts = [Part(p["video"], _find(roots["charades"], p["video"]), p["from_s"], p["to_s"], p["at_s"])
+        parts = [Part(p["video"], roots and _find(roots["charades"], p["video"]) or "", p["from_s"], p["to_s"], p["at_s"])
                  for p in entry["parts"]]
-        timeline, blocks, not_scored = entry["timeline_s"], entry["camera_off_gaps"], []
+        timeline, blocks, not_scored = entry["timeline_s"], entry.get("camera_off_gaps", []), []
     elif ds == "ADL":
-        path = os.path.join(roots["adl"], "videos", entry["video"])
-        dur = video_seconds(path)
+        path = roots and os.path.join(roots["adl"], "videos", entry["video"]) or ""
+        dur = video_seconds(path) if roots else entry["length_s"]
         parts = [Part(entry["person"], path, 0.0, dur, 0.0)]
         timeline, blocks, not_scored = dur, entry["camera_off_gaps"], []
     else:

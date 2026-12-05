@@ -23,6 +23,7 @@ from evaluation.analyze import load_diaries
 from evaluation.found import Found, Labels, Matches
 from evaluation.jobs import load_set, rec_id
 from evaluation.luck import gain
+from evaluation.recording import load_recording
 from modules.vlm_logger import parse_output
 
 THRESHOLDS = np.round(np.arange(0.05, 1.0, 0.05), 2)
@@ -51,10 +52,9 @@ def lines(diary: dict) -> list[dict]:
 
 def described(entry: dict, diary: dict, labels: Labels, store: dict, models: dict) -> Described:
     from model.perception_store import features_for
-    from model.train_small import _rec_meta
     ks = [w["k"] for w in diary["windows"]]
     rows = lines(diary)
-    stretches = features_for(store, _rec_meta(entry))
+    stretches = features_for(store, load_recording(entry))
     signal = {name: S.model_scores(m, stretches, store, kind) for name, (m, kind) in models.items()}
     signal |= {"picture change": S.frame_difference(store, stretches), "hand movement": S.hand_motion(store, stretches),
                "new scene": S.clip_novelty(store, ks)}

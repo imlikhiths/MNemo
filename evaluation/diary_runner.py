@@ -135,9 +135,14 @@ def windows_to_json(ws: list[dict]) -> list[dict]:
     return [dict(w, ts=w["ts"].isoformat()) for w in ws]
 
 
-def rebuild_rows(diary: dict, states: bool = True) -> list[dict]:
+def diary_rows(diary: dict, states: bool = True) -> list[dict]:
     """The diary lines of a saved run, written again from the VLM's saved answers with today's parser and state memory:
     old runs are always scored with today's code, without a GPU. What the VLM was asked cannot change (its CHECK lines
-    are those of the original run). states=False: without the lines the state memory adds."""
+    are those of the original run). states=False: without the lines about reported changes."""
     ws = [dict(w, ts=datetime.fromisoformat(w["ts"])) for w in diary["windows"] if w["called"]]
-    return rows_to_json(replay(ws, None, track_states=states and diary["job"]["style"] != "actions"))
+    return replay(ws, None, track_states=states and diary["job"]["style"] != "actions")
+
+
+def rebuild_rows(diary: dict, states: bool = True) -> list[dict]:
+    """diary_rows, ready to be saved as JSON."""
+    return rows_to_json(diary_rows(diary, states))

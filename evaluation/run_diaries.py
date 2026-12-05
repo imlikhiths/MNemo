@@ -3,7 +3,7 @@
 # (evaluation/jobs.py writes the job files on the laptop). Answers are cached per model under the exact prompt
 # (evaluation/diary_runner.py), so a stopped run continues and identical prompts are never asked twice.
 #
-#   python -m evaluation.run_diaries --jobs jobs.json --roots roots.json --out OUT [--share 0/2]
+#   python -m evaluation.run_diaries --jobs jobs.json --roots roots.json --out OUT [--share 0/2] [--claims DIR]
 #
 # Output: OUT/diaries/<system>/<recording>__<nogap|gaps>.json  {job, windows, rows, stats, made_with}
 #         OUT/cache/<model>.jsonl                              the prompt cache
@@ -14,7 +14,7 @@ import os
 import time
 
 from evaluation.diary_runner import PromptCache, gpu_name, rows_to_json, run_diary, windows_to_json
-from evaluation.jobs import rec_id, share
+from evaluation.jobs import claim, largest_first, rec_id, share
 from evaluation.recording import load_recording
 from tools.version import made_with
 
@@ -40,6 +40,8 @@ def main():
     ap.add_argument("--roots", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--share", default="0/1", help="i/n: this run is number i of n that share the recordings")
+    ap.add_argument("--claims", help="folder shared by the GPUs of one machine: each takes the next unfinished recording "
+                                     "when it is free, instead of a fixed part of the share")
     ap.add_argument("--together", type=int, default=8, help="windows described in one go (styles without a CHECK line)")
     ap.add_argument("--fake", action="store_true", help="dry run without a GPU: a fake model answers every window")
     ap.add_argument("--deadline-min", type=float, default=None,
@@ -55,13 +57,23 @@ def main():
                   key=lambda j: models.index(j["model"]))          # one model at a time, otherwise as listed
     made = made_with()
     print(f"{len(jobs)} jobs, {len(todo)} to run in share {a.share} on {gpu_name()} | {made}", flush=True)
+
+    def mine_now():
+        """The jobs in order; with --claims only those of recordings this process takes when it gets to them."""
+        if not a.claims:
+            yield from todo
+            return
+        for model, rec in largest_first(todo):
+            if claim(a.claims, f"{model}__{rec}"):
+                yield from (j for j in todo if j["model"] == model and rec_id(j["rec"]) == rec)
     from modules.vlm_logger import VLMDescriber
     describers, caches = {}, {}
     os.makedirs(os.path.join(a.out, "cache"), exist_ok=True)
     t_start = time.time()
-    for k, job in enumerate(todo, 1):
+    of = "" if a.claims else f"/{len(todo)}"
+    for k, job in enumerate(mine_now(), 1):
         if a.deadline_min is not None and (time.time() - t_start) / 60 > a.deadline_min:
-            print(f"DEADLINE: {len(todo) - k + 1} jobs not started; run once more (finished diaries are kept)",
+            print("DEADLINE: no new job is started; run once more (finished diaries are kept)",
                   flush=True)
             break
         model = job["model"]
@@ -76,7 +88,7 @@ def main():
         try:
             rec = load_recording(job["rec"], roots, gaps=job["gaps"])
         except FileNotFoundError as e:
-            print(f"  [{k}/{len(todo)}] {job['system']} {job['rec'].get('id')}: MISSING VIDEO {e}", flush=True)
+            print(f"  [{k}{of}] {job['system']} {job['rec'].get('id')}: MISSING VIDEO {e}", flush=True)
             continue
         call = None if job["call"] is None else {int(x): bool(v) for x, v in job["call"].items()}
         t0 = time.time()
@@ -94,7 +106,7 @@ def main():
                        "rows": rows_to_json(rows), "stats": stats, "made_with": made}, f)
         os.replace(path + ".part", path)
         el = (time.time() - t_start) / 60
-        print(f"  [{k}/{len(todo)}] {job['system']:>18s} {rec.id}{' (gaps)' if job['gaps'] else ''}: "
+        print(f"  [{k}{of}] {job['system']:>18s} {rec.id}{' (gaps)' if job['gaps'] else ''}: "
               f"{stats['calls']}/{stats['windows']} calls, {stats['new_calls']} new, "
               f"{stats['vlm_per_video_second']} VLM s/s | {el:.0f} min", flush=True)
     print("done", flush=True)

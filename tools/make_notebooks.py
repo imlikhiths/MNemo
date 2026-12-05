@@ -1,0 +1,244 @@
+# tools/make_notebooks.py
+# Writes the Kaggle notebooks of the evaluation from one template, so that they never drift apart:
+#   colab/diaries.ipynb   Qwen describes the recordings of a job list (evaluation/run_diaries.py)
+#   colab/answers.ipynb   every answering system answers the questions of a job list (evaluation/run_answers.py)
+#
+#   python -m tools.make_notebooks
+#
+# The notebooks take the code from GitHub by themselves. On one account the GPUs take the next unfinished job whenever
+# they are free (--claims); several accounts split a list with ACCOUNTS and ACCOUNT.
+
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+META = {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+        "language_info": {"name": "python"},
+        "kaggle": {"accelerator": "nvidiaTeslaT4", "isGpuEnabled": True, "isInternetEnabled": True, "language": "python",
+                   "sourceType": "notebook", "dataSources": []}}
+
+KINDS = {
+    "diaries": {
+        "stage": "val", "module": "evaluation.run_diaries", "zip": "diaries", "files": "diaries", "per_job": 1,
+        "title": "Mnemo evaluation: diaries on the GPU",
+        "what": "Qwen3-VL describes a list of recordings, once for every system we compare.",
+        "inputs": "the EPIC videos (for `val`: the dataset with the validation part)",
+        "extra_args": "'--together', '8'",
+    },
+    "answers": {
+        "stage": "val-answers", "module": "evaluation.run_answers", "zip": "answers", "files": "answers", "per_job": 3,
+        "title": "Mnemo evaluation: answering the questions on the GPU",
+        "what": "Every answering system answers the same questions: Mnemo from its diary, the captions of every moment, and "
+                "Qwen looking at the video itself.",
+        "inputs": "the EPIC videos (for `val-answers`: the dataset with the validation part) and the **output of the "
+                  "diaries notebook** (Add Input → Your Work → Notebooks)",
+        "extra_args": "'--diaries', DIARIES",
+    },
+}
+
+
+def md(text):
+    return {"cell_type": "markdown", "metadata": {}, "source": text.strip("\n").splitlines(True)}
+
+
+def code(text):
+    return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [],
+            "source": text.strip("\n").splitlines(True)}
+
+
+def cells(kind: str) -> list[dict]:
+    k = KINDS[kind]
+    diaries_check = '''
+def diaries():
+    found = [r for r, d, fs in os.walk('/kaggle/input', followlinks=True) if r.endswith('/diaries/states')]
+    found += [os.path.join(r, f) for r, d, fs in os.walk('/kaggle/input', followlinks=True) for f in fs
+              if f.startswith('diaries_') and f.endswith('.zip')]
+    assert found, 'Add Input, Your Work, Notebooks: the diaries notebook (its output has the diaries)'
+    return found[0]
+check('the diaries are attached', diaries)''' if kind == "answers" else ""
+    find_diaries = '''
+# the diaries of the attached diaries notebook (a folder, or the zip file it made)
+DIARIES = '/tmp/diaries'
+src = diaries()
+if src.endswith('.zip'):
+    shutil.unpack_archive(src, DIARIES)
+else:
+    shutil.copytree(os.path.dirname(os.path.dirname(src)), DIARIES, dirs_exist_ok=True)
+print(len(glob.glob(f'{DIARIES}/diaries/*/*.json')), 'diaries found')''' if kind == "answers" else ""
+    return [
+        md(f'''
+# {k["title"]}
+
+{k["what"]} The lists are in `evaluation/jobs/`.
+
+**Settings (right panel):** Accelerator **GPU T4 x2**, Internet **On**. Input: {k["inputs"]}. The code comes from GitHub
+by itself.
+
+**How to run:** Save Version → **Save & Run All (Commit)**. You can close the browser. When it has finished, download
+`{k["zip"]}_<STAGE>_<ACCOUNT>.zip` from **Output**.
+
+**If it says NOT COMPLETE at the end:** add this notebook's output as input and run it once more. Finished work is kept.
+
+*Made by `tools/make_notebooks.py`: change that file, not this notebook.*
+'''),
+        code(f'''
+STAGE = '{k["stage"]}'       # which list: evaluation/jobs/<STAGE>.json
+ACCOUNTS = 1        # how many Kaggle accounts share this list
+ACCOUNT = 0         # this account: 0 .. ACCOUNTS-1
+'''),
+        code('''
+# 1. CHECKS: every line must say OK
+import os, sys, glob, json, shutil, subprocess, time, urllib.request
+REPO = 'https://github.com/imlikhiths/MNemo'
+failed = []
+def check(name, fn):
+    try:
+        r = fn()
+        print(f'OK    {name}' + (f'  ({r})' if r not in (None, True) else ''))
+    except Exception as e:
+        failed.append(name)
+        print(f'FAIL  {name}  ->  {type(e).__name__}: {str(e)[:160]}')
+check('Internet is on (right panel, Settings)', lambda: urllib.request.urlopen(REPO, timeout=30).status)
+def gpus():
+    import torch
+    n = torch.cuda.device_count()
+    assert n >= 1, 'right panel, Accelerator, GPU T4 x2'
+    return ', '.join(torch.cuda.get_device_name(i) for i in range(n))
+check('GPU', gpus)
+def epic():
+    n = sum(f.endswith('.mp4') or f.startswith('epic_') for r, d, fs in os.walk('/kaggle/input', followlinks=True) for f in fs)
+    assert n, 'Add Input, then choose the dataset with the EPIC videos'
+    return f'{n} files'
+check('EPIC videos are attached', epic)''' + diaries_check + '''
+check('free disk, GB', lambda: round(shutil.disk_usage('/kaggle/working').free / 1e9))
+assert not failed, f'Fix this first: {failed}'
+'''),
+        code('''
+# 2. CODE AND PACKAGES (about 3 min)
+WORK, CODE = '/kaggle/working', '/tmp/mnemo'
+shutil.rmtree(CODE, ignore_errors=True)
+subprocess.run(['git', 'clone', '-q', '--depth', '1', '-b', 'evaluation', REPO, CODE], check=True)
+os.chdir(CODE)
+sys.path.insert(0, CODE)
+# the same versions as on the laptop, on every account
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'transformers==4.57.6', 'accelerate'], check=True)
+import torch
+from tools.version import made_with
+N_GPU = torch.cuda.device_count()
+print(made_with())
+'''),
+        code('''
+# 3. VIDEOS: EPIC and ADL from the attached datasets, Charades-Ego is downloaded
+from evaluation.jobs import rec_id, share
+from tools.fetch_epic_sets import link_pieces, part_name
+JOBS = f'{CODE}/evaluation/jobs/{STAGE}.json'
+jobs = json.load(open(JOBS))['jobs']
+mine = share(jobs, ACCOUNT, ACCOUNTS)
+my_jobs = [j for j in jobs if rec_id(j['rec']) in mine]
+my_recs = list({rec_id(j['rec']): j['rec'] for j in my_jobs}.values())
+print(f'{STAGE}: {len(jobs)} jobs; this account: {len(my_jobs)} jobs on {len(mine)} recordings')
+
+EPIC = '/tmp/epic'
+print(link_pieces('/kaggle/input', EPIC), 'EPIC pieces found')
+need = set()
+for r in my_recs:
+    if r['dataset'] == 'EPIC-KITCHENS-100':
+        need |= ({f'sessions/{part_name(p)}.mp4' for p in r['parts']} if 'parts' in r else
+                 {f"{'train' if r['role'] == 'train' else 'clips'}/{r['name']}.mp4"})
+missing = sorted(x for x in need if not os.path.exists(f'{EPIC}/{x}'))
+assert not missing, f'{len(missing)} EPIC pieces are missing. Attach the EPIC dataset of this part. First ones: {missing[:5]}'
+
+CH, LIST = '/tmp/charades/videos', '/tmp/charades/list.txt'
+os.makedirs(CH, exist_ok=True)
+ids = sorted({p['video'] for r in my_recs if r['dataset'] == 'Charades-Ego' for p in r['parts']})
+t = time.time()
+for attempt in range(3):
+    have = {os.path.basename(p)[:-4] for p in glob.glob(f'{CH}/**/*.mp4', recursive=True)}
+    todo = [v for v in ids if v not in have]
+    if not todo:
+        break
+    with open(LIST, 'w') as f:
+        f.write('\\n'.join(f'{v}.mp4' for v in todo) + '\\n')
+    subprocess.run('curl -sL https://ai2-public-datasets.s3-us-west-2.amazonaws.com/charades/CharadesEgo_v1_480.tar '
+                   f'| tar -x -C {CH} --wildcards --no-anchored -T {LIST}', shell=True)
+print(f'Charades-Ego: {len(ids) - len(todo)} of {len(ids)} videos in {(time.time() - t) / 60:.0f} min')
+assert not todo, 'The Charades-Ego download failed three times. Run the notebook again.'
+
+ADL = '/tmp/adl'
+os.makedirs(f'{ADL}/videos', exist_ok=True)
+for r, d, fs in os.walk('/kaggle/input', followlinks=True):
+    for f in fs:
+        if f.startswith('P_') and f.endswith('.MP4') and not os.path.exists(f'{ADL}/videos/{f}'):
+            os.symlink(os.path.join(r, f), f'{ADL}/videos/{f}')
+missing = sorted({r['video'] for r in my_recs if r['dataset'] == 'ADL'} - set(os.listdir(f'{ADL}/videos')))
+assert not missing, f'Attach the dataset engram-adl. Missing: {missing}'
+json.dump({'epic': EPIC, 'charades': CH, 'adl': ADL}, open('/tmp/roots.json', 'w'))
+'''),
+        code(f'''
+# 4. WHAT AN EARLIER RUN ALREADY MADE (only if its output is attached as input)
+OUT = f'{{WORK}}/out_{{STAGE}}_{{ACCOUNT}}'
+os.makedirs(f'{{OUT}}/cache', exist_ok=True)
+lines = 0
+for r, d, fs in os.walk('/kaggle/input', followlinks=True):
+    for f in fs:
+        if f.endswith('.json') and f'/out_{{STAGE}}_' in r and '/{k["files"]}/' in r:
+            dst = f"{{OUT}}/{k["files"]}/{{r.split('/{k["files"]}/', 1)[1]}}/{{f}}"
+            if not os.path.exists(dst):
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy(os.path.join(r, f), dst)
+        elif f.endswith('.jsonl') and os.path.basename(r) == 'cache' and f'/out_{{STAGE}}_' in r:
+            with open(os.path.join(r, f)) as src, open(f'{{OUT}}/cache/{{f}}', 'a') as dst:
+                for line in src:
+                    dst.write(line)
+                    lines += 1
+print(len(glob.glob(f'{{OUT}}/{k["files"]}/*/*.json')), 'finished files and', lines, 'saved answers from an earlier run')''' + find_diaries + '''
+'''),
+        code(f'''
+# 5. RUN: one process per GPU, each takes the next unfinished job when it is free; progress every 10 minutes
+procs, t = [], time.time()
+for g in range(N_GPU):
+    log = open(f'{{WORK}}/run_{{STAGE}}_{{g}}.log', 'a')
+    procs.append(subprocess.Popen(
+        [sys.executable, '-m', '{k["module"]}', '--jobs', JOBS, '--roots', '/tmp/roots.json', '--out', OUT,
+         '--share', f'{{ACCOUNT}}/{{ACCOUNTS}}', '--claims', f'{{OUT}}/claims', '--deadline-min', '600', {k["extra_args"]}],
+        cwd=CODE, env=dict(os.environ, CUDA_VISIBLE_DEVICES=str(g)), stdout=log, stderr=subprocess.STDOUT))
+TOTAL = len(my_jobs) * {k["per_job"]}
+def finished():
+    return len(glob.glob(f'{{OUT}}/{k["files"]}/*/*.json'))
+def last_lines(g, n):
+    return '\\n'.join([l for l in open(f'{{WORK}}/run_{{STAGE}}_{{g}}.log').read().splitlines() if l.strip()][-n:])
+while any(p.poll() is None for p in procs):
+    for _ in range(60):
+        time.sleep(10)
+        if all(p.poll() is not None for p in procs):
+            break
+    print(f'{{(time.time() - t) / 60:4.0f}} min: {{finished()}} of {{TOTAL}} done', flush=True)
+    for g in range(N_GPU):
+        print(f'      GPU {{g}}: {{last_lines(g, 1)[:170]}}', flush=True)
+for g in range(N_GPU):
+    print(f'\\nGPU {{g}} ended with code {{procs[g].returncode}} after {{(time.time() - t) / 60:.0f}} min:\\n{{last_lines(g, 12)}}')
+print('\\nALL DONE' if finished() == TOTAL else
+      f'\\nNOT COMPLETE: {{TOTAL - finished()}} left. Add this output as input and run once more.')
+'''),
+        code(f'''
+# 6. ONE FILE TO DOWNLOAD
+for g in range(N_GPU):
+    shutil.copy(f'{{WORK}}/run_{{STAGE}}_{{g}}.log', OUT)
+shutil.make_archive(f'{{WORK}}/{k["zip"]}_{{STAGE}}_{{ACCOUNT}}', 'zip', OUT)
+print(f'{k["zip"]}_{{STAGE}}_{{ACCOUNT}}.zip', round(os.path.getsize(f'{{WORK}}/{k["zip"]}_{{STAGE}}_{{ACCOUNT}}.zip') / 1e6, 1), 'MB')
+'''),
+    ]
+
+
+def main():
+    for kind in KINDS:
+        nb = {"cells": cells(kind), "metadata": META, "nbformat": 4, "nbformat_minor": 5}
+        path = os.path.join(ROOT, "colab", f"{kind}.ipynb")
+        with open(path, "w") as f:
+            json.dump(nb, f, indent=1)
+            f.write("\n")
+        print("wrote", os.path.relpath(path, ROOT))
+
+
+if __name__ == "__main__":
+    main()

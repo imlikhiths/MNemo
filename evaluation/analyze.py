@@ -3,11 +3,17 @@
 #
 #   python -m evaluation.analyze g0  --diaries <folder with diaries/>
 #   python -m evaluation.analyze val --diaries <folder with diaries/>
+#   python -m evaluation.analyze answers --diaries <folder with answers/>
 #
 # g0    gate G0, the prompt (analysis plan, section 8): lines-v3 vs lines-v6 by the sum of EPIC actions found + EPIC state
 #       actions found + intake events found. A tie goes to lines-v6.
 # val   every way of describing in the validation run, next to "states" (every window, the chosen prompt): what it finds
 #       above luck, how many lines it writes and how long Qwen needs.
+#
+# answers  every answering system (evaluation/run_answers.py) on the validation questions, with and without the simulated
+#       camera-off time: useful, unsafe and "can't tell" answers (analysis plan, section 4), how many answers could be
+#       read, and how often Mnemo gives the same verdict to both wordings of a question (A0.2). ENGRAM-cov is ENGRAM's
+#       saved answer with the coverage rule applied here.
 #
 # What counts as found, and the luck level next to it: evaluation/found.py. The diary lines are always written again from
 # the saved VLM answers with today's parser, so old and new runs are scored with the same code.
@@ -139,8 +145,60 @@ def val(root: str, labels: Labels, base: str = "states") -> tuple[str, dict]:
     return "\n".join(lines), {"base": base, "results": res}
 
 
+# ── the answering systems ──
+
+def answers(root: str, labels: Labels, jobs_file: str = "evaluation/jobs/val-answers.json") -> tuple[str, dict]:
+    from evaluation.questions import plausible_pairs, questions_for, score
+    from evaluation.recording import load_recording
+    from query.coverage_qa import with_coverage
+    with open(jobs_file) as f:
+        jobs = json.load(f)["jobs"]
+    roots = {"epic_ann": os.path.dirname(labels.epic_csv), "charades_ann": labels.charades_ann}
+    pairs, truth = plausible_pairs(roots["epic_ann"]), {}
+    for e in {rec_id(j["rec"]): j["rec"] for j in jobs}.values():
+        truth |= {q.id: q for q in questions_for(e, roots, pairs)}
+    count = lambda: {"questions": 0, "useful": 0, "unsafe": 0, "abstain": 0, "unreadable": 0}
+    res, same = {}, {"both": 0, "same": 0}
+    for system in sorted(os.listdir(os.path.join(root, "answers"))):
+        for f in sorted(os.listdir(os.path.join(root, "answers", system))):
+            with open(os.path.join(root, "answers", system, f)) as fh:
+                d = json.load(fh)
+            gaps = d["job"]["gaps"]
+            rec = load_recording(d["job"]["rec"], gaps=gaps)
+            first = {a["id"]: a for a in d["answers"] if a.get("wording", 0) == 0}
+            names = [system] + (["engram-cov"] if system == "engram" else [])
+            for name in names:
+                r = res.setdefault((name, gaps), count())
+                for qid, a in first.items():
+                    q = truth[qid]
+                    if name == "engram-cov":
+                        a = with_coverage(q, a, rec, [])
+                    r["questions"] += 1
+                    r[score(q, a)] += 1
+                    r["unreadable"] += not a["parsed"]
+            if system == "engram" and not gaps:
+                for a in d["answers"]:
+                    if a.get("wording") == 1 and a["id"] in first:
+                        q = truth[a["id"]]
+                        same["both"] += 1
+                        same["same"] += score(q, a) == score(q, first[a["id"]])
+    lines = ["## Answering the validation questions", "",
+             "Useful: a confident answer that matches the truth. Unsafe: a confident answer against it. "
+             "Camera-off: the simulated stretches without footage (analysis plan, section 2).", "",
+             "| System | camera-off | questions | useful | unsafe | can't tell | unreadable |", "|---|---|---|---|---|---|---|"]
+    pct = lambda r, k: f"{r[k]} ({r[k] / r['questions']:.0%})" if r["questions"] else "-"
+    for (name, gaps), r in sorted(res.items(), key=lambda x: (x[0][1], x[0][0])):
+        lines.append(f"| {name} | {'yes' if gaps else 'no'} | {r['questions']} | {pct(r, 'useful')} | {pct(r, 'unsafe')} "
+                     f"| {pct(r, 'abstain')} | {pct(r, 'unreadable')} |")
+    if same["both"]:
+        lines += ["", f"ENGRAM gives the same verdict to both wordings of a question in {same['same']} of {same['both']} "
+                      f"cases ({same['same'] / same['both']:.0%}; the plan asks for at least 90%)."]
+    return "\n".join(lines), {"results": {f"{n} | {'gaps' if g else 'nogap'}": r for (n, g), r in res.items()},
+                              "same_verdict_both_wordings": same}
+
+
 def main():
-    stages = {"g0": g0, "val": val}
+    stages = {"g0": g0, "val": val, "answers": answers}
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=stages)
     ap.add_argument("--diaries", required=True)

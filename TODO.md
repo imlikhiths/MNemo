@@ -118,7 +118,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 ## A. Answering questions
 
 - [ ] **A1. Run the answering with the real Qwen** `P1` (after D2; Kaggle GPU)
-  - **What:** three systems have to answer the same questions: Mnemo with "can't tell", captions plus a language model, and Qwen asked directly. They are written and unit-tested (`query/coverage_qa.py`, `evaluation/qa_baselines.py`) but have never run with Qwen. The Kaggle runner is missing.
+  - **What:** three systems have to answer the same questions: Mnemo with "can't tell", captions plus a language model, and Qwen asked directly. They are written and unit-tested (`query/coverage_qa.py`, `evaluation/qa_baselines.py`) but have never run with Qwen. **Ready (5 Dec):** the Kaggle notebook `colab/answers.ipynb` (made by `tools/make_notebooks.py`) and its runner `evaluation/run_answers.py`: 28 jobs, 331 questions, each asked in two wordings for Mnemo. Dry run on the laptop with the diaries notebook's own output as input: every file arrives, as a folder or as the zip.
   - **Done when:** all three answer the validation questions on Kaggle and at least 98% of the answers can be read automatically.
 - [ ] **A2. One way of answering for the app and the paper** `P1` (before E3)
   - **What:** the app answers with its own rules (`software/services/api/answers.py`) and the evaluation with another module. The paper has to test what the app really does.
@@ -149,7 +149,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - The test videos label many meals twice, so "eating" had 176 events instead of 117. They are merged in `evaluation/truth.py` with a unit test, and the prompt test was recalculated: v3 finds 261 and v6 156, or 175 and 114 without luck.
 - [ ] **E2. Even GPU shares and traceable results** `P1`
   - **What:** every result now names its code and packages (the `val` run: commit a2e425d on both GPUs). But the GPUs were still uneven: 526 against 370 minutes. One recording (OUKK, 93 minutes) was filmed upright, which gives Qwen twice as many picture parts, so it took 297 minutes alone. One T4 was also 10 to 15% slower than the other.
-  - **Fix:** a GPU takes the next unfinished recording whenever it is free, instead of a split made in advance.
+  - **Fix (5 Dec):** a GPU takes the next unfinished recording whenever it is free, the largest first, instead of a split made in advance (`--claims`, in both notebooks). Unit test and dry run: two GPUs share one list without doing anything twice. The answering run (A1) is the first real test.
   - **Done when:** on Kaggle both GPUs finish within 20% of each other.
 - [ ] **E3. Freeze the system** `P0` (after D2, M3, I2, A1 to A3)
   - **What:** after this point nothing is tuned any more. It protects us from "you adjusted it on the test data", one of the review's main points.

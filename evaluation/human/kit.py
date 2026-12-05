@@ -18,7 +18,7 @@ import os
 import shutil
 import subprocess
 
-from evaluation.recording import Part, Recording
+from evaluation.recording import Part, Recording, load_recording
 from evaluation.sets import SETS_DIR
 from evaluation.truth import adl_events, charades_events, event_id
 
@@ -35,12 +35,11 @@ def _load(name: str) -> list[dict]:
 
 def intake_events(charades_ann: str, adl_ann: str) -> list[dict]:
     """Every medicine / drinking / eating event of the test recordings: {id, kind, set, file, from, to} in file seconds."""
-    from model.train_small import _rec_meta
     out = []
     for s in _load("charades_sessions"):
         if s["role"] != "test":
             continue
-        rec = _rec_meta(s)
+        rec = load_recording(s)
         for e in charades_events(rec, charades_ann):
             if e.kind:
                 mid = (e.start + e.end) / 2                          # the start can sit on the border of two videos

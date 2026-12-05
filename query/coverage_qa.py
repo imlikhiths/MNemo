@@ -86,8 +86,10 @@ def coverage_gaps(q: Question, rec: Recording, rows: list[dict], flags: dict | N
     return sorted(out)
 
 
-def engram(q: Question, rec: Recording, rows: list[dict], llm, text_embedder=None, cov: bool = False,
-           flags: dict | None = None, k: int = MAX_ROWS, keyword_only: bool = False) -> dict:
+def engram_prompt(q: Question, rows: list[dict], text_embedder=None, k: int = MAX_ROWS,
+                  keyword_only: bool = False) -> tuple[str, int]:
+    """The language model's task: the diary rows that search finds for the question in the asked period (at most k,
+    in time order) → (prompt, number of rows)."""
     from search.rank import hybrid
     cand = period_rows(rows, q.since, q.asked_at)
     hits = hybrid(text=None if keyword_only else text_embedder)(cand, q.text, k) if cand else []
@@ -95,16 +97,25 @@ def engram(q: Question, rec: Recording, rows: list[dict], llm, text_embedder=Non
     log = "\n".join(fmt_row(r) for r in context) or "(nothing recorded)"
     period = f"{clock(q.since)} to {clock(q.asked_at)}"
     prompt = f"{_INTRO}\n\nLOG ({period}):\n{log}\n\nQUESTION: {q.text}\n\n{_YESNO if q.kind == 'yesno' else _WHEN}"
+    return prompt, len(context)
+
+
+def with_coverage(q: Question, answer: dict, rec: Recording, rows: list[dict], flags: dict | None = None) -> dict:
+    """ENGRAM-cov: a NO, or a "last time" answer, becomes CAN'T TELL when the asked period was not fully seen after it."""
+    if answer["answer"] == "no":
+        gaps = coverage_gaps(q, rec, rows, flags, after=q.since)
+    elif answer["answer"] == "time":
+        gaps = coverage_gaps(q, rec, rows, flags, after=answer["t"] + 1.0)
+    else:
+        gaps = []
+    if not gaps:
+        return dict(answer, rule=None)
+    return dict(answer, answer="cant_tell", rule=[(round(x, 1), round(y, 1)) for x, y in gaps[:5]])
+
+
+def engram(q: Question, rec: Recording, rows: list[dict], llm, text_embedder=None, cov: bool = False,
+           flags: dict | None = None, k: int = MAX_ROWS, keyword_only: bool = False) -> dict:
+    prompt, n = engram_prompt(q, rows, text_embedder, k, keyword_only)
     raw = _llm(llm, prompt)
-    ans = parse(raw, q.kind)
-    out = {"raw": raw, "rows": len(context), **ans, "rule": None}
-    if cov:
-        if ans["answer"] == "no":
-            gaps = coverage_gaps(q, rec, rows, flags, after=q.since)
-        elif ans["answer"] == "time":
-            gaps = coverage_gaps(q, rec, rows, flags, after=ans["t"] + 1.0)
-        else:
-            gaps = []
-        if gaps:
-            out.update(answer="cant_tell", rule=[(round(x, 1), round(y, 1)) for x, y in gaps[:5]])
-    return out
+    out = {"raw": raw, "rows": n, **parse(raw, q.kind), "rule": None}
+    return with_coverage(q, out, rec, rows, flags) if cov else out

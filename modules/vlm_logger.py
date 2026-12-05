@@ -611,8 +611,30 @@ class VLMDescriber:
 
     def chat(self, prompt: str, max_new_tokens: int = 300) -> str:
         """Text-only question (used by stage 2 to answer from the log)."""
-        msgs = [{"role": "user", "content": [{"type": "text", "text": prompt}]}]
-        return self._generate([msgs], max_new_tokens=max_new_tokens)[0]
+        return self.chats([prompt], max_new_tokens)[0]
+
+    def chats(self, prompts: list[str], max_new_tokens: int = 300) -> list[str]:
+        """Several text-only questions, answered at the same time."""
+        return [a.strip() for a in self._generate([[{"role": "user", "content": [{"type": "text", "text": p}]}]
+                                                    for p in prompts], max_new_tokens=max_new_tokens)]
+
+    def look(self, images_bgr: list[np.ndarray], labels: list[str], prompt: str, max_new_tokens: int = 60) -> str:
+        """Pictures, each after its label (for example its clock time), then the prompt: the VLM asked directly."""
+        from PIL import Image
+        content, images = [], []
+        for im, label in zip(images_bgr, labels, strict=True):
+            h, w = im.shape[:2]
+            im = cv2.resize(im, (C.VLM_FRAME_W, round(h * C.VLM_FRAME_W / w)), interpolation=cv2.INTER_AREA)
+            images.append(Image.fromarray(np.ascontiguousarray(im[:, :, ::-1])))
+            content += [{"type": "text", "text": label}, {"type": "image"}]
+        content.append({"type": "text", "text": prompt})
+        text = self.processor.apply_chat_template([{"role": "user", "content": content}], tokenize=False,
+                                                  add_generation_prompt=True)
+        inputs = self.processor(text=[text], images=images, return_tensors="pt").to(self.device)
+        n0 = inputs["input_ids"].shape[1]
+        with self.torch.no_grad():
+            out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
+        return self.processor.decode(out[0, n0:], skip_special_tokens=True).strip()
 
 
 # ── the logger ──

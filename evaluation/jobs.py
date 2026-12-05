@@ -1,9 +1,11 @@
 # evaluation/jobs.py
 # Job files for evaluation/run_diaries.py, written on the laptop from the frozen sets (and, for gated systems, the
-# window decisions of evaluation/selectors.py), and how several GPUs share them.
+# window decisions of evaluation/selectors.py), and how several GPUs share them: Kaggle accounts get fixed shares
+# (share), and the GPUs of one account take the next unfinished recording whenever they are free (claim).
 #
 #   python -m evaluation.jobs g0      gate G0, the prompt: every window, lines-v3 vs lines-v6
 #   python -m evaluation.jobs val     validation answers without the CHECK line (state memory, gate G2, speed)
+#   python -m evaluation.jobs val-answers   every answering system on the validation questions (evaluation/run_answers.py)
 #
 # A job: {"rec": set entry, "gaps": bool, "system": name, "style": prompt style, "call": {k: bool} | null,
 #         "model": VLM id, "frames": frames per window, "version": prompt version}
@@ -57,6 +59,27 @@ def val_jobs() -> list[dict]:
             + [job(r, "states-2b", "states-nocheck", v, model=MODEL_2B) for r in recs])
 
 
+ASK = ("id", "rec", "topic", "family", "kind", "text", "other_words", "asked_at", "since")
+
+
+def answer_jobs(recs: list[dict], epic_ann: str = "data/demo",
+                charades_ann: str = "data/charades_ann/CharadesEgo") -> list[dict]:
+    """One job per recording and camera-off condition. The questions are made here from the labels, and only what is
+    asked goes into the file: the truth stays on the laptop (evaluation.questions rebuilds it)."""
+    from evaluation.questions import plausible_pairs, questions_for
+    roots, pairs = {"epic_ann": epic_ann, "charades_ann": charades_ann}, plausible_pairs(epic_ann)
+    out = []
+    for r in recs:
+        qs = [{k: q.to_json()[k] for k in ASK} for q in questions_for(r, roots, pairs)]
+        out += [{"rec": r, "gaps": gaps, "model": MODEL_4B, "questions": qs} for gaps in (False, True)]
+    return out
+
+
+def val_answer_jobs() -> list[dict]:
+    """The validation sessions: EPIC (actions) and Charades-Ego (medicine, drinking, eating)."""
+    return answer_jobs([s for s in load_set("epic_sessions") + load_set("charades_sessions") if s["role"] == "val"])
+
+
 # ── sharing ──
 
 def rec_id(rec: dict) -> str:
@@ -65,9 +88,11 @@ def rec_id(rec: dict) -> str:
 
 def _work(j: dict) -> float:
     """Expected GPU time of a job, in seconds of video. A style with a CHECK line answers one window at a time, which
-    takes about three times as long."""
-    described = sum(j["call"].values()) / len(j["call"]) if j["call"] else 1.0
+    takes about three times as long. Answering: about 10 s per question and system, plus reading the video once."""
     seconds = j["rec"].get("recorded_s") or j["rec"].get("length") or 1800.0              # ADL: about half an hour
+    if "questions" in j:
+        return 10.0 * len(j["questions"]) + 0.05 * seconds
+    described = sum(j["call"].values()) / len(j["call"]) if j["call"] else 1.0
     return seconds * described * (3 if j["style"] in CHECK_STYLES else 1)
 
 
@@ -76,7 +101,7 @@ def share(jobs: list[dict], i: int, n: int) -> set[str]:
     to the GPU with the least work so far. A recording never has two GPUs, because its systems reuse each other's answers."""
     answers: dict[tuple, float] = {}
     for j in jobs:                                      # the same question about the same window is answered only once
-        key = (rec_id(j["rec"]), j["style"], j["version"], j["model"], j["frames"])
+        key = (rec_id(j["rec"]), j.get("style"), j.get("version"), j["model"], j.get("frames"), j.get("gaps"))
         answers[key] = max(answers.get(key, 0.0), _work(j))
     recs = Counter()
     for key, w in answers.items():
@@ -90,14 +115,34 @@ def share(jobs: list[dict], i: int, n: int) -> set[str]:
     return mine
 
 
+def claim(folder: str, name: str) -> bool:
+    """For GPUs of one machine that share a list: True for the first process that asks for `name`, False for the others."""
+    os.makedirs(folder, exist_ok=True)
+    try:
+        os.close(os.open(os.path.join(folder, name.replace("/", "__")), os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+        return True
+    except FileExistsError:
+        return False
+
+
+def largest_first(jobs: list[dict]) -> list[tuple[str, str]]:
+    """(model, recording) pairs: one model after the other, and for each model the recordings with the most work first,
+    so that the last ones to finish are short."""
+    work: Counter = Counter()
+    for j in jobs:
+        work[(j["model"], rec_id(j["rec"]))] += _work(j)
+    models = list(dict.fromkeys(j["model"] for j in jobs))
+    return sorted(work, key=lambda mr: (models.index(mr[0]), -work[mr], mr[1]))
+
+
 def main():
-    stages = {"g0": g0_jobs, "val": val_jobs}
+    stages = {"g0": g0_jobs, "val": val_jobs, "val-answers": val_answer_jobs}
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=stages)
     a = ap.parse_args()
     jobs, path = stages[a.stage](), os.path.join(JOBS_DIR, f"{a.stage}.json")
     with open(path, "w") as f:
-        json.dump({"stage": a.stage, "jobs": jobs}, f)
+        json.dump({"stage": a.stage, "kind": "answers" if a.stage.endswith("answers") else "diaries", "jobs": jobs}, f)
     print(f"{a.stage}: {len(jobs)} jobs on {len({rec_id(j['rec']) for j in jobs})} recordings → {path}")
 
 
