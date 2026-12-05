@@ -1,6 +1,6 @@
 # Mnemo: development tracker
 
-This is the single list of what is done, what comes next and what counts as finished. Last updated: **4 December 2026**.
+This is the single list of what is done, what comes next and what counts as finished. Last updated: **5 December 2026**.
 
 **Rules**
 - We follow "The path" from top to bottom, one task at a time.
@@ -22,10 +22,10 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | Part | State | Next |
 |---|---|---|
 | Evaluation plan, data sets, question rules | done | |
-| Prompt for Qwen | chosen (v3) | |
+| Prompt for Qwen | chosen (v3), faster than real time | D4: train our own |
 | Diary lines | read correctly, empty ones left out | |
-| State memory | rewritten, clearly better on the videos we have | **D2: one Kaggle run, then the decision** |
-| Small model that picks the moments to describe | trained on 491 kitchen pieces, so far no better than simple rules | M3 |
+| State memory | 0.86 against 0.71 on all validation videos | done (D2) |
+| Small model that picks the moments to describe | no worse than simple rules, clearly better than the old model | done (M3) |
 | Medicine, drinking, eating | hands show almost nothing, pictures a little; the full test is running | I1 |
 | Answering questions, with "can't tell" | written and unit-tested, never run with Qwen | A1 |
 | Judging and questions by people | pages ready, the team can start | H1, H2 |
@@ -34,11 +34,11 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## The path
 
-1. **D2:** make the state memory trustworthy. The new one is written. It needs one Kaggle run (`colab/diaries.ipynb`, list `val`), because Qwen's old answers were given to a leading question.
-2. **I1, then I3:** find out whether medicine can be seen at all, and decide what the paper promises. The laptop does this during step 1.
-3. **M3, A1 to A3:** the remaining choices, with validation videos only.
+1. **I1, then I3:** find out whether medicine can be seen at all, and decide what the paper promises.
+2. **D4:** train our own diary writer (Kaggle).
+3. **A1 to A3:** the answering systems with the real Qwen (one Kaggle run), E2 checked on the way.
 4. **E3:** freeze the system.
-5. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this, so they start now.
+5. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
 6. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
 
 ---
@@ -48,20 +48,14 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [x] **D1. Places end up inside the object's name** (4 Dec)
   - **Fixed:** all 14,331 lines Qwen wrote in the prompt test are now read correctly: no object or place contains an arrow, and a line with several actions gives several diary lines. Code: `modules/vlm_logger.py`. 28 real lines are unit tests (`tests/test_did_lines.py`).
   - **Checked:** with the same saved answers the prompt test finds 15 more true actions than before, all 191 research tests and 20 app tests pass. The 24 old lines with this fault in the app's own diary were repaired (backup in `backups/`).
-- [ ] **D2. The state memory invents changes** `P0` (waits for the Kaggle run `val`)
-  - **What:** the old memory writes 272 open/close/on/off changes per hour of video, and 14% of them are true. Once it believes that something is open, it never forgets it. It also adds "is it still open?" to 96% of the questions we send to Qwen, which costs GPU time and leads the answer.
-  - **So far (4 Dec):**
-    - The kitchen labels miss many closings, so part of the old score was wrong too. The test now uses only moments the labels are sure about (evaluation plan, A0.6).
-    - The new memory (`modules/state_memory.py`) keeps a probability for each object. It knows that a fridge is open for seconds and a stove is on for minutes. It writes no diary lines and asks no questions.
-    - Telling open from closed for doors and taps on 60 validation clips (0.5 is guessing): new memory 0.86, old memory 0.75, diary lines alone 0.51.
-    - **Limits found (4 Dec):** these clips have only 10 moments with an open door, so the new memory has mostly learnt "was it mentioned at all". It cannot yet notice a fridge that is really left open. It must be fitted again with the `val` answers, and the app should say what was seen: "You opened it at 9:14. I did not see you close it."
-    - The old memory also wrote extra diary lines, and some were true. Without them the diary loses about 6 of 38 open/close changes (range 0 to 13). The new memory should write a line when it is sure.
-    - The `val` results are read with one command: `python -m evaluation.analyze val`.
-  - **Done when:** the same holds with Qwen's answers to the new question, on all validation videos, and the diary loses no true actions compared with today. Then the numbers go into the plan and the old memory is removed.
+- [x] **D2. The state memory invents changes** (5 Dec)
+  - On all 44 validation recordings, each person left out in turn: the new memory tells open from closed with balanced accuracy 0.86, the old one 0.71, the last action line 0.64 (0.5 is guessing). Doors 0.91, taps 0.90, stoves 0.75. Each kind of object has its own threshold, chosen on validation (`modules/state_memory.json`). Table: `evaluation/gate_results/state_memory.md`.
+  - The "is it still open?" question is gone: it found +19 actions (range −16 to +48, not clearly more) for 46% more GPU time.
+  - Diary lines about changes still come from what Qwen reports, because without them the diary finds 41 fewer true actions (range 6 to 90). Stricter rules lost 8 to 29. So no true action is lost. Written into the plan as A0.7.
 - [x] **D3. Lines that say nothing** (4 Dec)
   - "moves camera", "moves hand" and similar lines are left out: 7% of all lines with prompt v3. The prompt test gives exactly the same numbers, so no true action was lost. "Washes hands" stays.
-- [ ] **D4. Train our own diary writer** `needs your decision`
-  - **What:** Qwen as it comes finds 29% of the labelled kitchen actions (10% by luck). We can train a copy of it on 521 kitchen pieces from 22 people (7,869 labelled actions) and on the Charades-Ego homes. It should find more, write shorter lines and so run faster than real time. It would also be our own model, which answers "what is yours if you use Qwen?". Two or three Kaggle runs. Every system we compare would be tested with the same writer, and once more with the original Qwen.
+- [ ] **D4. Train our own diary writer** `P1` (you said yes on 5 Dec)
+  - **What:** Qwen as it comes finds 32% of the labelled kitchen actions on validation (6% by luck), and the 2B model only a third of that. We train a copy on the kitchen videos of the 22 training people (and on the Charades-Ego homes, so it keeps working outside kitchens). Every system is then tested with our writer, and once more with the original Qwen.
   - **Done when:** on validation people it finds clearly more actions above luck than the original, and the diary stays as good outside kitchens. If not, we keep the original.
 
 ## F. Features (hands and objects found in the videos)
@@ -92,11 +86,9 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - Five training runs on 491 pieces from 22 people, scored on the five validation people (average precision, mean and spread): picking up and putting down 0.55 ± 0.01 (chance 0.40), opening, closing and switching 0.37 ± 0.01 (chance 0.24), both 0.46 ± 0.005. The best run is kept (`models/small/gate_seed0.pt`).
 - [x] **M2. Turn its scores into "describe" or "skip" for every video** (4 Dec)
   - `python -m evaluation.choose_windows` compares our model, the old one and five simple rules on the same saved answers, always with the same number of descriptions. No GPU is needed. Tests: `tests/test_choose_windows.py`, `tests/test_eval_found.py`.
-- [ ] **M3. Choose its threshold and compare it with simple rules** `P1` (after D2)
-  - **What:** gate G2 of the evaluation plan. The simple rules are evenly spaced, random, picture change, hand movement and new scene.
-  - **First look (4 Dec, answers of the prompt test, 30 kitchen clips):** our model does **not** choose better moments than simple rules. With 62% of the moments described it finds 62 actions above luck, evenly spaced moments find 60 and "new scene" finds 72. All moments together find 82. Something happens almost all the time in a kitchen, so there is little to choose.
-  - **What it means:** the paper cannot be built on "our small model picks the right moments". Its remaining use is the "can't tell" evidence (I2) and saving time in long, quiet recordings.
-  - **Done when:** the table is made again with the `val` answers, luck removed, and the plan records the threshold and what we may claim about the model.
+- [x] **M3. Choose its threshold and compare it with simple rules** (5 Dec)
+  - Threshold 0.55, by the plan's rule. Our model then describes 30% of the moments and finds 44 kitchen actions above luck. Evenly spaced moments find 40 (+5, range −11 to +20), the best simple rule ("picture change") 41, the draft's old model 25 (+19, range +4 to +38). Every moment finds 76. Table: `evaluation/gate_results/g2.md`.
+  - **What we may claim:** not worse than simple rules, clearly better than the old model. Not: "it picks better moments than simple rules".
 - [ ] **M4. Hand-contact detector as a comparison** `P1` `with the team`
   - **What:** the review asks for it by name (Shan et al. 2020).
   - **Done when:** it has run on the validation clips, or the reason it cannot be installed is written in the reply to the review.
@@ -156,8 +148,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [x] **E6. One meal is one event** (4 Dec)
   - The test videos label many meals twice, so "eating" had 176 events instead of 117. They are merged in `evaluation/truth.py` with a unit test, and the prompt test was recalculated: v3 finds 261 and v6 156, or 175 and 114 without luck.
 - [ ] **E2. Even GPU shares and traceable results** `P1`
-  - **What:** in the prompt test one GPU worked 371 minutes and the other 177, because videos were shared by number and not by length. Results also do not record which code and package versions made them.
-  - **So far (4 Dec):** recordings are shared by length, every result names its code and packages, the notebook takes the code from GitHub by itself, and Qwen describes 8 moments at once. The whole notebook was tested on the laptop with a fake model: 179 diaries, and an interrupted run continues.
+  - **What:** every result now names its code and packages (the `val` run: commit a2e425d on both GPUs). But the GPUs were still uneven: 526 against 370 minutes. One recording (OUKK, 93 minutes) was filmed upright, which gives Qwen twice as many picture parts, so it took 297 minutes alone. One T4 was also 10 to 15% slower than the other.
+  - **Fix:** a GPU takes the next unfinished recording whenever it is free, instead of a split made in advance.
   - **Done when:** on Kaggle both GPUs finish within 20% of each other.
 - [ ] **E3. Freeze the system** `P0` (after D2, M3, I2, A1 to A3)
   - **What:** after this point nothing is tuned any more. It protects us from "you adjusted it on the test data", one of the review's main points.
@@ -207,9 +199,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## V. Speed and devices
 
-- [ ] **V1. Make Qwen faster** `P2` (after D2)
-  - **What:** it needs 1.14 seconds per second of video, so it is slower than real time. Options: the 2B model, 4 pictures instead of 8, 4-bit weights, several windows per call. The `val` run measures all of them except the 4-bit weights.
-  - **Done when:** a table shows speed against quality on validation videos, and one setting runs below 1.0 with at most 5% fewer actions found.
+- [x] **V1. Make Qwen faster** (5 Dec)
+  - Eight moments described at once and no "is it still open?" question: 0.78 GPU seconds per second of video instead of 1.14, so faster than real time. On the three sessions where both ran it finds 4.8% fewer actions than the old way (19 of 399, not a clear difference). The 2B model (0.34) and 4 pictures per moment (0.50) are faster but find far fewer. Table: `evaluation/gate_results/val.md`. 4-bit weights were not tried.
 - [ ] **V2. Speed, memory and energy on the laptop** `P2`
   - **What:** the review says "wearable" is not shown. We measure the laptop, since buying a device is not an option.
   - **Blocked:** the laptop's power counters need a one-time administrator permission.
@@ -268,8 +259,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 ## Decisions we need
 
 1. **You and the guide:** what does the paper promise about medicine? (I3, after I1)
-2. **You:** do we train our own diary writer? (D4)
-3. **The guide:** is a small questionnaire with caregivers or doctors possible, with ethics approval? Without it we aim for Expert Systems with Applications and keep every claim non-clinical.
+2. **The guide:** is a small questionnaire with caregivers or doctors possible, with ethics approval? Without it we aim for Expert Systems with Applications and keep every claim non-clinical.
 
 ## Done and verified
 
@@ -296,6 +286,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
+- **5 Dec 2026:** the Kaggle run `val` is in. D2, M3 and V1 finished. You decided to train our own diary writer (D4). The corrected website and the app's link fix are online.
 - **4 Dec 2026 (evening):** M1 finished. New state memory and a trustworthy test for it (D2). The Kaggle run `val` is ready.
 - **4 Dec 2026:** tracker created. Found while checking: D1, D2, F2, the cause behind I1, W1, A2, E6. D1, E1, E6, F1 and R1 finished. The team kit for H1 and H2 is ready.
 - **3 Dec 2026:** prompt v3 chosen.

@@ -1,0 +1,4618 @@
+{
+ "base": "states",
+ "results": {
+  "states": {
+   "found": {
+    "epic_P04_116_w403": {
+     "actions": {
+      "found": 0,
+      "luck": 0.2222222222222222,
+      "labelled": 26
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P21_03_w498": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_116_w172": {
+     "actions": {
+      "found": 7,
+      "luck": 3.0,
+      "labelled": 31
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.3333333333333333,
+      "labelled": 1
+     }
+    },
+    "epic_P27_04_w183": {
+     "actions": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P31_03_w96": {
+     "actions": {
+      "found": 3,
+      "luck": 1.2222222222222223,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 3,
+      "luck": 1.2222222222222223,
+      "labelled": 4
+     }
+    },
+    "epic_P04_14_w21": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P21_01_w2": {
+     "actions": {
+      "found": 5,
+      "luck": 1.6666666666666667,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 4,
+      "luck": 1.4444444444444444,
+      "labelled": 4
+     }
+    },
+    "epic_P22_117_w213": {
+     "actions": {
+      "found": 11,
+      "luck": 3.6666666666666665,
+      "labelled": 28
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.6666666666666666,
+      "labelled": 7
+     }
+    },
+    "epic_P27_101_w147": {
+     "actions": {
+      "found": 13,
+      "luck": 3.5555555555555554,
+      "labelled": 29
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.3333333333333333,
+      "labelled": 6
+     }
+    },
+    "epic_P31_05_w295": {
+     "actions": {
+      "found": 2,
+      "luck": 0.8888888888888888,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.1111111111111111,
+      "labelled": 3
+     }
+    },
+    "epic_P04_113_w89": {
+     "actions": {
+      "found": 9,
+      "luck": 4.777777777777778,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 4,
+      "luck": 3.0,
+      "labelled": 12
+     }
+    },
+    "epic_P21_01_w217": {
+     "actions": {
+      "found": 2,
+      "luck": 1.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_117_w566": {
+     "actions": {
+      "found": 14,
+      "luck": 3.111111111111111,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 6,
+      "luck": 0.6666666666666666,
+      "labelled": 9
+     }
+    },
+    "epic_P27_103_w168": {
+     "actions": {
+      "found": 3,
+      "luck": 2.6666666666666665,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 3,
+      "luck": 2.2222222222222223,
+      "labelled": 6
+     }
+    },
+    "epic_P31_13_w168": {
+     "actions": {
+      "found": 0,
+      "luck": 1.7777777777777777,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.7777777777777778,
+      "labelled": 1
+     }
+    },
+    "epic_P04_114_w39": {
+     "actions": {
+      "found": 10,
+      "luck": 2.2222222222222223,
+      "labelled": 33
+     },
+     "changes": {
+      "found": 6,
+      "luck": 0.3333333333333333,
+      "labelled": 7
+     }
+    },
+    "epic_P21_04_w281": {
+     "actions": {
+      "found": 3,
+      "luck": 2.111111111111111,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_113_w401": {
+     "actions": {
+      "found": 6,
+      "luck": 2.888888888888889,
+      "labelled": 22
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P27_07_w673": {
+     "actions": {
+      "found": 2,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P31_03_w26": {
+     "actions": {
+      "found": 1,
+      "luck": 1.2222222222222223,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_16_w141": {
+     "actions": {
+      "found": 2,
+      "luck": 0.7777777777777778,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P21_01_w85": {
+     "actions": {
+      "found": 2,
+      "luck": 0.5555555555555556,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_112_w9": {
+     "actions": {
+      "found": 20,
+      "luck": 4.333333333333333,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 6,
+      "luck": 1.4444444444444444,
+      "labelled": 9
+     }
+    },
+    "epic_P27_06_w23": {
+     "actions": {
+      "found": 0,
+      "luck": 0.5555555555555556,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w291": {
+     "actions": {
+      "found": 2,
+      "luck": 0.4444444444444444,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_101_w205": {
+     "actions": {
+      "found": 7,
+      "luck": 0.8888888888888888,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 7,
+      "luck": 0.7777777777777778,
+      "labelled": 10
+     }
+    },
+    "epic_P21_04_w497": {
+     "actions": {
+      "found": 1,
+      "luck": 0.2222222222222222,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_12_w482": {
+     "actions": {
+      "found": 8,
+      "luck": 5.0,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.3333333333333333,
+      "labelled": 5
+     }
+    },
+    "epic_P27_04_w81": {
+     "actions": {
+      "found": 0,
+      "luck": 0.8888888888888888,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.5555555555555556,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w177": {
+     "actions": {
+      "found": 0,
+      "luck": 0.7777777777777778,
+      "labelled": 5
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.5555555555555556,
+      "labelled": 1
+     }
+    },
+    "epic_P04_s1": {
+     "actions": {
+      "found": 80,
+      "luck": 3.3333333333333335,
+      "labelled": 184
+     },
+     "changes": {
+      "found": 17,
+      "luck": 0.8888888888888888,
+      "labelled": 33
+     }
+    },
+    "epic_P22_s1": {
+     "actions": {
+      "found": 210,
+      "luck": 24.77777777777778,
+      "labelled": 623
+     },
+     "changes": {
+      "found": 73,
+      "luck": 11.666666666666666,
+      "labelled": 145
+     }
+    },
+    "epic_P27_s1": {
+     "actions": {
+      "found": 143,
+      "luck": 25.444444444444443,
+      "labelled": 500
+     },
+     "changes": {
+      "found": 50,
+      "luck": 10.777777777777779,
+      "labelled": 115
+     }
+    },
+    "charades_0AC0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "drink": {
+      "found": 2,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "eat": {
+      "found": 4,
+      "luck": 0.6666666666666666,
+      "labelled": 8
+     }
+    },
+    "charades_40JH": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     },
+     "drink": {
+      "found": 13,
+      "luck": 3.0,
+      "labelled": 17
+     },
+     "eat": {
+      "found": 10,
+      "luck": 3.111111111111111,
+      "labelled": 21
+     }
+    },
+    "charades_EA2K": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 2,
+      "luck": 0.2222222222222222,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "charades_INIE": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.3333333333333333,
+      "labelled": 1
+     }
+    },
+    "charades_OUKK": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.1111111111111111,
+      "labelled": 8
+     },
+     "drink": {
+      "found": 4,
+      "luck": 1.3333333333333333,
+      "labelled": 23
+     },
+     "eat": {
+      "found": 6,
+      "luck": 1.6666666666666667,
+      "labelled": 34
+     }
+    },
+    "charades_PKND": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 2,
+      "luck": 0.6666666666666666,
+      "labelled": 10
+     },
+     "eat": {
+      "found": 2,
+      "luck": 0.8888888888888888,
+      "labelled": 10
+     }
+    },
+    "charades_RJJ0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 1,
+      "luck": 0.7777777777777778,
+      "labelled": 1
+     }
+    },
+    "charades_X5EU": {
+     "medicine": {
+      "found": 1,
+      "luck": 1.7777777777777777,
+      "labelled": 5
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_XH2Y": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 13
+     },
+     "eat": {
+      "found": 12,
+      "luck": 4.555555555555555,
+      "labelled": 27
+     }
+    },
+    "charades_Y20E": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "charades_Z74C": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    }
+   },
+   "total": {
+    "actions": {
+     "found": 567,
+     "luck": 104.66666666666667,
+     "labelled": 1793
+    },
+    "changes": {
+     "found": 190,
+     "luck": 38.111111111111114,
+     "labelled": 399
+    },
+    "medicine": {
+     "found": 1,
+     "luck": 1.8888888888888888,
+     "labelled": 22
+    },
+    "drink": {
+     "found": 24,
+     "luck": 5.444444444444445,
+     "labelled": 74
+    },
+    "eat": {
+     "found": 36,
+     "luck": 12.0,
+     "labelled": 105
+    }
+   },
+   "lines": 10234,
+   "lines_matching_an_action": 763,
+   "lines_per_hour": 1736,
+   "vlm_per_video_second": 0.784,
+   "gpus": [
+    "Tesla T4"
+   ]
+  },
+  "states, without the old state memory's lines": {
+   "found": {
+    "epic_P04_116_w403": {
+     "actions": {
+      "found": 0,
+      "luck": 0.2222222222222222,
+      "labelled": 26
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P21_03_w498": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_116_w172": {
+     "actions": {
+      "found": 6,
+      "luck": 2.6666666666666665,
+      "labelled": 31
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "epic_P27_04_w183": {
+     "actions": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P31_03_w96": {
+     "actions": {
+      "found": 3,
+      "luck": 0.2222222222222222,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.2222222222222222,
+      "labelled": 4
+     }
+    },
+    "epic_P04_14_w21": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P21_01_w2": {
+     "actions": {
+      "found": 5,
+      "luck": 1.3333333333333333,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 4,
+      "luck": 1.1111111111111112,
+      "labelled": 4
+     }
+    },
+    "epic_P22_117_w213": {
+     "actions": {
+      "found": 11,
+      "luck": 3.3333333333333335,
+      "labelled": 28
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.3333333333333333,
+      "labelled": 7
+     }
+    },
+    "epic_P27_101_w147": {
+     "actions": {
+      "found": 12,
+      "luck": 3.2222222222222223,
+      "labelled": 29
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.0,
+      "labelled": 6
+     }
+    },
+    "epic_P31_05_w295": {
+     "actions": {
+      "found": 2,
+      "luck": 0.7777777777777778,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_113_w89": {
+     "actions": {
+      "found": 9,
+      "luck": 4.777777777777778,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 4,
+      "luck": 3.0,
+      "labelled": 12
+     }
+    },
+    "epic_P21_01_w217": {
+     "actions": {
+      "found": 2,
+      "luck": 1.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_117_w566": {
+     "actions": {
+      "found": 9,
+      "luck": 2.4444444444444446,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 9
+     }
+    },
+    "epic_P27_103_w168": {
+     "actions": {
+      "found": 3,
+      "luck": 2.3333333333333335,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 3,
+      "luck": 1.8888888888888888,
+      "labelled": 6
+     }
+    },
+    "epic_P31_13_w168": {
+     "actions": {
+      "found": 0,
+      "luck": 1.7777777777777777,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.7777777777777778,
+      "labelled": 1
+     }
+    },
+    "epic_P04_114_w39": {
+     "actions": {
+      "found": 7,
+      "luck": 2.2222222222222223,
+      "labelled": 33
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.3333333333333333,
+      "labelled": 7
+     }
+    },
+    "epic_P21_04_w281": {
+     "actions": {
+      "found": 3,
+      "luck": 2.111111111111111,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_113_w401": {
+     "actions": {
+      "found": 6,
+      "luck": 2.888888888888889,
+      "labelled": 22
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P27_07_w673": {
+     "actions": {
+      "found": 2,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P31_03_w26": {
+     "actions": {
+      "found": 1,
+      "luck": 1.2222222222222223,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_16_w141": {
+     "actions": {
+      "found": 2,
+      "luck": 0.7777777777777778,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P21_01_w85": {
+     "actions": {
+      "found": 2,
+      "luck": 0.5555555555555556,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_112_w9": {
+     "actions": {
+      "found": 19,
+      "luck": 3.111111111111111,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 5,
+      "luck": 0.2222222222222222,
+      "labelled": 9
+     }
+    },
+    "epic_P27_06_w23": {
+     "actions": {
+      "found": 0,
+      "luck": 0.5555555555555556,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w291": {
+     "actions": {
+      "found": 2,
+      "luck": 0.4444444444444444,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_101_w205": {
+     "actions": {
+      "found": 6,
+      "luck": 0.6666666666666666,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 6,
+      "luck": 0.5555555555555556,
+      "labelled": 10
+     }
+    },
+    "epic_P21_04_w497": {
+     "actions": {
+      "found": 1,
+      "luck": 0.2222222222222222,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_12_w482": {
+     "actions": {
+      "found": 7,
+      "luck": 4.666666666666667,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 5
+     }
+    },
+    "epic_P27_04_w81": {
+     "actions": {
+      "found": 0,
+      "luck": 0.4444444444444444,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.1111111111111111,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w177": {
+     "actions": {
+      "found": 0,
+      "luck": 0.2222222222222222,
+      "labelled": 5
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "epic_P04_s1": {
+     "actions": {
+      "found": 74,
+      "luck": 3.0,
+      "labelled": 184
+     },
+     "changes": {
+      "found": 11,
+      "luck": 0.5555555555555556,
+      "labelled": 33
+     }
+    },
+    "epic_P22_s1": {
+     "actions": {
+      "found": 185,
+      "luck": 18.88888888888889,
+      "labelled": 623
+     },
+     "changes": {
+      "found": 48,
+      "luck": 5.777777777777778,
+      "labelled": 145
+     }
+    },
+    "epic_P27_s1": {
+     "actions": {
+      "found": 126,
+      "luck": 18.333333333333332,
+      "labelled": 500
+     },
+     "changes": {
+      "found": 33,
+      "luck": 3.6666666666666665,
+      "labelled": 115
+     }
+    },
+    "charades_0AC0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "drink": {
+      "found": 2,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "eat": {
+      "found": 4,
+      "luck": 0.6666666666666666,
+      "labelled": 8
+     }
+    },
+    "charades_40JH": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     },
+     "drink": {
+      "found": 13,
+      "luck": 3.0,
+      "labelled": 17
+     },
+     "eat": {
+      "found": 10,
+      "luck": 3.111111111111111,
+      "labelled": 21
+     }
+    },
+    "charades_EA2K": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 2,
+      "luck": 0.2222222222222222,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "charades_INIE": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.3333333333333333,
+      "labelled": 1
+     }
+    },
+    "charades_OUKK": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.1111111111111111,
+      "labelled": 8
+     },
+     "drink": {
+      "found": 4,
+      "luck": 1.3333333333333333,
+      "labelled": 23
+     },
+     "eat": {
+      "found": 6,
+      "luck": 1.6666666666666667,
+      "labelled": 34
+     }
+    },
+    "charades_PKND": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 2,
+      "luck": 0.6666666666666666,
+      "labelled": 10
+     },
+     "eat": {
+      "found": 2,
+      "luck": 0.8888888888888888,
+      "labelled": 10
+     }
+    },
+    "charades_RJJ0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 1,
+      "luck": 0.7777777777777778,
+      "labelled": 1
+     }
+    },
+    "charades_X5EU": {
+     "medicine": {
+      "found": 1,
+      "luck": 1.7777777777777777,
+      "labelled": 5
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_XH2Y": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 13
+     },
+     "eat": {
+      "found": 12,
+      "luck": 4.555555555555555,
+      "labelled": 27
+     }
+    },
+    "charades_Y20E": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "charades_Z74C": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    }
+   },
+   "total": {
+    "actions": {
+     "found": 506,
+     "luck": 85.1111111111111,
+     "labelled": 1793
+    },
+    "changes": {
+     "found": 129,
+     "luck": 18.555555555555557,
+     "labelled": 399
+    },
+    "medicine": {
+     "found": 1,
+     "luck": 1.8888888888888888,
+     "labelled": 22
+    },
+    "drink": {
+     "found": 24,
+     "luck": 5.444444444444445,
+     "labelled": 74
+    },
+    "eat": {
+     "found": 36,
+     "luck": 12.0,
+     "labelled": 105
+    }
+   },
+   "lines": 8516,
+   "lines_matching_an_action": 659,
+   "lines_per_hour": 1445,
+   "vlm_per_video_second": 0.784,
+   "gpus": [
+    "Tesla T4"
+   ],
+   "minus_base": {
+    "actions": {
+     "gain": -41.44444444444446,
+     "low": -89.8916666666667,
+     "high": -6.444444444444446,
+     "recordings": 33
+    },
+    "changes": {
+     "gain": -41.44444444444445,
+     "low": -89.89166666666668,
+     "high": -6.444444444444445,
+     "recordings": 33
+    },
+    "medicine+drink+eat": {
+     "gain": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "recordings": 11
+    }
+   }
+  },
+  "captions": {
+   "found": {
+    "epic_P04_116_w403": {
+     "actions": {
+      "found": 0,
+      "luck": 0.2222222222222222,
+      "labelled": 26
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P21_03_w498": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_116_w172": {
+     "actions": {
+      "found": 2,
+      "luck": 2.7777777777777777,
+      "labelled": 31
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "epic_P27_04_w183": {
+     "actions": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P31_03_w96": {
+     "actions": {
+      "found": 3,
+      "luck": 0.2222222222222222,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.2222222222222222,
+      "labelled": 4
+     }
+    },
+    "epic_P04_14_w21": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P21_01_w2": {
+     "actions": {
+      "found": 4,
+      "luck": 1.3333333333333333,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 3,
+      "luck": 1.1111111111111112,
+      "labelled": 4
+     }
+    },
+    "epic_P22_117_w213": {
+     "actions": {
+      "found": 10,
+      "luck": 3.6666666666666665,
+      "labelled": 28
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.3333333333333333,
+      "labelled": 7
+     }
+    },
+    "epic_P27_101_w147": {
+     "actions": {
+      "found": 10,
+      "luck": 3.2222222222222223,
+      "labelled": 29
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.1111111111111111,
+      "labelled": 6
+     }
+    },
+    "epic_P31_05_w295": {
+     "actions": {
+      "found": 2,
+      "luck": 0.5555555555555556,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_113_w89": {
+     "actions": {
+      "found": 11,
+      "luck": 5.333333333333333,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 5,
+      "luck": 2.7777777777777777,
+      "labelled": 12
+     }
+    },
+    "epic_P21_01_w217": {
+     "actions": {
+      "found": 2,
+      "luck": 1.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_117_w566": {
+     "actions": {
+      "found": 7,
+      "luck": 1.2222222222222223,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.0,
+      "labelled": 9
+     }
+    },
+    "epic_P27_103_w168": {
+     "actions": {
+      "found": 2,
+      "luck": 1.4444444444444444,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 2,
+      "luck": 1.2222222222222223,
+      "labelled": 6
+     }
+    },
+    "epic_P31_13_w168": {
+     "actions": {
+      "found": 0,
+      "luck": 1.7777777777777777,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.7777777777777778,
+      "labelled": 1
+     }
+    },
+    "epic_P04_114_w39": {
+     "actions": {
+      "found": 5,
+      "luck": 1.1111111111111112,
+      "labelled": 33
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.3333333333333333,
+      "labelled": 7
+     }
+    },
+    "epic_P21_04_w281": {
+     "actions": {
+      "found": 3,
+      "luck": 2.5555555555555554,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_113_w401": {
+     "actions": {
+      "found": 5,
+      "luck": 1.8888888888888888,
+      "labelled": 22
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P27_07_w673": {
+     "actions": {
+      "found": 0,
+      "luck": 0.4444444444444444,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P31_03_w26": {
+     "actions": {
+      "found": 2,
+      "luck": 1.0,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_16_w141": {
+     "actions": {
+      "found": 0,
+      "luck": 0.7777777777777778,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P21_01_w85": {
+     "actions": {
+      "found": 1,
+      "luck": 0.4444444444444444,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_112_w9": {
+     "actions": {
+      "found": 16,
+      "luck": 2.4444444444444446,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 5,
+      "luck": 0.6666666666666666,
+      "labelled": 9
+     }
+    },
+    "epic_P27_06_w23": {
+     "actions": {
+      "found": 0,
+      "luck": 0.4444444444444444,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w291": {
+     "actions": {
+      "found": 2,
+      "luck": 0.5555555555555556,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 3
+     }
+    },
+    "epic_P04_101_w205": {
+     "actions": {
+      "found": 6,
+      "luck": 0.5555555555555556,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 5,
+      "luck": 0.4444444444444444,
+      "labelled": 10
+     }
+    },
+    "epic_P21_04_w497": {
+     "actions": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_12_w482": {
+     "actions": {
+      "found": 7,
+      "luck": 4.111111111111111,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 5
+     }
+    },
+    "epic_P27_04_w81": {
+     "actions": {
+      "found": 0,
+      "luck": 0.3333333333333333,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w177": {
+     "actions": {
+      "found": 0,
+      "luck": 0.2222222222222222,
+      "labelled": 5
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "epic_P04_s1": {
+     "actions": {
+      "found": 71,
+      "luck": 2.5555555555555554,
+      "labelled": 184
+     },
+     "changes": {
+      "found": 12,
+      "luck": 0.4444444444444444,
+      "labelled": 33
+     }
+    },
+    "epic_P22_s1": {
+     "actions": {
+      "found": 158,
+      "luck": 14.444444444444445,
+      "labelled": 623
+     },
+     "changes": {
+      "found": 38,
+      "luck": 4.666666666666667,
+      "labelled": 145
+     }
+    },
+    "epic_P27_s1": {
+     "actions": {
+      "found": 103,
+      "luck": 12.222222222222221,
+      "labelled": 500
+     },
+     "changes": {
+      "found": 25,
+      "luck": 2.2222222222222223,
+      "labelled": 115
+     }
+    },
+    "charades_0AC0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "drink": {
+      "found": 3,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "eat": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 8
+     }
+    },
+    "charades_40JH": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     },
+     "drink": {
+      "found": 10,
+      "luck": 2.4444444444444446,
+      "labelled": 17
+     },
+     "eat": {
+      "found": 8,
+      "luck": 3.2222222222222223,
+      "labelled": 21
+     }
+    },
+    "charades_EA2K": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 2,
+      "luck": 0.2222222222222222,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "charades_INIE": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.3333333333333333,
+      "labelled": 1
+     }
+    },
+    "charades_OUKK": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.1111111111111111,
+      "labelled": 8
+     },
+     "drink": {
+      "found": 6,
+      "luck": 1.4444444444444444,
+      "labelled": 23
+     },
+     "eat": {
+      "found": 3,
+      "luck": 1.2222222222222223,
+      "labelled": 34
+     }
+    },
+    "charades_PKND": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 2,
+      "luck": 0.4444444444444444,
+      "labelled": 10
+     },
+     "eat": {
+      "found": 2,
+      "luck": 0.8888888888888888,
+      "labelled": 10
+     }
+    },
+    "charades_RJJ0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_X5EU": {
+     "medicine": {
+      "found": 1,
+      "luck": 1.7777777777777777,
+      "labelled": 5
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_XH2Y": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 1,
+      "luck": 0.2222222222222222,
+      "labelled": 13
+     },
+     "eat": {
+      "found": 8,
+      "luck": 3.2222222222222223,
+      "labelled": 27
+     }
+    },
+    "charades_Y20E": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "charades_Z74C": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    }
+   },
+   "total": {
+    "actions": {
+     "found": 434,
+     "luck": 69.0,
+     "labelled": 1793
+    },
+    "changes": {
+     "found": 110,
+     "luck": 15.444444444444443,
+     "labelled": 399
+    },
+    "medicine": {
+     "found": 1,
+     "luck": 1.8888888888888888,
+     "labelled": 22
+    },
+    "drink": {
+     "found": 24,
+     "luck": 4.888888888888889,
+     "labelled": 74
+    },
+    "eat": {
+     "found": 24,
+     "luck": 9.0,
+     "labelled": 105
+    }
+   },
+   "lines": 7027,
+   "lines_matching_an_action": 519,
+   "lines_per_hour": 1192,
+   "vlm_per_video_second": 0.563,
+   "gpus": [
+    "Tesla T4"
+   ],
+   "minus_base": {
+    "actions": {
+     "gain": -97.33333333333337,
+     "low": -206.00277777777788,
+     "high": -20.11111111111111,
+     "recordings": 33
+    },
+    "changes": {
+     "gain": -57.333333333333336,
+     "low": -128.66666666666666,
+     "high": -7.666666666666668,
+     "recordings": 33
+    },
+    "medicine+drink+eat": {
+     "gain": -8.444444444444446,
+     "low": -19.22222222222223,
+     "high": 0.11111111111111072,
+     "recordings": 11
+    }
+   }
+  },
+  "states-2b": {
+   "found": {
+    "epic_P04_116_w403": {
+     "actions": {
+      "found": 1,
+      "luck": 0.6666666666666666,
+      "labelled": 26
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P21_03_w498": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_116_w172": {
+     "actions": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 31
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 1
+     }
+    },
+    "epic_P27_04_w183": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P31_03_w96": {
+     "actions": {
+      "found": 2,
+      "luck": 0.6666666666666666,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.6666666666666666,
+      "labelled": 4
+     }
+    },
+    "epic_P04_14_w21": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P21_01_w2": {
+     "actions": {
+      "found": 3,
+      "luck": 0.6666666666666666,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.4444444444444444,
+      "labelled": 4
+     }
+    },
+    "epic_P22_117_w213": {
+     "actions": {
+      "found": 2,
+      "luck": 0.2222222222222222,
+      "labelled": 28
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.2222222222222222,
+      "labelled": 7
+     }
+    },
+    "epic_P27_101_w147": {
+     "actions": {
+      "found": 3,
+      "luck": 0.6666666666666666,
+      "labelled": 29
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.4444444444444444,
+      "labelled": 6
+     }
+    },
+    "epic_P31_05_w295": {
+     "actions": {
+      "found": 2,
+      "luck": 0.1111111111111111,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_113_w89": {
+     "actions": {
+      "found": 1,
+      "luck": 0.3333333333333333,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.3333333333333333,
+      "labelled": 12
+     }
+    },
+    "epic_P21_01_w217": {
+     "actions": {
+      "found": 1,
+      "luck": 1.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_117_w566": {
+     "actions": {
+      "found": 6,
+      "luck": 0.6666666666666666,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 4,
+      "luck": 0.4444444444444444,
+      "labelled": 9
+     }
+    },
+    "epic_P27_103_w168": {
+     "actions": {
+      "found": 2,
+      "luck": 0.8888888888888888,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.8888888888888888,
+      "labelled": 6
+     }
+    },
+    "epic_P31_13_w168": {
+     "actions": {
+      "found": 1,
+      "luck": 0.6666666666666666,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.3333333333333333,
+      "labelled": 1
+     }
+    },
+    "epic_P04_114_w39": {
+     "actions": {
+      "found": 3,
+      "luck": 0.2222222222222222,
+      "labelled": 33
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.0,
+      "labelled": 7
+     }
+    },
+    "epic_P21_04_w281": {
+     "actions": {
+      "found": 2,
+      "luck": 0.8888888888888888,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_113_w401": {
+     "actions": {
+      "found": 1,
+      "luck": 0.4444444444444444,
+      "labelled": 22
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P27_07_w673": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P31_03_w26": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_16_w141": {
+     "actions": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P21_01_w85": {
+     "actions": {
+      "found": 0,
+      "luck": 0.2222222222222222,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_112_w9": {
+     "actions": {
+      "found": 4,
+      "luck": 1.0,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 4,
+      "luck": 0.4444444444444444,
+      "labelled": 9
+     }
+    },
+    "epic_P27_06_w23": {
+     "actions": {
+      "found": 0,
+      "luck": 0.4444444444444444,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.4444444444444444,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w291": {
+     "actions": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 3
+     }
+    },
+    "epic_P04_101_w205": {
+     "actions": {
+      "found": 2,
+      "luck": 0.2222222222222222,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.2222222222222222,
+      "labelled": 10
+     }
+    },
+    "epic_P21_04_w497": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_12_w482": {
+     "actions": {
+      "found": 5,
+      "luck": 1.4444444444444444,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.1111111111111111,
+      "labelled": 5
+     }
+    },
+    "epic_P27_04_w81": {
+     "actions": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w177": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 5
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "epic_P04_s1": {
+     "actions": {
+      "found": 24,
+      "luck": 1.4444444444444444,
+      "labelled": 184
+     },
+     "changes": {
+      "found": 9,
+      "luck": 1.0,
+      "labelled": 33
+     }
+    },
+    "epic_P22_s1": {
+     "actions": {
+      "found": 67,
+      "luck": 11.88888888888889,
+      "labelled": 623
+     },
+     "changes": {
+      "found": 47,
+      "luck": 11.0,
+      "labelled": 145
+     }
+    },
+    "epic_P27_s1": {
+     "actions": {
+      "found": 32,
+      "luck": 8.0,
+      "labelled": 500
+     },
+     "changes": {
+      "found": 26,
+      "luck": 6.888888888888889,
+      "labelled": 115
+     }
+    },
+    "charades_0AC0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "drink": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "eat": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 8
+     }
+    },
+    "charades_40JH": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     },
+     "drink": {
+      "found": 6,
+      "luck": 1.5555555555555556,
+      "labelled": 17
+     },
+     "eat": {
+      "found": 2,
+      "luck": 0.7777777777777778,
+      "labelled": 21
+     }
+    },
+    "charades_EA2K": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 1,
+      "luck": 0.2222222222222222,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "charades_INIE": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_OUKK": {
+     "medicine": {
+      "found": 2,
+      "luck": 0.3333333333333333,
+      "labelled": 8
+     },
+     "drink": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 23
+     },
+     "eat": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 34
+     }
+    },
+    "charades_PKND": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.1111111111111111,
+      "labelled": 10
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 10
+     }
+    },
+    "charades_RJJ0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_X5EU": {
+     "medicine": {
+      "found": 1,
+      "luck": 0.8888888888888888,
+      "labelled": 5
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_XH2Y": {
+     "medicine": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 13
+     },
+     "eat": {
+      "found": 2,
+      "luck": 0.5555555555555556,
+      "labelled": 27
+     }
+    },
+    "charades_Y20E": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "charades_Z74C": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    }
+   },
+   "total": {
+    "actions": {
+     "found": 168,
+     "luck": 34.0,
+     "labelled": 1793
+    },
+    "changes": {
+     "found": 111,
+     "luck": 25.11111111111111,
+     "labelled": 399
+    },
+    "medicine": {
+     "found": 4,
+     "luck": 1.222222222222222,
+     "labelled": 22
+    },
+    "drink": {
+     "found": 9,
+     "luck": 2.111111111111111,
+     "labelled": 74
+    },
+    "eat": {
+     "found": 6,
+     "luck": 2.0,
+     "labelled": 105
+    }
+   },
+   "lines": 5568,
+   "lines_matching_an_action": 162,
+   "lines_per_hour": 945,
+   "vlm_per_video_second": 0.341,
+   "gpus": [
+    "Tesla T4"
+   ],
+   "minus_base": {
+    "actions": {
+     "gain": -328.33333333333337,
+     "low": -686.3416666666667,
+     "high": -59.22222222222223,
+     "recordings": 33
+    },
+    "changes": {
+     "gain": -66.0,
+     "low": -136.77777777777777,
+     "high": -13.0,
+     "recordings": 33
+    },
+    "medicine+drink+eat": {
+     "gain": -28.000000000000004,
+     "low": -51.777777777777786,
+     "high": -8.222222222222221,
+     "recordings": 11
+    }
+   }
+  },
+  "states-2b, without the old state memory's lines": {
+   "found": {
+    "epic_P04_116_w403": {
+     "actions": {
+      "found": 1,
+      "luck": 0.6666666666666666,
+      "labelled": 26
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P21_03_w498": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_116_w172": {
+     "actions": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 31
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 1
+     }
+    },
+    "epic_P27_04_w183": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P31_03_w96": {
+     "actions": {
+      "found": 0,
+      "luck": 0.3333333333333333,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.3333333333333333,
+      "labelled": 4
+     }
+    },
+    "epic_P04_14_w21": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P21_01_w2": {
+     "actions": {
+      "found": 3,
+      "luck": 0.6666666666666666,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.4444444444444444,
+      "labelled": 4
+     }
+    },
+    "epic_P22_117_w213": {
+     "actions": {
+      "found": 1,
+      "luck": 0.2222222222222222,
+      "labelled": 28
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.2222222222222222,
+      "labelled": 7
+     }
+    },
+    "epic_P27_101_w147": {
+     "actions": {
+      "found": 3,
+      "luck": 0.6666666666666666,
+      "labelled": 29
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.4444444444444444,
+      "labelled": 6
+     }
+    },
+    "epic_P31_05_w295": {
+     "actions": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_113_w89": {
+     "actions": {
+      "found": 1,
+      "luck": 0.3333333333333333,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.3333333333333333,
+      "labelled": 12
+     }
+    },
+    "epic_P21_01_w217": {
+     "actions": {
+      "found": 1,
+      "luck": 1.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_117_w566": {
+     "actions": {
+      "found": 6,
+      "luck": 0.6666666666666666,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 4,
+      "luck": 0.4444444444444444,
+      "labelled": 9
+     }
+    },
+    "epic_P27_103_w168": {
+     "actions": {
+      "found": 1,
+      "luck": 0.4444444444444444,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.4444444444444444,
+      "labelled": 6
+     }
+    },
+    "epic_P31_13_w168": {
+     "actions": {
+      "found": 1,
+      "luck": 0.6666666666666666,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.3333333333333333,
+      "labelled": 1
+     }
+    },
+    "epic_P04_114_w39": {
+     "actions": {
+      "found": 3,
+      "luck": 0.2222222222222222,
+      "labelled": 33
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.0,
+      "labelled": 7
+     }
+    },
+    "epic_P21_04_w281": {
+     "actions": {
+      "found": 2,
+      "luck": 0.8888888888888888,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_113_w401": {
+     "actions": {
+      "found": 1,
+      "luck": 0.4444444444444444,
+      "labelled": 22
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P27_07_w673": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P31_03_w26": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_16_w141": {
+     "actions": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P21_01_w85": {
+     "actions": {
+      "found": 0,
+      "luck": 0.2222222222222222,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_112_w9": {
+     "actions": {
+      "found": 4,
+      "luck": 1.0,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 4,
+      "luck": 0.4444444444444444,
+      "labelled": 9
+     }
+    },
+    "epic_P27_06_w23": {
+     "actions": {
+      "found": 0,
+      "luck": 0.4444444444444444,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.4444444444444444,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w291": {
+     "actions": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_101_w205": {
+     "actions": {
+      "found": 2,
+      "luck": 0.2222222222222222,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.2222222222222222,
+      "labelled": 10
+     }
+    },
+    "epic_P21_04_w497": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_12_w482": {
+     "actions": {
+      "found": 5,
+      "luck": 1.4444444444444444,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.1111111111111111,
+      "labelled": 5
+     }
+    },
+    "epic_P27_04_w81": {
+     "actions": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w177": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 5
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "epic_P04_s1": {
+     "actions": {
+      "found": 21,
+      "luck": 1.4444444444444444,
+      "labelled": 184
+     },
+     "changes": {
+      "found": 6,
+      "luck": 1.0,
+      "labelled": 33
+     }
+    },
+    "epic_P22_s1": {
+     "actions": {
+      "found": 65,
+      "luck": 11.333333333333334,
+      "labelled": 623
+     },
+     "changes": {
+      "found": 45,
+      "luck": 10.444444444444445,
+      "labelled": 145
+     }
+    },
+    "epic_P27_s1": {
+     "actions": {
+      "found": 24,
+      "luck": 6.333333333333333,
+      "labelled": 500
+     },
+     "changes": {
+      "found": 18,
+      "luck": 5.222222222222222,
+      "labelled": 115
+     }
+    },
+    "charades_0AC0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "drink": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "eat": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 8
+     }
+    },
+    "charades_40JH": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     },
+     "drink": {
+      "found": 6,
+      "luck": 1.5555555555555556,
+      "labelled": 17
+     },
+     "eat": {
+      "found": 2,
+      "luck": 0.7777777777777778,
+      "labelled": 21
+     }
+    },
+    "charades_EA2K": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 1,
+      "luck": 0.2222222222222222,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "charades_INIE": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_OUKK": {
+     "medicine": {
+      "found": 2,
+      "luck": 0.3333333333333333,
+      "labelled": 8
+     },
+     "drink": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 23
+     },
+     "eat": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 34
+     }
+    },
+    "charades_PKND": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.1111111111111111,
+      "labelled": 10
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 10
+     }
+    },
+    "charades_RJJ0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_X5EU": {
+     "medicine": {
+      "found": 1,
+      "luck": 0.8888888888888888,
+      "labelled": 5
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_XH2Y": {
+     "medicine": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 13
+     },
+     "eat": {
+      "found": 2,
+      "luck": 0.5555555555555556,
+      "labelled": 27
+     }
+    },
+    "charades_Y20E": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "charades_Z74C": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    }
+   },
+   "total": {
+    "actions": {
+     "found": 150,
+     "luck": 30.88888888888889,
+     "labelled": 1793
+    },
+    "changes": {
+     "found": 93,
+     "luck": 22.0,
+     "labelled": 399
+    },
+    "medicine": {
+     "found": 4,
+     "luck": 1.222222222222222,
+     "labelled": 22
+    },
+    "drink": {
+     "found": 9,
+     "luck": 2.111111111111111,
+     "labelled": 74
+    },
+    "eat": {
+     "found": 6,
+     "luck": 2.0,
+     "labelled": 105
+    }
+   },
+   "lines": 4865,
+   "lines_matching_an_action": 141,
+   "lines_per_hour": 825,
+   "vlm_per_video_second": 0.341,
+   "gpus": [
+    "Tesla T4"
+   ],
+   "minus_base": {
+    "actions": {
+     "gain": -343.2222222222223,
+     "low": -710.7833333333333,
+     "high": -63.66666666666667,
+     "recordings": 33
+    },
+    "changes": {
+     "gain": -80.88888888888887,
+     "low": -163.55555555555554,
+     "high": -18.22222222222222,
+     "recordings": 33
+    },
+    "medicine+drink+eat": {
+     "gain": -28.000000000000004,
+     "low": -51.777777777777786,
+     "high": -8.222222222222221,
+     "recordings": 11
+    }
+   }
+  },
+  "states-4-frames": {
+   "found": {
+    "epic_P04_116_w403": {
+     "actions": {
+      "found": 0,
+      "luck": 0.1111111111111111,
+      "labelled": 26
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P21_03_w498": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_116_w172": {
+     "actions": {
+      "found": 3,
+      "luck": 3.3333333333333335,
+      "labelled": 31
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.4444444444444444,
+      "labelled": 1
+     }
+    },
+    "epic_P27_04_w183": {
+     "actions": {
+      "found": 1,
+      "luck": 1.1111111111111112,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P31_03_w96": {
+     "actions": {
+      "found": 5,
+      "luck": 0.5555555555555556,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 4,
+      "luck": 0.5555555555555556,
+      "labelled": 4
+     }
+    },
+    "epic_P04_14_w21": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P21_01_w2": {
+     "actions": {
+      "found": 4,
+      "luck": 1.0,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.6666666666666666,
+      "labelled": 4
+     }
+    },
+    "epic_P22_117_w213": {
+     "actions": {
+      "found": 5,
+      "luck": 1.8888888888888888,
+      "labelled": 28
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.3333333333333333,
+      "labelled": 7
+     }
+    },
+    "epic_P27_101_w147": {
+     "actions": {
+      "found": 9,
+      "luck": 1.7777777777777777,
+      "labelled": 29
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.1111111111111111,
+      "labelled": 6
+     }
+    },
+    "epic_P31_05_w295": {
+     "actions": {
+      "found": 2,
+      "luck": 1.4444444444444444,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.2222222222222222,
+      "labelled": 3
+     }
+    },
+    "epic_P04_113_w89": {
+     "actions": {
+      "found": 5,
+      "luck": 2.5555555555555554,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 2,
+      "luck": 1.1111111111111112,
+      "labelled": 12
+     }
+    },
+    "epic_P21_01_w217": {
+     "actions": {
+      "found": 2,
+      "luck": 1.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_117_w566": {
+     "actions": {
+      "found": 13,
+      "luck": 1.7777777777777777,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 6,
+      "luck": 0.4444444444444444,
+      "labelled": 9
+     }
+    },
+    "epic_P27_103_w168": {
+     "actions": {
+      "found": 4,
+      "luck": 2.111111111111111,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 3,
+      "luck": 1.8888888888888888,
+      "labelled": 6
+     }
+    },
+    "epic_P31_13_w168": {
+     "actions": {
+      "found": 0,
+      "luck": 1.0,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.3333333333333333,
+      "labelled": 1
+     }
+    },
+    "epic_P04_114_w39": {
+     "actions": {
+      "found": 9,
+      "luck": 3.111111111111111,
+      "labelled": 33
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.7777777777777778,
+      "labelled": 7
+     }
+    },
+    "epic_P21_04_w281": {
+     "actions": {
+      "found": 3,
+      "luck": 2.2222222222222223,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_113_w401": {
+     "actions": {
+      "found": 6,
+      "luck": 5.111111111111111,
+      "labelled": 22
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P27_07_w673": {
+     "actions": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P31_03_w26": {
+     "actions": {
+      "found": 0,
+      "luck": 0.6666666666666666,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.2222222222222222,
+      "labelled": 3
+     }
+    },
+    "epic_P04_16_w141": {
+     "actions": {
+      "found": 0,
+      "luck": 0.4444444444444444,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P21_01_w85": {
+     "actions": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_112_w9": {
+     "actions": {
+      "found": 10,
+      "luck": 3.7777777777777777,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 3,
+      "luck": 1.0,
+      "labelled": 9
+     }
+    },
+    "epic_P27_06_w23": {
+     "actions": {
+      "found": 0,
+      "luck": 0.6666666666666666,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.2222222222222222,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w291": {
+     "actions": {
+      "found": 2,
+      "luck": 1.0,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.3333333333333333,
+      "labelled": 3
+     }
+    },
+    "epic_P04_101_w205": {
+     "actions": {
+      "found": 8,
+      "luck": 1.4444444444444444,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 6,
+      "luck": 0.8888888888888888,
+      "labelled": 10
+     }
+    },
+    "epic_P21_04_w497": {
+     "actions": {
+      "found": 0,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_12_w482": {
+     "actions": {
+      "found": 7,
+      "luck": 4.555555555555555,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.2222222222222222,
+      "labelled": 5
+     }
+    },
+    "epic_P27_04_w81": {
+     "actions": {
+      "found": 2,
+      "luck": 1.1111111111111112,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.6666666666666666,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w177": {
+     "actions": {
+      "found": 0,
+      "luck": 0.2222222222222222,
+      "labelled": 5
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.2222222222222222,
+      "labelled": 1
+     }
+    },
+    "epic_P04_s1": {
+     "actions": {
+      "found": 58,
+      "luck": 3.2222222222222223,
+      "labelled": 184
+     },
+     "changes": {
+      "found": 12,
+      "luck": 0.7777777777777778,
+      "labelled": 33
+     }
+    },
+    "epic_P22_s1": {
+     "actions": {
+      "found": 160,
+      "luck": 19.444444444444443,
+      "labelled": 623
+     },
+     "changes": {
+      "found": 62,
+      "luck": 9.88888888888889,
+      "labelled": 145
+     }
+    },
+    "epic_P27_s1": {
+     "actions": {
+      "found": 92,
+      "luck": 19.555555555555557,
+      "labelled": 500
+     },
+     "changes": {
+      "found": 36,
+      "luck": 7.333333333333333,
+      "labelled": 115
+     }
+    },
+    "charades_0AC0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "drink": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "eat": {
+      "found": 3,
+      "luck": 0.3333333333333333,
+      "labelled": 8
+     }
+    },
+    "charades_40JH": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     },
+     "drink": {
+      "found": 10,
+      "luck": 2.2222222222222223,
+      "labelled": 17
+     },
+     "eat": {
+      "found": 10,
+      "luck": 4.0,
+      "labelled": 21
+     }
+    },
+    "charades_EA2K": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 2,
+      "luck": 0.2222222222222222,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 2
+     }
+    },
+    "charades_INIE": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_OUKK": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.2222222222222222,
+      "labelled": 8
+     },
+     "drink": {
+      "found": 4,
+      "luck": 1.7777777777777777,
+      "labelled": 23
+     },
+     "eat": {
+      "found": 2,
+      "luck": 0.8888888888888888,
+      "labelled": 34
+     }
+    },
+    "charades_PKND": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 3,
+      "luck": 0.3333333333333333,
+      "labelled": 10
+     },
+     "eat": {
+      "found": 3,
+      "luck": 1.0,
+      "labelled": 10
+     }
+    },
+    "charades_RJJ0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_X5EU": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 5
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_XH2Y": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 13
+     },
+     "eat": {
+      "found": 9,
+      "luck": 4.111111111111111,
+      "labelled": 27
+     }
+    },
+    "charades_Y20E": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "charades_Z74C": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    }
+   },
+   "total": {
+    "actions": {
+     "found": 412,
+     "luck": 87.0,
+     "labelled": 1793
+    },
+    "changes": {
+     "found": 151,
+     "luck": 28.666666666666664,
+     "labelled": 399
+    },
+    "medicine": {
+     "found": 0,
+     "luck": 0.2222222222222222,
+     "labelled": 22
+    },
+    "drink": {
+     "found": 20,
+     "luck": 4.666666666666667,
+     "labelled": 74
+    },
+    "eat": {
+     "found": 28,
+     "luck": 10.444444444444443,
+     "labelled": 105
+    }
+   },
+   "lines": 8489,
+   "lines_matching_an_action": 507,
+   "lines_per_hour": 1440,
+   "vlm_per_video_second": 0.495,
+   "gpus": [
+    "Tesla T4"
+   ],
+   "minus_base": {
+    "actions": {
+     "gain": -137.33333333333337,
+     "low": -279.22500000000014,
+     "high": -28.44444444444445,
+     "recordings": 33
+    },
+    "changes": {
+     "gain": -29.555555555555554,
+     "low": -62.00277777777777,
+     "high": -4.111111111111111,
+     "recordings": 33
+    },
+    "medicine+drink+eat": {
+     "gain": -9.0,
+     "low": -21.111111111111114,
+     "high": 2.555555555555556,
+     "recordings": 11
+    }
+   }
+  },
+  "states-4-frames, without the old state memory's lines": {
+   "found": {
+    "epic_P04_116_w403": {
+     "actions": {
+      "found": 0,
+      "luck": 0.1111111111111111,
+      "labelled": 26
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P21_03_w498": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_116_w172": {
+     "actions": {
+      "found": 2,
+      "luck": 2.888888888888889,
+      "labelled": 31
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "epic_P27_04_w183": {
+     "actions": {
+      "found": 1,
+      "luck": 1.1111111111111112,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P31_03_w96": {
+     "actions": {
+      "found": 3,
+      "luck": 0.1111111111111111,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     }
+    },
+    "epic_P04_14_w21": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P21_01_w2": {
+     "actions": {
+      "found": 4,
+      "luck": 0.5555555555555556,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.2222222222222222,
+      "labelled": 4
+     }
+    },
+    "epic_P22_117_w213": {
+     "actions": {
+      "found": 5,
+      "luck": 1.6666666666666667,
+      "labelled": 28
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.1111111111111111,
+      "labelled": 7
+     }
+    },
+    "epic_P27_101_w147": {
+     "actions": {
+      "found": 8,
+      "luck": 1.6666666666666667,
+      "labelled": 29
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.0,
+      "labelled": 6
+     }
+    },
+    "epic_P31_05_w295": {
+     "actions": {
+      "found": 1,
+      "luck": 1.2222222222222223,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_113_w89": {
+     "actions": {
+      "found": 4,
+      "luck": 1.7777777777777777,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.3333333333333333,
+      "labelled": 12
+     }
+    },
+    "epic_P21_01_w217": {
+     "actions": {
+      "found": 2,
+      "luck": 1.0,
+      "labelled": 6
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_117_w566": {
+     "actions": {
+      "found": 8,
+      "luck": 1.3333333333333333,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 9
+     }
+    },
+    "epic_P27_103_w168": {
+     "actions": {
+      "found": 4,
+      "luck": 1.7777777777777777,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 3,
+      "luck": 1.5555555555555556,
+      "labelled": 6
+     }
+    },
+    "epic_P31_13_w168": {
+     "actions": {
+      "found": 0,
+      "luck": 1.0,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.3333333333333333,
+      "labelled": 1
+     }
+    },
+    "epic_P04_114_w39": {
+     "actions": {
+      "found": 9,
+      "luck": 2.6666666666666665,
+      "labelled": 33
+     },
+     "changes": {
+      "found": 3,
+      "luck": 0.3333333333333333,
+      "labelled": 7
+     }
+    },
+    "epic_P21_04_w281": {
+     "actions": {
+      "found": 3,
+      "luck": 2.2222222222222223,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P22_113_w401": {
+     "actions": {
+      "found": 6,
+      "luck": 5.111111111111111,
+      "labelled": 22
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P27_07_w673": {
+     "actions": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 1,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P31_03_w26": {
+     "actions": {
+      "found": 0,
+      "luck": 0.4444444444444444,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P04_16_w141": {
+     "actions": {
+      "found": 0,
+      "luck": 0.4444444444444444,
+      "labelled": 14
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     }
+    },
+    "epic_P21_01_w85": {
+     "actions": {
+      "found": 1,
+      "luck": 0.5555555555555556,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_112_w9": {
+     "actions": {
+      "found": 9,
+      "luck": 2.7777777777777777,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 2,
+      "luck": 0.0,
+      "labelled": 9
+     }
+    },
+    "epic_P27_06_w23": {
+     "actions": {
+      "found": 0,
+      "luck": 0.4444444444444444,
+      "labelled": 8
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w291": {
+     "actions": {
+      "found": 1,
+      "luck": 1.0,
+      "labelled": 10
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.3333333333333333,
+      "labelled": 3
+     }
+    },
+    "epic_P04_101_w205": {
+     "actions": {
+      "found": 6,
+      "luck": 0.7777777777777778,
+      "labelled": 34
+     },
+     "changes": {
+      "found": 4,
+      "luck": 0.2222222222222222,
+      "labelled": 10
+     }
+    },
+    "epic_P21_04_w497": {
+     "actions": {
+      "found": 0,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "epic_P22_12_w482": {
+     "actions": {
+      "found": 6,
+      "luck": 4.333333333333333,
+      "labelled": 35
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 5
+     }
+    },
+    "epic_P27_04_w81": {
+     "actions": {
+      "found": 1,
+      "luck": 0.4444444444444444,
+      "labelled": 7
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     }
+    },
+    "epic_P31_01_w177": {
+     "actions": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 5
+     },
+     "changes": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "epic_P04_s1": {
+     "actions": {
+      "found": 51,
+      "luck": 2.6666666666666665,
+      "labelled": 184
+     },
+     "changes": {
+      "found": 5,
+      "luck": 0.2222222222222222,
+      "labelled": 33
+     }
+    },
+    "epic_P22_s1": {
+     "actions": {
+      "found": 132,
+      "luck": 14.11111111111111,
+      "labelled": 623
+     },
+     "changes": {
+      "found": 34,
+      "luck": 4.555555555555555,
+      "labelled": 145
+     }
+    },
+    "epic_P27_s1": {
+     "actions": {
+      "found": 79,
+      "luck": 14.222222222222221,
+      "labelled": 500
+     },
+     "changes": {
+      "found": 23,
+      "luck": 2.0,
+      "labelled": 115
+     }
+    },
+    "charades_0AC0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "drink": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 4
+     },
+     "eat": {
+      "found": 3,
+      "luck": 0.3333333333333333,
+      "labelled": 8
+     }
+    },
+    "charades_40JH": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 2
+     },
+     "drink": {
+      "found": 10,
+      "luck": 2.2222222222222223,
+      "labelled": 17
+     },
+     "eat": {
+      "found": 10,
+      "luck": 4.0,
+      "labelled": 21
+     }
+    },
+    "charades_EA2K": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 2,
+      "luck": 0.2222222222222222,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 1,
+      "luck": 0.1111111111111111,
+      "labelled": 2
+     }
+    },
+    "charades_INIE": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_OUKK": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.2222222222222222,
+      "labelled": 8
+     },
+     "drink": {
+      "found": 4,
+      "luck": 1.7777777777777777,
+      "labelled": 23
+     },
+     "eat": {
+      "found": 2,
+      "luck": 0.8888888888888888,
+      "labelled": 34
+     }
+    },
+    "charades_PKND": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 3,
+      "luck": 0.3333333333333333,
+      "labelled": 10
+     },
+     "eat": {
+      "found": 3,
+      "luck": 1.0,
+      "labelled": 10
+     }
+    },
+    "charades_RJJ0": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_X5EU": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 5
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     }
+    },
+    "charades_XH2Y": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 3
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 13
+     },
+     "eat": {
+      "found": 9,
+      "luck": 4.111111111111111,
+      "labelled": 27
+     }
+    },
+    "charades_Y20E": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 1
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    },
+    "charades_Z74C": {
+     "medicine": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "drink": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     },
+     "eat": {
+      "found": 0,
+      "luck": 0.0,
+      "labelled": 0
+     }
+    }
+   },
+   "total": {
+    "actions": {
+     "found": 347,
+     "luck": 68.66666666666666,
+     "labelled": 1793
+    },
+    "changes": {
+     "found": 86,
+     "luck": 10.333333333333334,
+     "labelled": 399
+    },
+    "medicine": {
+     "found": 0,
+     "luck": 0.2222222222222222,
+     "labelled": 22
+    },
+    "drink": {
+     "found": 20,
+     "luck": 4.666666666666667,
+     "labelled": 74
+    },
+    "eat": {
+     "found": 28,
+     "luck": 10.444444444444443,
+     "labelled": 105
+    }
+   },
+   "lines": 6746,
+   "lines_matching_an_action": 413,
+   "lines_per_hour": 1145,
+   "vlm_per_video_second": 0.495,
+   "gpus": [
+    "Tesla T4"
+   ],
+   "minus_base": {
+    "actions": {
+     "gain": -184.00000000000006,
+     "low": -373.33611111111117,
+     "high": -40.55277777777782,
+     "recordings": 33
+    },
+    "changes": {
+     "gain": -76.22222222222223,
+     "low": -159.22500000000002,
+     "high": -16.777777777777782,
+     "recordings": 33
+    },
+    "medicine+drink+eat": {
+     "gain": -9.0,
+     "low": -21.111111111111114,
+     "high": 2.555555555555556,
+     "recordings": 11
+    }
+   }
+  },
+  "states-check": {
+   "found": {
+    "epic_P04_s1": {
+     "actions": {
+      "found": 74,
+      "luck": 2.5555555555555554,
+      "labelled": 184
+     },
+     "changes": {
+      "found": 15,
+      "luck": 0.7777777777777778,
+      "labelled": 33
+     }
+    },
+    "epic_P22_s1": {
+     "actions": {
+      "found": 226,
+      "luck": 24.88888888888889,
+      "labelled": 623
+     },
+     "changes": {
+      "found": 85,
+      "luck": 13.777777777777779,
+      "labelled": 145
+     }
+    },
+    "epic_P27_s1": {
+     "actions": {
+      "found": 149,
+      "luck": 23.0,
+      "labelled": 500
+     },
+     "changes": {
+      "found": 57,
+      "luck": 9.666666666666666,
+      "labelled": 115
+     }
+    }
+   },
+   "total": {
+    "actions": {
+     "found": 449,
+     "luck": 50.44444444444444,
+     "labelled": 1307
+    },
+    "changes": {
+     "found": 157,
+     "luck": 24.22222222222222,
+     "labelled": 293
+    }
+   },
+   "lines": 3532,
+   "lines_matching_an_action": 598,
+   "lines_per_hour": 2355,
+   "vlm_per_video_second": 1.144,
+   "gpus": [
+    "Tesla T4"
+   ],
+   "minus_base": {
+    "actions": {
+     "gain": 19.1111111111111,
+     "low": -15.666666666666686,
+     "high": 47.66666666666666,
+     "recordings": 3
+    },
+    "changes": {
+     "gain": 16.111111111111118,
+     "low": -5.666666666666668,
+     "high": 29.66666666666668,
+     "recordings": 3
+    }
+   }
+  },
+  "states-check, without the old state memory's lines": {
+   "found": {
+    "epic_P04_s1": {
+     "actions": {
+      "found": 73,
+      "luck": 2.3333333333333335,
+      "labelled": 184
+     },
+     "changes": {
+      "found": 14,
+      "luck": 0.5555555555555556,
+      "labelled": 33
+     }
+    },
+    "epic_P22_s1": {
+     "actions": {
+      "found": 189,
+      "luck": 17.11111111111111,
+      "labelled": 623
+     },
+     "changes": {
+      "found": 48,
+      "luck": 6.0,
+      "labelled": 145
+     }
+    },
+    "epic_P27_s1": {
+     "actions": {
+      "found": 135,
+      "luck": 16.22222222222222,
+      "labelled": 500
+     },
+     "changes": {
+      "found": 43,
+      "luck": 2.888888888888889,
+      "labelled": 115
+     }
+    }
+   },
+   "total": {
+    "actions": {
+     "found": 397,
+     "luck": 35.666666666666664,
+     "labelled": 1307
+    },
+    "changes": {
+     "found": 105,
+     "luck": 9.444444444444445,
+     "labelled": 293
+    }
+   },
+   "lines": 2917,
+   "lines_matching_an_action": 497,
+   "lines_per_hour": 1945,
+   "vlm_per_video_second": 1.144,
+   "gpus": [
+    "Tesla T4"
+   ],
+   "minus_base": {
+    "actions": {
+     "gain": -18.11111111111113,
+     "low": -40.00000000000003,
+     "high": 3.666666666666643,
+     "recordings": 3
+    },
+    "changes": {
+     "gain": -21.111111111111107,
+     "low": -58.00000000000001,
+     "high": 2.6666666666666785,
+     "recordings": 3
+    }
+   }
+  }
+ }
+}

@@ -54,3 +54,21 @@ def test_memories_are_told_only_what_has_happened_by_then():
     truth = np.array([s for _, _, s in ask])
     assert list(captions[truth]) == [1, 1] and score(truth, captions)["closed_found"] < 0.2      # never hears of the closing
     assert score(truth, old)["balanced"] == 1.0
+
+
+def test_each_group_has_its_own_threshold():
+    m = StateMemory(dict(PARAMS, thresholds={"door": 0.1, "tap": 0.5, "power": 0.85}))
+    m.update(4, parse_output("DID: opens | fridge | -\nDID: turns on | stove | -"))
+    assert m.is_open("fridge", 4) and m.is_open("stove", 4)
+    assert not m.is_open("fridge", 60)                                # forgotten after a minute
+    m.last["stove"] = (0.8, 4.0)
+    assert not m.is_open("stove", 4)                                  # 0.8 is not enough for a stove
+
+
+def test_thresholds_are_chosen_per_group():
+    from evaluation.fit_state_memory import thresholds
+    keys = ["fridge"] * 4 + ["stove"] * 4
+    is_open = np.array([1, 1, 0, 0, 1, 1, 0, 0], bool)
+    p = np.array([0.02, 0.03, 0.001, 0.0, 0.9, 0.8, 0.6, 0.5])
+    th = thresholds(keys, is_open, p)
+    assert th["door"] == 0.02 and th["power"] == 0.8 and th["tap"] == 0.5        # no tap probes: the default

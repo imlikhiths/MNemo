@@ -72,6 +72,21 @@ def tells(data: list[tuple]) -> dict:
     return {g: {w: round(share(g, True, w) / share(g, False, w), 3) for w in SAYS} for g in n} | {"power": POWER}
 
 
+def thresholds(keys: list[str], is_open: np.ndarray, p: np.ndarray) -> dict[str, float]:
+    """For each group of objects, the probability from which the memory says "open": the one that tells open from closed
+    best on these probes (balanced accuracy; a tie goes to the lower one)."""
+    out = {}
+    for g in ("door", "tap", "power"):
+        m = np.array([group(k) == g for k in keys])
+        if not m.any() or is_open[m].all() or not is_open[m].any():
+            out[g] = 0.5
+            continue
+        cand = np.unique(np.round(p[m], 3))
+        best = max(cand, key=lambda x: (round(score(is_open[m], p[m], x)["balanced"], 6), -x))
+        out[g] = float(best)
+    return out
+
+
 def load(root: str, system: str, epic_ann: str) -> list[tuple]:
     from model.train_small import _rec_meta
     labels, out = open_labels(epic_ann), []
@@ -108,15 +123,20 @@ def main():
     h = habits(a.epic_ann, people)
     data = load(a.diaries, a.system, a.epic_ann)
     ask = [x for _, _, q in data for x in q]
-    is_open = np.array([o for _, _, o in ask])
-    for name, p in compare(data, h).items():
+    keys, is_open = [k for k, _, _ in ask], np.array([o for _, _, o in ask])
+    found = compare(data, h)
+    th = thresholds(keys, is_open, found["probability memory"])
+    print("thresholds chosen on these probes:", th)
+    for name, p in found.items():
+        cut = np.array([th[group(k)] for k in keys]) if name == "probability memory" else 0.5
         for g in ("door", "tap", "power", None):
-            m = np.array([g is None or group(k) == g for k, _, _ in ask])
-            s = score(is_open[m], p[m], 0.2)
+            m = np.array([g is None or group(k) == g for k in keys])
+            s = score(is_open[m], np.where(p >= cut, 1.0, 0.0)[m], 0.5)
+            s["ranking"] = score(is_open[m], p[m])["ranking"]
             print(f"{name:38s} {g or 'all':6s}", {k: round(v, 2) for k, v in s.items()})
     if a.save:
         with open(PARAMS_FILE, "w") as f:
-            json.dump({"habits": h, "tells": tells(data)}, f, indent=1)
+            json.dump({"habits": h, "tells": tells(data), "thresholds": th}, f, indent=1)
             f.write("\n")
 
 

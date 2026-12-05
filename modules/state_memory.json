@@ -71,18 +71,18 @@
  },
  "tells": {
   "door": {
-   "opens": 43.589,
-   "closes": 32.677,
-   "open": 26.624,
-   "closed": 8.99,
-   "nothing": 0.007
+   "opens": 69.719,
+   "closes": 22.736,
+   "open": 59.156,
+   "closed": 2.732,
+   "nothing": 0.116
   },
   "tap": {
-   "opens": 377.094,
-   "closes": 15.569,
-   "open": 6.556,
-   "closed": 3.929,
-   "nothing": 0.008
+   "opens": 3.156,
+   "closes": 7.079,
+   "open": 8.034,
+   "closed": 1.725,
+   "nothing": 0.002
   },
   "power": {
    "opens": 20.0,
@@ -91,5 +91,10 @@
    "closed": 1.0,
    "nothing": 1.0
   }
+ },
+ "thresholds": {
+  "door": 0.002,
+  "tap": 0.045,
+  "power": 0.769
  }
 }

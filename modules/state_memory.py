@@ -10,7 +10,8 @@
 #     without news a belief fades back to what is usual, and a closing that nobody saw is forgotten by itself.
 #   - What the description of a window says: an action ("opens | fridge"), a state ("tap = on") or nothing at all. How
 #     much each of these really tells is counted on the validation people.
-# Both are measured by evaluation/fit_state_memory.py and kept in state_memory.json. The memory writes no diary lines.
+# Both are measured by evaluation/fit_state_memory.py and kept in state_memory.json, with the probability from which a
+# group of objects counts as open. The diary's lines about changes come from what Qwen reports (modules/vlm_logger.py).
 
 import json
 import math
@@ -48,6 +49,7 @@ class StateMemory:
             with open(PARAMS_FILE) as f:
                 params = json.load(f)
         self.habits, self.tells = params["habits"], params["tells"]
+        self.thresholds = params.get("thresholds", {})
         self.last: dict[str, tuple[float, float]] = {}                     # object: (probability, when)
 
     def chance(self, key: str, t: float) -> float:
@@ -57,6 +59,11 @@ class StateMemory:
         usual = opening / (closing + opening)
         p, when = self.last.get(key, (usual, t))
         return usual + (p - usual) * math.exp(-(closing + opening) * max(0.0, t - when))
+
+    def is_open(self, key: str, t: float) -> bool:
+        """The memory's yes or no: open (or switched on) when the probability reaches the threshold of the object's group,
+        chosen on validation videos."""
+        return self.chance(key, t) >= self.thresholds.get(group(key), 0.5)
 
     def update(self, t: float, parsed: dict):
         """One described window that ended at t."""
