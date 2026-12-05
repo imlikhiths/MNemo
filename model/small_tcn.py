@@ -18,7 +18,7 @@ import torch.nn.functional as F
 
 from model.architecture import TemporalBlock
 
-GROUP_WIDTH = {"hands": 64, "object": 32, "ego": 8, "kind": 8}
+GROUP_WIDTH = {"hands": 64, "object": 32, "ego": 8, "kind": 8, "pictures": 64}
 
 
 class SmallTCN(nn.Module):
@@ -50,7 +50,7 @@ class SmallTCN(nn.Module):
             xi = x[..., a:b]
             if name in drop_groups:
                 xi = torch.zeros_like(xi)
-            elif self.training and self.group_dropout > 0 and name != "hands":
+            elif self.training and self.group_dropout > 0 and name not in ("hands", "pictures"):     # never the main input
                 keep = (torch.rand(x.shape[0], 1, 1, device=x.device) > self.group_dropout).float()
                 xi = xi * keep
             parts.append(self.enc[name](xi))
