@@ -27,7 +27,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | State memory | 0.86 against 0.71 on all validation videos | done (D2) |
 | Small model that picks the moments to describe | no worse than simple rules, clearly better than the old model | done (M3) |
 | Medicine, drinking, eating | hands show almost nothing, pictures a little; the full test is running | I1 |
-| Answering questions, with "can't tell" | written and unit-tested, never run with Qwen | A1 |
+| Answering questions, with "can't tell" | runs on Kaggle, every answer readable; fewest confident mistakes, but the questions must be balanced first | A8 |
 | Judging and questions by people | pages ready, the team can start | H1, H2 |
 | Final tests | not started | E4 |
 | Paper | to be rewritten around the new results | W2 |
@@ -36,7 +36,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 1. **I1, then I3:** find out whether medicine can be seen at all, and decide what the paper promises.
 2. **D4:** train our own diary writer (Kaggle).
-3. **A1 to A3:** the answering systems with the real Qwen (one Kaggle run), E2 checked on the way.
+3. **A8:** balanced questions (A1, A3 and E2 done on 6 Dec).
 4. **E3:** freeze the system.
 5. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
 6. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
@@ -122,15 +122,17 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## A. Answering questions
 
-- [ ] **A1. Run the answering with the real Qwen** `P1` (after D2; Kaggle GPU)
+- [x] **A1. Run the answering with the real Qwen** (6 Dec)
   - **What:** three systems have to answer the same questions: Mnemo with "can't tell", captions plus a language model, and Qwen asked directly. They are written and unit-tested (`query/coverage_qa.py`, `evaluation/qa_baselines.py`) but have never run with Qwen. **Ready (5 Dec):** the Kaggle notebook `colab/answers.ipynb` (made by `tools/make_notebooks.py`) and its runner `evaluation/run_answers.py`: 28 jobs, 331 questions, each asked in two wordings for Mnemo. Dry run on the laptop with the diaries notebook's own output as input: every file arrives, as a folder or as the zip. **First Kaggle try (5 Dec) ran out of GPU memory** after 1 of 84 jobs: for a single long prompt (the captions system, about 16,000 words) PyTorch on a T4 built the whole word-by-word table (16 GB), and one error stopped all remaining jobs of that GPU. Fixed: the memory-saving attention kernel is used on such GPUs (same output, unit test), too-long captions are halved and the size that fits is kept (as pictures are for 'direct'), and a failing job no longer stops the others, in both runners. Each job now records its peak GPU memory.
   - **Done when:** all three answer the validation questions on Kaggle and at least 98% of the answers can be read automatically.
+  - **Result (6 Dec, validation, code 79d0b48):** all 84 jobs, every answer readable (0% unreadable). Confidently wrong: Mnemo 20%, captions 22%, Qwen looking directly 27%; with camera-off stretches and "can't tell", Mnemo 7% against 30% for Qwen looking directly. **But** the questions are 81% "yes, it happened", so always answering yes is as often right (68%) as every system. See A8. Report: `evaluation/gate_results/answers.md`.
 - [ ] **A2. One way of answering for the app and the paper** `P1` (before E3)
   - **What:** the app answers with its own rules (`software/services/api/answers.py`) and the evaluation with another module. The paper has to test what the app really does.
   - **Done when:** both use the same module and both test suites pass.
-- [ ] **A3. How many frames "Qwen asked directly" can take** `P1` (gate G3)
+- [x] **A3. How many frames "Qwen asked directly" can take** (gate G3, 6 Dec)
   - **What:** this comparison has to see as much of the video as the GPU allows, or the reviewer will call it unfair.
   - **Done when:** the largest of 32, 48, 64 or 96 frames that fits on the GPU is written in the plan.
+  - **Result:** wide videos (EPIC) take 96 pictures (12.1 GB of the T4's 15.6). Upright Charades-Ego videos give each picture twice the size, and there 48 fit (15.1 GB). Captions: 40,000 characters fit everywhere, 80,000 not on the longest. In this run each GPU stepped down when it first ran out, so some recordings got more than others; for the test the sizes are fixed in advance (plan, A0.9).
 - [ ] **A4. Test the diary search** `P2`
   - **What:** a right answer needs the right diary line to be found first.
   - **Done when:** a table shows how often the right line is among the first 5, 10, 20 and 40, for keyword search and for combined search.
@@ -141,6 +143,11 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **A6. Answers are judged by meaning and facts, not by wording** `P1` (before E4)
   - **What:** Mnemo has no prepared questions or answers. It builds each answer from the diary, so its words will differ from ours. The rules are in the evaluation plan (A0.2). Yes, no, can't tell and times are read from the answer automatically. "Where" and "what" answers are judged by people (H5).
   - **Done when:** one scoring module applies these rules with unit tests, and on validation questions asked in two wordings at least 90% get the same verdict both times.
+  - **First check (6 Dec):** 295 of 331 (89%), just under 90%.
+- [ ] **A8. Questions where "always yes" is not enough** `P0` (before E4)
+  - **What:** 81% of the yes/no validation questions have the answer "yes, it happened", so a system that always says yes is right as often as ours (68%). The dangerous mistake, "yes" when it did not happen (a missed dose looks taken), sits in the 19% that are "no": Mnemo 27%, Qwen looking directly 37%.
+  - **Fix:** as many "it did not happen" questions as "it happened" ones (for example "since 10:40, have I …?" asked after the last time), and every result reported separately for both, next to the "always yes" row. Written into the plan before any test run.
+  - **Done when:** the question maker gives equal numbers on validation (unit test), and the report shows both halves.
 
 - [ ] **A7. The picture model runs with a wrong setting** `P2`
   - **What:** the app's picture search uses CLIP with a slightly different activation function than it was trained with (`CLIP_ARCH` in `config.py`), which blurs its picture descriptions. Stored descriptions would have to be made again.
@@ -152,10 +159,11 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - `evaluation/luck.py`, with tests. The prompt test shows it in every column, and the evaluation plan has it as Amendment A0.1.
 - [x] **E6. One meal is one event** (4 Dec)
   - The test videos label many meals twice, so "eating" had 176 events instead of 117. They are merged in `evaluation/truth.py` with a unit test, and the prompt test was recalculated: v3 finds 261 and v6 156, or 175 and 114 without luck.
-- [ ] **E2. Even GPU shares and traceable results** `P1`
+- [x] **E2. Even GPU shares and traceable results** (6 Dec)
   - **What:** every result now names its code and packages (the `val` run: commit a2e425d on both GPUs). But the GPUs were still uneven: 526 against 370 minutes. One recording (OUKK, 93 minutes) was filmed upright, which gives Qwen twice as many picture parts, so it took 297 minutes alone. One T4 was also 10 to 15% slower than the other.
   - **Fix (5 Dec):** a GPU takes the next unfinished recording whenever it is free, the largest first, instead of a split made in advance (`--claims`, in both notebooks). Unit test and dry run: two GPUs share one list without doing anything twice. The answering run (A1) is the first real test.
   - **Done when:** on Kaggle both GPUs finish within 20% of each other.
+  - **Result:** the answering run: 231 and 232 minutes of work on the two GPUs.
 - [ ] **E3. Freeze the system** `P0` (after D2, M3, I2, A1 to A3)
   - **What:** after this point nothing is tuned any more. It protects us from "you adjusted it on the test data", one of the review's main points.
   - **Done when:** one commit lists the prompt, the thresholds, the model files with their fingerprints and the question code, as the evaluation plan requires.
@@ -291,6 +299,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
+- **6 Dec 2026:** the answering run is in: A1, A3 and E2 finished. Found: the questions are 81% "yes" (A8).
 - **5 Dec 2026:** the Kaggle run `val` is in. D2, M3 and V1 finished. You decided to train our own diary writer (D4). The corrected website and the app's link fix are online.
 - **4 Dec 2026 (evening):** M1 finished. New state memory and a trustworthy test for it (D2). The Kaggle run `val` is ready.
 - **4 Dec 2026:** tracker created. Found while checking: D1, D2, F2, the cause behind I1, W1, A2, E6. D1, E1, E6, F1 and R1 finished. The team kit for H1 and H2 is ready.

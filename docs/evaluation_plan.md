@@ -300,11 +300,17 @@ Camera-off time is now only the simulated blocks of section 2, as intended. The 
   Otherwise the original stays, and the result is reported as a negative finding.
 - *If kept:* every system that reads the diary is tested with our writer, and once more with the original Qwen. Section 9 then lists both.
 
+**A0.9 (2026-12-06, before any test run): fixed sizes for the comparison systems; balanced questions.** Decided on the validation answering run of 2026-12-06 (code 79d0b48, all 84 jobs):
+- *Qwen asked directly* gets 96 pictures per question for wide videos and 48 for upright videos (gate G3, below). *Captions + language model* gets at most 40,000 characters of caption lines per question, the most recent ones. Both are fixed before the run; nothing is made smaller during it.
+- *Questions:* 81% of the validation yes/no questions had the answer "yes", so always answering "yes" was right as often as every system (68%). The test questions are therefore made with as many "it did not happen" as "it happened" answers, and every answering result is reported separately for both halves, next to the trivial "always yes / never" answer. The dangerous mistake for PE1 is "yes" when it did not happen.
+
 ## Gate results (validation data only)
 
 **G0, prompt (2026-12-03): lines-v3.** Sum of EPIC actions found + EPIC state actions found + intake events found: 275 for lines-v3 (129 + 48 + 98), 160 for lines-v6 (110 + 29 + 21). All 30 validation clips and 11 validation sessions were complete. Recalculated on 2026-12-04 from the same saved answers, after the diary-line parser was corrected and doubly labelled meals were merged (A0.4): 261 and 156, or 175 and 114 above the luck level. The choice is the same. On the kitchen actions alone the two prompts are not clearly different (+10 above luck, 95% range −8 to +25). Full table: `evaluation/gate_results/g0.md`.
 
 **G2, choosing the moments (2026-12-05): τ = 0.55.** On the 30 validation EPIC clips, with the answers of the validation run, our model describes 30% of the windows and finds 44 kitchen actions above luck. With the same number of windows per clip: evenly spaced 40 (difference +5, 95% range −11 to +20), random 35 (+9, −5 to +24), picture change 41 (+4, −10 to +16), hand movement 39 (+5, −11 to +20), new scene 36 (+8, −5 to +22), the draft's old model 25 (+19, +4 to +38). Describing every window finds 76. No simple rule is clearly better, so the rule of section 8 allows the claim that the model is not worse than simple rules and clearly better than the draft's trigger, but not that it chooses better moments than simple rules. Full table: `evaluation/gate_results/g2.md`.
+
+**G3, pictures for Qwen asked directly (2026-12-06): 96.** On the validation EPIC sessions 96 pictures fit on a T4 (12.1 GB at most). Upright Charades-Ego videos need twice as much per picture; there 48 fit (15.1 GB). Captions: 40,000 characters fit on every recording, 80,000 not on the longest. Every one of the 3 × 2 × 331 answers could be read automatically (A1). Report: `evaluation/gate_results/answers.md`.
 
 **Speed of describing (V1, 2026-12-05).** On all validation recordings, Qwen3-VL-4B needs 0.78 GPU seconds per second of video when eight windows are described together without the CHECK line, against 1.14 one by one with it. Qwen3-VL-2B (0.34) and 4 frames per window (0.50) are faster but find clearly fewer actions (−328 and −137 above luck, both ranges below 0). Full table: `evaluation/gate_results/val.md`.
 

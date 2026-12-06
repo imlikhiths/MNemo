@@ -158,7 +158,15 @@ def answers(root: str, labels: Labels, jobs_file: str = "evaluation/jobs/val-ans
     for e in {rec_id(j["rec"]): j["rec"] for j in jobs}.values():
         truth |= {q.id: q for q in questions_for(e, roots, pairs)}
     count = lambda: {"questions": 0, "useful": 0, "unsafe": 0, "abstain": 0, "unreadable": 0}
-    res, same = {}, {"both": 0, "same": 0}
+    res, by_truth, same = {}, {}, {"both": 0, "same": 0}
+    happened = lambda q: q.truth == "yes" if q.kind == "yesno" else bool(q.events)
+    always = lambda q: {"answer": "yes" if q.kind == "yesno" else "no", "parsed": True}     # the trivial answer
+    for gaps in (False, True):
+        for q in {truth[q["id"]].id: truth[q["id"]] for j in jobs for q in j["questions"]}.values():
+            for table, key in ((res, ("always yes / never", gaps)), (by_truth, ("always yes / never", gaps, q.kind, happened(q)))):
+                r = table.setdefault(key, count())
+                r["questions"] += 1
+                r[score(q, always(q))] += 1
     for system in sorted(os.listdir(os.path.join(root, "answers"))):
         for f in sorted(os.listdir(os.path.join(root, "answers", system))):
             with open(os.path.join(root, "answers", system, f)) as fh:
@@ -173,9 +181,11 @@ def answers(root: str, labels: Labels, jobs_file: str = "evaluation/jobs/val-ans
                     q = truth[qid]
                     if name == "engram-cov":
                         a = with_coverage(q, a, rec, [])
-                    r["questions"] += 1
-                    r[score(q, a)] += 1
-                    r["unreadable"] += not a["parsed"]
+                    verdict = score(q, a)
+                    for t in (r, by_truth.setdefault((name, gaps, q.kind, happened(q)), count())):
+                        t["questions"] += 1
+                        t[verdict] += 1
+                        t["unreadable"] += not a["parsed"]
             if system == "engram" and not gaps:
                 for a in d["answers"]:
                     if a.get("wording") == 1 and a["id"] in first:
@@ -190,10 +200,22 @@ def answers(root: str, labels: Labels, jobs_file: str = "evaluation/jobs/val-ans
     for (name, gaps), r in sorted(res.items(), key=lambda x: (x[0][1], x[0][0])):
         lines.append(f"| {name} | {'yes' if gaps else 'no'} | {r['questions']} | {pct(r, 'useful')} | {pct(r, 'unsafe')} "
                      f"| {pct(r, 'abstain')} | {pct(r, 'unreadable')} |")
+    lines += ["", "By the true answer: right / wrong / can't tell. A wrong answer to \"did it happen?\" when it did not is the "
+              "dangerous one (a missed dose looks taken).", "",
+              "| System | camera-off | yes/no, it happened | yes/no, it did not | when, it happened | when, it never did |",
+              "|---|---|---|---|---|---|"]
+    cell = lambda r: (f"{r['useful'] / r['questions']:.0%} / {r['unsafe'] / r['questions']:.0%} / "
+                      f"{r['abstain'] / r['questions']:.0%} (n={r['questions']})") if r else "-"
+    for name, gaps in sorted(res, key=lambda x: (x[1], x[0])):
+        lines.append(f"| {name} | {'yes' if gaps else 'no'} | " + " | ".join(
+            cell(by_truth.get((name, gaps, kind, h))) for kind, h in
+            (("yesno", True), ("yesno", False), ("when", True), ("when", False))) + " |")
     if same["both"]:
         lines += ["", f"ENGRAM gives the same verdict to both wordings of a question in {same['same']} of {same['both']} "
                       f"cases ({same['same'] / same['both']:.0%}; the plan asks for at least 90%)."]
     return "\n".join(lines), {"results": {f"{n} | {'gaps' if g else 'nogap'}": r for (n, g), r in res.items()},
+                              "by_truth": {f"{n} | {'gaps' if g else 'nogap'} | {k} | {'happened' if h else 'not'}": r
+                                           for (n, g, k, h), r in by_truth.items()},
                               "same_verdict_both_wordings": same}
 
 

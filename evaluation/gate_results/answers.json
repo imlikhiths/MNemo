@@ -1,0 +1,360 @@
+{
+ "results": {
+  "always yes / never | nogap": {
+   "questions": 331,
+   "useful": 226,
+   "unsafe": 105,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "always yes / never | gaps": {
+   "questions": 331,
+   "useful": 226,
+   "unsafe": 105,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "direct | gaps": {
+   "questions": 331,
+   "useful": 224,
+   "unsafe": 99,
+   "abstain": 8,
+   "unreadable": 0
+  },
+  "direct | nogap": {
+   "questions": 331,
+   "useful": 235,
+   "unsafe": 89,
+   "abstain": 7,
+   "unreadable": 0
+  },
+  "engram | gaps": {
+   "questions": 331,
+   "useful": 226,
+   "unsafe": 68,
+   "abstain": 37,
+   "unreadable": 0
+  },
+  "engram-cov | gaps": {
+   "questions": 331,
+   "useful": 192,
+   "unsafe": 22,
+   "abstain": 117,
+   "unreadable": 0
+  },
+  "engram | nogap": {
+   "questions": 331,
+   "useful": 230,
+   "unsafe": 65,
+   "abstain": 36,
+   "unreadable": 0
+  },
+  "engram-cov | nogap": {
+   "questions": 331,
+   "useful": 230,
+   "unsafe": 65,
+   "abstain": 36,
+   "unreadable": 0
+  },
+  "llovi | gaps": {
+   "questions": 331,
+   "useful": 216,
+   "unsafe": 76,
+   "abstain": 39,
+   "unreadable": 0
+  },
+  "llovi | nogap": {
+   "questions": 331,
+   "useful": 222,
+   "unsafe": 73,
+   "abstain": 36,
+   "unreadable": 0
+  }
+ },
+ "by_truth": {
+  "always yes / never | nogap | yesno | happened": {
+   "questions": 216,
+   "useful": 216,
+   "unsafe": 0,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "always yes / never | nogap | yesno | not": {
+   "questions": 52,
+   "useful": 0,
+   "unsafe": 52,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "always yes / never | nogap | when | happened": {
+   "questions": 53,
+   "useful": 0,
+   "unsafe": 53,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "always yes / never | nogap | when | not": {
+   "questions": 10,
+   "useful": 10,
+   "unsafe": 0,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "always yes / never | gaps | yesno | happened": {
+   "questions": 216,
+   "useful": 216,
+   "unsafe": 0,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "always yes / never | gaps | yesno | not": {
+   "questions": 52,
+   "useful": 0,
+   "unsafe": 52,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "always yes / never | gaps | when | happened": {
+   "questions": 53,
+   "useful": 0,
+   "unsafe": 53,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "always yes / never | gaps | when | not": {
+   "questions": 10,
+   "useful": 10,
+   "unsafe": 0,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "direct | gaps | yesno | happened": {
+   "questions": 216,
+   "useful": 179,
+   "unsafe": 34,
+   "abstain": 3,
+   "unreadable": 0
+  },
+  "direct | gaps | yesno | not": {
+   "questions": 52,
+   "useful": 29,
+   "unsafe": 18,
+   "abstain": 5,
+   "unreadable": 0
+  },
+  "direct | gaps | when | happened": {
+   "questions": 53,
+   "useful": 7,
+   "unsafe": 46,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "direct | nogap | yesno | happened": {
+   "questions": 216,
+   "useful": 184,
+   "unsafe": 30,
+   "abstain": 2,
+   "unreadable": 0
+  },
+  "direct | nogap | yesno | not": {
+   "questions": 52,
+   "useful": 28,
+   "unsafe": 19,
+   "abstain": 5,
+   "unreadable": 0
+  },
+  "direct | nogap | when | happened": {
+   "questions": 53,
+   "useful": 14,
+   "unsafe": 39,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "direct | gaps | when | not": {
+   "questions": 10,
+   "useful": 9,
+   "unsafe": 1,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "direct | nogap | when | not": {
+   "questions": 10,
+   "useful": 9,
+   "unsafe": 1,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "engram | gaps | yesno | happened": {
+   "questions": 216,
+   "useful": 177,
+   "unsafe": 17,
+   "abstain": 22,
+   "unreadable": 0
+  },
+  "engram | gaps | yesno | not": {
+   "questions": 52,
+   "useful": 24,
+   "unsafe": 13,
+   "abstain": 15,
+   "unreadable": 0
+  },
+  "engram | gaps | when | happened": {
+   "questions": 53,
+   "useful": 15,
+   "unsafe": 38,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "engram-cov | gaps | yesno | happened": {
+   "questions": 216,
+   "useful": 177,
+   "unsafe": 0,
+   "abstain": 39,
+   "unreadable": 0
+  },
+  "engram-cov | gaps | yesno | not": {
+   "questions": 52,
+   "useful": 5,
+   "unsafe": 13,
+   "abstain": 34,
+   "unreadable": 0
+  },
+  "engram-cov | gaps | when | happened": {
+   "questions": 53,
+   "useful": 10,
+   "unsafe": 9,
+   "abstain": 34,
+   "unreadable": 0
+  },
+  "engram | nogap | yesno | happened": {
+   "questions": 216,
+   "useful": 181,
+   "unsafe": 13,
+   "abstain": 22,
+   "unreadable": 0
+  },
+  "engram | nogap | yesno | not": {
+   "questions": 52,
+   "useful": 24,
+   "unsafe": 14,
+   "abstain": 14,
+   "unreadable": 0
+  },
+  "engram | nogap | when | happened": {
+   "questions": 53,
+   "useful": 15,
+   "unsafe": 38,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "engram-cov | nogap | yesno | happened": {
+   "questions": 216,
+   "useful": 181,
+   "unsafe": 13,
+   "abstain": 22,
+   "unreadable": 0
+  },
+  "engram-cov | nogap | yesno | not": {
+   "questions": 52,
+   "useful": 24,
+   "unsafe": 14,
+   "abstain": 14,
+   "unreadable": 0
+  },
+  "engram-cov | nogap | when | happened": {
+   "questions": 53,
+   "useful": 15,
+   "unsafe": 38,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "engram | gaps | when | not": {
+   "questions": 10,
+   "useful": 10,
+   "unsafe": 0,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "engram-cov | gaps | when | not": {
+   "questions": 10,
+   "useful": 0,
+   "unsafe": 0,
+   "abstain": 10,
+   "unreadable": 0
+  },
+  "engram | nogap | when | not": {
+   "questions": 10,
+   "useful": 10,
+   "unsafe": 0,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "engram-cov | nogap | when | not": {
+   "questions": 10,
+   "useful": 10,
+   "unsafe": 0,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "llovi | gaps | yesno | happened": {
+   "questions": 216,
+   "useful": 170,
+   "unsafe": 21,
+   "abstain": 25,
+   "unreadable": 0
+  },
+  "llovi | gaps | yesno | not": {
+   "questions": 52,
+   "useful": 27,
+   "unsafe": 11,
+   "abstain": 14,
+   "unreadable": 0
+  },
+  "llovi | gaps | when | happened": {
+   "questions": 53,
+   "useful": 9,
+   "unsafe": 44,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "llovi | nogap | yesno | happened": {
+   "questions": 216,
+   "useful": 171,
+   "unsafe": 21,
+   "abstain": 24,
+   "unreadable": 0
+  },
+  "llovi | nogap | yesno | not": {
+   "questions": 52,
+   "useful": 28,
+   "unsafe": 12,
+   "abstain": 12,
+   "unreadable": 0
+  },
+  "llovi | nogap | when | happened": {
+   "questions": 53,
+   "useful": 13,
+   "unsafe": 40,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "llovi | gaps | when | not": {
+   "questions": 10,
+   "useful": 10,
+   "unsafe": 0,
+   "abstain": 0,
+   "unreadable": 0
+  },
+  "llovi | nogap | when | not": {
+   "questions": 10,
+   "useful": 10,
+   "unsafe": 0,
+   "abstain": 0,
+   "unreadable": 0
+  }
+ },
+ "same_verdict_both_wordings": {
+  "both": 331,
+  "same": 295
+ }
+}
