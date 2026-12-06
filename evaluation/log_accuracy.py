@@ -108,10 +108,10 @@ def load_truth(ann_csv: str, video: str, t0: float, duration: float) -> list[dic
         s, e = secs(r["start_timestamp"]) - t0, secs(r["stop_timestamp"]) - t0
         if e <= 0 or s >= duration:
             continue
-        nouns = {int(x) for x in ast.literal_eval(r["all_noun_classes"])} if r.get("all_noun_classes") else set()
+        order = [int(x) for x in ast.literal_eval(r["all_noun_classes"])] if r.get("all_noun_classes") else []
         out.append({"start": max(0.0, s), "stop": min(duration, e), "narration": r["narration"],
                     "verb_class": int(r["verb_class"]), "noun_class": int(r["noun_class"]),
-                    "nouns": nouns | {int(r["noun_class"])}})
+                    "nouns": set(order) | {int(r["noun_class"])}, "verb": r.get("verb", ""), "noun_order": order})
     return sorted(out, key=lambda x: x["start"])
 
 
