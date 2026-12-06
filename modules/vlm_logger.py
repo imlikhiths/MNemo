@@ -23,6 +23,7 @@
 # rebuilt with other settings (no states, other gate threshold) without calling the VLM again.
 
 import json
+import os
 import re
 import time
 from datetime import datetime, timedelta
@@ -515,6 +516,31 @@ def _parse_any(text: str) -> dict:
 
 # ── the model ──
 
+def video_batch(clips: list[tuple[list[np.ndarray], float, str]]) -> tuple[list, list, list]:
+    """clips: [(BGR frames, seconds they cover, prompt)] → (chats, videos, metadata), exactly as Qwen gets them: an even
+    number of frames (the model pairs frames in time), C.VLM_FRAME_W pixels wide, RGB. Our own diary writer is trained
+    on the same (writer/train.py)."""
+    chats, videos, meta = [], [], []
+    for frames, seconds, prompt in clips:
+        if len(frames) % 2:
+            frames = frames + [frames[-1]]
+        h, w = frames[0].shape[:2]
+        size = (C.VLM_FRAME_W, round(h * C.VLM_FRAME_W / w))
+        videos.append(np.stack([cv2.cvtColor(cv2.resize(f, size, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)
+                                for f in frames]))
+        meta.append({"total_num_frames": len(frames), "fps": len(frames) / max(seconds, 1e-3),
+                     "frames_indices": list(range(len(frames)))})
+        chats.append([{"role": "user", "content": [{"type": "video"}, {"type": "text", "text": prompt}]}])
+    return chats, videos, meta
+
+
+def adapter_fingerprint(folder: str) -> str:
+    """The first 12 hex digits of the sha256 of an adapter's weights: two different writers never share cached answers."""
+    import hashlib
+    with open(os.path.join(folder, "adapter_model.safetensors"), "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()[:12]
+
+
 def memory_saving_attention():
     """GPUs older than the A100 (the T4 too) have no fast attention kernel for grouped keys. For a single prompt
     transformers asks for one anyway, and PyTorch then builds the whole word-by-word table: 32 x n x n numbers, 16 GB
@@ -528,11 +554,11 @@ class VLMDescriber:
     """Wraps a Hugging Face vision-language model (Qwen3-VL by default)."""
 
     def __init__(self, model_id: str = C.VLM_MODEL, model=None, processor=None, device: str | None = None,
-                 track_states: bool = C.VLM_TRACK_STATES):
+                 track_states: bool = C.VLM_TRACK_STATES, adapter: str | None = None):
+        """adapter: folder of a LoRA adapter (our own diary writer, writer/train.py), merged into the model."""
         import torch
         from transformers import AutoModelForImageTextToText, AutoProcessor
         self.torch = torch
-        self.model_id = model_id
         self.track_states = track_states
         self.processor = processor or AutoProcessor.from_pretrained(model_id)
         cuda = torch.cuda.is_available()
@@ -543,6 +569,10 @@ class VLMDescriber:
             model = AutoModelForImageTextToText.from_pretrained(
                 model_id, dtype=torch.float16 if cuda else torch.float32,
                 device_map="auto" if cuda else None)
+        if adapter:
+            from peft import PeftModel
+            model = PeftModel.from_pretrained(model, adapter).merge_and_unload()
+        self.model_id = model_id + (f"+lora-{adapter_fingerprint(adapter)}" if adapter else "")   # cache key
         self.model = model.eval()
         self.device = next(self.model.parameters()).device
 
@@ -584,17 +614,7 @@ class VLMDescriber:
     def video_calls(self, clips: list[tuple[list[np.ndarray], float, str]], max_new_tokens=C.VLM_MAX_NEW_TOKENS,
                     stop_on_loop: bool = C.VLM_FORMAT == "lines") -> list[str]:
         """clips: [(frames, seconds they cover, prompt)] → one answer each."""
-        chats, videos, meta = [], [], []
-        for frames, seconds, prompt in clips:
-            if len(frames) % 2:
-                frames = frames + [frames[-1]]                # the model pairs frames in time
-            h, w = frames[0].shape[:2]
-            size = (C.VLM_FRAME_W, round(h * C.VLM_FRAME_W / w))
-            videos.append(np.stack([cv2.cvtColor(cv2.resize(f, size, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)
-                                    for f in frames]))
-            meta.append({"total_num_frames": len(frames), "fps": len(frames) / max(seconds, 1e-3),
-                         "frames_indices": list(range(len(frames)))})
-            chats.append([{"role": "user", "content": [{"type": "video"}, {"type": "text", "text": prompt}]}])
+        chats, videos, meta = video_batch(clips)
         return self._generate(chats, videos, meta, max_new_tokens, stop_on_loop)
 
     def _video_call(self, frames_bgr: list[np.ndarray], seconds: float, prompt_fn, max_new_tokens,
