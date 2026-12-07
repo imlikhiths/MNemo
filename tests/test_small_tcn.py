@@ -2,7 +2,7 @@
 import numpy as np
 import torch
 
-from model.small_tcn import SmallTCN, crops, load, save, train, window_ap
+from model.small_tcn import SmallTCN, crops, load, save, train, window_ap, window_chance
 
 GROUPS = {"hands": (0, 4), "object": (4, 6), "ego": (6, 8)}
 
@@ -41,6 +41,19 @@ def test_it_learns_and_saves(tmp_path):
     save(model, tmp_path / "m.pt", threshold=0.5)
     m2 = load(tmp_path / "m.pt")
     assert np.allclose(m2.predict(va[0][0]), model.predict(va[0][0]), atol=1e-6) and m2.meta["threshold"] == 0.5
+
+
+def test_chance_is_what_a_score_that_knows_nothing_gets():
+    """The same score for every frame: window_ap gives the share of positive windows, which window_chance reports."""
+    class Same:
+        heads = ["a", "b"]
+
+        def predict(self, f):
+            return np.full((len(f), 2), 0.5)
+    va, vt = _data(8, np.random.default_rng(1))
+    ap, chance = window_ap(Same(), va, vt), window_chance(va, vt, ["a", "b"])
+    assert all(abs(ap[k] - chance[k]) < 1e-12 for k in ("a", "b", "any", "mean"))
+    assert 0 < chance["a"] < 1
 
 
 def test_crops_pad_short_videos_at_the_start():

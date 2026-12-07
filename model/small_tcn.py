@@ -138,6 +138,22 @@ def window_ap(model: SmallTCN, items: list, times: list, window_s: float = 4.0) 
     return out
 
 
+def window_chance(items: list, times: list, heads: list, window_s: float = 4.0) -> dict:
+    """What window_ap gives a score that knows nothing: the share of positive windows, over the same windows."""
+    labels = [[] for _ in heads]
+    for (f, y), t in zip(items, times):
+        k = (np.asarray(t) // window_s).astype(int)
+        for w in np.unique(k):
+            sel = k == w
+            for h in range(len(heads)):
+                labels[h].append(int(y[sel, h].max() > 0))
+    lab = np.array(labels)
+    out = {name: float(lab[h].mean()) if lab[h].sum() else float("nan") for h, name in enumerate(heads)}
+    out["any"] = float(lab.max(axis=0).mean()) if lab.max(axis=0).sum() else float("nan")
+    out["mean"] = float(np.nanmean([out[n] for n in heads]))
+    return out
+
+
 def train(train_items, val_items, val_times, groups, heads, seed=0, epochs=40, window=64, batch=32,
           steps_per_epoch=125, lr=1e-3, weight_decay=1e-3, patience=10, log=print):
     """→ (best model by validation mean window AP, history)."""

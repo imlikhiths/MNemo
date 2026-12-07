@@ -26,7 +26,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | Diary lines | read correctly, empty ones left out | |
 | State memory | 0.86 against 0.71 on all validation videos | done (D2) |
 | Small model that picks the moments to describe | no worse than simple rules, clearly better than the old model | done (M3) |
-| Medicine, drinking, eating | hands show almost nothing, pictures a little; the full test is running | I1 |
+| Medicine, drinking, eating | pictures chosen: three to four times chance, but medicine is still low (0.07) | I3, then I2 |
 | Answering questions, with "can't tell" | runs on Kaggle, every answer readable; fewest confident mistakes, but the questions must be balanced first | A8 |
 | Judging and questions by people | pages ready, the team can start | H1, H2 |
 | Final tests | not started | E4 |
@@ -34,7 +34,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## The path
 
-1. **I1, then I3:** find out whether medicine can be seen at all, and decide what the paper promises.
+1. **I3:** decide what the paper promises about medicine (I1 done on 7 Dec: above chance, but low).
 2. **D4:** train our own diary writer (Kaggle).
 3. **A8:** balanced questions (A1, A3 and E2 done on 6 Dec).
 4. **E3:** freeze the system.
@@ -78,9 +78,10 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **F3. A command that checks feature files** `P1`
   - **What:** F0 was done with a one-off script. The final test features need the same check.
   - **Done when:** one command prints the F0 table and fails on a damaged or missing file, with a unit test.
-- [ ] **F4. The remaining intake features** `on hold until I1`
+- [x] **F4. The remaining intake features** `not needed (7 Dec)`
   - **What:** 1,192 training videos and 7 validation sessions, 13 hours of video, about 2 hours on the laptop after F2. They are not worth running until I1 has chosen what the detector should look at.
   - **Done when:** all 1,872 recordings have features, or the plan says which ones are not needed.
+  - **Closed (7 Dec):** I1 chose picture features (plan A0.10), so the detector does not use these hand features. Checked: only the intake trainer's `--input hands` and `intake/extract.py` read them (R3 can remove that code).
 - [ ] **F5. Features for the test videos** `P1` (after E3, H0)
   - **What:** 22 hours of video, on Kaggle. The notebook refuses to start if any test video is missing, which also checks the `engram-epic-test` dataset.
   - **Done when:** every test recording has features and F3 passes.
@@ -100,7 +101,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## I. Medicine, drinking and eating
 
-- [ ] **I1. Find something that can see them** `P0`
+- [x] **I1. Find something that can see them** `P0`
   - **What:** a trial detector was no better than chance for medicine (0.03 against 0.03) and eating (0.10 against 0.09), and slightly better for drinking (0.16 against 0.08). The reason: in these videos a hand is found in only 13 to 19% of the frames, against about 55% in kitchens. Often no hand is in view at all. Qwen also recognised medicine in only 1 of 22 cases. We will compare the hand features with picture features from a small ready-made image model, on the same people. About an hour on the laptop.
   - **So far (4 Dec):** same 115 training and 95 validation videos for both, 3 training runs each (average precision, chance in brackets). The full comparison with all 1,307 training videos is running.
 
@@ -108,10 +109,12 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
     |---|---|---|---|
     | hand features | 0.03 (0.03) | 0.14 (0.08) | 0.11 (0.09) |
     | picture features | 0.07 (0.03) | 0.15 (0.08) | 0.19 (0.08) |
+  - **Result (7 Dec): picture features.** All 1,307 training videos, all 11 validation sessions (3,927 windows), 5 seeds, mean ± SD (chance in brackets): medicine 0.067 ± 0.017 (0.017), drinking 0.206 ± 0.027 (0.075), eating 0.381 ± 0.014 (0.117), any intake 0.404 ± 0.026 (0.190). Three to four times chance for each kind, but medicine is still low. Optimistic, because each seed's best epoch was chosen on the same windows; the test people give the honest number. Hand features could not be run on all videos (only 115 have them) and were worse on the same videos. Written into the plan as amendment A0.10 and the gate result "Intake input"; full table: `evaluation/gate_results/intake_input.md`. Chance now comes from `model.small_tcn.window_chance`.
   - **Watch out:** these videos come from a forehead camera, which tips up when someone drinks. Our camera sits on the chest and does not. The chosen input must also work without camera movement.
   - **Done when:** both inputs are scored on the validation people and the better one is written into the plan with its distance from chance. If nothing beats chance for medicine, that is written down too.
 - [ ] **I2. Train the detector with that input** `P1` (after I1)
   - **What:** 5 training runs, and the best one on validation is kept. Its alarms also feed the "can't tell" answers.
+  - **7 Dec:** the 5 runs exist (picture features; seed 1 is best on validation: `models/small/intake_pictures_seed1.pt`). Left: gate G1 on the validation people, and picture features (`intake/pictures.py`) for every recording the system runs on, because the window choice uses this detector (`evaluation/selectors.py`).
   - **Done when:** gate G1 is decided: at least 70% of events found, with at least 30% of its alarms correct.
 - [ ] **I3. Decide what the paper promises about medicine** `P1` (after I1; you and the guide)
   - **What:** "Did I take my tablets?" is the example the paper opens with. If medicine cannot be detected, the paper has to lead with drinking, eating and appliances, and report medicine as an open problem.
@@ -299,7 +302,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
-- **7 Dec 2026:** the notebook that trains our own diary writer is ready and tried on the laptop (D4 step 3); the intake detector on pictures is retrained for I1.
+- **7 Dec 2026:** the notebook that trains our own diary writer is ready and tried on the laptop (D4 step 3); I1 finished: the intake detector looks at pictures, three to four times chance, but medicine is still low (I3 next, with you and the guide).
 - **6 Dec 2026:** the answering run is in: A1, A3 and E2 finished. Found: the questions are 81% "yes" (A8).
 - **5 Dec 2026:** the Kaggle run `val` is in. D2, M3 and V1 finished. You decided to train our own diary writer (D4). The corrected website and the app's link fix are online.
 - **4 Dec 2026 (evening):** M1 finished. New state memory and a trustworthy test for it (D2). The Kaggle run `val` is ready.

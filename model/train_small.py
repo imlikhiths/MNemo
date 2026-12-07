@@ -114,7 +114,7 @@ def main():
     ap.add_argument("--pictures", default=os.path.expanduser("~/Documents/Engram/datasets/features/clip"))
     a = ap.parse_args()
     from evaluation.sets import SETS_DIR
-    from model.small_tcn import save, train
+    from model.small_tcn import save, train, window_chance
 
     def load_set(name):
         with open(os.path.join(SETS_DIR, f"{name}.json")) as f:
@@ -151,6 +151,8 @@ def main():
           f"(missing stores: {m1} train, {m2 + m3} val)")
     pos = np.concatenate([y for _, y in tr]).mean(axis=0)
     print("positive frame share per head:", dict(zip(heads, pos.round(4).tolist())))
+    chance = window_chance(va, vt, list(heads))
+    print("chance level of the validation window AP:", {k: round(v, 4) for k, v in chance.items()})
     summary = []
     for seed in range(a.seeds):
         model, hist = train(tr, va, vt, groups, list(heads), seed=seed, epochs=a.epochs)
@@ -162,7 +164,7 @@ def main():
         print(f"seed {seed}: best val mean window AP {best['mean']:.3f} (epoch {best['epoch']}) → {path}")
     chosen = max(summary, key=lambda s: s["val"]["mean"])
     vals = np.array([s["val"]["mean"] for s in summary])
-    out = {"which": a.which, "heads": list(heads), "seeds": summary, "chosen": chosen["path"],
+    out = {"which": a.which, "heads": list(heads), "seeds": summary, "chosen": chosen["path"], "val_chance": chance,
            "val_mean_ap": {"mean": float(vals.mean()), "sd": float(vals.std(ddof=1)) if len(vals) > 1 else 0.0}}
     with open(os.path.join(a.out, f"{name}_summary.json"), "w") as f:
         json.dump(out, f, indent=1)
