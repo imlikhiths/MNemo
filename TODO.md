@@ -27,7 +27,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | State memory | 0.86 against 0.71 on all validation videos | done (D2) |
 | Small model that picks the moments to describe | no worse than simple rules, clearly better than the old model | done (M3) |
 | Medicine, drinking, eating | pictures chosen: three to four times chance, but medicine is still low (0.07) | I3, then I2 |
-| Answering questions, with "can't tell" | runs on Kaggle, every answer readable; fewest confident mistakes, but the questions must be balanced first | A8 |
+| Answering questions, with "can't tell" | runs on Kaggle, every answer readable; questions balanced (7 Dec), to be answered again on validation | D4 step 5 |
 | Judging and questions by people | pages ready, the team can start | H1, H2 |
 | Final tests | not started | E4 |
 | Paper | to be rewritten around the new results | W2 |
@@ -36,7 +36,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 1. **I3:** decide what the paper promises about medicine (I1 done on 7 Dec: above chance, but low).
 2. **D4:** train our own diary writer (Kaggle).
-3. **A8:** balanced questions (A1, A3 and E2 done on 6 Dec).
+3. **D4 step 5:** answer the balanced validation questions again, with the diaries of the writer D4 keeps (A8 done on 7 Dec).
 4. **E3:** freeze the system.
 5. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
 6. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
@@ -62,6 +62,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
     2. *Targets (laptop), done 6 Dec:* `python -m writer.data` (code `writer/data.py`, Charades-Ego table `writer/charades_lines.csv`). 15,981 windows; Qwen's PLACE line, its last STATE line per known thing, DID lines from the labels. Read back with the diary's own parser and scored with the scorer's own vocabulary, on the training recordings: 8,216 of 8,238 kitchen actions (the 22 missing are "green bean", which the scorer reads as a colour), 1,850 of 1,850 open/close actions, every labelled medicine and drinking moment, 411 of 412 meals. The original Qwen on the same windows: 2,838 kitchen actions (1,090 by luck). Fingerprint of `targets.jsonl`: sha256 dba197669c48. Fixed while checking: short actions across a window border, repeated and contradicting STATE lines, sentences as places, and "holds" lines (not one of the prompt's verbs); A0.8 updated before any training.
     3. *Training (Kaggle):* `writer/train.py` and its notebook, tried first with a tiny model on the laptop. **Trainer ready (6 Dec):** cuts the windows with the diary's own reader (about 3.8 GB of pictures), trains on two GPUs, saves a checkpoint every 100 steps and continues after a stop; 2% of the recordings are only watched. Unit tests: the writer gets exactly the token ids and pixels the diary sends, and only the answer is learned. Tried on the laptop with a tiny random model, also with two processes; the describer loads the adapter (`adapter=`). **Notebook ready (7 Dec):** `colab/writer.ipynb` (made by `tools/make_notebooks.py`) checks the fingerprint of `targets.jsonl` (dba197669c48, a private Kaggle dataset: it comes from labels that are not on GitHub), cuts the pictures, trains on both GPUs and stops by itself before Kaggle's 12 hours. Tried on the laptop twice with the tiny model: a run stopped after one step, then a second run with the first one's output attached continued from the checkpoint, kept the pictures and saved the adapter. Next: you upload `targets.jsonl` and run the notebook.
     4. *Validation run with the writer (Kaggle), then the decision by A0.8.*
+    5. *The answering run on validation again (Kaggle), with the balanced questions (A8) and the diaries of the writer that is kept: the first answers to the new questions, and the last check of all three systems before E3.*
 
 ## F. Features (hands and objects found in the videos)
 
@@ -147,10 +148,11 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **What:** Mnemo has no prepared questions or answers. It builds each answer from the diary, so its words will differ from ours. The rules are in the evaluation plan (A0.2). Yes, no, can't tell and times are read from the answer automatically. "Where" and "what" answers are judged by people (H5).
   - **Done when:** one scoring module applies these rules with unit tests, and on validation questions asked in two wordings at least 90% get the same verdict both times.
   - **First check (6 Dec):** 295 of 331 (89%), just under 90%.
-- [ ] **A8. Questions where "always yes" is not enough** `P0` (before E4)
+- [x] **A8. Questions where "always yes" is not enough** `P0` (before E4)
   - **What:** 81% of the yes/no validation questions have the answer "yes, it happened", so a system that always says yes is right as often as ours (68%). The dangerous mistake, "yes" when it did not happen (a missed dose looks taken), sits in the 19% that are "no": Mnemo 27%, Qwen looking directly 37%.
   - **Fix:** as many "it did not happen" questions as "it happened" ones (for example "since 10:40, have I …?" asked after the last time), and every result reported separately for both, next to the "always yes" row. Written into the plan before any test run.
   - **Done when:** the question maker gives equal numbers on validation (unit test), and the report shows both halves.
+  - **Done (7 Dec):** you chose the best way, not the quickest. Every yes/no question now has a twin with the opposite answer about a period of exactly the same length: "Did I drink anything after 9:12?" asked at 9:20 (nothing since the drink before: no) next to the same question around a real drink (yes); the same action before and after its last time (kitchens); "today?" asked at one moment for a kind that has happened and one that has not. Validation: 210 yes/no questions, as many yes as no in every recording; medicine, drinking and eating have 60 "no" instead of 17. A unit test checks every validation question against the labels (none wrong). Plan: section 4 rewritten, amendment A0.11. The report already shows both halves next to "always yes" (6 Dec). `evaluation/jobs/val-answers.json` now holds the new questions; the old run is kept at its commit (ed4902d). Next: D4 step 5.
 
 - [ ] **A7. The picture model runs with a wrong setting** `P2`
   - **What:** the app's picture search uses CLIP with a slightly different activation function than it was trained with (`CLIP_ARCH` in `config.py`), which blurs its picture descriptions. Stored descriptions would have to be made again.
@@ -302,7 +304,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
-- **7 Dec 2026:** the notebook that trains our own diary writer is ready and tried on the laptop (D4 step 3); I1 finished: the intake detector looks at pictures, three to four times chance, but medicine is still low (I3 next, with you and the guide).
+- **7 Dec 2026:** the notebook that trains our own diary writer is ready and tried on the laptop (D4 step 3); I1 finished: the intake detector looks at pictures, three to four times chance, but medicine is still low (I3 next, with you and the guide). A8 finished: every yes/no question has a twin with the opposite answer (60 "no" intake questions on validation instead of 17).
 - **6 Dec 2026:** the answering run is in: A1, A3 and E2 finished. Found: the questions are 81% "yes" (A8).
 - **5 Dec 2026:** the Kaggle run `val` is in. D2, M3 and V1 finished. You decided to train our own diary writer (D4). The corrected website and the app's link fix are online.
 - **4 Dec 2026 (evening):** M1 finished. New state memory and a trustworthy test for it (D2). The Kaggle run `val` is ready.

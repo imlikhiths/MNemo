@@ -114,21 +114,27 @@ committed at the system freeze (section 8). Each session starts at 09:00:00.
 | drink | ADL "drinking water/bottle", "drinking water/tap", "drinking coffee/tea"; Charades c106 |
 | eat | ADL "eating food/snack"; Charades c156 and c065 |
 
-For each session and kind:
-- "Did I \<take my medicine | drink something | eat something\> today?"
-- For each event, "Did I … after HH:MM?" with HH:MM = 5 min before it (yes).
-- When at least 5 min of recording remain after the last event, "Did I … after HH:MM?" with HH:MM = 2 min after it
-  (no: a hard negative, the right action at the wrong time).
+For each session and kind. Every yes/no question has a **twin** in the same session with the opposite answer, about
+a period of exactly the same length (amendment A0.11):
+- "Did I \<take my medicine | drink something | eat something\> today?", asked at one moment for a kind that has
+  happened by then (yes) and for one that has not (no). The moments are the end of the session and just before the
+  first event of each kind. A kind with an event starting within 30 s of the moment is not asked then.
+- After an event, "Did I … after HH:MM?" over a stretch with nothing of that kind (no). HH:MM is 30–90 s after the
+  event ends; the question is asked as late as the stretch allows (at least 30 s before the next event of the kind),
+  but 2 to 10 min after HH:MM. Its twin (yes) is exactly as long and starts 30–90 s before an event, of the same kind
+  when possible. A stretch without a twin is left out.
 - "When did I last …?", asked at the end of the session.
 
-**Actions (T2):**
-- Yes: verb–noun pairs annotated in the session.
-- Hard negatives:
+**Actions (T2):** at most 40 questions per session, drawn with a fixed seed; as many yes as no (amendment A0.11):
+- Yes: up to 10 verb–noun pairs annotated in the session.
+- Hard negatives, as many as the yes pairs (only pairs that occur somewhere in EPIC-KITCHENS-100; if too few exist,
+  fewer yes pairs are asked):
   - the same verb with an object that appears in the session but never with that verb;
-  - the same object with a verb never used on it;
-  - the right action after its last time.
-- "When did I …?" questions.
-- At most 40 questions per session, balanced yes/no, seeded.
+  - the same object with a verb never used in the session (at most 5, more only when objects run short).
+- Up to 5 actions at the wrong time: "Did I … after HH:MM?" with HH:MM 2 min after its last time, asked at the end
+  (no), each with its twin: the same action after HH:MM 30–90 s before its last time, over a period exactly as long
+  (yes).
+- 10 "When did I last …?" questions.
 
 **States (T1, T2):**
 - Objects: fridge, freezer, oven, microwave, dishwasher, washing machine, tap. Drawers and cupboards are
@@ -305,6 +311,8 @@ Camera-off time is now only the simulated blocks of section 2, as intended. The 
 - *Questions:* 81% of the validation yes/no questions had the answer "yes", so always answering "yes" was right as often as every system (68%). The test questions are therefore made with as many "it did not happen" as "it happened" answers, and every answering result is reported separately for both halves, next to the trivial "always yes / never" answer. The dangerous mistake for PE1 is "yes" when it did not happen.
 
 **A0.10 (2026-12-07, before any test run): the intake detector looks at pictures.** It is the same small causal model, trained on CLIP picture features (ViT-B/32, OpenAI weights, twice a second) instead of hand features. Decided on the validation people only (TODO I1): in Charades-Ego a hand is found in only 13 to 19% of the frames, and on the same 115 training and 95 validation videos the hand features were at or near chance for medicine and eating while the pictures were above it for all three kinds (result below). Because the Charades-Ego camera sits on the forehead and tips up when someone drinks, the detector's zero-shot result on the chest-camera ADL recordings (SE2) is always reported next to its Charades-Ego result.
+
+**A0.11 (2026-12-07, before any test run): how the questions are balanced (TODO A8).** A0.9 fixed that the test questions have as many "it did not happen" as "it happened" answers. With the old rules the validation sessions had 171 yes against 17 no for medicine, drinking and eating, because every event got its own "after" question; dropping yes questions until even would have left 17 no questions. The new rules (section 4) put every yes/no question in a twin with the opposite answer about a period of the same length, so neither the answer nor the length of the period can be guessed from the shape of a question. Where needed, a question is asked at a "now" in the middle of the session; all three answering systems already use only the asked period (from "since" to "now"). On the validation sessions the rules give 210 yes/no questions, as many yes as no in every recording (medicine, drinking and eating: 60 no instead of 17), and a unit test checks every one against the labels. The validation answering results of 2026-12-06 (A0.9) were made with the old questions (code ed4902d).
 
 ## Gate results (validation data only)
 
