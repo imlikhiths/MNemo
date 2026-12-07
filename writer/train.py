@@ -6,7 +6,9 @@
 #   torchrun --nproc_per_node 2 -m writer.train fit --targets targets.jsonl --frames FRAMES --out OUT
 #
 # frames  the pictures of every training window, cut by the diary's own reader (evaluation.recording.windows), 448 wide,
-#         kept as JPEG: the GPUs never wait for videos. A stopped run continues.
+#         kept as JPEG: the GPUs never wait for videos. A stopped run continues. The recordings come from the job list
+#         of the teacher pass (evaluation/jobs/writer-teacher.json, the same as writer.data.training_recordings), so
+#         no label file is needed on Kaggle.
 # fit     Qwen gets exactly what the diary gives it (modules.vlm_logger.video_batch, the diary's prompt) and learns to
 #         write the target; only the answer is learned. 2% of the recordings are never trained on: their loss is only
 #         watched. A run that stops (Kaggle's time limit) continues from its last checkpoint.
@@ -158,7 +160,9 @@ def lora_model(model_id: str, device):
     if model_id == "tiny":
         model = tiny_model()
     else:
-        model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=torch.float16 if cuda else torch.float32)
+        # straight onto this process's own GPU (torchrun shows every GPU to every process)
+        model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=torch.float16 if cuda else torch.float32,
+                                                            device_map={"": device} if cuda else None)
     if cuda and torch.cuda.get_device_capability(device)[0] < 8:
         memory_saving_attention()
     model.to(device)
@@ -250,7 +254,12 @@ def fit(a):
 
     log_path, t_start = os.path.join(a.out, "train_log.jsonl"), time.time()
     os.makedirs(a.out, exist_ok=True)
-    watched = {"before": dev_loss()} if step == 0 else {}
+    watched = {}
+    if step == 0:
+        watched["before"] = dev_loss()
+    elif os.path.exists(os.path.join(a.out, "summary.json")):              # a continued run: from the first run
+        with open(os.path.join(a.out, "summary.json")) as f:
+            watched = json.load(f).get("watched_loss", {})
     say(f"loss of the watched-only windows before training: {watched.get('before')}")
     model.train()
     losses, t_step, stopped = [], time.time(), False
@@ -318,6 +327,7 @@ def main():
     fr.add_argument("--roots", required=True)
     fr.add_argument("--out", required=True)
     fr.add_argument("--workers", type=int, default=4)
+    fr.add_argument("--jobs", default=os.path.join(C.ROOT, "evaluation", "jobs", "writer-teacher.json"))
     ft = sub.add_parser("fit")
     ft.add_argument("--targets", required=True)
     ft.add_argument("--frames", required=True)
@@ -333,13 +343,16 @@ def main():
     from multiprocessing import Pool
 
     from evaluation.jobs import rec_id
-    from writer.data import training_recordings
     with open(a.roots) as f:
         roots = json.load(f)
+    with open(a.jobs) as f:
+        entries = list({rec_id(j["rec"]): j["rec"] for j in json.load(f)["jobs"]}.values())
     ks: dict[str, set] = {}
     for x in read_targets(a.targets):
         ks.setdefault(x["rec"], set()).add(x["k"])
-    jobs = [(e, roots, ks[rec_id(e)], a.out) for e in training_recordings() if rec_id(e) in ks]
+    missing = set(ks) - {rec_id(e) for e in entries}
+    assert not missing, f"{len(missing)} target recordings are not in {a.jobs}, e.g. {sorted(missing)[:3]}"
+    jobs = [(e, roots, ks[rec_id(e)], a.out) for e in entries if rec_id(e) in ks]
     os.makedirs(a.out, exist_ok=True)
     t0, done = time.time(), 0
     with Pool(a.workers) as pool:

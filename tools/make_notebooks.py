@@ -2,11 +2,12 @@
 # Writes the Kaggle notebooks of the evaluation from one template, so that they never drift apart:
 #   colab/diaries.ipynb   Qwen describes the recordings of a job list (evaluation/run_diaries.py)
 #   colab/answers.ipynb   every answering system answers the questions of a job list (evaluation/run_answers.py)
+#   colab/writer.ipynb    our own diary writer is trained, on both GPUs together (writer/train.py, TODO D4)
 #
 #   python -m tools.make_notebooks
 #
 # The notebooks take the code from GitHub by themselves. On one account the GPUs take the next unfinished job whenever
-# they are free (--claims); several accounts split a list with ACCOUNTS and ACCOUNT.
+# they are free (--claims); several accounts split a list with ACCOUNTS and ACCOUNT. The writer trains on one account.
 
 import json
 import os
@@ -16,6 +17,8 @@ META = {"kernelspec": {"display_name": "Python 3", "language": "python", "name":
         "language_info": {"name": "python"},
         "kaggle": {"accelerator": "nvidiaTeslaT4", "isGpuEnabled": True, "isInternetEnabled": True, "language": "python",
                    "sourceType": "notebook", "dataSources": []}}
+
+PACKAGES = "'transformers==4.57.6', 'accelerate'"                    # the same versions as on the laptop
 
 KINDS = {
     "diaries": {
@@ -44,6 +47,103 @@ def md(text):
 def code(text):
     return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [],
             "source": text.strip("\n").splitlines(True)}
+
+
+def checks(extra: str) -> dict:
+    return code('''
+# 1. CHECKS: every line must say OK
+import os, sys, glob, json, shutil, subprocess, time, urllib.request
+REPO = 'https://github.com/imlikhiths/MNemo'
+failed = []
+def check(name, fn):
+    try:
+        r = fn()
+        print(f'OK    {name}' + (f'  ({r})' if r not in (None, True) else ''))
+    except Exception as e:
+        failed.append(name)
+        print(f'FAIL  {name}  ->  {type(e).__name__}: {str(e)[:160]}')
+check('Internet is on (right panel, Settings)', lambda: urllib.request.urlopen(REPO, timeout=30).status)
+def gpus():
+    import torch
+    n = torch.cuda.device_count()
+    assert n >= 1, 'right panel, Accelerator, GPU T4 x2'
+    return ', '.join(torch.cuda.get_device_name(i) for i in range(n))
+check('GPU', gpus)
+def epic():
+    n = sum(f.endswith('.mp4') or f.startswith('epic_') for r, d, fs in os.walk('/kaggle/input', followlinks=True) for f in fs)
+    assert n, 'Add Input, then choose the dataset with the EPIC videos'
+    return f'{n} files'
+check('EPIC videos are attached', epic)''' + extra + '''
+check('free disk, GB', lambda: round(shutil.disk_usage('/kaggle/working').free / 1e9))
+assert not failed, f'Fix this first: {failed}'
+''')
+
+
+def setup(packages: str) -> dict:
+    return code('''
+# 2. CODE AND PACKAGES (about 3 min)
+WORK, CODE = '/kaggle/working', '/tmp/mnemo'
+shutil.rmtree(CODE, ignore_errors=True)
+subprocess.run(['git', 'clone', '-q', '--depth', '1', '-b', 'evaluation', REPO, CODE], check=True)
+os.chdir(CODE)
+sys.path.insert(0, CODE)
+# the same versions as on the laptop, on every account
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', ''' + packages + '''], check=True)
+import torch
+from tools.version import made_with
+N_GPU = torch.cuda.device_count()
+print(made_with())
+''')
+
+
+def videos(skip: str) -> dict:
+    return code('''
+# 3. VIDEOS: EPIC and ADL from the attached datasets, Charades-Ego is downloaded
+from evaluation.jobs import rec_id, share
+from tools.fetch_epic_sets import link_pieces, part_name
+JOBS = f'{CODE}/evaluation/jobs/{STAGE}.json'
+jobs = json.load(open(JOBS))['jobs']
+mine = share(jobs, ACCOUNT, ACCOUNTS)
+my_jobs = [j for j in jobs if rec_id(j['rec']) in mine]
+my_recs = list({rec_id(j['rec']): j['rec'] for j in my_jobs}.values())
+''' + skip + '''print(f'{STAGE}: {len(jobs)} jobs; this account: {len(my_jobs)} jobs on {len(mine)} recordings')
+
+EPIC = '/tmp/epic'
+print(link_pieces('/kaggle/input', EPIC), 'EPIC pieces found')
+need = set()
+for r in my_recs:
+    if r['dataset'] == 'EPIC-KITCHENS-100':
+        need |= ({f'sessions/{part_name(p)}.mp4' for p in r['parts']} if 'parts' in r else
+                 {f"{'train' if r['role'] == 'train' else 'clips'}/{r['name']}.mp4"})
+missing = sorted(x for x in need if not os.path.exists(f'{EPIC}/{x}'))
+assert not missing, f'{len(missing)} EPIC pieces are missing. Attach the EPIC dataset of this part. First ones: {missing[:5]}'
+
+CH, LIST = '/tmp/charades/videos', '/tmp/charades/list.txt'
+os.makedirs(CH, exist_ok=True)
+ids = sorted({p['video'] for r in my_recs if r['dataset'] == 'Charades-Ego' for p in r['parts']})
+t = time.time()
+for attempt in range(3):
+    have = {os.path.basename(p)[:-4] for p in glob.glob(f'{CH}/**/*.mp4', recursive=True)}
+    todo = [v for v in ids if v not in have]
+    if not todo:
+        break
+    with open(LIST, 'w') as f:
+        f.write('\\n'.join(f'{v}.mp4' for v in todo) + '\\n')
+    subprocess.run('curl -sL https://ai2-public-datasets.s3-us-west-2.amazonaws.com/charades/CharadesEgo_v1_480.tar '
+                   f'| tar -x -C {CH} --wildcards --no-anchored -T {LIST}', shell=True)
+print(f'Charades-Ego: {len(ids) - len(todo)} of {len(ids)} videos in {(time.time() - t) / 60:.0f} min')
+assert not todo, 'The Charades-Ego download failed three times. Run the notebook again.'
+
+ADL = '/tmp/adl'
+os.makedirs(f'{ADL}/videos', exist_ok=True)
+for r, d, fs in os.walk('/kaggle/input', followlinks=True):
+    for f in fs:
+        if f.startswith('P_') and f.endswith('.MP4') and not os.path.exists(f'{ADL}/videos/{f}'):
+            os.symlink(os.path.join(r, f), f'{ADL}/videos/{f}')
+missing = sorted({r['video'] for r in my_recs if r['dataset'] == 'ADL'} - set(os.listdir(f'{ADL}/videos')))
+assert not missing, f'Attach the dataset engram-adl. Missing: {missing}'
+json.dump({'epic': EPIC, 'charades': CH, 'adl': ADL}, open('/tmp/roots.json', 'w'))
+''')
 
 
 def cells(kind: str) -> list[dict]:
@@ -86,94 +186,9 @@ STAGE = '{k["stage"]}'       # which list: evaluation/jobs/<STAGE>.json
 ACCOUNTS = 1        # how many Kaggle accounts share this list
 ACCOUNT = 0         # this account: 0 .. ACCOUNTS-1
 '''),
-        code('''
-# 1. CHECKS: every line must say OK
-import os, sys, glob, json, shutil, subprocess, time, urllib.request
-REPO = 'https://github.com/imlikhiths/MNemo'
-failed = []
-def check(name, fn):
-    try:
-        r = fn()
-        print(f'OK    {name}' + (f'  ({r})' if r not in (None, True) else ''))
-    except Exception as e:
-        failed.append(name)
-        print(f'FAIL  {name}  ->  {type(e).__name__}: {str(e)[:160]}')
-check('Internet is on (right panel, Settings)', lambda: urllib.request.urlopen(REPO, timeout=30).status)
-def gpus():
-    import torch
-    n = torch.cuda.device_count()
-    assert n >= 1, 'right panel, Accelerator, GPU T4 x2'
-    return ', '.join(torch.cuda.get_device_name(i) for i in range(n))
-check('GPU', gpus)
-def epic():
-    n = sum(f.endswith('.mp4') or f.startswith('epic_') for r, d, fs in os.walk('/kaggle/input', followlinks=True) for f in fs)
-    assert n, 'Add Input, then choose the dataset with the EPIC videos'
-    return f'{n} files'
-check('EPIC videos are attached', epic)''' + diaries_check + '''
-check('free disk, GB', lambda: round(shutil.disk_usage('/kaggle/working').free / 1e9))
-assert not failed, f'Fix this first: {failed}'
-'''),
-        code('''
-# 2. CODE AND PACKAGES (about 3 min)
-WORK, CODE = '/kaggle/working', '/tmp/mnemo'
-shutil.rmtree(CODE, ignore_errors=True)
-subprocess.run(['git', 'clone', '-q', '--depth', '1', '-b', 'evaluation', REPO, CODE], check=True)
-os.chdir(CODE)
-sys.path.insert(0, CODE)
-# the same versions as on the laptop, on every account
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'transformers==4.57.6', 'accelerate'], check=True)
-import torch
-from tools.version import made_with
-N_GPU = torch.cuda.device_count()
-print(made_with())
-'''),
-        code('''
-# 3. VIDEOS: EPIC and ADL from the attached datasets, Charades-Ego is downloaded
-from evaluation.jobs import rec_id, share
-from tools.fetch_epic_sets import link_pieces, part_name
-JOBS = f'{CODE}/evaluation/jobs/{STAGE}.json'
-jobs = json.load(open(JOBS))['jobs']
-mine = share(jobs, ACCOUNT, ACCOUNTS)
-my_jobs = [j for j in jobs if rec_id(j['rec']) in mine]
-my_recs = list({rec_id(j['rec']): j['rec'] for j in my_jobs}.values())
-print(f'{STAGE}: {len(jobs)} jobs; this account: {len(my_jobs)} jobs on {len(mine)} recordings')
-
-EPIC = '/tmp/epic'
-print(link_pieces('/kaggle/input', EPIC), 'EPIC pieces found')
-need = set()
-for r in my_recs:
-    if r['dataset'] == 'EPIC-KITCHENS-100':
-        need |= ({f'sessions/{part_name(p)}.mp4' for p in r['parts']} if 'parts' in r else
-                 {f"{'train' if r['role'] == 'train' else 'clips'}/{r['name']}.mp4"})
-missing = sorted(x for x in need if not os.path.exists(f'{EPIC}/{x}'))
-assert not missing, f'{len(missing)} EPIC pieces are missing. Attach the EPIC dataset of this part. First ones: {missing[:5]}'
-
-CH, LIST = '/tmp/charades/videos', '/tmp/charades/list.txt'
-os.makedirs(CH, exist_ok=True)
-ids = sorted({p['video'] for r in my_recs if r['dataset'] == 'Charades-Ego' for p in r['parts']})
-t = time.time()
-for attempt in range(3):
-    have = {os.path.basename(p)[:-4] for p in glob.glob(f'{CH}/**/*.mp4', recursive=True)}
-    todo = [v for v in ids if v not in have]
-    if not todo:
-        break
-    with open(LIST, 'w') as f:
-        f.write('\\n'.join(f'{v}.mp4' for v in todo) + '\\n')
-    subprocess.run('curl -sL https://ai2-public-datasets.s3-us-west-2.amazonaws.com/charades/CharadesEgo_v1_480.tar '
-                   f'| tar -x -C {CH} --wildcards --no-anchored -T {LIST}', shell=True)
-print(f'Charades-Ego: {len(ids) - len(todo)} of {len(ids)} videos in {(time.time() - t) / 60:.0f} min')
-assert not todo, 'The Charades-Ego download failed three times. Run the notebook again.'
-
-ADL = '/tmp/adl'
-os.makedirs(f'{ADL}/videos', exist_ok=True)
-for r, d, fs in os.walk('/kaggle/input', followlinks=True):
-    for f in fs:
-        if f.startswith('P_') and f.endswith('.MP4') and not os.path.exists(f'{ADL}/videos/{f}'):
-            os.symlink(os.path.join(r, f), f'{ADL}/videos/{f}')
-missing = sorted({r['video'] for r in my_recs if r['dataset'] == 'ADL'} - set(os.listdir(f'{ADL}/videos')))
-assert not missing, f'Attach the dataset engram-adl. Missing: {missing}'
-json.dump({'epic': EPIC, 'charades': CH, 'adl': ADL}, open('/tmp/roots.json', 'w'))
-'''),
+        checks(diaries_check),
+        setup(PACKAGES),
+        videos(""),
         code(f'''
 # 4. WHAT AN EARLIER RUN ALREADY MADE (only if its output is attached as input)
 OUT = f'{{WORK}}/out_{{STAGE}}_{{ACCOUNT}}'
@@ -230,9 +245,135 @@ print(f'{k["zip"]}_{{STAGE}}_{{ACCOUNT}}.zip', round(os.path.getsize(f'{{WORK}}/
     ]
 
 
+def writer_cells() -> list[dict]:
+    targets_check = '''
+import hashlib
+def targets():
+    found = [os.path.join(r, f) for r, d, fs in os.walk('/kaggle/input', followlinks=True) for f in fs if f == 'targets.jsonl']
+    assert found, 'Add Input, Your Datasets: engram-writer-targets (it has targets.jsonl)'
+    with open(found[0], 'rb') as f:
+        sha = hashlib.sha256(f.read()).hexdigest()[:12]
+    assert sha == TARGETS_SHA, f'targets.jsonl has the fingerprint {sha}, not {TARGETS_SHA}: upload the right file'
+    return found[0]
+check('the training targets are attached', targets)'''
+    skip = "my_recs = [r for r in my_recs if not os.path.exists(f'{FRAMES}/{rec_id(r)}.npz')]   # pictures not cut yet\n"
+    return [
+        md('''
+# Mnemo: training our own diary writer on the GPU
+
+Qwen3-VL learns to write what people really do in the training recordings: a small LoRA adapter on top of the frozen
+model (TODO D4, evaluation plan A0.8). Only the training people are used, never the validation or test people.
+
+**Settings (right panel):** Accelerator **GPU T4 x2**, Internet **On**. Input: the EPIC training videos
+(**engram-epic-train**) and the private dataset **engram-writer-targets** (the file `targets.jsonl`). The code comes from
+GitHub by itself.
+
+**How to run:** Save Version → **Save & Run All (Commit)**. You can close the browser. It first cuts the pictures of every
+training window from the videos, then trains on both GPUs together. When it has finished, download `writer_adapter.zip`
+from **Output**.
+
+**If it says NOT COMPLETE at the end:** add this notebook's output as input and run it once more. It continues from its
+last checkpoint, and the pictures already cut are kept.
+
+*Made by `tools/make_notebooks.py`: change that file, not this notebook.*
+'''),
+        code('''
+STAGE = 'writer-teacher'        # the training recordings: evaluation/jobs/<STAGE>.json
+ACCOUNTS, ACCOUNT = 1, 0        # the training runs on one account, both GPUs together
+TARGETS_SHA = 'dba197669c48'    # the fingerprint of targets.jsonl (writer/data.py): checked before anything runs
+HOURS = 11                      # Kaggle stops a run after 12 hours: the training stops by itself before that, and saves
+import time
+T0 = time.time()
+'''),
+        checks(targets_check),
+        setup(PACKAGES + ", 'peft==0.22.0'"),
+        code('''
+# 3. WHAT AN EARLIER RUN ALREADY MADE (only if its output is attached as input): the pictures and the last checkpoint
+TARGETS = targets()
+OUT, FRAMES = f'{WORK}/out_writer', f'{WORK}/writer_frames'
+os.makedirs(FRAMES, exist_ok=True)
+kept = 0
+for r, d, fs in os.walk('/kaggle/input', followlinks=True):
+    if os.path.basename(r) == 'writer_frames':
+        for f in fs:
+            if f.endswith('.npz') and not f.endswith('.part.npz') and not os.path.exists(f'{FRAMES}/{f}'):
+                shutil.copy(os.path.join(r, f), FRAMES)
+                kept += 1
+    elif r.endswith('/out_writer/checkpoint') and 'state.pt' in fs and not os.path.exists(f'{OUT}/checkpoint/state.pt'):
+        shutil.copytree(os.path.dirname(r), OUT, dirs_exist_ok=True)
+print(kept, 'recordings already cut;', 'a checkpoint' if os.path.exists(f'{OUT}/checkpoint/state.pt') else 'no checkpoint',
+      'from an earlier run')
+'''),
+        videos(skip),
+        code('''
+# 4. THE PICTURES OF EVERY TRAINING WINDOW, cut from the videos by the diary's own reader (a stopped run keeps what is cut)
+def follow(name, cmd, env=None):
+    \"\"\"Run cmd with its output in a log file; its last line every 10 minutes, its last lines at the end.\"\"\"
+    log, t = f'{WORK}/{name}.log', time.time()
+    with open(log, 'a') as f:
+        p = subprocess.Popen(cmd, cwd=CODE, env=env, stdout=f, stderr=subprocess.STDOUT)
+    def last(n):
+        return '\\n'.join([l for l in open(log).read().splitlines() if l.strip()][-n:])
+    while p.poll() is None:
+        for _ in range(60):
+            time.sleep(10)
+            if p.poll() is not None:
+                break
+        print(f'{(time.time() - t) / 60:4.0f} min: {last(1)[-170:]}', flush=True)
+    print(f'\\n{name} ended with code {p.returncode} after {(time.time() - t) / 60:.0f} min:\\n{last(15)}')
+    return p.returncode
+follow('writer_frames', [sys.executable, '-m', 'writer.train', 'frames', '--targets', TARGETS, '--roots', '/tmp/roots.json',
+                         '--out', FRAMES, '--jobs', JOBS, '--workers', '4'])
+recs = {json.loads(line)['rec'] for line in open(TARGETS)}
+cut = {f[:-4] for f in os.listdir(FRAMES) if f.endswith('.npz') and not f.endswith('.part.npz')}
+assert recs <= cut, f'{len(recs - cut)} recordings have no pictures yet. Run the notebook once more.'
+print(f'the pictures of all {len(recs)} recordings are ready:',
+      round(sum(os.path.getsize(f'{FRAMES}/{f}') for f in os.listdir(FRAMES)) / 1e9, 1), 'GB')
+'''),
+        code('''
+# 5. TRAINING: both GPUs together; progress every 10 minutes. It stops by itself before Kaggle's limit and keeps a checkpoint
+from huggingface_hub import snapshot_download
+from writer.train import MODEL
+snapshot_download(MODEL)                                          # once, before the two processes start
+MINUTES = round(HOURS * 60 - (time.time() - T0) / 60 - 30)        # 30 minutes kept for the end and for saving
+print(MINUTES, 'minutes left for training')
+if MINUTES >= 60:
+    follow('writer_train', [sys.executable, '-m', 'torch.distributed.run', '--standalone', '--nproc_per_node', str(N_GPU),
+                            '-m', 'writer.train', 'fit', '--targets', TARGETS, '--frames', FRAMES, '--out', OUT,
+                            '--workers', '2', '--deadline-min', str(MINUTES)],
+           env=dict(os.environ, NCCL_P2P_DISABLE='1'))           # the two T4s share through memory: safe, costs nothing here
+if MINUTES < 60:
+    print('\\nNOT COMPLETE: cutting the pictures took the time. Add this output as input and run once more (they are kept).')
+elif not os.path.exists(f'{OUT}/summary.json'):
+    print('\\nFAILED: the training stopped with an error (the lines above). Nothing to continue from yet.')
+else:
+    summary = json.load(open(f'{OUT}/summary.json'))
+    print('\\nALL DONE: the adapter is in writer_adapter.zip' if summary['finished'] else
+          f"\\nNOT COMPLETE: {summary['steps']} of {summary['of']} steps. Add this output as input and run once more.")
+'''),
+        code('''
+# 6. ONE FILE TO DOWNLOAD: the adapter, its summary and the logs (the pictures and the checkpoint stay in Output)
+Z = '/tmp/writer_zip'
+shutil.rmtree(Z, ignore_errors=True)
+os.makedirs(Z)
+for x in ('adapter', 'summary.json', 'train_log.jsonl'):
+    if os.path.isdir(f'{OUT}/{x}'):
+        shutil.copytree(f'{OUT}/{x}', f'{Z}/{x}')
+    elif os.path.exists(f'{OUT}/{x}'):
+        shutil.copy(f'{OUT}/{x}', Z)
+for x in ('writer_frames.log', 'writer_train.log'):
+    if os.path.exists(f'{WORK}/{x}'):
+        shutil.copy(f'{WORK}/{x}', Z)
+shutil.make_archive(f'{WORK}/writer_adapter', 'zip', Z)
+print('writer_adapter.zip', round(os.path.getsize(f'{WORK}/writer_adapter.zip') / 1e6, 1), 'MB:', sorted(os.listdir(Z)))
+'''),
+    ]
+
+
 def main():
-    for kind in KINDS:
-        nb = {"cells": cells(kind), "metadata": META, "nbformat": 4, "nbformat_minor": 5}
+    for kind in [*KINDS, "writer"]:
+        nb = {"cells": writer_cells() if kind == "writer" else cells(kind), "metadata": META, "nbformat": 4,
+              "nbformat_minor": 5}
         path = os.path.join(ROOT, "colab", f"{kind}.ipynb")
         with open(path, "w") as f:
             json.dump(nb, f, indent=1)

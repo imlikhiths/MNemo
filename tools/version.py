@@ -10,7 +10,7 @@ from importlib import metadata
 import config as C
 
 VERSION_FILE = "code_version.txt"
-PACKAGES = ("torch", "transformers", "sentence-transformers", "ultralytics", "mediapipe", "opencv-python", "numpy")
+PACKAGES = ("torch", "transformers", "sentence-transformers", "ultralytics", "mediapipe", "opencv-python", "numpy", "peft")
 
 
 def code_version() -> str:
