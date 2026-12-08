@@ -19,6 +19,8 @@ META = {"kernelspec": {"display_name": "Python 3", "language": "python", "name":
                    "sourceType": "notebook", "dataSources": []}}
 
 PACKAGES = "'transformers==4.57.6', 'accelerate'"                    # the same versions as on the laptop
+# our writer is trained and used with this peft (as on the laptop); Kaggle's own 0.21.2 stops on Kaggle's old torchao
+PEFT = "0.22.0"
 
 KINDS = {
     "diaries": {
@@ -178,6 +180,9 @@ if need:
     assert len(need) == 1 and right, (f'Add Input, Your Work, Notebooks: the writer notebook (adapter {need[0]}). '
                                       f'Found: {[adapter_fingerprint(r) for r in found]}')
     ADAPTER = right[0]
+    from importlib.metadata import version
+    assert version('peft') == ''' + repr(PEFT) + ''', (f'our writer needs peft ''' + PEFT + ''', the version that '
+                                         f'trained it, not {version("peft")}')
     print('our own writer:', ADAPTER, '(adapter', need[0] + ')')''' if kind == "diaries" else ""
     return [
         md(f'''
@@ -201,7 +206,7 @@ ACCOUNTS = 1        # how many Kaggle accounts share this list
 ACCOUNT = 0         # this account: 0 .. ACCOUNTS-1
 '''),
         checks(diaries_check),
-        setup(PACKAGES),
+        setup(PACKAGES + (f", 'peft=={PEFT}'" if kind == "diaries" else "")),        # only the diaries can use our writer
         videos(""),
         code(f'''
 # 4. WHAT AN EARLIER RUN ALREADY MADE (only if its output is attached as input)
@@ -300,7 +305,7 @@ import time
 T0 = time.time()
 '''),
         checks(targets_check),
-        setup(PACKAGES + ", 'peft==0.22.0'"),
+        setup(PACKAGES + f", 'peft=={PEFT}'"),
         code('''
 # 3. WHAT AN EARLIER RUN ALREADY MADE (only if its output is attached as input): the pictures and the last checkpoint
 TARGETS = targets()
