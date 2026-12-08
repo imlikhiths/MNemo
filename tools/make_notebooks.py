@@ -25,8 +25,10 @@ KINDS = {
         "stage": "val", "module": "evaluation.run_diaries", "zip": "diaries", "files": "diaries", "per_job": 1,
         "title": "Mnemo evaluation: diaries on the GPU",
         "what": "Qwen3-VL describes a list of recordings, once for every system we compare.",
-        "inputs": "the EPIC videos (for `val`: the dataset with the validation part)",
-        "extra_args": "'--together', '8'",
+        "inputs": "the EPIC videos (for `val` and `val-writer`: the dataset with the validation part); for `val-writer` "
+                  "also the **output of the writer notebook** (Add Input → Your Work → Notebooks), which has our own "
+                  "writer's adapter",
+        "extra_args": "'--together', '8', *(['--adapter', ADAPTER] if ADAPTER else [])",
     },
     "answers": {
         "stage": "val-answers", "module": "evaluation.run_answers", "zip": "answers", "files": "answers", "per_job": 3,
@@ -165,6 +167,18 @@ if src.endswith('.zip'):
 else:
     shutil.copytree(os.path.dirname(os.path.dirname(src)), DIARIES, dirs_exist_ok=True)
 print(len(glob.glob(f'{DIARIES}/diaries/*/*.json')), 'diaries found')''' if kind == "answers" else ""
+    find_adapter = '''
+# our own diary writer, when this list uses it: the adapter in the attached writer notebook's output
+need = sorted({j['adapter'] for j in my_jobs if 'adapter' in j})
+ADAPTER = None
+if need:
+    from modules.vlm_logger import adapter_fingerprint
+    found = [r for r, d, fs in os.walk('/kaggle/input', followlinks=True) if 'adapter_model.safetensors' in fs]
+    right = [r for r in found if adapter_fingerprint(r) == need[0]]
+    assert len(need) == 1 and right, (f'Add Input, Your Work, Notebooks: the writer notebook (adapter {need[0]}). '
+                                      f'Found: {[adapter_fingerprint(r) for r in found]}')
+    ADAPTER = right[0]
+    print('our own writer:', ADAPTER, '(adapter', need[0] + ')')''' if kind == "diaries" else ""
     return [
         md(f'''
 # {k["title"]}
@@ -206,7 +220,7 @@ for r, d, fs in os.walk('/kaggle/input', followlinks=True):
                 for line in src:
                     dst.write(line)
                     lines += 1
-print(len(glob.glob(f'{{OUT}}/{k["files"]}/*/*.json')), 'finished files and', lines, 'saved answers from an earlier run')''' + find_diaries + '''
+print(len(glob.glob(f'{{OUT}}/{k["files"]}/*/*.json')), 'finished files and', lines, 'saved answers from an earlier run')''' + find_diaries + find_adapter + '''
 '''),
         code(f'''
 # 5. RUN: one process per GPU, each takes the next unfinished job when it is free; progress every 10 minutes

@@ -8,9 +8,12 @@
 #   python -m evaluation.jobs val-answers   every answering system on the validation questions (evaluation/run_answers.py)
 #   python -m evaluation.jobs writer-teacher   the original Qwen describes every window of the training recordings of
 #                                              our own diary writer (writer/data.py)
+#   python -m evaluation.jobs val-writer   our own diary writer on exactly the validation jobs of the original
+#                                          ("states" in val): the decision of amendment A0.8
 #
 # A job: {"rec": set entry, "gaps": bool, "system": name, "style": prompt style, "call": {k: bool} | null,
-#         "model": VLM id, "frames": frames per window, "version": prompt version}
+#         "model": VLM id, "frames": frames per window, "version": prompt version
+#         [, "adapter": fingerprint of our own writer's LoRA adapter (modules.vlm_logger.adapter_fingerprint)]}
 
 import argparse
 import json
@@ -24,6 +27,7 @@ from evaluation.sets import SETS_DIR
 MODEL_4B = "Qwen/Qwen3-VL-4B-Instruct"
 MODEL_2B = "Qwen/Qwen3-VL-2B-Instruct"
 JOBS_DIR = os.path.join(C.ROOT, "evaluation", "jobs")
+WRITER_ADAPTER = "74c188d30c8c"      # our own diary writer, trained on Kaggle on 7 Dec 2026 (TODO D4, code 4743784)
 
 
 def load_set(name: str) -> list[dict]:
@@ -36,10 +40,18 @@ def validation_recordings() -> list[dict]:
             + [s for s in load_set("charades_sessions") if s["role"] == "val"])
 
 
+def describer_of(j: dict) -> str:
+    """The model that answers a job: the VLM, with our writer's adapter when the job has one (its answers are its own)."""
+    return j["model"] + (f"+lora-{j['adapter']}" if j.get("adapter") else "")
+
+
 def job(rec: dict, system: str, style: str, version: str, call=None, gaps=False, model=MODEL_4B,
-        frames=C.VLM_FRAMES) -> dict:
-    return {"rec": rec, "gaps": gaps, "system": system, "style": style, "call": call, "model": model,
-            "frames": frames, "version": version}
+        frames=C.VLM_FRAMES, adapter=None) -> dict:
+    out = {"rec": rec, "gaps": gaps, "system": system, "style": style, "call": call, "model": model,
+           "frames": frames, "version": version}
+    if adapter:
+        out["adapter"] = adapter
+    return out
 
 
 def g0_jobs() -> list[dict]:
@@ -59,6 +71,12 @@ def val_jobs() -> list[dict]:
             + [job(r, "states-check", "states", v) for r in sessions]
             + [job(r, "states-4-frames", "states-nocheck", v, frames=4) for r in recs]
             + [job(r, "states-2b", "states-nocheck", v, model=MODEL_2B) for r in recs])
+
+
+def val_writer_jobs() -> list[dict]:
+    """Amendment A0.8: our own writer on the same 44 validation recordings, every window, the same prompt, frames and
+    model as the original ("states" in val_jobs); only the adapter differs."""
+    return [job(r, "states-writer", "states-nocheck", "lines-v3", adapter=WRITER_ADAPTER) for r in validation_recordings()]
 
 
 ASK = ("id", "rec", "topic", "family", "kind", "text", "other_words", "asked_at", "since")
@@ -110,7 +128,7 @@ def share(jobs: list[dict], i: int, n: int) -> set[str]:
     to the GPU with the least work so far. A recording never has two GPUs, because its systems reuse each other's answers."""
     answers: dict[tuple, float] = {}
     for j in jobs:                                      # the same question about the same window is answered only once
-        key = (rec_id(j["rec"]), j.get("style"), j.get("version"), j["model"], j.get("frames"), j.get("gaps"))
+        key = (rec_id(j["rec"]), j.get("style"), j.get("version"), describer_of(j), j.get("frames"), j.get("gaps"))
         answers[key] = max(answers.get(key, 0.0), _work(j))
     recs = Counter()
     for key, w in answers.items():
@@ -135,17 +153,18 @@ def claim(folder: str, name: str) -> bool:
 
 
 def largest_first(jobs: list[dict]) -> list[tuple[str, str]]:
-    """(model, recording) pairs: one model after the other, and for each model the recordings with the most work first,
-    so that the last ones to finish are short."""
+    """(describer, recording) pairs: one describer after the other, and for each the recordings with the most work
+    first, so that the last ones to finish are short."""
     work: Counter = Counter()
     for j in jobs:
-        work[(j["model"], rec_id(j["rec"]))] += _work(j)
-    models = list(dict.fromkeys(j["model"] for j in jobs))
+        work[(describer_of(j), rec_id(j["rec"]))] += _work(j)
+    models = list(dict.fromkeys(describer_of(j) for j in jobs))
     return sorted(work, key=lambda mr: (models.index(mr[0]), -work[mr], mr[1]))
 
 
 def main():
-    stages = {"g0": g0_jobs, "val": val_jobs, "val-answers": val_answer_jobs, "writer-teacher": writer_teacher_jobs}
+    stages = {"g0": g0_jobs, "val": val_jobs, "val-answers": val_answer_jobs, "writer-teacher": writer_teacher_jobs,
+              "val-writer": val_writer_jobs}
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=stages)
     a = ap.parse_args()

@@ -4,9 +4,10 @@
 # (evaluation/diary_runner.py), so a stopped run continues and identical prompts are never asked twice.
 #
 #   python -m evaluation.run_diaries --jobs jobs.json --roots roots.json --out OUT [--share 0/2] [--claims DIR]
+#                                    [--adapter DIR]   our own writer's LoRA adapter, for jobs that name it
 #
 # Output: OUT/diaries/<system>/<recording>__<nogap|gaps>.json  {job, windows, rows, stats, made_with}
-#         OUT/cache/<model>.jsonl                              the prompt cache
+#         OUT/cache/<model>[+lora-<adapter>].jsonl             the prompt cache
 
 import argparse
 import json
@@ -15,7 +16,7 @@ import time
 import traceback
 
 from evaluation.diary_runner import PromptCache, gpu_name, rows_to_json, run_diary, windows_to_json
-from evaluation.jobs import claim, largest_first, rec_id, share
+from evaluation.jobs import claim, describer_of, largest_first, rec_id, share
 from evaluation.recording import load_recording
 from tools.version import made_with
 
@@ -47,15 +48,23 @@ def main():
     ap.add_argument("--fake", action="store_true", help="dry run without a GPU: a fake model answers every window")
     ap.add_argument("--deadline-min", type=float, default=None,
                     help="no new job starts after this many minutes (Kaggle stops a run at 12 h)")
+    ap.add_argument("--adapter", help="folder of our own writer's LoRA adapter (writer/train.py), for jobs with 'adapter'")
     a = ap.parse_args()
     with open(a.jobs) as f:
         jobs = json.load(f)["jobs"]
     with open(a.roots) as f:
         roots = json.load(f)
     mine = share(jobs, *map(int, a.share.split("/")))
-    models = list(dict.fromkeys(j["model"] for j in jobs))
+    models = list(dict.fromkeys(describer_of(j) for j in jobs))
     todo = sorted((j for j in jobs if rec_id(j["rec"]) in mine and not os.path.exists(out_path(a.out, j))),
-                  key=lambda j: models.index(j["model"]))          # one model at a time, otherwise as listed
+                  key=lambda j: models.index(describer_of(j)))     # one model at a time, otherwise as listed
+    needed = sorted({j["adapter"] for j in todo if j.get("adapter")})
+    if needed:                                                     # never describe with another adapter than the list's
+        from modules.vlm_logger import adapter_fingerprint
+        have = adapter_fingerprint(a.adapter) if a.adapter else None
+        if len(needed) > 1 or have != needed[0]:
+            raise SystemExit(f"these jobs need our writer's adapter {needed}, but --adapter gives {have}: "
+                             "attach the right writer notebook output")
     made = made_with()
     print(f"{len(jobs)} jobs, {len(todo)} to run in share {a.share} on {gpu_name()} | {made}", flush=True)
 
@@ -66,7 +75,7 @@ def main():
             return
         for model, rec in largest_first(todo):
             if claim(a.claims, f"{model}__{rec}"):
-                yield from (j for j in todo if j["model"] == model and rec_id(j["rec"]) == rec)
+                yield from (j for j in todo if describer_of(j) == model and rec_id(j["rec"]) == rec)
     from modules.vlm_logger import VLMDescriber
     describers, caches = {}, {}
     os.makedirs(os.path.join(a.out, "cache"), exist_ok=True)
@@ -77,12 +86,14 @@ def main():
             print("DEADLINE: no new job is started; run once more (finished diaries are kept)",
                   flush=True)
             break
-        model = job["model"]
+        model = describer_of(job)
         if model not in describers:
             describers.clear()                                    # one model in GPU memory at a time
             import gc
             gc.collect()
-            describers[model] = FakeDescriber(model) if a.fake else VLMDescriber(model_id=model)
+            adapter = a.adapter if job.get("adapter") else None
+            describers[model] = (FakeDescriber(model) if a.fake else
+                                 VLMDescriber(model_id=job["model"], adapter=adapter))
         if model not in caches:
             caches[model] = PromptCache(os.path.join(a.out, "cache", model.replace("/", "__") + ".jsonl"))
         cache = caches[model]
