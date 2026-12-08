@@ -304,6 +304,8 @@ Camera-off time is now only the simulated blocks of section 2, as intended. The 
   4. At least 98% of its answers can be read.
 
   Otherwise the original stays, and the result is reported as a negative finding.
+
+  Written down on 2026-12-08, before the writer's validation run had any result (code: `python -m evaluation.analyze writer`, report `evaluation/gate_results/writer.md`): kitchen actions are the 33 EPIC recordings (30 clips, 3 sessions), drinking and eating the 11 Charades-Ego sessions, both counted as in the validation run, with the lines the state memory adds (the 32% above). The original's numbers are recomputed from its saved answers with the same code. An answer can be read when the diary's parser finds a PLACE, DID or STATE line in it, the test the teacher pass was checked with. If a recording is missing, or a diary was not made by the same job (with our adapter for the writer only), there is no decision.
 - *If kept:* every system that reads the diary is tested with our writer, and once more with the original Qwen. Section 9 then lists both.
 
 **A0.9 (2026-12-06, before any test run): fixed sizes for the comparison systems; balanced questions.** Decided on the validation answering run of 2026-12-06 (code 79d0b48, all 84 jobs):

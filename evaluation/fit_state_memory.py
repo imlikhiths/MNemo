@@ -111,6 +111,29 @@ def compare(data: list[tuple], h: dict) -> dict[str, np.ndarray]:
     return {k: np.concatenate(v) for k, v in out.items()}
 
 
+def evaluate(root: str, system: str, epic_ann: str) -> dict:
+    """The whole test of A0.7 on one system's diaries: habits from the EPIC training people's labels, tells refitted on
+    these diaries (each person left out in turn), thresholds chosen on these probes. → {"habits", "data", "thresholds",
+    "scores": {memory: {"door" | "tap" | "power" | "all": score}}}."""
+    from evaluation.jobs import load_set
+    people = {p["person"] for p in load_set("epic_train_pieces")}
+    h = habits(epic_ann, people)
+    data = load(root, system, epic_ann)
+    ask = [x for _, _, q in data for x in q]
+    keys, is_open = [k for k, _, _ in ask], np.array([o for _, _, o in ask])
+    found = compare(data, h)
+    th = thresholds(keys, is_open, found["probability memory"])
+    out = {}
+    for name, p in found.items():
+        cut = np.array([th[group(k)] for k in keys]) if name == "probability memory" else 0.5
+        for g in ("door", "tap", "power", None):
+            m = np.array([g is None or group(k) == g for k in keys])
+            s = score(is_open[m], np.where(p >= cut, 1.0, 0.0)[m], 0.5)
+            s["ranking"] = score(is_open[m], p[m])["ranking"]
+            out.setdefault(name, {})[g or "all"] = s
+    return {"habits": h, "data": data, "thresholds": th, "scores": out}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--diaries", required=True)
@@ -118,25 +141,14 @@ def main():
     ap.add_argument("--epic-ann", default="data/demo")
     ap.add_argument("--save", action="store_true", help=f"write {os.path.relpath(PARAMS_FILE, C.ROOT)}")
     a = ap.parse_args()
-    from evaluation.jobs import load_set
-    people = {p["person"] for p in load_set("epic_train_pieces")}
-    h = habits(a.epic_ann, people)
-    data = load(a.diaries, a.system, a.epic_ann)
-    ask = [x for _, _, q in data for x in q]
-    keys, is_open = [k for k, _, _ in ask], np.array([o for _, _, o in ask])
-    found = compare(data, h)
-    th = thresholds(keys, is_open, found["probability memory"])
-    print("thresholds chosen on these probes:", th)
-    for name, p in found.items():
-        cut = np.array([th[group(k)] for k in keys]) if name == "probability memory" else 0.5
-        for g in ("door", "tap", "power", None):
-            m = np.array([g is None or group(k) == g for k in keys])
-            s = score(is_open[m], np.where(p >= cut, 1.0, 0.0)[m], 0.5)
-            s["ranking"] = score(is_open[m], p[m])["ranking"]
-            print(f"{name:38s} {g or 'all':6s}", {k: round(v, 2) for k, v in s.items()})
+    r = evaluate(a.diaries, a.system, a.epic_ann)
+    print("thresholds chosen on these probes:", r["thresholds"])
+    for name, groups in r["scores"].items():
+        for g, s in groups.items():
+            print(f"{name:38s} {g:6s}", {k: round(v, 2) for k, v in s.items()})
     if a.save:
         with open(PARAMS_FILE, "w") as f:
-            json.dump({"habits": h, "tells": tells(data), "thresholds": th}, f, indent=1)
+            json.dump({"habits": r["habits"], "tells": tells(r["data"]), "thresholds": r["thresholds"]}, f, indent=1)
             f.write("\n")
 
 
