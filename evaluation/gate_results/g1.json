@@ -1,0 +1,99 @@
+{
+ "model": "models/small/intake_pictures_seed1.pt",
+ "window": {
+  "threshold": 0.49995899200439453,
+  "events": 201,
+  "found": 181,
+  "recall": 0.900497512437811,
+  "flagged": 1655,
+  "flagged_on_event": 574,
+  "precision": 0.3468277945619335
+ },
+ "flags": {
+  "threshold": 0.6773870587348938,
+  "events": 201,
+  "found": 141,
+  "recall": 0.7014925373134329,
+  "flagged": 868,
+  "flagged_on_event": 368,
+  "precision": 0.423963133640553
+ },
+ "passes": true,
+ "per_kind": {
+  "window": {
+   "medicine": "18 of 22",
+   "drink": "67 of 74",
+   "eat": "96 of 105"
+  },
+  "flags": {
+   "medicine": "13 of 22",
+   "drink": "48 of 74",
+   "eat": "80 of 105"
+  }
+ },
+ "blind_precision": 0.2111111111111111,
+ "curve": [
+  {
+   "threshold": 0.40300342440605164,
+   "events": 201,
+   "found": 191,
+   "recall": 0.9502487562189055,
+   "flagged": 2131,
+   "flagged_on_event": 631,
+   "precision": 0.2961051149694979,
+   "wanted": 0.95
+  },
+  {
+   "threshold": 0.49995899200439453,
+   "events": 201,
+   "found": 181,
+   "recall": 0.900497512437811,
+   "flagged": 1655,
+   "flagged_on_event": 574,
+   "precision": 0.3468277945619335,
+   "wanted": 0.9
+  },
+  {
+   "threshold": 0.6186639666557312,
+   "events": 201,
+   "found": 161,
+   "recall": 0.8009950248756219,
+   "flagged": 1107,
+   "flagged_on_event": 441,
+   "precision": 0.3983739837398374,
+   "wanted": 0.8
+  },
+  {
+   "threshold": 0.6773870587348938,
+   "events": 201,
+   "found": 141,
+   "recall": 0.7014925373134329,
+   "flagged": 868,
+   "flagged_on_event": 368,
+   "precision": 0.423963133640553,
+   "wanted": 0.7
+  },
+  {
+   "threshold": 0.7277261018753052,
+   "events": 201,
+   "found": 122,
+   "recall": 0.6069651741293532,
+   "flagged": 676,
+   "flagged_on_event": 310,
+   "precision": 0.45857988165680474,
+   "wanted": 0.6
+  },
+  {
+   "threshold": 0.7865105867385864,
+   "events": 201,
+   "found": 101,
+   "recall": 0.5024875621890548,
+   "flagged": 487,
+   "flagged_on_event": 246,
+   "precision": 0.5051334702258727,
+   "wanted": 0.5
+  }
+ ],
+ "windows": 3510,
+ "events": 201
+}

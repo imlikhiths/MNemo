@@ -111,7 +111,7 @@ def main():
         if r:
             curve.append((want, max(r, key=lambda x: x["threshold"])))
     pct = lambda r: (f"{r['threshold']:.3f} | {r['found']} of {r['events']} ({r['recall']:.0%}) | {r['flagged']} | "
-                     f"{r['flagged_on_event']} ({r['precision']:.0%})")
+                     f"{r['flagged_on_event']} ({r['precision']:.1%})")
     lines = ["## Gate G1: the intake detector (validation only)", "",
              f"Detector `{a.model}`, on the {len(recs)} validation Charades-Ego sessions: {len(w_score)} four-second "
              f"windows, {len(e_best)} medicine, drinking and eating events. Counted as written in A0.12.", "",
@@ -119,7 +119,9 @@ def main():
              "(precision) |", "|---|---|---|---|---|"]
     for want, r in curve:
         lines.append(f"| {want:.0%} | " + pct(r) + " |")
-    w = d["window"]
+    w, blind = d["window"], at(float(w_score.min()), w_score, w_on, e_best)
+    lines.append(f"| every window flagged | - | {blind['found']} of {blind['events']} | {blind['flagged']} | "
+                 f"{blind['flagged_on_event']} ({blind['precision']:.1%}) |")
     lines += ["", f"**Window threshold** (the highest that finds at least 90% of the events): "
               + (f"{w['threshold']:.3f}: " + pct(w).split(' | ', 1)[1] if w else "none reaches 90%") + ".",
               f"**G1: {'passes' if d['passes'] else 'does not pass'}** (some threshold must find at least 70% of the "
@@ -136,7 +138,7 @@ def main():
         f.write(md + "\n")
     with open(os.path.join(a.out, "g1.json"), "w") as f:
         json.dump({"model": a.model, "window": d["window"], "flags": d["flags"], "passes": d["passes"],
-                   "per_kind": per_kind, "curve": [dict(r, wanted=w) for w, r in curve], "windows": int(len(w_score)), "events": int(len(e_best))},
+                   "per_kind": per_kind, "blind_precision": blind["precision"], "curve": [dict(r, wanted=w) for w, r in curve], "windows": int(len(w_score)), "events": int(len(e_best))},
                   f, indent=1)
 
 

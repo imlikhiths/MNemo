@@ -26,8 +26,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | Diary lines | read correctly, empty ones left out | |
 | State memory | 0.86 against 0.71 on all validation videos | done (D2) |
 | Small model that picks the moments to describe | no worse than simple rules, clearly better than the old model | done (M3) |
-| Medicine, drinking, eating | pictures chosen: three to four times chance, but medicine is still low (0.07) | I3, then I2 |
-| Answering questions, with "can't tell" | balanced questions answered on validation (9 Dec): useful 59% Qwen asked directly, 53% Mnemo, 51% captions; with camera-off time Mnemo's "can't tell" rule halves its confident mistakes on medicine, drinking and eating, but costs more useful answers than the plan allows | I2, A9, A6, A2 |
+| Medicine, drinking, eating | detector done (9 Dec, gate G1 passes): finds 70% of events with 42% of its alarms right; medicine itself still weak | I3 |
+| Answering questions, with "can't tell" | balanced questions answered on validation (9 Dec): useful 59% Qwen asked directly, 53% Mnemo, 51% captions; with camera-off time Mnemo's "can't tell" rule halves its confident mistakes on medicine, drinking and eating, but costs more useful answers than the plan allows | A9, A6, A2 |
 | Judging and questions by people | pages ready, the team can start | H1, H2 |
 | Final tests | not started | E4 |
 | Paper | to be rewritten around the new results | W2 |
@@ -35,13 +35,12 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 ## The path
 
 1. **I3:** decide what the paper promises about medicine (I1 done on 7 Dec: above chance, but low). You and the guide.
-2. **I2:** finish the intake detector (gate G1, picture features for every recording). Its alarms also feed the "can't tell" rule.
-3. **A9:** a "can't tell" rule that does not cost too many useful answers (found on 9 Dec).
-4. **A6:** the same verdict for both wordings of a question (82% on 9 Dec; the plan asks for 90%).
-5. **A2:** one way of answering for the app and the paper.
-6. **E3:** freeze the system.
-7. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
-8. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
+2. **A9:** a "can't tell" rule that does not cost too many useful answers (found on 9 Dec).
+3. **A6:** the same verdict for both wordings of a question (82% on 9 Dec; the plan asks for 90%).
+4. **A2:** one way of answering for the app and the paper.
+5. **E3:** freeze the system.
+6. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
+7. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
 
 ---
 
@@ -87,6 +86,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **Closed (7 Dec):** I1 chose picture features (plan A0.10), so the detector does not use these hand features. Checked: only the intake trainer's `--input hands` and `intake/extract.py` read them (R3 can remove that code).
 - [ ] **F5. Features for the test videos** `P1` (after E3, H0)
   - **What:** 22 hours of video, on Kaggle. The notebook refuses to start if any test video is missing, which also checks the `engram-epic-test` dataset.
+  - **Also (from I2):** the intake detector's picture features (`intake/pictures.py`, CLIP twice a second) for every test recording, because ENGRAM uses the detector to choose windows (threshold 0.500) and for its "can't tell" alarms (0.677).
   - **Done when:** every test recording has features and F3 passes.
 
 ## M. Small model that picks the moments worth describing
@@ -115,10 +115,12 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **Result (7 Dec): picture features.** All 1,307 training videos, all 11 validation sessions (3,927 windows), 5 seeds, mean ± SD (chance in brackets): medicine 0.067 ± 0.017 (0.017), drinking 0.206 ± 0.027 (0.075), eating 0.381 ± 0.014 (0.117), any intake 0.404 ± 0.026 (0.190). Three to four times chance for each kind, but medicine is still low. Optimistic, because each seed's best epoch was chosen on the same windows; the test people give the honest number. Hand features could not be run on all videos (only 115 have them) and were worse on the same videos. Written into the plan as amendment A0.10 and the gate result "Intake input"; full table: `evaluation/gate_results/intake_input.md`. Chance now comes from `model.small_tcn.window_chance`.
   - **Watch out:** these videos come from a forehead camera, which tips up when someone drinks. Our camera sits on the chest and does not. The chosen input must also work without camera movement.
   - **Done when:** both inputs are scored on the validation people and the better one is written into the plan with its distance from chance. If nothing beats chance for medicine, that is written down too.
-- [ ] **I2. Train the detector with that input** `P1` (after I1)
+- [x] **I2. Train the detector with that input** `P1` (after I1) — Done 9 Dec
   - **What:** 5 training runs, and the best one on validation is kept. Its alarms also feed the "can't tell" answers.
   - **7 Dec:** the 5 runs exist (picture features; seed 1 is best on validation: `models/small/intake_pictures_seed1.pt`). Left: gate G1 on the validation people, and picture features (`intake/pictures.py`) for every recording the system runs on, because the window choice uses this detector (`evaluation/selectors.py`).
   - **Done when:** gate G1 is decided: at least 70% of events found, with at least 30% of its alarms correct.
+  - **Result (9 Dec): G1 passes.** How it is counted was written into the plan first (amendment A0.12, commit dd934f9), then run on the 11 validation sessions (3,510 windows, 201 events). At threshold 0.677 the detector finds 141 of 201 events (70%), and 42% of its alarms are on an event (blind alarms: 21%). So its alarms may be used in the "can't tell" rule (A9). For choosing the windows Qwen describes, its threshold is 0.500: 90% of events found, 47% of windows described. Medicine 13 of 22 found at 0.677, but only because some alarm went off near it: the chosen run is the weakest of the five at medicine itself (0.044, chance 0.017). Optimistic numbers, because everything was chosen on these sessions. Full table: `evaluation/gate_results/g1.md`.
+  - **Picture features for the other recordings:** all validation questions about medicine, drinking and eating are on these 11 sessions, which have them, so A9 can start. The test recordings get theirs in F5.
 - [ ] **I3. Decide what the paper promises about medicine** `P1` (after I1; you and the guide)
   - **What:** "Did I take my tablets?" is the example the paper opens with. If medicine cannot be detected, the paper has to lead with drinking, eating and appliances, and report medicine as an open problem.
   - **Done when:** the decision and the paper's title are written in the plan.
@@ -311,6 +313,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
+- **9 Dec 2026 (night):** I2 done: gate G1 passes. The rules were written down first (A0.12), then run: at 0.677 the detector finds 70% of medicine, drinking and eating events, and 42% of its alarms are right (21% by blind guessing), so its alarms can join the "can't tell" rule (A9). Medicine is found only because some alarm goes off near it; I3 (what the paper promises about medicine) is more pressing.
 - **9 Dec 2026 (evening):** D4 step 5: the balanced validation questions are answered. Qwen asked directly is right a little more often than Mnemo (59% against 53%, not clearly different), Mnemo's "can't tell" rule halves its confident mistakes but costs too many useful answers (new task A9), and the two wordings of a question agree in 82% of cases (A6 asks for 90%).
 - **9 Dec 2026:** D4 step 4 decided by the rule fixed before training: our own diary writer is not kept. It is better at drinking and eating (+29 above luck) and almost twice as fast, but it does not find clearly more kitchen actions (−7, range −47 to +30). The original Qwen stays; this is reported as a negative finding.
 - **8 Dec 2026:** our own diary writer is trained (watched-only loss 1.91 → 0.31); its validation run is ready (D4 step 4), and so is the code that takes the A0.8 decision, written before any result.
