@@ -27,18 +27,21 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | State memory | 0.86 against 0.71 on all validation videos | done (D2) |
 | Small model that picks the moments to describe | no worse than simple rules, clearly better than the old model | done (M3) |
 | Medicine, drinking, eating | pictures chosen: three to four times chance, but medicine is still low (0.07) | I3, then I2 |
-| Answering questions, with "can't tell" | runs on Kaggle, every answer readable; questions balanced (7 Dec), to be answered again on validation | D4 step 5 |
+| Answering questions, with "can't tell" | balanced questions answered on validation (9 Dec): useful 59% Qwen asked directly, 53% Mnemo, 51% captions; with camera-off time Mnemo's "can't tell" rule halves its confident mistakes on medicine, drinking and eating, but costs more useful answers than the plan allows | I2, A9, A6, A2 |
 | Judging and questions by people | pages ready, the team can start | H1, H2 |
 | Final tests | not started | E4 |
 | Paper | to be rewritten around the new results | W2 |
 
 ## The path
 
-1. **I3:** decide what the paper promises about medicine (I1 done on 7 Dec: above chance, but low).
-2. **D4 step 5:** answer the balanced validation questions again, with the original Qwen's diaries (D4 kept the original on 9 Dec; A8 done on 7 Dec).
-3. **E3:** freeze the system.
-4. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
-5. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
+1. **I3:** decide what the paper promises about medicine (I1 done on 7 Dec: above chance, but low). You and the guide.
+2. **I2:** finish the intake detector (gate G1, picture features for every recording). Its alarms also feed the "can't tell" rule.
+3. **A9:** a "can't tell" rule that does not cost too many useful answers (found on 9 Dec).
+4. **A6:** the same verdict for both wordings of a question (82% on 9 Dec; the plan asks for 90%).
+5. **A2:** one way of answering for the app and the paper.
+6. **E3:** freeze the system.
+7. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
+8. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
 
 ---
 
@@ -53,7 +56,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - Diary lines about changes still come from what Qwen reports, because without them the diary finds 41 fewer true actions (range 6 to 90). Stricter rules lost 8 to 29. So no true action is lost. Written into the plan as A0.7.
 - [x] **D3. Lines that say nothing** (4 Dec)
   - "moves camera", "moves hand" and similar lines are left out: 7% of all lines with prompt v3. The prompt test gives exactly the same numbers, so no true action was lost. "Washes hands" stays.
-- [ ] **D4. Train our own diary writer** `P1` (you said yes on 5 Dec)
+- [x] **D4. Train our own diary writer** `P1` (you said yes on 5 Dec). **Done 9 Dec:** the original Qwen stays (`evaluation/gate_results/writer.md`); step 5 done the same day.
   - **What:** Qwen as it comes finds 32% of the labelled kitchen actions on validation (6% by luck), and the 2B model only a third of that. We train a copy on the kitchen videos of the 22 training people (and on the Charades-Ego homes, so it keeps working outside kitchens). Every system is then tested with our writer, and once more with the original Qwen.
   - **Done when:** on validation people it finds clearly more actions above luck than the original, and the diary stays as good outside kitchens. If not, we keep the original. The exact rule and all training settings were fixed before training: plan, amendment A0.8.
   - **Steps:**
@@ -61,7 +64,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
     2. *Targets (laptop), done 6 Dec:* `python -m writer.data` (code `writer/data.py`, Charades-Ego table `writer/charades_lines.csv`). 15,981 windows; Qwen's PLACE line, its last STATE line per known thing, DID lines from the labels. Read back with the diary's own parser and scored with the scorer's own vocabulary, on the training recordings: 8,216 of 8,238 kitchen actions (the 22 missing are "green bean", which the scorer reads as a colour), 1,850 of 1,850 open/close actions, every labelled medicine and drinking moment, 411 of 412 meals. The original Qwen on the same windows: 2,838 kitchen actions (1,090 by luck). Fingerprint of `targets.jsonl`: sha256 dba197669c48. Fixed while checking: short actions across a window border, repeated and contradicting STATE lines, sentences as places, and "holds" lines (not one of the prompt's verbs); A0.8 updated before any training.
     3. *Training (Kaggle):* `writer/train.py` and its notebook, tried first with a tiny model on the laptop. **Trainer ready (6 Dec):** cuts the windows with the diary's own reader (about 3.8 GB of pictures), trains on two GPUs, saves a checkpoint every 100 steps and continues after a stop; 2% of the recordings are only watched. Unit tests: the writer gets exactly the token ids and pixels the diary sends, and only the answer is learned. Tried on the laptop with a tiny random model, also with two processes; the describer loads the adapter (`adapter=`). **Notebook ready (7 Dec):** `colab/writer.ipynb` (made by `tools/make_notebooks.py`) checks the fingerprint of `targets.jsonl` (dba197669c48, a private Kaggle dataset: it comes from labels that are not on GitHub), cuts the pictures, trains on both GPUs and stops by itself before Kaggle's 12 hours. Tried on the laptop twice with the tiny model: a run stopped after one step, then a second run with the first one's output attached continued from the checkpoint, kept the pictures and saved the adapter. **Trained (7 Dec):** all 1,956 steps (15,653 windows, one pass) in 5.4 h on two T4s, no broken numbers. Loss on the 328 windows it never learned from: 1.91 before, 0.31 after (on its own windows at the end about 0.32: it did not memorise). Adapter fingerprint 74c188d30c8c; all 504 pieces have the right names and sizes for Qwen3-VL-4B. Kept in `evaluation_work/runs/writer-train/` and in the Kaggle output (not in git: 132 MB).
     4. *Validation run with the writer (Kaggle), then the decision by A0.8.* **Ready (8 Dec):** `evaluation/jobs/val-writer.json` is the original's 44 validation jobs (every window, lines-v3, 8 frames, 4B); only the adapter differs (checked job by job). The diaries notebook finds the adapter by its fingerprint and refuses any other; dry run on the laptop: stops with a clear message without it, finishes with it. About 2.5 to 3 h on one account (the original needed 4.6 GPU hours). **First try (8 Dec) stopped after 2 minutes, before any window:** the diaries notebook used Kaggle's own peft 0.21.2, which refuses Kaggle's old torchao while loading the adapter; training had installed peft 0.22.0. The diaries notebook now installs 0.22.0 as well and checks it before the run (dry run passes again). **Done (9 Dec): the original Qwen stays** (`evaluation/gate_results/writer.md`, plan: gate results). The second try ran all 44 jobs in 79 min on two T4s, no error. Kitchen actions above luck: 455 against 462 (−7, 95% range −47 to +30), so condition 1 is not met. The other three are met: drinking and eating +29 (+5 to +57), state memory 0.885 against 0.863, 99.8% readable (the other 9 answers say only "PLACE: unknown"). It writes shorter answers and is almost twice as fast (0.42 against 0.78 GPU s per video s). Reported as a negative finding. Kept in `evaluation_work/runs/val-writer/`. **Decision code ready (8 Dec), before any result:** `python -m evaluation.analyze writer --diaries <the writer's run> --original <the run of 5 Dec>` checks the four conditions of A0.8 and writes `evaluation/gate_results/writer.md`. Tried on the laptop with made-up writers whose answer is known: a copy of the original (stays, difference exactly 0), the 4-frames answers (stays; −137 kitchen actions, the same as in `val.md`), the original against the 4-frames answers (replaces), one recording missing or one diary with another adapter (no decision). Unit tests for the borders of each condition.
-    5. *The answering run on validation again (Kaggle), with the balanced questions (A8) and the diaries of the writer that is kept (the original Qwen's, from the run of 5 Dec): the first answers to the new questions, and the last check of all three systems before E3.*
+    5. *The answering run on validation again (Kaggle), with the balanced questions (A8) and the diaries of the writer that is kept (the original Qwen's, from the run of 5 Dec): the first answers to the new questions, and the last check of all three systems before E3.* **Done (9 Dec):** all 84 jobs in one run (code 1d91b90): every Mnemo and captions answer readable, 542 of Qwen-direct's 546. Useful answers without camera-off time: Qwen asked directly 59%, Mnemo 53%, captions 51% ("always yes / never" 42%); Mnemo minus Qwen-direct −6 points (95% range −15 to +3), so Mnemo is not more often right. On medicine, drinking and eating with camera-off time, Mnemo with its "can't tell" rule is confidently wrong in 14% of answers, against 26% without the rule, 33% for Qwen asked directly and 33% for captions, but gives 13 points fewer useful answers than without the rule (new task A9). Same verdict for both wordings: 82% (A6). Reports: `evaluation/gate_results/answers_balanced.md` and `endpoints_preview.md` (`python -m evaluation.endpoints_preview`). Kept in `evaluation_work/runs/val-answers-balanced/`.
 
 ## F. Features (hands and objects found in the videos)
 
@@ -147,6 +150,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **What:** Mnemo has no prepared questions or answers. It builds each answer from the diary, so its words will differ from ours. The rules are in the evaluation plan (A0.2). Yes, no, can't tell and times are read from the answer automatically. "Where" and "what" answers are judged by people (H5).
   - **Done when:** one scoring module applies these rules with unit tests, and on validation questions asked in two wordings at least 90% get the same verdict both times.
   - **First check (6 Dec):** 295 of 331 (89%), just under 90%.
+  - **Second check (9 Dec, balanced questions):** 223 of 273 (82%), further below 90%. Next: find out whether the answers really change with the wording, or only how they are read.
 - [x] **A8. Questions where "always yes" is not enough** `P0` (before E4)
   - **What:** 81% of the yes/no validation questions have the answer "yes, it happened", so a system that always says yes is right as often as ours (68%). The dangerous mistake, "yes" when it did not happen (a missed dose looks taken), sits in the 19% that are "no": Mnemo 27%, Qwen looking directly 37%.
   - **Fix:** as many "it did not happen" questions as "it happened" ones (for example "since 10:40, have I …?" asked after the last time), and every result reported separately for both, next to the "always yes" row. Written into the plan before any test run.
@@ -156,6 +160,10 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **A7. The picture model runs with a wrong setting** `P2`
   - **What:** the app's picture search uses CLIP with a slightly different activation function than it was trained with (`CLIP_ARCH` in `config.py`), which blurs its picture descriptions. Stored descriptions would have to be made again.
   - **Done when:** both settings are compared on recognising rooms in the Charades-Ego videos, and the better one is used everywhere.
+
+- [ ] **A9. A "can't tell" rule that does not cost too many useful answers** `P1` (after I2, before E3)
+  - **What:** found on 9 Dec in the validation answering run with balanced questions, with the camera-off part of the rule only (the detector's alarms are not in yet). On medicine, drinking and eating questions with camera-off time, Mnemo with the rule is confidently wrong in 14% of answers, against 26% without it, 33% for Qwen asked directly and 33% for captions: lower than all three. But it gives 13 points fewer useful answers than without the rule (38% against 51%; one-sided lower end −28 points), and PE1 allows at most 10. The rule says "can't tell" whenever any part of the asked period was not filmed, so 48% of these answers become "can't tell". It never changes a "yes", so false "yes" answers (26% of the "it did not happen" questions) stay as they are.
+  - **Done when:** a rule is chosen on validation only, with the detector's alarms from I2, written in the plan as an amendment before any test run, and its PE1 preview is reported whether or not it stays within 10 points.
 
 ## E. Final evaluation
 
@@ -303,6 +311,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
+- **9 Dec 2026 (evening):** D4 step 5: the balanced validation questions are answered. Qwen asked directly is right a little more often than Mnemo (59% against 53%, not clearly different), Mnemo's "can't tell" rule halves its confident mistakes but costs too many useful answers (new task A9), and the two wordings of a question agree in 82% of cases (A6 asks for 90%).
 - **9 Dec 2026:** D4 step 4 decided by the rule fixed before training: our own diary writer is not kept. It is better at drinking and eating (+29 above luck) and almost twice as fast, but it does not find clearly more kitchen actions (−7, range −47 to +30). The original Qwen stays; this is reported as a negative finding.
 - **8 Dec 2026:** our own diary writer is trained (watched-only loss 1.91 → 0.31); its validation run is ready (D4 step 4), and so is the code that takes the A0.8 decision, written before any result.
 - **7 Dec 2026:** the notebook that trains our own diary writer is ready and tried on the laptop (D4 step 3); I1 finished: the intake detector looks at pictures, three to four times chance, but medicine is still low (I3 next, with you and the guide). A8 finished: every yes/no question has a twin with the opposite answer (60 "no" intake questions on validation instead of 17).
