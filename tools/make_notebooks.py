@@ -37,8 +37,10 @@ KINDS = {
         "title": "Mnemo evaluation: answering the questions on the GPU",
         "what": "Every answering system answers the same questions: Mnemo from its diary, the captions of every moment, and "
                 "Qwen looking at the video itself.",
-        "inputs": "the EPIC videos (for `val-answers`: the dataset with the validation part) and the **output of the "
-                  "diaries notebook** (Add Input → Your Work → Notebooks)",
+        "inputs": "the EPIC videos (for `val-answers`: the dataset with the validation part) and the **diaries of the "
+                  "original Qwen**: the output of the diaries notebook run with STAGE = `val` (Add Input → Your Work → "
+                  "Notebooks), or a private dataset with its `diaries_val_0.zip`. They must have `diaries/states` and "
+                  "`diaries/captions`; our writer's diaries (`val-writer`) are not used (A0.8)",
         "extra_args": "'--diaries', DIARIES",
     },
 }
@@ -154,10 +156,13 @@ def cells(kind: str) -> list[dict]:
     k = KINDS[kind]
     diaries_check = '''
 def diaries():
+    import zipfile
     found = [r for r, d, fs in os.walk('/kaggle/input', followlinks=True) if r.endswith('/diaries/states')]
     found += [os.path.join(r, f) for r, d, fs in os.walk('/kaggle/input', followlinks=True) for f in fs
-              if f.startswith('diaries_') and f.endswith('.zip')]
-    assert found, 'Add Input, Your Work, Notebooks: the diaries notebook (its output has the diaries)'
+              if f.startswith('diaries_') and f.endswith('.zip')
+              and any(n.startswith('diaries/states/') for n in zipfile.ZipFile(os.path.join(r, f)).namelist())]
+    assert found, ('Add Input: the output of the diaries notebook run with STAGE = val, or a dataset with its '
+                   'diaries_val_0.zip (it has diaries/states and diaries/captions)')
     return found[0]
 check('the diaries are attached', diaries)''' if kind == "answers" else ""
     find_diaries = '''
@@ -168,7 +173,14 @@ if src.endswith('.zip'):
     shutil.unpack_archive(src, DIARIES)
 else:
     shutil.copytree(os.path.dirname(os.path.dirname(src)), DIARIES, dirs_exist_ok=True)
-print(len(glob.glob(f'{DIARIES}/diaries/*/*.json')), 'diaries found')''' if kind == "answers" else ""
+print(len(glob.glob(f'{DIARIES}/diaries/*/*.json')), 'diaries found')
+# before any GPU work: every recording of this account has the diary each system reads (evaluation/run_answers.py)
+from evaluation.run_answers import DIARY
+need = sorted({f"{DIARIES}/diaries/{d}/{rec_id(j['rec'])}__nogap.json" for j in my_jobs for d in DIARY.values()})
+missing = [x for x in need if not os.path.exists(x)]
+assert not missing, (f'{len(missing)} of {len(need)} diaries are missing (first: {missing[:2]}). Attach the output '
+                     'of the diaries notebook run with STAGE = val, or a dataset with its diaries_val_0.zip')
+print(f'all {len(need)} diaries the answers need are there', sorted(DIARY.values()))''' if kind == "answers" else ""
     find_adapter = '''
 # our own diary writer, when this list uses it: the adapter in the attached writer notebook's output
 need = sorted({j['adapter'] for j in my_jobs if 'adapter' in j})
