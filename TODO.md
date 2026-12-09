@@ -1,6 +1,6 @@
 # Mnemo: development tracker
 
-This is the single list of what is done, what comes next and what counts as finished. Last updated: **5 December 2026**.
+This is the single list of what is done, what comes next and what counts as finished. Last updated: **9 December 2026**.
 
 **Rules**
 - We follow "The path" from top to bottom, one task at a time.
@@ -22,7 +22,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | Part | State | Next |
 |---|---|---|
 | Evaluation plan, data sets, question rules | done | |
-| Prompt for Qwen | chosen (v3), faster than real time | D4: train our own |
+| Prompt for Qwen | chosen (v3), faster than real time; our own trained writer not kept (9 Dec, A0.8) | |
 | Diary lines | read correctly, empty ones left out | |
 | State memory | 0.86 against 0.71 on all validation videos | done (D2) |
 | Small model that picks the moments to describe | no worse than simple rules, clearly better than the old model | done (M3) |
@@ -35,11 +35,10 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 ## The path
 
 1. **I3:** decide what the paper promises about medicine (I1 done on 7 Dec: above chance, but low).
-2. **D4:** train our own diary writer (Kaggle).
-3. **D4 step 5:** answer the balanced validation questions again, with the diaries of the writer D4 keeps (A8 done on 7 Dec).
-4. **E3:** freeze the system.
-5. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
-6. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
+2. **D4 step 5:** answer the balanced validation questions again, with the original Qwen's diaries (D4 kept the original on 9 Dec; A8 done on 7 Dec).
+3. **E3:** freeze the system.
+4. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
+5. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
 
 ---
 
@@ -61,8 +60,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
     1. *Teacher pass (Kaggle, two accounts), done 6 Dec:* all 1,483 recordings in 134 min per account, no failure; every one of the 15,981 windows has a readable answer (7,815 EPIC, 8,166 Charades-Ego). the original Qwen describes every window of the training recordings (`evaluation/jobs/writer-teacher.json`: 521 EPIC pieces and 962 Charades-Ego videos of training people, 8.7 h of video per account). Its PLACE and STATE lines become part of the targets. Checked: no validation or test person, dry run passes.
     2. *Targets (laptop), done 6 Dec:* `python -m writer.data` (code `writer/data.py`, Charades-Ego table `writer/charades_lines.csv`). 15,981 windows; Qwen's PLACE line, its last STATE line per known thing, DID lines from the labels. Read back with the diary's own parser and scored with the scorer's own vocabulary, on the training recordings: 8,216 of 8,238 kitchen actions (the 22 missing are "green bean", which the scorer reads as a colour), 1,850 of 1,850 open/close actions, every labelled medicine and drinking moment, 411 of 412 meals. The original Qwen on the same windows: 2,838 kitchen actions (1,090 by luck). Fingerprint of `targets.jsonl`: sha256 dba197669c48. Fixed while checking: short actions across a window border, repeated and contradicting STATE lines, sentences as places, and "holds" lines (not one of the prompt's verbs); A0.8 updated before any training.
     3. *Training (Kaggle):* `writer/train.py` and its notebook, tried first with a tiny model on the laptop. **Trainer ready (6 Dec):** cuts the windows with the diary's own reader (about 3.8 GB of pictures), trains on two GPUs, saves a checkpoint every 100 steps and continues after a stop; 2% of the recordings are only watched. Unit tests: the writer gets exactly the token ids and pixels the diary sends, and only the answer is learned. Tried on the laptop with a tiny random model, also with two processes; the describer loads the adapter (`adapter=`). **Notebook ready (7 Dec):** `colab/writer.ipynb` (made by `tools/make_notebooks.py`) checks the fingerprint of `targets.jsonl` (dba197669c48, a private Kaggle dataset: it comes from labels that are not on GitHub), cuts the pictures, trains on both GPUs and stops by itself before Kaggle's 12 hours. Tried on the laptop twice with the tiny model: a run stopped after one step, then a second run with the first one's output attached continued from the checkpoint, kept the pictures and saved the adapter. **Trained (7 Dec):** all 1,956 steps (15,653 windows, one pass) in 5.4 h on two T4s, no broken numbers. Loss on the 328 windows it never learned from: 1.91 before, 0.31 after (on its own windows at the end about 0.32: it did not memorise). Adapter fingerprint 74c188d30c8c; all 504 pieces have the right names and sizes for Qwen3-VL-4B. Kept in `evaluation_work/runs/writer-train/` and in the Kaggle output (not in git: 132 MB).
-    4. *Validation run with the writer (Kaggle), then the decision by A0.8.* **Ready (8 Dec):** `evaluation/jobs/val-writer.json` is the original's 44 validation jobs (every window, lines-v3, 8 frames, 4B); only the adapter differs (checked job by job). The diaries notebook finds the adapter by its fingerprint and refuses any other; dry run on the laptop: stops with a clear message without it, finishes with it. About 2.5 to 3 h on one account (the original needed 4.6 GPU hours). **First try (8 Dec) stopped after 2 minutes, before any window:** the diaries notebook used Kaggle's own peft 0.21.2, which refuses Kaggle's old torchao while loading the adapter; training had installed peft 0.22.0. The diaries notebook now installs 0.22.0 as well and checks it before the run (dry run passes again). **Decision code ready (8 Dec), before any result:** `python -m evaluation.analyze writer --diaries <the writer's run> --original <the run of 5 Dec>` checks the four conditions of A0.8 and writes `evaluation/gate_results/writer.md`. Tried on the laptop with made-up writers whose answer is known: a copy of the original (stays, difference exactly 0), the 4-frames answers (stays; −137 kitchen actions, the same as in `val.md`), the original against the 4-frames answers (replaces), one recording missing or one diary with another adapter (no decision). Unit tests for the borders of each condition.
-    5. *The answering run on validation again (Kaggle), with the balanced questions (A8) and the diaries of the writer that is kept: the first answers to the new questions, and the last check of all three systems before E3.*
+    4. *Validation run with the writer (Kaggle), then the decision by A0.8.* **Ready (8 Dec):** `evaluation/jobs/val-writer.json` is the original's 44 validation jobs (every window, lines-v3, 8 frames, 4B); only the adapter differs (checked job by job). The diaries notebook finds the adapter by its fingerprint and refuses any other; dry run on the laptop: stops with a clear message without it, finishes with it. About 2.5 to 3 h on one account (the original needed 4.6 GPU hours). **First try (8 Dec) stopped after 2 minutes, before any window:** the diaries notebook used Kaggle's own peft 0.21.2, which refuses Kaggle's old torchao while loading the adapter; training had installed peft 0.22.0. The diaries notebook now installs 0.22.0 as well and checks it before the run (dry run passes again). **Done (9 Dec): the original Qwen stays** (`evaluation/gate_results/writer.md`, plan: gate results). The second try ran all 44 jobs in 79 min on two T4s, no error. Kitchen actions above luck: 455 against 462 (−7, 95% range −47 to +30), so condition 1 is not met. The other three are met: drinking and eating +29 (+5 to +57), state memory 0.885 against 0.863, 99.8% readable (the other 9 answers say only "PLACE: unknown"). It writes shorter answers and is almost twice as fast (0.42 against 0.78 GPU s per video s). Reported as a negative finding. Kept in `evaluation_work/runs/val-writer/`. **Decision code ready (8 Dec), before any result:** `python -m evaluation.analyze writer --diaries <the writer's run> --original <the run of 5 Dec>` checks the four conditions of A0.8 and writes `evaluation/gate_results/writer.md`. Tried on the laptop with made-up writers whose answer is known: a copy of the original (stays, difference exactly 0), the 4-frames answers (stays; −137 kitchen actions, the same as in `val.md`), the original against the 4-frames answers (replaces), one recording missing or one diary with another adapter (no decision). Unit tests for the borders of each condition.
+    5. *The answering run on validation again (Kaggle), with the balanced questions (A8) and the diaries of the writer that is kept (the original Qwen's, from the run of 5 Dec): the first answers to the new questions, and the last check of all three systems before E3.*
 
 ## F. Features (hands and objects found in the videos)
 
@@ -304,6 +303,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
+- **9 Dec 2026:** D4 step 4 decided by the rule fixed before training: our own diary writer is not kept. It is better at drinking and eating (+29 above luck) and almost twice as fast, but it does not find clearly more kitchen actions (−7, range −47 to +30). The original Qwen stays; this is reported as a negative finding.
 - **8 Dec 2026:** our own diary writer is trained (watched-only loss 1.91 → 0.31); its validation run is ready (D4 step 4), and so is the code that takes the A0.8 decision, written before any result.
 - **7 Dec 2026:** the notebook that trains our own diary writer is ready and tried on the laptop (D4 step 3); I1 finished: the intake detector looks at pictures, three to four times chance, but medicine is still low (I3 next, with you and the guide). A8 finished: every yes/no question has a twin with the opposite answer (60 "no" intake questions on validation instead of 17).
 - **6 Dec 2026:** the answering run is in: A1, A3 and E2 finished. Found: the questions are 81% "yes" (A8).
