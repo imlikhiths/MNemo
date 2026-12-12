@@ -20,7 +20,7 @@ from evaluation.found import Labels
 from evaluation.jobs import rec_id
 from evaluation.questions import expected_answer, score
 from evaluation.recording import load_recording
-from query.coverage_qa import MIN_UNSEEN, with_coverage
+from query.coverage_qa import MIN_UNSEEN, diary_verdict, with_coverage
 
 SHARES = (0.0, 0.10, 0.20, 0.30, 0.40, 0.50)        # 0.0: any unfilmed time
 ANY = 1e-9
@@ -49,7 +49,7 @@ def candidates(root: str, diaries: str, truth: dict, alarms=None) -> tuple[dict,
         for ans in d["answers"]:
             if ans.get("wording", 0) != 0:
                 continue
-            q = truth[ans["id"]]
+            q, ans = truth[ans["id"]], diary_verdict(ans)              # A0.15: its own CAN'T TELL is a NO
             for s in SHARES:
                 out[s][q.id] = score(q, with_coverage(q, ans, rec, rows, None, s or ANY))
             if alarms:

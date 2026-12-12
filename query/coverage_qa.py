@@ -4,10 +4,13 @@
 #
 #   engram        diary rows of the asked period → keyword + meaning search (search/rank.hybrid, at most 60 rows)
 #                 → the language model answers from those rows only.
+#                 The language model only reads the diary: its own CAN'T TELL counts as NO, "the diary does not
+#                 show it" (diary_verdict, amendment A0.15), because on validation it chose between the two by the
+#                 wording of the question (TODO A6). CAN'T TELL comes from the coverage rule alone.
 #                 cov=False: ENGRAM-binary (the draft's behaviour; "I didn't see it" stays a NO).
 #                 cov=True:  ENGRAM-cov. A fixed rule turns a NO, or a "last time" answer, into CAN'T TELL when at
-#                 least 20% of the checked period was not filmed: the asked period for a NO, the part after the
-#                 answered time for "when" (amendment A0.14). The intake detector's alarms are not used: on validation
+#                 least 30% of the checked period was not filmed: the asked period for a NO, the part after the
+#                 answered time for "when" (amendments A0.14, A0.15). The intake detector's alarms are not used: on validation
 #                 they turned far more right answers into CAN'T TELL than wrong ones (TODO A9); `flags` keeps the
 #                 plan's first wording, a window where the detector fired while the diary has no intake row of the kind.
 # The comparison systems (LLoVi-style captions, the VLM asked directly) are in evaluation/qa_baselines.py.
@@ -20,7 +23,7 @@ from evaluation.recording import CLOCK0, Recording
 from query.llm_qa import fmt_row, norm_tokens
 
 MAX_ROWS = 60
-MIN_UNSEEN = 0.20          # A0.14: the share of the checked period that must be unfilmed before a NO becomes CAN'T TELL
+MIN_UNSEEN = 0.30          # A0.14/A0.15: share of the checked period that must be unfilmed before a NO becomes CAN'T TELL
 
 _INTRO = """You are a memory assistant for a person with memory problems. Below is a log of what the person did, \
 written automatically from a camera they wear. The log may contain mistakes and may miss things."""
@@ -103,6 +106,14 @@ def engram_prompt(q: Question, rows: list[dict], text_embedder=None, k: int = MA
     return prompt, len(context)
 
 
+def diary_verdict(answer: dict) -> dict:
+    """ENGRAM's reading of its language model (amendment A0.15): a readable CAN'T TELL is a NO, "the diary does not
+    show it"; the model's own words are kept in "said". An answer that could not be read stays CAN'T TELL."""
+    if answer["answer"] == "cant_tell" and answer.get("parsed", True):
+        return dict(answer, answer="no", said="cant_tell")
+    return answer
+
+
 def unseen_share(gaps: list, a: float, b: float) -> float:
     """Share of [a, b) covered by the stretches in gaps (overlaps counted once)."""
     if b <= a:
@@ -136,5 +147,5 @@ def engram(q: Question, rec: Recording, rows: list[dict], llm, text_embedder=Non
            flags: dict | None = None, k: int = MAX_ROWS, keyword_only: bool = False) -> dict:
     prompt, n = engram_prompt(q, rows, text_embedder, k, keyword_only)
     raw = _llm(llm, prompt)
-    out = {"raw": raw, "rows": n, **parse(raw, q.kind), "rule": None}
+    out = diary_verdict({"raw": raw, "rows": n, **parse(raw, q.kind), "rule": None})
     return with_coverage(q, out, rec, rows, flags) if cov else out

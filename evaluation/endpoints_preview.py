@@ -18,7 +18,7 @@ from evaluation.found import Labels
 from evaluation.jobs import rec_id
 from evaluation.questions import plausible_pairs, questions_for, score
 from evaluation.recording import load_recording
-from query.coverage_qa import with_coverage
+from query.coverage_qa import diary_verdict, with_coverage
 
 SYSTEMS = ("direct", "engram", "llovi")
 
@@ -42,6 +42,8 @@ def verdicts(root: str, jobs_file: str, labels: Labels) -> tuple[dict, dict]:
                 if ans.get("wording", 0) != 0:
                     continue
                 q = truth[ans["id"]]
+                if system == "engram":
+                    ans = diary_verdict(ans)                        # A0.15: its own CAN'T TELL is a NO
                 out[(system, gaps)][q.id] = score(q, ans)
                 if system == "engram":
                     out[("engram-cov", gaps)][q.id] = score(q, with_coverage(q, ans, rec, []))

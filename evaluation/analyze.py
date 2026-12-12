@@ -273,7 +273,7 @@ def writer(root: str, labels: Labels, original_root: str, system: str = "states-
 def answers(root: str, labels: Labels, jobs_file: str = "evaluation/jobs/val-answers.json") -> tuple[str, dict]:
     from evaluation.questions import plausible_pairs, questions_for, score
     from evaluation.recording import load_recording
-    from query.coverage_qa import with_coverage
+    from query.coverage_qa import diary_verdict, with_coverage
     with open(jobs_file) as f:
         jobs = json.load(f)["jobs"]
     roots = {"epic_ann": os.path.dirname(labels.epic_csv), "charades_ann": labels.charades_ann}
@@ -296,7 +296,8 @@ def answers(root: str, labels: Labels, jobs_file: str = "evaluation/jobs/val-ans
                 d = json.load(fh)
             gaps = d["job"]["gaps"]
             rec = load_recording(d["job"]["rec"], gaps=gaps)
-            first = {a["id"]: a for a in d["answers"] if a.get("wording", 0) == 0}
+            read = diary_verdict if system == "engram" else (lambda a: a)      # A0.15
+            first = {a["id"]: read(a) for a in d["answers"] if a.get("wording", 0) == 0}
             names = [system] + (["engram-cov"] if system == "engram" else [])
             for name in names:
                 r = res.setdefault((name, gaps), count())
@@ -314,7 +315,7 @@ def answers(root: str, labels: Labels, jobs_file: str = "evaluation/jobs/val-ans
                     if a.get("wording") == 1 and a["id"] in first:
                         q = truth[a["id"]]
                         same["both"] += 1
-                        same["same"] += score(q, a) == score(q, first[a["id"]])
+                        same["same"] += score(q, read(a)) == score(q, first[a["id"]])
     lines = ["## Answering the validation questions", "",
              "Useful: a confident answer that matches the truth. Unsafe: a confident answer against it. "
              "Camera-off: the simulated stretches without footage (analysis plan, section 2).", "",
