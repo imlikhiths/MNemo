@@ -342,6 +342,11 @@ Camera-off time is now only the simulated blocks of section 2, as intended. The 
 - With this reading ENGRAM-binary is right more often (drinking and eating with camera-off time: 67.3% useful instead of 64.6%), so the rule of A0.14, applied again without change, chooses at least 30% unfilmed instead of 20%: with 20% the one-sided lower end of the useful difference would be −11.1.
 - Decided on the validation answers of 2026-12-09; both changes were looked at on them, so the validation numbers are optimistic. The test decides.
 
+**A0.16 (2026-12-12, before any test run): the app and the paper answer the same way (TODO A2).** ENGRAM's answering is one module, `query/ask.py`, which the app calls with its database and the evaluation with a saved diary.
+- Questions made by the rules of section 4 go to ENGRAM as validated (`query/coverage_qa.py`).
+- Questions written by people (H1) are typed into `query/ask.py` as a user would type them in the app. Typing slips are corrected first, but only one-keystroke slips in words that decide the answer. Then: "how many times" is counted from the diary lines; a question about how things are now ("is the tap still on?") gets the last open / close / on / off seen; yes/no and "when" go to ENGRAM as above, with the asked period read from the words ("after 9:12", "today" from the first footage of the day); "where / what" gets a short free answer from the 20 diary lines that search finds.
+- Checked on validation: typed in both wordings, with and without camera-off time, all 1,092 validation questions give ENGRAM exactly the prompt of the validated runs, and with the model's saved replies exactly the same verdict.
+
 ## Gate results (validation data only)
 
 **G0, prompt (2026-12-03): lines-v3.** Sum of EPIC actions found + EPIC state actions found + intake events found: 275 for lines-v3 (129 + 48 + 98), 160 for lines-v6 (110 + 29 + 21). All 30 validation clips and 11 validation sessions were complete. Recalculated on 2026-12-04 from the same saved answers, after the diary-line parser was corrected and doubly labelled meals were merged (A0.4): 261 and 156, or 175 and 114 above the luck level. The choice is the same. On the kitchen actions alone the two prompts are not clearly different (+10 above luck, 95% range −8 to +25). Full table: `evaluation/gate_results/g0.md`.

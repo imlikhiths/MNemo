@@ -27,17 +27,16 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | State memory | 0.86 against 0.71 on all validation videos | done (D2) |
 | Small model that picks the moments to describe | no worse than simple rules, clearly better than the old model | done (M3) |
 | Medicine, drinking, eating | detector done (9 Dec, gate G1 passes): finds 70% of events with 42% of its alarms right; medicine set aside (12 Dec), reported as an open problem | title (W2) |
-| Answering questions, with "can't tell" | validation (12 Dec, after A6 and A9): Mnemo as often right as Qwen asked directly (60% each, without medicine), clearly better than captions; same verdict for both wordings 93%; "can't tell" when 30% of the period was not filmed: fewer confident mistakes, but not clearly fewer than Qwen asked directly | A2 |
+| Answering questions, with "can't tell" | validation (12 Dec, after A6 and A9): Mnemo as often right as Qwen asked directly (60% each, without medicine), clearly better than captions; same verdict for both wordings 93%; "can't tell" when 30% of the period was not filmed: fewer confident mistakes, but not clearly fewer than Qwen asked directly | done (A2: the app answers the same way) |
 | Judging and questions by people | pages ready, the team can start | H1, H2 |
 | Final tests | not started | E4 |
 | Paper | to be rewritten around the new results | W2 |
 
 ## The path
 
-1. **A2:** one way of answering for the app and the paper.
-2. **E3:** freeze the system.
-3. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
-4. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
+1. **E3:** freeze the system.
+2. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
+3. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
 
 ---
 
@@ -133,9 +132,11 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **What:** three systems have to answer the same questions: Mnemo with "can't tell", captions plus a language model, and Qwen asked directly. They are written and unit-tested (`query/coverage_qa.py`, `evaluation/qa_baselines.py`) but have never run with Qwen. **Ready (5 Dec):** the Kaggle notebook `colab/answers.ipynb` (made by `tools/make_notebooks.py`) and its runner `evaluation/run_answers.py`: 28 jobs, 331 questions, each asked in two wordings for Mnemo. Dry run on the laptop with the diaries notebook's own output as input: every file arrives, as a folder or as the zip. **First Kaggle try (5 Dec) ran out of GPU memory** after 1 of 84 jobs: for a single long prompt (the captions system, about 16,000 words) PyTorch on a T4 built the whole word-by-word table (16 GB), and one error stopped all remaining jobs of that GPU. Fixed: the memory-saving attention kernel is used on such GPUs (same output, unit test), too-long captions are halved and the size that fits is kept (as pictures are for 'direct'), and a failing job no longer stops the others, in both runners. Each job now records its peak GPU memory.
   - **Done when:** all three answer the validation questions on Kaggle and at least 98% of the answers can be read automatically.
   - **Result (6 Dec, validation, code 79d0b48):** all 84 jobs, every answer readable (0% unreadable). Confidently wrong: Mnemo 20%, captions 22%, Qwen looking directly 27%; with camera-off stretches and "can't tell", Mnemo 7% against 30% for Qwen looking directly. **But** the questions are 81% "yes, it happened", so always answering yes is as often right (68%) as every system. See A8. Report: `evaluation/gate_results/answers.md`.
-- [ ] **A2. One way of answering for the app and the paper** `P1` (before E3)
+- [x] **A2. One way of answering for the app and the paper** `P1` (before E3) — Done 12 Dec
   - **What:** the app answers with its own rules (`software/services/api/answers.py`) and the evaluation with another module. The paper has to test what the app really does.
   - **Done when:** both use the same module and both test suites pass.
+  - **Plan (12 Dec):** one module in mnemo, `query/ask.py`, that the app calls with its database and the evaluation with a saved diary. A typed question (the app, and the questions people write, H1) has its typing slips corrected, then goes one way: counting ("how many times"), open or closed now (the last open / close / on / off seen, as the app does today), "when" and yes/no through exactly the paper's Mnemo (`query/coverage_qa.py`: its prompt, 60 diary lines, the model only reads the diary, "can't tell" when 30% of the period was not filmed, with the app's own camera-off times from its recordings), and "where / what" as a short free answer. Questions made by the evaluation's rules go straight to the paper's Mnemo, as validated; a test checks that their prompts do not change. The app's `services/api/answers.py` keeps only the reading of its database. Not in A2: the state memory of the paper in the app (the app keeps one model answer per diary line, not per moment), and times like "after lunch" (A5).
+  - **Result (12 Dec):** `query/ask.py` (mnemo) is the one module; the app's `services/api/answers.py` now only reads its diary, recordings and stored search vectors and calls it, and its "left open" alerts use the same open / close / on / off. Plan amendment A0.16. Checked on all 1,092 validation question texts (both wordings, with and without camera-off time): typed into the module, every one gives the paper's Mnemo exactly the prompt of the validated runs, and with the model's saved replies exactly the same verdict. The check found and fixed three faults that the app had or would have had: the typing fix turned "after" into "water" (and "wash" into "was", "hand" into "and"); "Since 9:02, have I had my tablets?" was not read as a yes/no question; and "Did I turn on the hob after 9:16?" was answered as "is it on now?". Without the big model the app still answers counts and "did I close the fridge?" from the diary. Tests: mnemo 270 passed (9 new, `tests/test_ask.py`), the app 17 passed and 3 skipped (no database server), as before; one app test about live batching failed once in three full runs, timing only, nothing to do with answering. The app's change is committed in the software folder on its own branch, not yet merged or pushed.
 - [x] **A3. How many frames "Qwen asked directly" can take** (gate G3, 6 Dec)
   - **What:** this comparison has to see as much of the video as the GPU allows, or the reviewer will call it unfair.
   - **Done when:** the largest of 32, 48, 64 or 96 frames that fits on the GPU is written in the plan.
@@ -186,6 +187,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **E4. Final test runs** `P1` (after E3, F5, H1, H2; Kaggle GPU)
   - **What:** about 85 GPU-hours with the old way of asking. The `val` run will show the new number, which should be about a third of it.
   - **Done when:** every system has a diary and answers for every test recording. Nobody looks at a score before all of them are complete.
+  - **From A2:** the questions people write (H1) are answered by typing them into `query.ask.ask`, as in the app (plan A0.16). `evaluation/run_answers.py` gets that path once their files exist.
 - [ ] **E5. One full day of one person** `P2`
   - **What:** the review asks for a long recording and ours are 20 to 30 minutes. EgoLife has whole days.
   - **Done when:** one day is processed and scored, or the reason for leaving it out is in the reply to the review.
@@ -315,6 +317,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
+- **12 Dec 2026 (night):** A2 done: the app and the paper answer with one module (`query/ask.py`, plan A0.16). Every validation question typed into it gives the paper's prompt and verdict (1,092 of 1,092). Three faults in reading typed questions were found and fixed on the way ("after" was corrected to "water", among others).
 - **12 Dec 2026 (evening):** A6 done: Mnemo gives the same verdict to both wordings of a question in 93% of cases (was 82%). Its language model only reads the diary now; "can't tell" comes from the camera-off rule alone, which therefore moved from 20% to 30% unfilmed (plan A0.15). Validation: as often right as Qwen asked directly (60% each, without medicine), clearly better than captions; fewer confident mistakes than both, but not clearly fewer than Qwen asked directly.
 - **12 Dec 2026 (later):** A9 done: Mnemo now says "can't tell" only when at least 20% of the asked period was not filmed (plan A0.14). On validation it loses 5 points of useful answers (allowed: 10) and makes fewer confident mistakes than without the rule and than captions, but not clearly fewer than Qwen asked directly. The detector's alarms are left out: they made two thirds of the answers "can't tell". Most mistakes come from filmed moments the diary did not write down, not from camera-off time.
 - **12 Dec 2026:** with the guide: medicine is set aside (I3, plan A0.13); the paper leads with drinking, eating and the kitchen, and medicine is reported as an open problem. The team has the guide PDF and the kit for H0, H1 and H2 (due 18 Dec).

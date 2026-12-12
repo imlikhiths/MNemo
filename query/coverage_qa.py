@@ -40,16 +40,17 @@ INTAKE_WORDS = {"medicine": {"medicine", "pill", "tablet", "capsule", "drug", "v
                 "eat": {"eat", "bite", "chew", "snack", "taste"}}
 
 
-def clock(t: float) -> str:
-    return (CLOCK0 + timedelta(seconds=t)).strftime("%H:%M:%S")
+def clock(t: float, origin=CLOCK0) -> str:
+    """Seconds after `origin` as a clock time (the evaluation: sessions start at 09:00; the app: the day's midnight)."""
+    return (origin + timedelta(seconds=t)).strftime("%H:%M:%S")
 
 
 def period_rows(rows: list[dict], a: float, b: float) -> list[dict]:
     return [r for r in rows if r["t_end"] >= a and r["t"] <= b and r.get("verb")]
 
 
-def parse(text: str, kind: str) -> dict:
-    """→ {"answer": "yes"|"no"|"cant_tell"|"time", "t": session seconds, "parsed": bool}."""
+def parse(text: str, kind: str, origin=CLOCK0) -> dict:
+    """→ {"answer": "yes"|"no"|"cant_tell"|"time", "t": seconds after origin, "parsed": bool}."""
     s = (text or "").strip().lstrip("*-#> \"'").upper()
     if re.match(r"CAN'?T TELL|CANNOT TELL|CAN NOT TELL", s):
         return {"answer": "cant_tell", "parsed": True}
@@ -57,7 +58,7 @@ def parse(text: str, kind: str) -> dict:
         m = re.match(r"(?:YES[,.:]?\s*(?:AT|,)?\s*)?(\d{1,2}):(\d{2})(?::(\d{2}))?", s)
         if m:
             h, mi, se = int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)
-            t = (h * 3600 + mi * 60 + se) - (CLOCK0.hour * 3600 + CLOCK0.minute * 60 + CLOCK0.second)
+            t = (h * 3600 + mi * 60 + se) - (origin.hour * 3600 + origin.minute * 60 + origin.second)
             return {"answer": "time", "t": float(t), "parsed": True}
     if re.match(r"YES\b", s) and kind == "yesno":
         return {"answer": "yes", "parsed": True}
@@ -92,16 +93,23 @@ def coverage_gaps(q: Question, rec: Recording, rows: list[dict], flags: dict | N
     return sorted(out)
 
 
-def engram_prompt(q: Question, rows: list[dict], text_embedder=None, k: int = MAX_ROWS,
-                  keyword_only: bool = False) -> tuple[str, int]:
-    """The language model's task: the diary rows that search finds for the question in the asked period (at most k,
-    in time order) → (prompt, number of rows)."""
+def engram_context(q: Question, rows: list[dict], text_embedder=None, k: int = MAX_ROWS,
+                   keyword_only: bool = False) -> tuple[list[dict], list[dict]]:
+    """The diary rows the language model gets: what search finds for the question in the asked period (at most k)
+    → (those rows in time order, the search hits best first)."""
     from search.rank import hybrid
     cand = period_rows(rows, q.since, q.asked_at)
     hits = hybrid(text=None if keyword_only else text_embedder)(cand, q.text, k) if cand else []
-    context = sorted(hits or cand[-k:], key=lambda r: r["t"])
+    return sorted(hits or cand[-k:], key=lambda r: r["t"]), hits
+
+
+def engram_prompt(q: Question, rows: list[dict], text_embedder=None, k: int = MAX_ROWS,
+                  keyword_only: bool = False, origin=CLOCK0) -> tuple[str, int]:
+    """The language model's task: the diary rows that search finds for the question in the asked period (at most k,
+    in time order) → (prompt, number of rows)."""
+    context, _ = engram_context(q, rows, text_embedder, k, keyword_only)
     log = "\n".join(fmt_row(r) for r in context) or "(nothing recorded)"
-    period = f"{clock(q.since)} to {clock(q.asked_at)}"
+    period = f"{clock(q.since, origin)} to {clock(q.asked_at, origin)}"
     prompt = f"{_INTRO}\n\nLOG ({period}):\n{log}\n\nQUESTION: {q.text}\n\n{_YESNO if q.kind == 'yesno' else _WHEN}"
     return prompt, len(context)
 
@@ -144,8 +152,9 @@ def with_coverage(q: Question, answer: dict, rec: Recording, rows: list[dict], f
 
 
 def engram(q: Question, rec: Recording, rows: list[dict], llm, text_embedder=None, cov: bool = False,
-           flags: dict | None = None, k: int = MAX_ROWS, keyword_only: bool = False) -> dict:
-    prompt, n = engram_prompt(q, rows, text_embedder, k, keyword_only)
+           flags: dict | None = None, k: int = MAX_ROWS, keyword_only: bool = False, origin=CLOCK0) -> dict:
+    """rec: anything with off_intervals() (seconds after origin without footage), as evaluation.recording.Recording."""
+    prompt, n = engram_prompt(q, rows, text_embedder, k, keyword_only, origin)
     raw = _llm(llm, prompt)
-    out = diary_verdict({"raw": raw, "rows": n, **parse(raw, q.kind), "rule": None})
+    out = diary_verdict({"raw": raw, "rows": n, **parse(raw, q.kind, origin), "rule": None})
     return with_coverage(q, out, rec, rows, flags) if cov else out
