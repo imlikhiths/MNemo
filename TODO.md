@@ -27,19 +27,18 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | State memory | 0.86 against 0.71 on all validation videos | done (D2) |
 | Small model that picks the moments to describe | no worse than simple rules, clearly better than the old model | done (M3) |
 | Medicine, drinking, eating | detector done (9 Dec, gate G1 passes): finds 70% of events with 42% of its alarms right; medicine set aside (12 Dec), reported as an open problem | title (W2) |
-| Answering questions, with "can't tell" | balanced questions answered on validation (9 Dec): useful 59% Qwen asked directly, 53% Mnemo, 51% captions; with camera-off time Mnemo's "can't tell" rule halves its confident mistakes on medicine, drinking and eating, but costs more useful answers than the plan allows | A9, A6, A2 |
+| Answering questions, with "can't tell" | balanced questions answered on validation (9 Dec): useful 59% Qwen asked directly, 53% Mnemo, 51% captions. "Can't tell" rule chosen (12 Dec, A9): on drinking and eating with camera-off time it costs 5 points of useful answers and avoids 5 points of confident mistakes; not clearly safer than Qwen asked directly | A6, A2 |
 | Judging and questions by people | pages ready, the team can start | H1, H2 |
 | Final tests | not started | E4 |
 | Paper | to be rewritten around the new results | W2 |
 
 ## The path
 
-1. **A9:** a "can't tell" rule that does not cost too many useful answers (found on 9 Dec).
-2. **A6:** the same verdict for both wordings of a question (82% on 9 Dec; the plan asks for 90%).
-3. **A2:** one way of answering for the app and the paper.
-4. **E3:** freeze the system.
-5. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
-6. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
+1. **A6:** the same verdict for both wordings of a question (82% on 9 Dec; the plan asks for 90%).
+2. **A2:** one way of answering for the app and the paper.
+3. **E3:** freeze the system.
+4. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
+5. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
 
 ---
 
@@ -164,9 +163,11 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **What:** the app's picture search uses CLIP with a slightly different activation function than it was trained with (`CLIP_ARCH` in `config.py`), which blurs its picture descriptions. Stored descriptions would have to be made again.
   - **Done when:** both settings are compared on recognising rooms in the Charades-Ego videos, and the better one is used everywhere.
 
-- [ ] **A9. A "can't tell" rule that does not cost too many useful answers** `P1` (after I2, before E3)
+- [x] **A9. A "can't tell" rule that does not cost too many useful answers** `P1` (after I2, before E3) — Done 12 Dec
   - **What:** found on 9 Dec in the validation answering run with balanced questions, with the camera-off part of the rule only (the detector's alarms are not in yet). On medicine, drinking and eating questions with camera-off time, Mnemo with the rule is confidently wrong in 14% of answers, against 26% without it, 33% for Qwen asked directly and 33% for captions: lower than all three. But it gives 13 points fewer useful answers than without the rule (38% against 51%; one-sided lower end −28 points), and PE1 allows at most 10. The rule says "can't tell" whenever any part of the asked period was not filmed, so 48% of these answers become "can't tell". It never changes a "yes", so false "yes" answers (26% of the "it did not happen" questions) stay as they are.
   - **Done when:** a rule is chosen on validation only, with the detector's alarms from I2, written in the plan as an amendment before any test run, and its PE1 preview is reported whether or not it stays within 10 points.
+  - **Result (12 Dec): "can't tell" only when at least 20% of the checked period was not filmed; the detector's alarms are not used.** Plan amendment A0.14, code `python -m evaluation.choose_cant_tell`, table `evaluation/gate_results/a9.md`. On the 113 validation drinking and eating questions with camera-off time: useful 59% (without the rule 65%, a drop of 5 points, worst case 9, within the plan's 10), confidently wrong 25% (without the rule 30%, Qwen asked directly 30%, captions 38%). Clearly safer than without the rule and than captions, but not clearly safer than Qwen asked directly, so on validation PE1 would not be met.
+  - **Why no rule does better:** of the 27 confidently wrong "no" answers, only 3 were about a drink or meal while the camera was off. The other 24 were filmed, but the diary has no line about them. A rule about what was not filmed cannot catch those, and the detector's alarms are everywhere in a 2-to-10-minute period (with them, 66% of answers became "can't tell"). So every rule traded about one right answer for one avoided mistake. What would help is a diary that misses fewer filmed drinks and meals.
 
 ## E. Final evaluation
 
@@ -314,6 +315,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
+- **12 Dec 2026 (later):** A9 done: Mnemo now says "can't tell" only when at least 20% of the asked period was not filmed (plan A0.14). On validation it loses 5 points of useful answers (allowed: 10) and makes fewer confident mistakes than without the rule and than captions, but not clearly fewer than Qwen asked directly. The detector's alarms are left out: they made two thirds of the answers "can't tell". Most mistakes come from filmed moments the diary did not write down, not from camera-off time.
 - **12 Dec 2026:** with the guide: medicine is set aside (I3, plan A0.13); the paper leads with drinking, eating and the kitchen, and medicine is reported as an open problem. The team has the guide PDF and the kit for H0, H1 and H2 (due 18 Dec).
 - **9 Dec 2026 (night):** I2 done: gate G1 passes. The rules were written down first (A0.12), then run: at 0.677 the detector finds 70% of medicine, drinking and eating events, and 42% of its alarms are right (21% by blind guessing), so its alarms can join the "can't tell" rule (A9). Medicine is found only because some alarm goes off near it; I3 (what the paper promises about medicine) is more pressing.
 - **9 Dec 2026 (evening):** D4 step 5: the balanced validation questions are answered. Qwen asked directly is right a little more often than Mnemo (59% against 53%, not clearly different), Mnemo's "can't tell" rule halves its confident mistakes but costs too many useful answers (new task A9), and the two wordings of a question agree in 82% of cases (A6 asks for 90%).

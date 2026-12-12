@@ -44,7 +44,8 @@ def candidates(root: str, diaries: str, truth: dict, alarms=None) -> tuple[dict,
             rows = diary_rows(json.load(f))
         off = rec.off_intervals()                                   # as the answering run: unfilmed lines left out
         rows = [r for r in rows if not any(r["t"] < b and x < r["t_end"] for x, b in off)]
-        fired = alarms(rec) if alarms else None
+        intake = any(truth[x["id"]].topic in ("medicine", "drink", "eat") for x in d["answers"])
+        fired = alarms(rec) if alarms and intake else None         # kitchen sessions have no intake questions
         for ans in d["answers"]:
             if ans.get("wording", 0) != 0:
                 continue

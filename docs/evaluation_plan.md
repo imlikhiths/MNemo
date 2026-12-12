@@ -359,4 +359,11 @@ Camera-off time is now only the simulated blocks of section 2, as intended. The 
 - *Per kind* (any-intake score): at 0.677 medicine 13 of 22, drinking 48 of 74, eating 80 of 105; at 0.500 18, 67 and 96. These say that an alarm went off near the event, not that the detector told medicine apart: the chosen run has the lowest medicine window AP of the five (0.044, chance 0.017; the others 0.058 to 0.083), because runs were chosen by the mean of the three kinds.
 - These numbers are optimistic: the run, its epoch and both thresholds were chosen on these same sessions. The test people give the honest ones (SE2). Full table: `evaluation/gate_results/g1.md`.
 
+**The "can't tell" rule (A9, 2026-12-12): at least 20% unfilmed, without the detector's alarms.** On the 113 validation drinking and eating questions with camera-off time (A0.13, A0.14): ENGRAM-cov useful 59.3%, unsafe 24.8%, CAN'T TELL 15.9%; ENGRAM-binary 64.6% and 30.1%, direct 66.4% and 30.1%, LLoVi-style 56.6% and 38.1%.
+- Useful, ENGRAM-cov minus ENGRAM-binary: −5.3 points (one-sided lower end −9.2, within PE1's −10).
+- Unsafe, ENGRAM-cov minus ENGRAM-binary −5.3 (95% range −11.5 to −1.6), minus direct −5.3 (−21.5 to +5.2), minus LLoVi-style −13.3 (−26.3 to −7.5). On validation PE1 would therefore not be met: ENGRAM-cov is not clearly safer than Qwen asked directly.
+- Every candidate traded about one useful answer for one avoided mistake. Of ENGRAM-binary's 27 wrong NO and "last time" answers, only 3 were about an act that happened while the camera was off; the other 24 were filmed, but the diary has no line about them, or gives the wrong time. With the detector's alarms the fewest answers were unsafe (8.0%), but 66% became CAN'T TELL (useful −38.9 points).
+- Medicine alone, reported only: 40 questions, useful 12.5%, unsafe 15.0%, CAN'T TELL 72.5%.
+- Optimistic, because the rule was chosen on these answers. Full table: `evaluation/gate_results/a9.md`.
+
 Seen while checking G0, on validation data: lines-v3 found 30 of 74 drinking events and 40 of 105 eating events, but only 1 of 22 medicine events. Shifting the true events in time drops drinking and eating to chance, so the timing is right. In most of the medicine clips looked at, the tablet cannot be seen. Any claim about medicine therefore depends on the intake detector (G1).
