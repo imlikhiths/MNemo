@@ -96,7 +96,7 @@ identical: same window, same frames setting, same text including the CHECK line 
 | Direct VLM | Qwen3-VL-4B shown frames from the asked period, each labelled with its clock time. The frame count is the largest of 32/48/64/96 that fits on the T4, chosen on validation |
 | LLoVi-style | captions of every window, with times, given to the same language model |
 | ENGRAM-binary | diary search plus answer, as in the draft: "I didn't see that" counts as **no** |
-| ENGRAM-cov | the same, plus a coverage summary of the asked period: camera-off times, and windows where the intake detector fired but the diary has no intake row. A fixed rule turns a NO into **CAN'T TELL** when the asked period is not fully covered, or when such a flagged window lies in it |
+| ENGRAM-cov | the same, plus a coverage summary of the asked period: camera-off times, and windows where the intake detector fired but the diary has no intake row. A fixed rule turns a NO into **CAN'T TELL** when the asked period is not fully covered, or when such a flagged window lies in it. Amendment A0.14: when at least 20% of it was not filmed; the detector's alarms are not used |
 
 Every answerer is told to begin with YES, NO or CAN'T TELL. The answer language model is the same Qwen3-VL-4B (text
 only); 2B and 8B (4-bit) are an ablation.
@@ -331,6 +331,11 @@ Camera-off time is now only the simulated blocks of section 2, as intended. The 
 - PE1 is measured on the drinking and eating questions, PE3 on all questions except those about medicine (section 5). Both are also reported with the medicine questions included, and on the medicine questions alone, with the same measures.
 - Nothing else changes: medicine questions are still made, asked and scored, the intake detector keeps its medicine head and its threshold from G1, and two people still judge whether each medicine moment can be seen (A0.5).
 - The paper's title and opening example are chosen when the paper is rewritten (TODO W2).
+
+**A0.14 (2026-12-12, before any test run): the "can't tell" rule (TODO A9).** Decided on validation only: the answering run of 2026-12-09 (A0.11 questions), scored as PE1 in A0.13 (113 drinking and eating questions with camera-off time). Code: `python -m evaluation.choose_cant_tell`, report `evaluation/gate_results/a9.md`.
+- *Why the rule changes:* turning every NO into CAN'T TELL when any part of the asked period was not filmed cost about as many right answers as it saved wrong ones. Of ENGRAM-binary's wrong NO and "last time" answers, only a few were wrong because the act happened while the camera was off; most were filmed, but the diary has no line about them. The intake detector's alarms cannot tell these cases apart within an asked period of 2 to 10 minutes: the detector flags a quarter of all windows (G1), while the diary has only 146 drinking and eating lines among its 5,120 lines on these sessions, so almost every period has an alarm without a diary line. With the alarms, two thirds of the answers became CAN'T TELL.
+- *The rule:* a NO, or a "last time" answer, becomes CAN'T TELL when at least 20% of the checked period was not filmed: the asked period for a NO, the part after the answered time for "when". A YES is never changed. The detector's alarms are not used in the rule, although it passed G1; it still helps choose the windows Qwen describes (threshold 0.500).
+- *How 20% was chosen:* the candidates were any unfilmed time; at least 10%, 20%, 30%, 40% or 50% of the checked period; and the first wording of section 3 with the alarms. Of those whose useful rate stays within 10 points of ENGRAM-binary (one-sided lower end above −10, as PE1 asks), the one with the fewest unsafe answers wins; a tie goes to the larger share. The candidates were looked at on the same validation answers before this was written, so the validation numbers are optimistic. The test decides.
 
 ## Gate results (validation data only)
 

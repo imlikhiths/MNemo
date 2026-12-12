@@ -5,9 +5,11 @@
 #   engram        diary rows of the asked period → keyword + meaning search (search/rank.hybrid, at most 60 rows)
 #                 → the language model answers from those rows only.
 #                 cov=False: ENGRAM-binary (the draft's behaviour; "I didn't see it" stays a NO).
-#                 cov=True:  ENGRAM-cov. A fixed rule turns a NO, or a "last time" answer, into CAN'T TELL when the
-#                 asked period was not fully seen: camera-off time in it (after the answered time, for "when"), or a
-#                 window where the intake detector fired while the diary has no intake row of that kind.
+#                 cov=True:  ENGRAM-cov. A fixed rule turns a NO, or a "last time" answer, into CAN'T TELL when at
+#                 least 20% of the checked period was not filmed: the asked period for a NO, the part after the
+#                 answered time for "when" (amendment A0.14). The intake detector's alarms are not used: on validation
+#                 they turned far more right answers into CAN'T TELL than wrong ones (TODO A9); `flags` keeps the
+#                 plan's first wording, a window where the detector fired while the diary has no intake row of the kind.
 # The comparison systems (LLoVi-style captions, the VLM asked directly) are in evaluation/qa_baselines.py.
 
 import re
@@ -18,6 +20,7 @@ from evaluation.recording import CLOCK0, Recording
 from query.llm_qa import fmt_row, norm_tokens
 
 MAX_ROWS = 60
+MIN_UNSEEN = 0.20          # A0.14: the share of the checked period that must be unfilmed before a NO becomes CAN'T TELL
 
 _INTRO = """You are a memory assistant for a person with memory problems. Below is a log of what the person did, \
 written automatically from a camera they wear. The log may contain mistakes and may miss things."""
@@ -100,15 +103,31 @@ def engram_prompt(q: Question, rows: list[dict], text_embedder=None, k: int = MA
     return prompt, len(context)
 
 
-def with_coverage(q: Question, answer: dict, rec: Recording, rows: list[dict], flags: dict | None = None) -> dict:
-    """ENGRAM-cov: a NO, or a "last time" answer, becomes CAN'T TELL when the asked period was not fully seen after it."""
+def unseen_share(gaps: list, a: float, b: float) -> float:
+    """Share of [a, b) covered by the stretches in gaps (overlaps counted once)."""
+    if b <= a:
+        return 0.0
+    total, end = 0.0, a
+    for x, y in sorted((max(a, x), min(b, y)) for x, y in gaps):
+        if y > max(x, end):
+            total += y - max(x, end)
+            end = y
+    return total / (b - a)
+
+
+def with_coverage(q: Question, answer: dict, rec: Recording, rows: list[dict], flags: dict | None = None,
+                  min_unseen: float = MIN_UNSEEN) -> dict:
+    """ENGRAM-cov: a NO, or a "last time" answer, becomes CAN'T TELL when at least `min_unseen` of the checked period
+    (after the answered time, for "when") was not seen. A YES is never changed."""
     if answer["answer"] == "no":
-        gaps = coverage_gaps(q, rec, rows, flags, after=q.since)
+        after = q.since
     elif answer["answer"] == "time":
-        gaps = coverage_gaps(q, rec, rows, flags, after=answer["t"] + 1.0)
+        after = answer["t"] + 1.0
     else:
-        gaps = []
-    if not gaps:
+        return dict(answer, rule=None)
+    gaps = coverage_gaps(q, rec, rows, flags, after=after)
+    share = unseen_share(gaps, max(q.since, after), q.asked_at)
+    if not gaps or share <= 0 or share < min_unseen:
         return dict(answer, rule=None)
     return dict(answer, answer="cant_tell", rule=[(round(x, 1), round(y, 1)) for x, y in gaps[:5]])
 

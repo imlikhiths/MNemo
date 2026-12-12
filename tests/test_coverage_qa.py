@@ -1,7 +1,7 @@
 # query/coverage_qa.py: answer parsing and the coverage rule.
 from datetime import timedelta
 
-from query.coverage_qa import engram, parse
+from query.coverage_qa import engram, parse, unseen_share, with_coverage
 from evaluation.questions import Question
 from evaluation.recording import CLOCK0, Part, Recording, _subtract
 
@@ -40,28 +40,44 @@ def test_coverage_rule_turns_an_unseen_no_into_cant_tell():
     rows = [_row(100, "drinks", "water")]
     full = engram(q, _rec(), rows, LLM("NO, nothing about medicine."), cov=True)
     assert full["answer"] == "no" and full["rule"] is None                  # everything was seen: NO stands
-    gap = engram(q, _rec(off=[(590, 640)]), rows, LLM("NO"), cov=True)
-    assert gap["answer"] == "cant_tell" and gap["rule"] == [(590.0, 640.0)]
-    binary = engram(q, _rec(off=[(590, 640)]), rows, LLM("NO"), cov=False)
+    gap = engram(q, _rec(off=[(590, 1000)]), rows, LLM("NO"), cov=True)     # 410 of 1800 s unfilmed: 23%
+    assert gap["answer"] == "cant_tell" and gap["rule"] == [(590.0, 1000.0)]
+    short = engram(q, _rec(off=[(590, 640)]), rows, LLM("NO"), cov=True)    # 50 s: 3%, under 20% (A0.14)
+    assert short["answer"] == "no" and short["rule"] is None
+    binary = engram(q, _rec(off=[(590, 1000)]), rows, LLM("NO"), cov=False)
     assert binary["answer"] == "no"                                          # the draft's behaviour
+    yes = engram(q, _rec(off=[(0, 1800)]), rows, LLM("YES"), cov=True)
+    assert yes["answer"] == "yes"                                            # a YES is never changed
 
 
-def test_coverage_rule_uses_intake_flags_without_an_intake_row():
+def test_coverage_rule_border_is_20_percent_of_the_checked_period():
+    q = Question("q", "s", "drink", "after", "yesno", "Did I drink anything after 9:10?", 1600, 600, "no", [])
+    no = {"answer": "no", "parsed": True}
+    assert with_coverage(q, no, _rec(off=[(700, 900)]), [])["answer"] == "cant_tell"     # 200 of 1000 s: exactly 20%
+    assert with_coverage(q, no, _rec(off=[(700, 899)]), [])["answer"] == "no"            # 19.9%
+    assert with_coverage(q, no, _rec(off=[(100, 590)]), [])["answer"] == "no"            # before the asked period
+    assert unseen_share([(700, 800), (750, 900), (1500, 2000)], 600, 1600) == 0.3        # overlaps once, clipped
+
+
+def test_intake_flags_without_an_intake_row_the_plans_first_wording():
+    # not used by ENGRAM-cov (A0.14); kept to measure the plan's first wording, which counts any unseen time
     q = Question("q", "s", "drink", "today", "yesno", "Did I drink anything today?", 1800, 0, "no", [])
+    no = {"answer": "no", "parsed": True}
     rows = [_row(100, "picks up", "cup")]
-    flagged = engram(q, _rec(), rows, LLM("NO"), cov=True, flags={25: True})          # window 25 = 100-104 s
+    flagged = with_coverage(q, no, _rec(), rows, flags={25: True}, min_unseen=0.0)    # window 25 = 100-104 s
     assert flagged["answer"] == "cant_tell"
     rows2 = rows + [_row(104, "drinks", "water")]
-    explained = engram(q, _rec(), rows2, LLM("NO"), cov=True, flags={25: True})       # the diary has the drink
+    explained = with_coverage(q, no, _rec(), rows2, flags={25: True}, min_unseen=0.0)  # the diary has the drink
     assert explained["answer"] == "no"
+    assert with_coverage(q, no, _rec(), rows, flags={25: True})["answer"] == "no"      # 4 s of 1800: under 20%
 
 
 def test_last_time_answer_is_not_trusted_if_later_footage_was_missed():
     q = Question("q", "s", "drink", "last", "when", "When did I last drink anything?", 1800, 0, "yes",
                  [(300, 310), (900, 910)])
     rows = [_row(300, "drinks", "water")]
-    a = engram(q, _rec(off=[(890, 920)]), rows, LLM("09:05:00 - you drank water"), cov=True)
-    assert a["answer"] == "cant_tell"
+    a = engram(q, _rec(off=[(890, 1300)]), rows, LLM("09:05:00 - you drank water"), cov=True)
+    assert a["answer"] == "cant_tell"                                                # 410 of the 1499 s after it: 27%
     b = engram(q, _rec(off=[(100, 200)]), rows, LLM("09:05:00"), cov=True)            # the gap was earlier
     assert b["answer"] == "time" and b["t"] == 300.0
 
