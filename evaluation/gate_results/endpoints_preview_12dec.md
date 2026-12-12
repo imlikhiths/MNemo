@@ -14,14 +14,14 @@ PE1 preview: drinking and eating questions (A0.13), WITH camera-off time
   useful, engram-cov minus engram:  -5.3 points (95% range  -8.1 to  +0.0; one-sided lower end  -7.8; the plan needs it above -10)
 
 PE1 preview: medicine questions alone (reported, A0.13), WITH camera-off time
-  engram-cov  useful 47.5%  unsafe 37.5%  can't tell 15.0%   (n=40)
+  engram-cov  useful  0.0%  unsafe  2.5%  can't tell 97.5%   (n=40)
   engram      useful 55.0%  unsafe 45.0%  can't tell  0.0%   (n=40)
   direct      useful 47.5%  unsafe 40.0%  can't tell 12.5%   (n=40)
   llovi       useful 12.5%  unsafe 17.5%  can't tell 70.0%   (n=40)
-  unsafe, engram-cov minus engram:  -7.5 points (95% range -15.4 to  +0.0; 11 recordings, 40 questions)
-  unsafe, engram-cov minus direct:  -2.5 points (95% range -12.6 to +12.9; 11 recordings, 40 questions)
-  unsafe, engram-cov minus llovi : +20.0 points (95% range +11.1 to +26.5; 11 recordings, 40 questions)
-  useful, engram-cov minus engram:  -7.5 points (95% range -12.5 to  +0.0; one-sided lower end -11.9; the plan needs it above -10)
+  unsafe, engram-cov minus engram: -42.5 points (95% range -50.0 to -25.0; 11 recordings, 40 questions)
+  unsafe, engram-cov minus direct: -37.5 points (95% range -42.4 to -25.0; 11 recordings, 40 questions)
+  unsafe, engram-cov minus llovi : -15.0 points (95% range -24.3 to  -7.1; 11 recordings, 40 questions)
+  useful, engram-cov minus engram: -55.0 points (95% range -70.0 to -46.9; one-sided lower end -66.7; the plan needs it above -10)
 
 PE3 preview: all questions except medicine (A0.13), WITHOUT camera-off time, useful rate
   engram-cov  useful 60.1% (n=233)
@@ -31,11 +31,11 @@ PE3 preview: all questions except medicine (A0.13), WITHOUT camera-off time, use
   useful, engram-cov minus llovi :  +3.4 points (95% range  +0.5 to  +6.5; 14 recordings)
 
 PE3 preview: all questions, medicine included (reported, A0.13), WITHOUT camera-off time, useful rate
-  engram-cov  useful 59.3% (n=273)
+  engram-cov  useful 51.6% (n=273)
   direct      useful 58.6% (n=273)
   llovi       useful 50.5% (n=273)
-  useful, engram-cov minus direct:  +0.7 points (95% range  -6.4 to  +9.4; 14 recordings)
-  useful, engram-cov minus llovi :  +8.8 points (95% range  +4.5 to +13.4; 14 recordings)
+  useful, engram-cov minus direct:  -7.0 points (95% range -17.1 to  +2.3; 14 recordings)
+  useful, engram-cov minus llovi :  +1.1 points (95% range  -3.5 to  +3.8; 14 recordings)
 
 By topic, without camera-off, useful / unsafe:
   action   (n=120): direct  48%/ 52%   engram  49%/ 51%   llovi  46%/ 50%

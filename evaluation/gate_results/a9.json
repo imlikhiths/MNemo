@@ -431,39 +431,39 @@
  "medicine": {
   "name": "at least 30% unfilmed",
   "questions": 40,
-  "useful": 0.475,
-  "unsafe": 0.375,
-  "cant_tell": 0.15,
+  "useful": 0.0,
+  "unsafe": 0.025,
+  "cant_tell": 0.975,
   "useful_vs_binary": {
-   "points": -7.500000000000007,
-   "low": -12.5,
-   "high": 0.0,
-   "low_one_sided": -11.864406779661019,
+   "points": -55.00000000000001,
+   "low": -70.0,
+   "high": -46.93877551020408,
+   "low_one_sided": -66.66666666666666,
    "recordings": 11,
    "questions": 40
   },
   "unsafe_vs": {
    "engram": {
-    "points": -7.500000000000001,
-    "low": -15.384615384615385,
-    "high": 0.0,
-    "low_one_sided": -14.285714285714285,
+    "points": -42.5,
+    "low": -50.0,
+    "high": -24.999999999999996,
+    "low_one_sided": -49.01960784313725,
     "recordings": 11,
     "questions": 40
    },
    "direct": {
-    "points": -2.500000000000002,
-    "low": -12.644041903099078,
-    "high": 12.903225806451612,
-    "low_one_sided": -11.11111111111111,
+    "points": -37.5,
+    "low": -42.3728813559322,
+    "high": -25.0,
+    "low_one_sided": -41.66666666666667,
     "recordings": 11,
     "questions": 40
    },
    "llovi": {
-    "points": 20.0,
-    "low": 11.11111111111111,
-    "high": 26.47058823529412,
-    "low_one_sided": 13.043478260869568,
+    "points": -15.0,
+    "low": -24.324324324324326,
+    "high": -7.142857142857142,
+    "low_one_sided": -23.076923076923077,
     "recordings": 11,
     "questions": 40
    }

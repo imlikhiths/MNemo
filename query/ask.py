@@ -13,6 +13,9 @@
 #                                                       the asked period was not filmed
 #   what    "Where did I leave my glasses?"             diary search → language model, a short free answer
 #
+# Medicine: the camera almost never shows a tablet, so Mnemo never says a plain "No" about medicine (amendment A0.17).
+# It says it can't tell and asks the person to look at the pill box. A count about medicine gets the same advice.
+#
 # The asked period: "after 9:12" / "since 9:12" from that time; otherwise query.llm_qa.time_range ("today",
 # "yesterday", "this morning", "in the last 2 hours"). A whole day or part of one starts with its first footage, as an
 # evaluation session does (the camera is put on in the morning). Other time phrases are TODO A5.
@@ -48,6 +51,11 @@ _WHEN_Q = re.compile(_LEAD + r"(when|what time|at what time)\b", re.I)
 _YESNO_Q = re.compile(_LEAD + r"(did|do|does|have|has|had|is|was|are|were|am|can|could|will)\b", re.I)
 _NOW_Q = re.compile(r"\b(still|left|leave|now)\b|" + _LEAD + r"(is|are)\b", re.I)    # about how things are now
 _AFTER = re.compile(r"\b(?:after|since)\s+(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?(?=\W|$)", re.I)
+_MEDICINE = re.compile(r"\b(medicines?|medications?|meds|tablets?|pills?|capsules?|vitamins?|antibiotics?|painkillers?|"
+                       r"aspirin|paracetamol|insulin|inhaler|doses?|cough syrup)\b", re.I)
+_NOT_MEDICINE = re.compile(r"\b(dish ?washer|dish ?washing|washing|washing machine|detergent|cleaning|coffee)\s+"
+                           r"(tablets?|capsules?|pills?)\b", re.I)
+PILL_BOX = "I rarely see a tablet being taken, so please check the pill box."
 _DAY_PARTS = ("today", "yesterday", "this morning", "this evening")
 _VERDICT = re.compile(r"^[\s*\-#>\"']*(YES|NO|CAN'?T TELL|CANNOT TELL|CAN NOT TELL|\d{1,2}:\d{2}(?::\d{2})?)\b[\s.,:;!\-–—]*",
                       re.I)
@@ -123,6 +131,13 @@ def one_slip(a: str, b: str) -> bool:
     return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
 
 
+def about_medicine(question: str) -> bool:
+    """The question is about taking medicine, also with a typing slip ("medicin"). Dishwasher tablets are not medicine."""
+    q = _NOT_MEDICINE.sub(" ", question)
+    return bool(_MEDICINE.search(q)) or any(one_slip(w, m) for w in re.findall(r"[a-z]+", q.lower())
+                                            for m in ("medicine", "medication"))
+
+
 # ── the asked period ──
 
 def period(question: str, now: datetime, footage: list[tuple[datetime, datetime]] | None) -> tuple[datetime, datetime, str]:
@@ -152,9 +167,23 @@ def kind_of(question: str) -> str:
     return "yesno" if _YESNO_Q.search(question) else "what"
 
 
+_IRREGULAR = {"threw": "throw", "thrown": "throw", "wore": "wear", "worn": "wear", "knives": "knife"}
+
+
+def stems(text: str | None) -> set[str]:
+    """norm_tokens, with every form of a word made the same: "closes", "close", "closed" and "closing" → "clos".
+    (Only for counting: norm_tokens itself also feeds the diary search, which is validated as it is.)"""
+    words = " ".join(_IRREGULAR.get(w, w) for w in re.findall(r"[a-z]+", (text or "").lower()))
+    out = set()
+    for w in norm_tokens(words):
+        w = w[:-1] if w.endswith("e") and len(w) > 3 else w
+        out.add(w[:-1] if len(w) > 3 and w[-1] == w[-2] else w)
+    return out
+
+
 def matches(row: dict, q: set[str], question: str = "") -> bool:
-    """The diary line does what the question asks: its object is named and its verb is the asked one."""
-    obj, verb = norm_tokens(row.get("object")), norm_tokens(row.get("verb"))
+    """The diary line does what the question asks: its object is named and its verb is the asked one. q: stems(question)."""
+    obj, verb = stems(row.get("object")), stems(row.get("verb"))
     if not obj or not verb or not obj <= q:
         return False
     if not (verb - {"up", "down", "off", "on"}) & q:
@@ -167,8 +196,9 @@ def count_answer(question: str, rows: list[dict], words: str) -> dict | None:
     """None when the question is not a count, or nothing in the diary matches it (then the model answers)."""
     if not _COUNT.search(question):
         return None
-    q = norm_tokens(question)
+    q = stems(question)
     hits = [r for r in rows if r.get("verb") and matches(r, q, question)]
+    hits = [r for r in hits if r["verb"] == "takes medicine"] or hits      # not also the line that picked the tablet up
     if not hits:
         return None
     what = f"{hits[0]['verb']} {hits[0]['object']}"
@@ -226,6 +256,8 @@ def say(r: dict, origin: datetime) -> str:
     """The paper's Mnemo answer in words for the person: its verdict first, then the model's own sentence."""
     rest = _VERDICT.sub("", r.get("raw") or "", count=1).strip()
     if r["answer"] == "cant_tell":
+        if r.get("rule") == "medicine":
+            return f"I can't tell: I did not see it. {PILL_BOX}"
         if r.get("rule"):
             gaps = "; ".join(f"{clock(max(a, -86400), origin)[:5]} to {clock(b, origin)[:5]}" for a, b in r["rule"][:2])
             return f"I can't tell: the camera was off for part of that time ({gaps})."
@@ -242,6 +274,7 @@ def ask(question: str, diary: Diary, llm=None, now: datetime | None = None, text
     now = now or datetime.now()
     words = {w for r in diary.rows for w in re.findall(r"[a-z]+", (r.get("object") or "").lower())}
     q = tidy_question(question, words)
+    medicine = about_medicine(q)
     start, end, said = period(q, now, diary.footage)
     rows = [r for r in diary.rows if r["ts_end"] >= start and r["ts_start"] < end]
     kind = kind_of(q)
@@ -251,7 +284,7 @@ def ask(question: str, diary: Diary, llm=None, now: datetime | None = None, text
     if out is None and kind in ("yesno", "when") and llm is not None:
         origin = now.replace(hour=0, minute=0, second=0, microsecond=0)
         sec = diary.seconds(origin)
-        qq = Question("ask", "", "", "", kind, q, (end - origin).total_seconds(), (start - origin).total_seconds(), "")
+        qq = Question("ask", "", "medicine" if medicine else "", "", kind, q, (end - origin).total_seconds(), (start - origin).total_seconds(), "")
         r = engram(qq, sec, sec.rows, llm, text_embedder, cov=True, origin=origin)
         _, hits = engram_context(qq, sec.rows, text_embedder, MAX_ROWS)
         out = {"answer": say(r, origin), "lines": hits[:5], "mode": "engram", "verdict": r["answer"], "rule": r["rule"]}
@@ -259,6 +292,8 @@ def ask(question: str, diary: Diary, llm=None, now: datetime | None = None, text
         out = state_answer(q, rows)                     # no language model: "did I close the fridge?" from the diary
     if out is None:
         out = free_answer(q, rows, said, diary, now, llm, text_embedder)
+    if medicine and kind != "what" and out["mode"] != "state" and out.get("verdict") != "yes" and PILL_BOX not in out["answer"]:
+        out["answer"] = out["answer"].rstrip() + " " + PILL_BOX         # a count or a "last time" can miss a tablet too
     if q != question:
         out["read_as"] = q
     return out

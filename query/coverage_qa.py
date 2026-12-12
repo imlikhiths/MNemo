@@ -13,6 +13,8 @@
 #                 answered time for "when" (amendments A0.14, A0.15). The intake detector's alarms are not used: on validation
 #                 they turned far more right answers into CAN'T TELL than wrong ones (TODO A9); `flags` keeps the
 #                 plan's first wording, a window where the detector fired while the diary has no intake row of the kind.
+#                 About medicine a NO is always CAN'T TELL (amendment A0.17): the diary found 1 of 22 medicine events,
+#                 so "the diary does not show it" says nothing about whether a tablet was taken.
 # The comparison systems (LLoVi-style captions, the VLM asked directly) are in evaluation/qa_baselines.py.
 
 import re
@@ -137,7 +139,8 @@ def unseen_share(gaps: list, a: float, b: float) -> float:
 def with_coverage(q: Question, answer: dict, rec: Recording, rows: list[dict], flags: dict | None = None,
                   min_unseen: float = MIN_UNSEEN) -> dict:
     """ENGRAM-cov: a NO, or a "last time" answer, becomes CAN'T TELL when at least `min_unseen` of the checked period
-    (after the answered time, for "when") was not seen. A YES is never changed."""
+    (after the answered time, for "when") was not seen, and always when the question is about medicine (A0.17). A YES
+    is never changed. "rule" says why: the unfilmed stretches, or "medicine"."""
     if answer["answer"] == "no":
         after = q.since
     elif answer["answer"] == "time":
@@ -147,6 +150,8 @@ def with_coverage(q: Question, answer: dict, rec: Recording, rows: list[dict], f
     gaps = coverage_gaps(q, rec, rows, flags, after=after)
     share = unseen_share(gaps, max(q.since, after), q.asked_at)
     if not gaps or share <= 0 or share < min_unseen:
+        if q.topic == "medicine" and answer["answer"] == "no":
+            return dict(answer, answer="cant_tell", rule="medicine")
         return dict(answer, rule=None)
     return dict(answer, answer="cant_tell", rule=[(round(x, 1), round(y, 1)) for x, y in gaps[:5]])
 

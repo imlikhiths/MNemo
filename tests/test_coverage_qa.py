@@ -36,9 +36,9 @@ def test_parse():
 
 
 def test_coverage_rule_turns_an_unseen_no_into_cant_tell():
-    q = Question("q", "s", "medicine", "today", "yesno", "Did I take my medicine today?", 1800, 0, "yes", [(600, 615)])
+    q = Question("q", "s", "eat", "today", "yesno", "Did I eat anything today?", 1800, 0, "yes", [(600, 615)])
     rows = [_row(100, "drinks", "water")]
-    full = engram(q, _rec(), rows, LLM("NO, nothing about medicine."), cov=True)
+    full = engram(q, _rec(), rows, LLM("NO, nothing about eating."), cov=True)
     assert full["answer"] == "no" and full["rule"] is None                  # everything was seen: NO stands
     gap = engram(q, _rec(off=[(590, 1200)]), rows, LLM("NO"), cov=True)     # 610 of 1800 s unfilmed: 34%
     assert gap["answer"] == "cant_tell" and gap["rule"] == [(590.0, 1200.0)]
@@ -97,3 +97,17 @@ def test_the_models_own_cant_tell_is_a_no_and_only_the_rule_says_cant_tell():
     assert gap["answer"] == "cant_tell" and gap["rule"]
     assert diary_verdict({"answer": "cant_tell", "parsed": False})["answer"] == "cant_tell"   # unreadable stays
     assert diary_verdict({"answer": "yes", "parsed": True}) == {"answer": "yes", "parsed": True}
+
+
+def test_about_medicine_a_no_is_always_cant_tell_but_a_yes_or_a_time_stays():
+    q = Question("q", "s", "medicine", "after", "yesno", "Did I take my medicine after 9:10?", 1600, 600, "no", [])
+    for said in ("NO", "CAN'T TELL"):
+        a = engram(q, _rec(), [], LLM(said), cov=True)
+        assert a["answer"] == "cant_tell" and a["rule"] == "medicine"                  # A0.17
+        assert engram(q, _rec(), [], LLM(said))["answer"] == "no"                      # ENGRAM-binary keeps its NO
+    assert engram(q, _rec(), [], LLM("YES"), cov=True)["answer"] == "yes"
+    gap = engram(q, _rec(off=[(700, 1100)]), [], LLM("NO"), cov=True)
+    assert gap["answer"] == "cant_tell" and gap["rule"] == [(700.0, 1100.0)]           # the camera was off: say that
+    w = Question("q", "s", "medicine", "last", "when", "When did I last take my medicine?", 1600, 0, "yes", [(1, 2)])
+    assert engram(w, _rec(), [], LLM("NO"), cov=True)["answer"] == "cant_tell"
+    assert engram(w, _rec(), [], LLM("09:05:00"), cov=True)["answer"] == "time"

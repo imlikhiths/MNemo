@@ -19,9 +19,9 @@
     40
    ]
   },
-  "as Mnemo reads it (A0.15)": {
+  "as Mnemo answers (A0.15, A0.17)": {
    "all": [
-    254,
+    251,
     273
    ],
    "drinking and eating": [
@@ -33,13 +33,15 @@
     120
    ],
    "medicine": [
-    36,
+    33,
     40
    ]
   }
  },
  "left": {
-  "no / yes": 15,
+  "cant_tell / time": 3,
+  "cant_tell / yes": 3,
+  "no / yes": 12,
   "two different times": 3,
   "no / time": 1
  },

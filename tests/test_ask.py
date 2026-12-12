@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 
 from evaluation.questions import Question
 from evaluation.recording import CLOCK0
-from query.ask import Diary, ask, count_answer, kind_of, period, state_answer, tidy_question
+from query.ask import PILL_BOX, Diary, about_medicine, ask, count_answer, kind_of, period, state_answer, tidy_question
 from query.coverage_qa import engram_prompt
 
 DAY = datetime(2026, 12, 12)
@@ -123,3 +123,41 @@ def test_routes_for_wordings_the_paper_uses():
     assert ask("Did I turn on the tap after 9:15?", Diary(ROWS, ON), LLM("YES"), now)["mode"] == "engram"   # an action
     assert ask("Did I close the fridge?", Diary(ROWS, ON), LLM("YES"), now)["mode"] == "engram"
     assert ask("Is the tap still on?", Diary(ROWS, ON), LLM("YES"), now)["mode"] == "state"                 # now
+
+
+def test_which_questions_are_about_medicine():
+    for q in ("Did I take my medicine today?", "Have I had my tablets since 9:12?", "did i take my medicin", "Did I have my pills?",
+              "When was my last dose?", "Did I take my vitamins?"):
+        assert about_medicine(q), q
+    for q in ("Did I put the dishwasher tablet in?", "Did I wipe the table?", "Did I drink anything?", "Did I pour the syrup?",
+              "Did I put a coffee capsule in the machine?", "Did I fill the kettle?"):
+        assert not about_medicine(q), q
+
+
+def test_mnemo_never_says_a_plain_no_about_medicine():
+    now = DAY.replace(hour=9, minute=40)
+    for said in ("NO. The log does not mention any tablet.", "CAN'T TELL."):
+        r = ask("Did I take my medicine today?", Diary(ROWS, ON), LLM(said), now)
+        assert r["verdict"] == "cant_tell" and r["rule"] == "medicine"
+        assert r["answer"].startswith("I can't tell") and r["answer"].count(PILL_BOX) == 1
+    r = ask("When did I last take my tablets?", Diary(ROWS, ON), LLM("09:05:00 - you took a tablet"), now)
+    assert r["verdict"] == "time" and r["answer"].endswith(PILL_BOX)                   # a later one may be missed
+    yes = ask("Did I take my medicine today?", Diary(ROWS, ON), LLM("YES. At 09:05:00."), now)
+    assert yes["verdict"] == "yes" and PILL_BOX not in yes["answer"]
+    pill = ROWS + [_row(9, 30, 50, "picks up", "tablet"), _row(9, 31, 0, "takes medicine", "tablet")]       # one dose, not two
+    n = ask("How many times did I take my tablets today?", Diary(pill, ON), None, now)
+    assert n["mode"] == "count" and n["answer"].startswith("1 time") and n["answer"].endswith(PILL_BOX)
+    assert PILL_BOX in ask("Did I take my medicine today?", Diary(ROWS, ON), None, now)["answer"]      # no language model
+    where = ask("Where did I leave my tablets?", Diary(ROWS, ON), LLM("On the table."), now)
+    assert where["answer"] == "On the table."
+
+
+def test_counting_matches_every_form_of_the_verb():
+    rows = [_row(9, 1, 0, "closes", "fridge"), _row(9, 2, 0, "wipes", "table"), _row(9, 3, 0, "throws away", "box"),
+            _row(9, 4, 0, "presses", "button"), _row(9, 5, 0, "stirs", "soup"), _row(9, 6, 0, "washes", "glass"),
+            _row(9, 7, 0, "closes", "drawer"), _row(9, 8, 0, "opens", "fridge")]
+    for q in ("How many times did I close the fridge?", "How many times have I closed the fridge?", "How often did I wipe the table?",
+              "How many times did I wash the glasses?", "How many times was I wiping the table?", "How many times did I throw away a box?",
+              "How many times have I pressed the button?", "How many times have I stirred the soup?"):
+        a = count_answer(q, rows, "today")
+        assert a and len(a["lines"]) == 1, q
