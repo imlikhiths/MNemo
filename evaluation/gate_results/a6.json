@@ -1,0 +1,47 @@
+{
+ "pairs": 273,
+ "agreement": {
+  "as the model said it": {
+   "all": [
+    223,
+    273
+   ],
+   "drinking and eating": [
+    97,
+    113
+   ],
+   "kitchen actions": [
+    103,
+    120
+   ],
+   "medicine": [
+    23,
+    40
+   ]
+  },
+  "as Mnemo reads it (A0.15)": {
+   "all": [
+    254,
+    273
+   ],
+   "drinking and eating": [
+    104,
+    113
+   ],
+   "kitchen actions": [
+    114,
+    120
+   ],
+   "medicine": [
+    36,
+    40
+   ]
+  }
+ },
+ "left": {
+  "no / yes": 15,
+  "two different times": 3,
+  "no / time": 1
+ },
+ "target": 0.9
+}

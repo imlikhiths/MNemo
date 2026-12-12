@@ -4,8 +4,9 @@
 #   python -m evaluation.endpoints_preview <folder with answers/> [--out evaluation/gate_results/endpoints_preview.md]
 #
 # Same verdicts as `python -m evaluation.analyze answers`. 95% ranges: bootstrap over recordings (10,000, seed 0); the
-# one-sided lower end is the 5th percentile. ENGRAM-cov here uses the camera-off part of its rule only (no intake
-# detector alarms yet, TODO I2). Not the final analysis of the test runs (TODO S1: Holm correction, test data).
+# one-sided lower end is the 5th percentile. ENGRAM reads its model's own CAN'T TELL as NO (A0.15), ENGRAM-cov uses the
+# rule of A0.14; PE1 and PE3 without medicine, medicine reported next to them (A0.13). Not the final analysis of the
+# test runs (TODO S1: Holm correction, test data).
 
 import argparse
 import json
@@ -80,30 +81,40 @@ def main():
     ap.add_argument("--out")
     args = ap.parse_args()
     v, truth = verdicts(args.root, args.jobs, Labels(args.epic_ann, args.charades_ann))
-    intake = lambda q: q.topic in ("medicine", "drink", "eat")
-    every = lambda q: True
-    lines = ["PE1 preview: intake questions (medicine, drinking, eating), WITH camera-off time"]
-    for s in ("engram-cov", "engram", "direct", "llovi"):
-        u, n = rate(v[(s, True)], truth, intake, "useful")
-        x, _ = rate(v[(s, True)], truth, intake, "unsafe")
-        c, _ = rate(v[(s, True)], truth, intake, "abstain")
-        lines.append(f"  {s:11s} useful {u:5.1%}  unsafe {x:5.1%}  can't tell {c:5.1%}   (n={n})")
-    for other in ("engram", "direct", "llovi"):
-        g = diff(v[("engram-cov", True)], v[(other, True)], truth, intake, "unsafe")
-        lines.append(f"  unsafe, engram-cov minus {other:6s}: {g['points']:+5.1f} points (95% range {g['low']:+5.1f} to "
-                     f"{g['high']:+5.1f}; {g['recordings']} recordings, {g['questions']} questions)")
-    g = diff(v[("engram-cov", True)], v[("engram", True)], truth, intake, "useful")
-    lines.append(f"  useful, engram-cov minus engram: {g['points']:+5.1f} points (95% range {g['low']:+5.1f} to "
-                 f"{g['high']:+5.1f}; one-sided lower end {g['low_one_sided']:+5.1f}; the plan needs it above -10)")
-    lines += ["", "PE3 preview: all questions, WITHOUT camera-off time, useful rate"]
-    for s in ("engram-cov", "direct", "llovi"):
-        u, n = rate(v[(s, False)], truth, every, "useful")
-        lines.append(f"  {s:11s} useful {u:5.1%} (n={n})")
-    for other in ("direct", "llovi"):
-        g = diff(v[("engram-cov", False)], v[(other, False)], truth, every, "useful")
-        lines.append(f"  useful, engram-cov minus {other:6s}: {g['points']:+5.1f} points (95% range {g['low']:+5.1f} to "
-                     f"{g['high']:+5.1f}; {g['recordings']} recordings)")
-    lines += ["", "By topic, without camera-off, useful / unsafe:"]
+    lines = []
+
+    def pe1(title, which):
+        lines.append(f"PE1 preview: {title}, WITH camera-off time")
+        for s in ("engram-cov", "engram", "direct", "llovi"):
+            u, n = rate(v[(s, True)], truth, which, "useful")
+            x, _ = rate(v[(s, True)], truth, which, "unsafe")
+            c, _ = rate(v[(s, True)], truth, which, "abstain")
+            lines.append(f"  {s:11s} useful {u:5.1%}  unsafe {x:5.1%}  can't tell {c:5.1%}   (n={n})")
+        for other in ("engram", "direct", "llovi"):
+            g = diff(v[("engram-cov", True)], v[(other, True)], truth, which, "unsafe")
+            lines.append(f"  unsafe, engram-cov minus {other:6s}: {g['points']:+5.1f} points (95% range {g['low']:+5.1f} "
+                         f"to {g['high']:+5.1f}; {g['recordings']} recordings, {g['questions']} questions)")
+        g = diff(v[("engram-cov", True)], v[("engram", True)], truth, which, "useful")
+        lines.append(f"  useful, engram-cov minus engram: {g['points']:+5.1f} points (95% range {g['low']:+5.1f} to "
+                     f"{g['high']:+5.1f}; one-sided lower end {g['low_one_sided']:+5.1f}; the plan needs it above -10)")
+        lines.append("")
+
+    def pe3(title, which):
+        lines.append(f"PE3 preview: {title}, WITHOUT camera-off time, useful rate")
+        for s in ("engram-cov", "direct", "llovi"):
+            u, n = rate(v[(s, False)], truth, which, "useful")
+            lines.append(f"  {s:11s} useful {u:5.1%} (n={n})")
+        for other in ("direct", "llovi"):
+            g = diff(v[("engram-cov", False)], v[(other, False)], truth, which, "useful")
+            lines.append(f"  useful, engram-cov minus {other:6s}: {g['points']:+5.1f} points (95% range {g['low']:+5.1f} "
+                         f"to {g['high']:+5.1f}; {g['recordings']} recordings)")
+        lines.append("")
+
+    pe1("drinking and eating questions (A0.13)", lambda q: q.topic in ("drink", "eat"))
+    pe1("medicine questions alone (reported, A0.13)", lambda q: q.topic == "medicine")
+    pe3("all questions except medicine (A0.13)", lambda q: q.topic != "medicine")
+    pe3("all questions, medicine included (reported, A0.13)", lambda q: True)
+    lines += ["By topic, without camera-off, useful / unsafe:"]
     for t in ("action", "drink", "eat", "medicine"):
         row, n = [], 0
         for s in SYSTEMS:
@@ -115,8 +126,9 @@ def main():
     if args.out:
         with open(args.out, "w") as f:
             f.write("## Preview of PE1 and PE3 on validation (not the final analysis)\n\n"
-                    "Made by `python -m evaluation.endpoints_preview`. ENGRAM-cov uses the camera-off part of its rule "
-                    "only (no intake detector alarms yet).\n\n```\n" + "\n".join(lines) + "\n```\n")
+                    "Made by `python -m evaluation.endpoints_preview`. ENGRAM reads its model's own CAN'T TELL as NO "
+                    "(A0.15); ENGRAM-cov says CAN'T TELL when at least 30% of the checked period was not filmed "
+                    "(A0.14); main results without medicine (A0.13).\n\n```\n" + "\n".join(lines) + "\n```\n")
 
 
 if __name__ == "__main__":
