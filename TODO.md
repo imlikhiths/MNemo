@@ -1,6 +1,6 @@
 # Mnemo: development tracker
 
-This is the single list of what is done, what comes next and what counts as finished. Last updated: **9 December 2026**.
+This is the single list of what is done, what comes next and what counts as finished. Last updated: **12 December 2026**.
 
 **Rules**
 - We follow "The path" from top to bottom, one task at a time.
@@ -26,7 +26,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | Diary lines | read correctly, empty ones left out | |
 | State memory | 0.86 against 0.71 on all validation videos | done (D2) |
 | Small model that picks the moments to describe | no worse than simple rules, clearly better than the old model | done (M3) |
-| Medicine, drinking, eating | detector done (9 Dec, gate G1 passes): finds 70% of events with 42% of its alarms right; medicine itself still weak | I3 |
+| Medicine, drinking, eating | detector done (9 Dec, gate G1 passes): finds 70% of events with 42% of its alarms right; medicine set aside (12 Dec), reported as an open problem | title (W2) |
 | Answering questions, with "can't tell" | balanced questions answered on validation (9 Dec): useful 59% Qwen asked directly, 53% Mnemo, 51% captions; with camera-off time Mnemo's "can't tell" rule halves its confident mistakes on medicine, drinking and eating, but costs more useful answers than the plan allows | A9, A6, A2 |
 | Judging and questions by people | pages ready, the team can start | H1, H2 |
 | Final tests | not started | E4 |
@@ -34,13 +34,12 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## The path
 
-1. **I3:** decide what the paper promises about medicine (I1 done on 7 Dec: above chance, but low). You and the guide.
-2. **A9:** a "can't tell" rule that does not cost too many useful answers (found on 9 Dec).
-3. **A6:** the same verdict for both wordings of a question (82% on 9 Dec; the plan asks for 90%).
-4. **A2:** one way of answering for the app and the paper.
-5. **E3:** freeze the system.
-6. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
-7. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
+1. **A9:** a "can't tell" rule that does not cost too many useful answers (found on 9 Dec).
+2. **A6:** the same verdict for both wordings of a question (82% on 9 Dec; the plan asks for 90%).
+3. **A2:** one way of answering for the app and the paper.
+4. **E3:** freeze the system.
+5. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
+6. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
 
 ---
 
@@ -124,9 +123,11 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **I3. Decide what the paper promises about medicine** `P1` (after I1; you and the guide)
   - **What:** "Did I take my tablets?" is the example the paper opens with. If medicine cannot be detected, the paper has to lead with drinking, eating and appliances, and report medicine as an open problem.
   - **Done when:** the decision and the paper's title are written in the plan.
+  - **Decided (12 Dec, with the guide): medicine is set aside.** The paper leads with drinking, eating and the kitchen; medicine is reported as an open problem. Medicine questions are still asked and scored, but the main results (PE1, PE3) count the others, and medicine is reported next to them. Written into the plan as amendment A0.13. Left: the title, chosen when the paper is rewritten (W2).
 - [ ] **I4. Look for clearer medicine clips in Ego4D** `P2`
   - **What:** its written descriptions can be searched for "pill" and "medicine", and its videos may show the hands better. The access keys may need renewing.
   - **Done when:** we know how many there are and whether they are worth adding to the training.
+  - **Set aside (12 Dec):** medicine is set aside (I3), so this is not done unless that changes.
 
 ## A. Answering questions
 
@@ -313,6 +314,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
+- **12 Dec 2026:** with the guide: medicine is set aside (I3, plan A0.13); the paper leads with drinking, eating and the kitchen, and medicine is reported as an open problem. The team has the guide PDF and the kit for H0, H1 and H2 (due 18 Dec).
 - **9 Dec 2026 (night):** I2 done: gate G1 passes. The rules were written down first (A0.12), then run: at 0.677 the detector finds 70% of medicine, drinking and eating events, and 42% of its alarms are right (21% by blind guessing), so its alarms can join the "can't tell" rule (A9). Medicine is found only because some alarm goes off near it; I3 (what the paper promises about medicine) is more pressing.
 - **9 Dec 2026 (evening):** D4 step 5: the balanced validation questions are answered. Qwen asked directly is right a little more often than Mnemo (59% against 53%, not clearly different), Mnemo's "can't tell" rule halves its confident mistakes but costs too many useful answers (new task A9), and the two wordings of a question agree in 82% of cases (A6 asks for 90%).
 - **9 Dec 2026:** D4 step 4 decided by the rule fixed before training: our own diary writer is not kept. It is better at drinking and eating (+29 above luck) and almost twice as fast, but it does not find clearly more kitchen actions (−7, range −47 to +30). The original Qwen stays; this is reported as a negative finding.

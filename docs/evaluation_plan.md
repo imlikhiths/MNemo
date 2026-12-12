@@ -158,7 +158,8 @@ a period of exactly the same length (amendment A0.11):
 
 **Primary:**
 - **PE1 (Q1):**
-  - Measured on all intake questions of T3 + T4, with the simulated camera-off time.
+  - Measured on the drinking and eating questions of T3 + T4, with the simulated camera-off time (amendment A0.13;
+    with the medicine questions, and on them alone, also reported).
   - Measures: unsafe rate (unsafe / questions) and useful rate.
   - Comparisons: ENGRAM-cov against ENGRAM-binary, direct VLM and LLoVi-style.
   - Success: the unsafe rate is lower, and against ENGRAM-binary the useful rate drops by at most 10 points (lower
@@ -170,7 +171,8 @@ a period of exactly the same length (amendment A0.11):
   - Also reported: the false-"closed" rate (belief closed while truly open) for CHECK, a neutral CHECK ("tell the
     state of these if visible: …") and no CHECK. All three are run as every-window diaries on T2.
 - **PE3 (Q3):**
-  - Useful rate on all questions of T2, T3 and T4, without simulated gaps.
+  - Useful rate on all questions of T2, T3 and T4 except those about medicine, without simulated gaps (amendment
+    A0.13; with them, and on them alone, also reported).
   - Comparison: ENGRAM-cov against direct VLM and LLoVi-style.
 
 **Secondary (all reported, whatever the result):**
@@ -324,6 +326,11 @@ Camera-off time is now only the simulated blocks of section 2, as intended. The 
 - *Window threshold:* the highest t that finds at least 90% of the events.
 - *G1 passes* if some t finds at least 70% of the events with precision at least 0.30. The flags then use the highest such t: of all thresholds that pass, the one with the fewest flagged windows, so the fewest "no" answers turned into CAN'T TELL by mistake. How the flags enter the rule is decided in TODO A9, on validation, before the freeze.
 - Events found per kind are reported, medicine alone too, but do not decide G1.
+
+**A0.13 (2026-12-12, before any test run): medicine is set aside (TODO I3).** Decided with the guide, on validation evidence only: the diary found 1 of 22 medicine events (G0), in most medicine clips the tablet is never in view, and the intake detector is weakest at medicine (I1, G1). The paper's claims are therefore about drinking, eating and the kitchen, and medicine is reported as an open problem.
+- PE1 is measured on the drinking and eating questions, PE3 on all questions except those about medicine (section 5). Both are also reported with the medicine questions included, and on the medicine questions alone, with the same measures.
+- Nothing else changes: medicine questions are still made, asked and scored, the intake detector keeps its medicine head and its threshold from G1, and two people still judge whether each medicine moment can be seen (A0.5).
+- The paper's title and opening example are chosen when the paper is rewritten (TODO W2).
 
 ## Gate results (validation data only)
 
