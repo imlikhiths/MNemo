@@ -66,7 +66,15 @@ def gpus():
 check('GPU', gpus)'''
 
 
-def checks(extra: str, gpu: str = GPU_CHECK) -> dict:
+EPIC_CHECK = '''
+def epic():
+    n = sum(f.endswith('.mp4') or f.startswith('epic_') for r, d, fs in os.walk('/kaggle/input', followlinks=True) for f in fs)
+    assert n, 'Add Input, then choose the dataset with the EPIC videos'
+    return f'{n} files'
+check('EPIC videos are attached', epic)'''
+
+
+def checks(extra: str, gpu: str = GPU_CHECK, epic: str = EPIC_CHECK) -> dict:
     return code('''
 # 1. CHECKS: every line must say OK
 import os, sys, glob, json, shutil, subprocess, time, urllib.request
@@ -79,12 +87,7 @@ def check(name, fn):
     except Exception as e:
         failed.append(name)
         print(f'FAIL  {name}  ->  {type(e).__name__}: {str(e)[:160]}')
-check('Internet is on (right panel, Settings)', lambda: urllib.request.urlopen(REPO, timeout=30).status)''' + gpu + '''
-def epic():
-    n = sum(f.endswith('.mp4') or f.startswith('epic_') for r, d, fs in os.walk('/kaggle/input', followlinks=True) for f in fs)
-    assert n, 'Add Input, then choose the dataset with the EPIC videos'
-    return f'{n} files'
-check('EPIC videos are attached', epic)''' + extra + '''
+check('Internet is on (right panel, Settings)', lambda: urllib.request.urlopen(REPO, timeout=30).status)''' + gpu + epic + extra + '''
 check('free disk, GB', lambda: round(shutil.disk_usage('/kaggle/working').free / 1e9))
 assert not failed, f'Fix this first: {failed}'
 ''')
@@ -413,12 +416,24 @@ DETECTORS = "'mediapipe==1.1.0', 'ultralytics==8.4.175', 'open_clip_torch==3.3.0
 
 
 def test_features_cells() -> list[dict]:
-    adl_check = '''
-def adl():
-    n = sum(f.startswith('P_') and f.endswith('.MP4') for r, d, fs in os.walk('/kaggle/input', followlinks=True) for f in fs)
-    assert n == 20, f'{n} of 20 home videos: Add Input, engram-adl'
-    return f'{n} files'
-check('the 20 home videos are attached', adl)'''
+    which = '''
+# The kitchen and the home videos can be done in one run or in two: this run takes the ones that are attached.
+def attached():
+    names = [f for r, d, fs in os.walk('/kaggle/input', followlinks=True) for f in fs]
+    kitchen = sum(f.endswith('.mp4') or f.startswith('epic_') and f.endswith('.zip') for f in names)
+    home = len({f for f in names if f.startswith('P_') and f.endswith('.MP4')})
+    assert kitchen or home, 'Add Input: engram-epic-test (kitchen), engram-adl (home), or both'
+    assert home in (0, 20), f'only {home} of the 20 home videos are there: attach the complete engram-adl, or remove it'
+    for name, there in (('kitchen', kitchen), ('home', home)):
+        (RUN if there else LEFT_OUT).append(name)
+    return f'{kitchen} kitchen files, {home} home videos'
+RUN, LEFT_OUT = [], []
+check('test videos are attached', attached)
+SETS = [s for name in RUN for s in {'kitchen': ['epic_test_clips', 'epic_sessions'], 'home': ['adl_sessions']}[name]]
+if RUN:
+    print('THIS RUN:', ' and '.join(RUN), 'videos')
+if RUN and LEFT_OUT:
+    print('NOT IN THIS RUN:', LEFT_OUT[0], 'videos. Run this notebook once more with them attached.')'''
     return [
         md('''
 # Mnemo evaluation: hands, objects and pictures of the test videos
@@ -428,25 +443,27 @@ times a second, and what the whole picture looks like, twice a second. This note
 and home test videos (TODO F5). No model is trained and no result is shown. The Charades-Ego test videos are done on the
 laptop.
 
-**Settings (right panel):** Accelerator **None** (this costs no GPU hours), Internet **On**. Input: the EPIC test videos
-(**engram-epic-test**) and the home videos (**engram-adl**). The code comes from GitHub by itself.
+**Settings (right panel):** Accelerator **None** (this costs no GPU hours), Internet **On**. The code comes from GitHub by
+itself.
 
-**How to run:** Save Version → **Save & Run All (Commit)**. You can close the browser. When it has finished, download
-`test_features_<SHARE>.zip` from **Output**.
+**Input:** the kitchen videos (**engram-epic-test**), the home videos (**engram-adl**), or both. The notebook does the ones
+that are attached, so they can also be done in two runs.
+
+**How to run:** Save Version → **Save & Run All (Commit)**. You can close the browser. When it has finished, download the
+zip file from **Output**: `test_features_kitchen_0.zip`, `test_features_home_0.zip` or `test_features_kitchen_home_0.zip`.
 
 **If it says NOT COMPLETE at the end:** add this notebook's output as input and run it once more. Finished work is kept.
 
 *Made by `tools/make_notebooks.py`: change that file, not this notebook.*
 '''),
         code('''
-SETS = ['epic_test_clips', 'epic_sessions', 'adl_sessions']
 SHARES = 1          # how many notebooks share the work
 SHARE = 0           # this notebook: 0 .. SHARES-1
 HOURS = 10.5        # Kaggle stops a run after 12 hours: nothing new is started after this time
 import time
 T0 = time.time()
 '''),
-        checks(adl_check, gpu=""),
+        checks(which, gpu="", epic=""),
         setup(DETECTORS),
         code('''
 # 3. THE DETECTORS ARE THE FROZEN ONES (evaluation/frozen.json), and so is the code that uses them
@@ -485,7 +502,8 @@ print(f'share {SHARE} of {SHARES}: {len(mine)} recordings, {len(files)} videos')
 '''),
         code('''
 # 5. WHAT AN EARLIER RUN ALREADY MADE (only if its output is attached as input)
-OUT = f'{WORK}/test_features_{SHARE}'
+NAME = f"test_features_{'_'.join(RUN)}_{SHARE}"
+OUT = f'{WORK}/{NAME}'
 os.makedirs(f'{OUT}/clip', exist_ok=True)
 kept = 0
 for r, d, fs in os.walk('/kaggle/input', followlinks=True):
@@ -549,9 +567,12 @@ follow('hands', [command(i, N, OUT, '--deadline-min', str(minutes_left())) for i
 r = subprocess.run([sys.executable, '-m', 'tools.check_features', '--stage', 'test', '--sets', *SETS, '--stores', OUT,
                     '--pictures', f'{OUT}/clip', '--share', f'{SHARE}/{SHARES}'], cwd=CODE, capture_output=True, text=True)
 print(r.stdout[-6000:], r.stderr[-1500:])
-shutil.make_archive(f'{WORK}/test_features_{SHARE}', 'zip', OUT)
-print(f'test_features_{SHARE}.zip', round(os.path.getsize(f'{WORK}/test_features_{SHARE}.zip') / 1e6), 'MB')
-print('\\nALL DONE' if r.returncode == 0 else '\\nNOT COMPLETE. Add this output as input and run once more.')
+shutil.make_archive(OUT, 'zip', OUT)
+print(f'{NAME}.zip', round(os.path.getsize(f'{OUT}.zip') / 1e6), 'MB')
+print(f"\\nALL DONE for the {' and '.join(RUN)} videos" if r.returncode == 0 else
+      '\\nNOT COMPLETE. Add this output as input and run once more.')
+if LEFT_OUT:
+    print(f'Still to do in another run: the {LEFT_OUT[0]} videos')
 '''),
     ]
 

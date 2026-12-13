@@ -83,10 +83,11 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **What:** 1,192 training videos and 7 validation sessions, 13 hours of video, about 2 hours on the laptop after F2. They are not worth running until I1 has chosen what the detector should look at.
   - **Done when:** all 1,872 recordings have features, or the plan says which ones are not needed.
   - **Closed (7 Dec):** I1 chose picture features (plan A0.10), so the detector does not use these hand features. Checked: only the intake trainer's `--input hands` and `intake/extract.py` read them (R3 can remove that code).
-- [ ] **F5. Features for the test videos** `P1` (after E3, H0)
-  - **What:** 22 hours of video, on Kaggle. The notebook refuses to start if any test video is missing, which also checks the `engram-epic-test` dataset.
+- [ ] **F5. Features for the test videos** `P1` (after E3; the home videos also after H0)
+  - **What:** 22 hours of video, on Kaggle. The notebook stops if a test video is missing from a part that is attached, which also checks the `engram-epic-test` dataset.
   - **Also (from I2):** the intake detector's picture features (`intake/pictures.py`, CLIP twice a second) for every test recording, because ENGRAM uses the detector to choose windows (threshold 0.500) and for its "can't tell" alarms (0.677).
   - **Ready (13 Dec):** `colab/test_features.ipynb` for the kitchen and ADL videos (no GPU hours; tried on the laptop with small test sets). The 760 Charades-Ego test videos are on the laptop and all can be read to the end; their features are made there.
+  - **In two runs (13 Dec):** `engram-adl` (H0) does not exist yet, so the notebook now takes the videos that are attached and says which part is left. First run: the kitchen (5.6 hours of video), zip `test_features_kitchen_0.zip`. Second run, after H0: the 20 home videos (9.1 hours), zip `test_features_home_0.zip`. F5 is finished only when both are there.
   - **Done when:** every test recording has features and F3 passes.
 
 ## M. Small model that picks the moments worth describing
