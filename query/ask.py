@@ -16,26 +16,30 @@
 # Medicine: the camera almost never shows a tablet, so Mnemo never says a plain "No" about medicine (amendment A0.17).
 # It says it can't tell and asks the person to look at the pill box. A count about medicine gets the same advice.
 #
-# The asked period: "after 9:12" / "since 9:12" from that time; otherwise query.llm_qa.time_range ("today",
-# "yesterday", "this morning", "in the last 2 hours"). A whole day or part of one starts with its first footage, as an
-# evaluation session does (the camera is put on in the morning). Other time phrases are TODO A5.
+# The asked period is read by query/time_phrases.py (TODO A5): "after 9:12", "last night", "on Monday", "since lunch", ...;
+# without one, today. A period that begins with the day starts with that day's first footage, as an evaluation session
+# does (the camera is put on in the morning); a "no" then says when the camera came on if that was late. "Is the stove
+# still on?" looks at the last 24 hours. "When did I last ...?" without a day: if not today, the last time in the 7 days
+# before is named too.
 
 import difflib
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 
 from evaluation.questions import Question
 from query.coverage_qa import MAX_ROWS, clock, engram, engram_context
-from query.llm_qa import PROMPT as FREE_PROMPT, STOP, fmt_row, fmt_time, norm_tokens, retrieve, time_range
+from query.llm_qa import PROMPT as FREE_PROMPT, STOP, fmt_row, fmt_time, norm_tokens, retrieve
+from query.time_phrases import TIME_WORDS, WEEKDAYS, Period, read
 
 FREE_LINES = 20             # "where / what": a 4B model answered worse with ~50 lines than with ~20 (the app, Nov 2026)
 _QUESTION_WORDS = {"close", "closed", "open", "opened", "turn", "turned", "switch", "switched", "times", "many", "often",
                    "pick", "picked", "put", "where", "when", "still", "leave", "left", "take", "took", "today",
                    "yesterday", "morning", "evening", "fridge", "freezer", "drawer", "cupboard", "door", "tap", "stove",
-                   "oven", "microwave", "light", "dishwasher", "kettle", "glass", "bottle", "keys", "phone", "wallet"}
+                   "oven", "microwave", "light", "dishwasher", "kettle", "glass", "bottle", "keys", "phone", "wallet",
+                   *WEEKDAYS}
 # never "corrected", and never what a word is corrected to: "after" is not a slip for "water", "wash" not for "was"
-_PLAIN_WORDS = STOP | {"after", "since", "before", "until", "during", "while", "then", "anything", "something",
+_PLAIN_WORDS = STOP | (TIME_WORDS - set(WEEKDAYS)) | {"after", "since", "before", "until", "during", "while", "then", "anything", "something",
                        "everything", "nothing", "first", "again", "drink", "drank", "eat", "ate", "eaten", "medicine",
                        "tablet", "tablets", "pill", "pills", "lunch", "breakfast", "dinner", "afternoon", "minutes",
                        "still", "about", "into", "onto", "over", "under", "back", "away", "there", "their"}
@@ -46,17 +50,18 @@ _STATE_Q = re.compile(r"\b(close|closed|shut|turn(ed)? off|switch(ed)? off|turn(
                       r"leave|left|still)\b", re.I)
 _STATE = {"opens": "open", "closes": "closed", "turns on": "on", "turns off": "off"}
 _LEAD = (r"^\W*(?:(?:hey|hi|ok|okay|so|and|please|mnemo)\W+)?"                     # "hey, ...", "Since 9:02, ..."
-         r"(?:(?:(?:since|after|before)\s+\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)?|today|yesterday|this morning)\W+)?")
-_WHEN_Q = re.compile(_LEAD + r"(when|what time|at what time)\b", re.I)
+         r"(?:(?:since|after|before|until|between|from|at|around|in|during|on|over|last|earlier|today|yesterday|this|tonight)\b"
+         r"(?:(?!\b(?:which|what|where|who|whose|how|when)\b)[^?]){0,45}?\W+)?")      # not "In which drawer did I ..."
+_WHEN_Q = re.compile(_LEAD + r"(when|(?:(?:at|around|about)\s+)*what time)\b", re.I)
 _YESNO_Q = re.compile(_LEAD + r"(did|do|does|have|has|had|is|was|are|were|am|can|could|will)\b", re.I)
 _NOW_Q = re.compile(r"\b(still|left|leave|now)\b|" + _LEAD + r"(is|are)\b", re.I)    # about how things are now
-_AFTER = re.compile(r"\b(?:after|since)\s+(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?(?=\W|$)", re.I)
 _MEDICINE = re.compile(r"\b(medicines?|medications?|meds|tablets?|pills?|capsules?|vitamins?|antibiotics?|painkillers?|"
                        r"aspirin|paracetamol|insulin|inhaler|doses?|cough syrup)\b", re.I)
 _NOT_MEDICINE = re.compile(r"\b(dish ?washer|dish ?washing|washing|washing machine|detergent|cleaning|coffee)\s+"
                            r"(tablets?|capsules?|pills?)\b", re.I)
 PILL_BOX = "I rarely see a tablet being taken, so please check the pill box."
-_DAY_PARTS = ("today", "yesterday", "this morning", "this evening")
+LATE_START = 10             # the camera came on at 10:00 or later: a "no" about the day says so
+LOOK_BACK = timedelta(days=7)
 _VERDICT = re.compile(r"^[\s*\-#>\"']*(YES|NO|CAN'?T TELL|CANNOT TELL|CAN NOT TELL|\d{1,2}:\d{2}(?::\d{2})?)\b[\s.,:;!\-–—]*",
                       re.I)
 
@@ -140,20 +145,39 @@ def about_medicine(question: str) -> bool:
 
 # ── the asked period ──
 
-def period(question: str, now: datetime, footage: list[tuple[datetime, datetime]] | None) -> tuple[datetime, datetime, str]:
-    """(start, end, words for it). A day or part of one starts with its first footage."""
-    m = _AFTER.search(question)
-    if m:
-        h, mi, ap = int(m.group(1)), int(m.group(2) or 0), (m.group(3) or "").lower().replace(".", "")
-        h = h % 12 + (12 if ap == "pm" else 0) if ap else h
-        start = now.replace(hour=h, minute=mi, second=0, microsecond=0)
-        return start, now, f"after {start:%H:%M}"
-    start, end, words = time_range(question, now)
-    if words in _DAY_PARTS and footage:
-        first = [a if a > start else start for a, b in sorted(footage) if b > start and a < end]
-        if first:
-            start = first[0]
-    return start, end, words
+def asked_period(question: str, now: datetime, footage: list[tuple[datetime, datetime]] | None,
+                 rows: list[dict] = ()) -> tuple[Period, datetime | None]:
+    """The period the question asks about → (period, when the camera came on if that moved its start). rows: the
+    diary, whose eating lines place "after lunch"."""
+    eaten = [(r["ts_start"], r["ts_end"]) for r in rows if (r.get("verb") or "").strip() == "eats"]
+    p = read(question, now, eaten)
+    if p.from_morning and footage:
+        first = [max(a, p.start) for a, b in sorted(footage) if b > p.start and a < p.end]
+        if first and first[0].date() == p.start.date() and first[0] > p.start:
+            return replace(p, start=first[0]), first[0]
+    return p, None
+
+
+def period(question: str, now: datetime, footage: list[tuple[datetime, datetime]] | None,
+           rows: list[dict] = ()) -> tuple[datetime, datetime, str]:
+    """(start, end, words for it) of the asked period."""
+    p, _ = asked_period(question, now, footage, rows)
+    return p.start, p.end, p.words
+
+
+def day_words(t: datetime, now: datetime | None) -> str:
+    """"" for today, " yesterday", " on Monday (7 December)"."""
+    if now is None or t.date() == now.date():
+        return ""
+    if t.date() == (now - timedelta(days=1)).date():
+        return " yesterday"
+    return f" on {t:%A} ({t.day} {t:%B})"
+
+
+def dated(rows: list[dict], now: datetime) -> list[str]:
+    """Diary lines for the language model, with their day unless all are from today."""
+    today = all(r["ts_start"].date() == now.date() for r in rows)
+    return [("" if today else f"{r['ts_start']:%a %d %b} ") + fmt_row(r) for r in rows]
 
 
 # ── the five ways ──
@@ -202,7 +226,9 @@ def count_answer(question: str, rows: list[dict], words: str) -> dict | None:
     if not hits:
         return None
     what = f"{hits[0]['verb']} {hits[0]['object']}"
-    times = ", ".join(r["ts_start"].strftime("%I:%M:%S %p").lstrip("0") for r in hits[:10]) + (" …" if len(hits) > 10 else "")
+    many = len({r["ts_start"].date() for r in hits}) > 1
+    times = ", ".join((f"{r['ts_start']:%a} " if many else "") + r["ts_start"].strftime("%I:%M:%S %p").lstrip("0")
+                      for r in hits[:10]) + (" …" if len(hits) > 10 else "")
     n = len(hits)
     return {"answer": f"{n} time{'s' if n != 1 else ''} {words} ({what}): at {times}.", "lines": hits, "mode": "count"}
 
@@ -220,7 +246,7 @@ def object_states(rows: list[dict]) -> dict[str, tuple[str, datetime]]:
     return out
 
 
-def state_answer(question: str, rows: list[dict]) -> dict | None:
+def state_answer(question: str, rows: list[dict], now: datetime | None = None) -> dict | None:
     """'Did I close the fridge?' / 'Is the tap still on?': the last open / close / on / off of that object in the
     diary. None when the question names no tracked object or nothing is known."""
     from modules.vlm_logger import canon_state_object
@@ -241,7 +267,7 @@ def state_answer(question: str, rows: list[dict]) -> dict | None:
     done = {"open": "opened", "closed": "closed", "on": "turned on", "off": "turned off"}[state]
     lines = [r for r in rows if canon_state_object(r.get("object")) and canon_state_object(r["object"])[0] == name]
     last = [r for r in lines if (r.get("verb") or "").strip() in ("opens", "closes", "turns on", "turns off")][-1]
-    t = last["ts_start"].strftime("%I:%M:%S %p").lstrip("0")         # when it started, as in the diary and counts
+    t = last["ts_start"].strftime("%I:%M:%S %p").lstrip("0") + day_words(last["ts_start"], now)   # when it started
     asks_closed = bool(re.search(r"\b(close|closed|shut|turn(ed)? off|switch(ed)? off)\b", question, re.I))
     if state in ("closed", "off"):
         text = f"{'Yes' if asks_closed else 'No'}: you {done} the {name} at {t} (the last thing I saw it do)."
@@ -252,19 +278,29 @@ def state_answer(question: str, rows: list[dict]) -> dict | None:
     return {"answer": text, "lines": lines[-5:], "mode": "state", "verdict": "yes" if text.startswith(("Yes", "Probably yes")) else "no"}
 
 
-def say(r: dict, origin: datetime) -> str:
-    """The paper's Mnemo answer in words for the person: its verdict first, then the model's own sentence."""
+def say(r: dict, origin: datetime, now: datetime | None = None, came_on: datetime | None = None) -> str:
+    """The paper's Mnemo answer in words for the person: its verdict first, then the model's own sentence. came_on: when
+    the camera came on that day, said with a "no" when it was late."""
+    when = lambda t: f"{clock(t, origin)}{day_words(origin + timedelta(seconds=t), now)}"
     rest = _VERDICT.sub("", r.get("raw") or "", count=1).strip()
     if r["answer"] == "cant_tell":
         if r.get("rule") == "medicine":
             return f"I can't tell: I did not see it. {PILL_BOX}"
         if r.get("rule"):
-            gaps = "; ".join(f"{clock(max(a, -86400), origin)[:5]} to {clock(b, origin)[:5]}" for a, b in r["rule"][:2])
+            days = {(origin + timedelta(seconds=t)).date() for gap in r["rule"][:2] for t in gap}
+            at = lambda t: (origin + timedelta(seconds=t)).strftime("%H:%M" if len(days) == 1 else "%a %H:%M")
+            gaps = "; ".join(f"{at(a)} to {at(b)}" for a, b in r["rule"][:2])
+            if "t" in r:                                                   # seen, but a later time may be missed
+                return (f"I can't tell if it was the last time: I saw it at {when(r['t'])}, but the camera was off for "
+                        f"part of the time after that ({gaps}).")
             return f"I can't tell: the camera was off for part of that time ({gaps})."
         return "I can't tell from what I saw. " + rest
     if r["answer"] == "time":
-        return f"At {clock(r['t'], origin)}. " + rest
-    return ("Yes. " if r["answer"] == "yes" else "No, I did not see that. ") + rest
+        return f"At {when(r['t'])}. " + rest
+    if r["answer"] == "yes":
+        return "Yes. " + rest
+    late = f" (the camera came on at {came_on:%H:%M})" if came_on and came_on.hour >= LATE_START else ""
+    return f"No, I did not see that{late}. " + rest
 
 
 def ask(question: str, diary: Diary, llm=None, now: datetime | None = None, text_embedder=None) -> dict:
@@ -275,23 +311,22 @@ def ask(question: str, diary: Diary, llm=None, now: datetime | None = None, text
     words = {w for r in diary.rows for w in re.findall(r"[a-z]+", (r.get("object") or "").lower())}
     q = tidy_question(question, words)
     medicine = about_medicine(q)
-    start, end, said = period(q, now, diary.footage)
-    rows = [r for r in diary.rows if r["ts_end"] >= start and r["ts_start"] < end]
+    p, came_on = asked_period(q, now, diary.footage, diary.rows)
+    rows = rows_between(diary, p.start, p.end)
+    recent = rows if p.said else rows_between(diary, now - timedelta(days=1), now)      # the stove may be on since last night
     kind = kind_of(q)
-    out = count_answer(q, rows, said) if kind == "count" else None
-    if out is None and kind in ("count", "yesno") and _NOW_Q.search(q) and not _AFTER.search(q):
-        out = state_answer(q, rows)                     # "is the tap still on?"; "did I turn it on?" is an action
+    out = count_answer(q, rows, p.words) if kind == "count" else None
+    if out is None and kind in ("count", "yesno") and _NOW_Q.search(q) and not p.open_start:
+        out = state_answer(q, recent, now)              # "is the tap still on?"; "did I turn it on?" is an action
     if out is None and kind in ("yesno", "when") and llm is not None:
-        origin = now.replace(hour=0, minute=0, second=0, microsecond=0)
-        sec = diary.seconds(origin)
-        qq = Question("ask", "", "medicine" if medicine else "", "", kind, q, (end - origin).total_seconds(), (start - origin).total_seconds(), "")
-        r = engram(qq, sec, sec.rows, llm, text_embedder, cov=True, origin=origin)
-        _, hits = engram_context(qq, sec.rows, text_embedder, MAX_ROWS)
-        out = {"answer": say(r, origin), "lines": hits[:5], "mode": "engram", "verdict": r["answer"], "rule": r["rule"]}
+        out = engram_answer(q, kind, p, came_on, diary, llm, now, text_embedder, medicine)
+        if kind == "when" and not p.said and out["verdict"] in ("no", "cant_tell") and not out.pop("seen"):
+            out = earlier(q, out, diary, llm, now, text_embedder)
+        out.pop("seen", None)
     if out is None and kind == "yesno" and llm is None:
-        out = state_answer(q, rows)                     # no language model: "did I close the fridge?" from the diary
+        out = state_answer(q, rows, now)                # no language model: "did I close the fridge?" from the diary
     if out is None:
-        out = free_answer(q, rows, said, diary, now, llm, text_embedder)
+        out = free_answer(q, rows, p.words, diary, now, llm, text_embedder)
     if medicine and kind != "what" and out["mode"] != "state" and out.get("verdict") != "yes" and PILL_BOX not in out["answer"]:
         out["answer"] = out["answer"].rstrip() + " " + PILL_BOX         # a count or a "last time" can miss a tablet too
     if q != question:
@@ -299,12 +334,45 @@ def ask(question: str, diary: Diary, llm=None, now: datetime | None = None, text
     return out
 
 
+def rows_between(diary: Diary, start: datetime, end: datetime) -> list[dict]:
+    return [r for r in diary.rows if r["ts_end"] >= start and r["ts_start"] < end]
+
+
+def engram_answer(q: str, kind: str, p: Period, came_on: datetime | None, diary: Diary, llm, now: datetime, text_embedder,
+                  medicine: bool, cov: bool = True) -> dict:
+    """Yes/no and "when": the paper's Mnemo (query/coverage_qa.py) about the period p. "seen": it gives a time."""
+    origin = p.start.replace(hour=0, minute=0, second=0, microsecond=0)
+    end = p.end - timedelta(seconds=1) if p.end == p.end.replace(hour=0, minute=0, second=0, microsecond=0) else p.end
+    sec = diary.seconds(origin)
+    qq = Question("ask", "", "medicine" if medicine else "", "", kind, q, (end - origin).total_seconds(),
+                  (p.start - origin).total_seconds(), "")
+    r = engram(qq, sec, sec.rows, llm, text_embedder, cov=cov, origin=origin, day=day_words(p.start, now).strip())
+    _, hits = engram_context(qq, sec.rows, text_embedder, MAX_ROWS)
+    return {"answer": say(r, origin, now, came_on), "lines": hits[:5], "mode": "engram", "verdict": r["answer"],
+            "rule": r["rule"], "seen": origin + timedelta(seconds=r["t"]) if "t" in r else None}
+
+
+def earlier(q: str, out: dict, diary: Diary, llm, now: datetime, text_embedder) -> dict:
+    """"When did I last ...?", not seen today: the last time in the 7 days before, said after today's answer. The
+    verdict stays today's."""
+    day0 = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    if not any(r.get("verb") for r in rows_between(diary, day0 - LOOK_BACK, day0)):
+        return out
+    before = engram_answer(q, "when", Period(day0 - LOOK_BACK, day0, "the 7 days before"), None, diary, llm, now, text_embedder,
+                           False, cov=False)
+    if before["verdict"] != "time":
+        return out
+    t = before["seen"]
+    return dict(out, answer=f"{out['answer'].rstrip()} Before today, I last saw it at {t:%H:%M:%S}{day_words(t, now)}.",
+                lines=(before["lines"] + out["lines"])[:5])
+
+
 def free_answer(question: str, rows: list[dict], words: str, diary: Diary, now: datetime, llm=None,
                 text_embedder=None) -> dict:
     """'Where did I leave my glasses?': the diary lines search finds, and the model answers in a few words. Without
     a language model, the matching lines themselves."""
     if not rows and words == "today":                     # nothing today: look back a week
-        words, start = "the last 7 days", now - timedelta(days=7)
+        words, start = "the last 7 days", now - LOOK_BACK
         rows = [r for r in diary.rows if r["ts_end"] >= start and r["ts_start"] < now]
     if not rows:
         return {"answer": f"I have no records for {words}.", "lines": [], "mode": "none"}
@@ -314,7 +382,7 @@ def free_answer(question: str, rows: list[dict], words: str, diary: Diary, now: 
             return {"answer": f"I didn't see that in my records ({len(rows)} entries {words}).", "lines": [], "mode": "search"}
         top = sorted(hits[:5], key=lambda r: r["ts_start"])
         text = "Matching records:\n" + "\n".join(
-            f"- {fmt_time(r['ts_start'])}: {' '.join(x for x in (r['verb'], r['object']) if x)}"
+            f"- {fmt_time(r['ts_start'])}{day_words(r['ts_start'], now)}: {' '.join(x for x in (r['verb'], r['object']) if x)}"
             + (f" ({r['where'] or r['place']})" if (r.get('where') or r.get('place')) else "") for r in top)
         return {"answer": text, "lines": top, "mode": "search"}
     from search.rank import hybrid
@@ -323,5 +391,5 @@ def free_answer(question: str, rows: list[dict], words: str, diary: Diary, now: 
             for r in rows if r.get("verb") or r.get("seen")]                  # as search.engine.Searcher
     hits = hybrid(text=text_embedder)(cand, question, FREE_LINES) if cand else []
     context = sorted(hits or rows[-FREE_LINES:], key=lambda r: r["ts_start"])
-    prompt = FREE_PROMPT.format(period=words, log="\n".join(fmt_row(r) for r in context), question=question)
+    prompt = FREE_PROMPT.format(period=words, log="\n".join(dated(context, now)), question=question)
     return {"answer": llm.chat(prompt).strip(), "lines": context, "mode": "free"}

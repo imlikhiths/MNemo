@@ -1,7 +1,7 @@
 # query/llm_qa.py
 # STAGE 2: action log → answer.
 #
-# 1. Pick the time range from the question ("today", "yesterday", "this morning", ...).
+# 1. Pick the time range from the question ("today", "after 9:12", "last night", ...: query/time_phrases.py).
 # 2. Find the log rows that match the question's words (with simple synonyms: shut = close,
 #    fridge = refrigerator, kept = put, tablets = medicine, ...).
 # 3. A language model answers using ONLY those rows, with times, and says "I didn't see that"
@@ -12,6 +12,7 @@ import re
 from datetime import datetime, timedelta
 
 import config as C
+from query.time_phrases import read
 
 STOP = set("""a an the i me my mine we our you your he she it its they them is are was were be been am do does did
 done have has had to of in on at by for from with and or but not no yes what when where which who whom how
@@ -53,22 +54,9 @@ def norm_tokens(text: str | None) -> set[str]:
 
 
 def time_range(question: str, now: datetime) -> tuple[datetime, datetime, str]:
-    q = question.lower()
-    day0 = now.replace(hour=0, minute=0, second=0, microsecond=0)
-    if "yesterday" in q:
-        return day0 - timedelta(days=1), day0, "yesterday"
-    if "this morning" in q:
-        return day0, min(now, day0 + timedelta(hours=12)), "this morning"
-    if re.search(r"\b(tonight|this evening)\b", q):
-        return day0 + timedelta(hours=17), now, "this evening"
-    m = re.search(r"\blast (\d+) (minute|hour)s?\b", q)
-    if m:
-        n = int(m.group(1))
-        delta = timedelta(minutes=n) if m.group(2) == "minute" else timedelta(hours=n)
-        return now - delta, now, f"in the last {n} {m.group(2)}s"
-    if "last hour" in q:
-        return now - timedelta(hours=1), now, "in the last hour"
-    return day0, now, "today"
+    """(start, end, words) of the period the question asks about (query/time_phrases.py)."""
+    p = read(question, now)
+    return p.start, p.end, p.words
 
 
 def fmt_time(ts: datetime) -> str:

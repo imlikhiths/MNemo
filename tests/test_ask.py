@@ -161,3 +161,86 @@ def test_counting_matches_every_form_of_the_verb():
               "How many times have I pressed the button?", "How many times have I stirred the soup?"):
         a = count_answer(q, rows, "today")
         assert a and len(a["lines"]) == 1, q
+
+
+# ── other days (TODO A5) ──
+
+YDAY = DAY - timedelta(days=1)
+
+
+def _on(day, h, m, s, verb, obj):
+    r = _row(h, m, s, verb, obj)
+    shift = day - DAY
+    return dict(r, ts_start=r["ts_start"] + shift, ts_end=r["ts_end"] + shift)
+
+
+WEEK = [_on(DAY - timedelta(days=3), 19, 2, 11, "eats", "fish"), _on(YDAY, 9, 0, 0, "drinks", "tea"),
+        _on(YDAY, 21, 10, 0, "turns on", "stove"), _on(YDAY, 21, 30, 5, "drinks", "water")] + ROWS
+WEEK_ON = [(d.replace(hour=8), d.replace(hour=23)) for d in (DAY - timedelta(days=3), YDAY)] + ON
+
+
+def test_kinds_with_a_time_in_front():
+    for q in ("In the last 10 minutes, did I close the fridge?", "Last night, did I lock the door?", "On Monday did I cook?",
+              "Yesterday after 5 pm, did I eat?"):
+        assert kind_of(q) == "yesno", q
+    assert kind_of("In which drawer did I put the keys?") == "what" and kind_of("In the last hour, what did I do?") == "what"
+    assert kind_of("Around what time did I eat?") == "when" and kind_of("Yesterday, when did I eat?") == "when"
+
+
+def test_a_question_about_yesterday_reads_yesterdays_lines_and_says_so():
+    now = DAY.replace(hour=9, minute=40)
+    llm = LLM("YES. You drank tea at 09:00:00.")
+    r = ask("Did I drink tea yesterday?", Diary(WEEK, WEEK_ON), llm, now)
+    assert r["verdict"] == "yes" and "LOG (yesterday, 08:00:00 to 23:59:59)" in llm.prompts[0]
+    assert "tea" in llm.prompts[0] and "cup" not in llm.prompts[0]
+    r = ask("When did I last drink yesterday?", Diary(WEEK, WEEK_ON), LLM("21:30:05 - water"), now)
+    assert r["verdict"] == "cant_tell" and "I saw it at 21:30:05 yesterday, but the camera was off" in r["answer"]   # from 23:00
+    r = ask("When did I last drink yesterday?", Diary(WEEK, [(YDAY, DAY)]), LLM("21:30:05 - water"), now)
+    assert r["verdict"] == "time" and r["answer"].startswith("At 21:30:05 yesterday. ")
+    today = LLM("YES")
+    ask("Did I drink tea today?", Diary(WEEK, WEEK_ON), today, now)
+    assert "LOG (09:00:00 to 09:40:00)" in today.prompts[0]                           # today: the paper's prompt
+
+
+def test_a_period_of_several_days_shows_the_day_in_every_line_and_the_time_lands_on_its_day():
+    now = DAY.replace(hour=9, minute=40)
+    llm = LLM("19:02:11 - you ate fish")
+    r = ask("When did I last eat fish this week?", Diary(WEEK, WEEK_ON), llm, now)
+    assert "Wed 09 Dec 19:02:11-19:02:15 | eats fish" in llm.prompts[0] and "to Sat 12 Dec 09:40:00" in llm.prompts[0]
+    assert "I saw it at 19:02:11 on Wednesday (9 December)" in r["answer"] and r["verdict"] == "cant_tell"     # nights unfilmed
+    r = ask("When did I drink last night?", Diary(WEEK, [(YDAY, DAY.replace(hour=10))]), LLM("Fri 11 Dec 21:30:05 - water"), now)
+    assert r["verdict"] == "time" and r["answer"].startswith("At 21:30:05 yesterday")                  # all filmed
+
+
+def test_last_time_looks_back_a_week_when_not_today():
+    now = DAY.replace(hour=9, minute=40)
+
+    class Two(LLM):
+        def chat(self, prompt, max_new_tokens=60):
+            self.prompts.append(prompt)
+            return "19:02:11 - fish" if "fish |" in prompt or "eats fish" in prompt else "NO"
+    llm = Two("")
+    r = ask("When did I last eat fish?", Diary(WEEK, WEEK_ON), llm, now)
+    assert r["verdict"] == "no" and len(llm.prompts) == 2                             # the verdict stays today's
+    assert r["answer"].endswith("Before today, I last saw it at 19:02:11 on Wednesday (9 December).")
+    one = LLM("NO")
+    ask("When did I last eat fish?", Diary(ROWS, ON), one, now)
+    assert len(one.prompts) == 1                                                       # no older lines: asked once
+
+
+def test_is_it_still_on_remembers_last_night():
+    now = DAY.replace(hour=9, minute=40)
+    r = ask("Is the stove still on?", Diary(WEEK, WEEK_ON), None, now)
+    assert r["verdict"] == "yes" and "9:10:00 PM yesterday" in r["answer"]
+
+
+def test_a_no_about_today_says_when_the_camera_came_on_late():
+    now = DAY.replace(hour=15, minute=30)
+    late = [(DAY.replace(hour=14), now)]
+    assert "(the camera came on at 14:00)" in ask("Did I sing today?", Diary(ROWS, late), LLM("NO"), now)["answer"]
+    assert "camera came on" not in ask("Did I sing?", Diary(ROWS, [(DAY.replace(hour=9), now)]), LLM("NO"), now)["answer"]
+
+
+def test_counts_over_several_days_name_the_day():
+    r = ask("How many times did I drink tea or water this week?", Diary(WEEK, WEEK_ON), None, DAY.replace(hour=9, minute=40))
+    assert r["mode"] == "count" and "this week" in r["answer"] and "Fri 9:00:00 AM" in r["answer"]

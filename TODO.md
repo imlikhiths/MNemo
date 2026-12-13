@@ -1,6 +1,6 @@
 # Mnemo: development tracker
 
-This is the single list of what is done, what comes next and what counts as finished. Last updated: **12 December 2026**.
+This is the single list of what is done, what comes next and what counts as finished. Last updated: **13 December 2026**.
 
 **Rules**
 - We follow "The path" from top to bottom, one task at a time.
@@ -147,6 +147,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **A5. Understand times in questions** `P1` `with the team`
   - **What:** Mnemo reads "today", "yesterday" and "this morning", but not "after 9:12", "last night" or "on Monday". It then searches the whole day. A new `query/time_phrases.py` reads them.
   - **Done when:** it passes its 60 test questions, the app and the evaluation use it, and the share of the 150 phrases (H4) read exactly right is measured.
+  - **Built (13 Dec); only the H4 measurement is left.** `query/time_phrases.py` reads clock times ("after half past nine", "between 9 and 10"), days and dates ("on Monday", "last week", "on 10 December"), parts of the day ("last night"), "2 hours ago" and meals ("after lunch", placed by the eating lines of the diary). It passes 79 test questions with a time and 14 that only look as if they had one ("one by one", "set the table for dinner"). The app and the evaluation use it (plan A0.18). Also new: "Is the stove still on?" remembers last night, and "When did I last eat fish?" names an earlier day when it was not today. The paper's prompts are unchanged, letter for letter (1,092 of 1,092 against the code of the Kaggle run).
+  - **For H4:** the person who notes the times uses the table at the top of `query/time_phrases.py`.
 
 - [x] **A6. Answers are judged by meaning and facts, not by wording** `P1` (before E4) — Done 12 Dec
   - **What:** Mnemo has no prepared questions or answers. It builds each answer from the diary, so its words will differ from ours. The rules are in the evaluation plan (A0.2). Yes, no, can't tell and times are read from the answer automatically. "Where" and "what" answers are judged by people (H5).
@@ -318,6 +320,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
+- **13 Dec 2026:** A5 built: Mnemo reads times such as "after lunch", "last night" and "on Monday" (`query/time_phrases.py`, plan A0.18). The box stays open until the 150 phrases of H4 are there to measure it.
 - **12 Dec 2026 (late):** Medicine answers fixed (plan A0.17): Mnemo no longer says a plain "no" about medicine, because A6's change had made it confidently wrong there (15% to 38% of medicine questions, now 2.5%). Counting questions now match every form of a verb ("close" / "closes"). The app's branch `shared-answers` is on GitHub, not merged.
 - **12 Dec 2026 (night):** A2 done: the app and the paper answer with one module (`query/ask.py`, plan A0.16). Every validation question typed into it gives the paper's prompt and verdict (1,092 of 1,092). Three faults in reading typed questions were found and fixed on the way ("after" was corrected to "water", among others).
 - **12 Dec 2026 (evening):** A6 done: Mnemo gives the same verdict to both wordings of a question in 93% of cases (was 82%). Its language model only reads the diary now; "can't tell" comes from the camera-off rule alone, which therefore moved from 20% to 30% unfilmed (plan A0.15). Validation: as often right as Qwen asked directly (60% each, without medicine), clearly better than captions; fewer confident mistakes than both, but not clearly fewer than Qwen asked directly.
