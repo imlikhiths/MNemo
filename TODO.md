@@ -260,6 +260,11 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **What:** on a phone we already own. No recording and nothing to buy.
   - **Done when:** its speed and memory use are in the V2 table.
 
+- [ ] **V4. Upright videos are too slow for live use** `P2` (after E4)
+  - **What:** found on 13 December from the saved validation run. Upright (phone-style) video costs 1.16 GPU seconds per second of video, wide video 0.53. Watched live, a 93-minute upright recording ends 14 minutes behind; wide kitchen recordings stay about 37 seconds behind. The reason: pictures are made 448 wide whatever their height, so an upright one has 3.2 times as many pixels (`modules/vlm_logger.py`, `video_batch`). The second reason for delay: eight moments are described together and wait for the longest answer.
+  - **Not before the final test:** the picture size is frozen (A1). The delay itself does not change any answer of the study.
+  - **Done when:** with a limit on the whole picture instead of its width, upright video is faster than real time and the validation diary is not clearly worse.
+
 ## APP. The Mnemo app (`software` repository)
 
 - [ ] **APP1. Use the better prompt** `P1` (after D1, D2)
@@ -334,6 +339,19 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | 7. Search not tested | A4, A5 |
 | 8. Privacy | APP3, W2 |
 | Smaller points | W1, W2, S4 |
+
+## Questions of the guide (meeting, answered in a PDF on 13 December)
+
+| Question | State | Tasks |
+|---|---|---|
+| Delay: how much, where and why it fails | answered on validation; upright video open | V4, S2 |
+| Target users; serious cases | answered; medicine and alerts open | I3, S3 |
+| Robot | checked on paper only: the prompt and the small models would have to change | a small trial after E4, outside the paper |
+| Demonstration at Avishkar | plan: recorded video, live questions; the event's rules are needed | APP1, APP2 |
+| Systems that store video; work that supports ours | answered from the papers' summaries | W3 |
+| More questions | 827 ready, 200 by the team | H1, H4 |
+| SDGs | 3 (main), 9 and 10 | W2 |
+| One environment | proposed: the home, with the kitchen and the place where people eat | guide's decision, W2 |
 
 ## Log
 
