@@ -1,7 +1,9 @@
 # evaluation/recording.py: sessions, simulated camera-off blocks, frames in session time, windows.
 import cv2
 import numpy as np
+import pytest
 
+from evaluation.jobs import load_set
 from evaluation.recording import (Part, Recording, _subtract, after_off, frames, load_recording, recorded_to_session,
                                windows)
 
@@ -65,6 +67,49 @@ def test_load_epic_clip_maps_video_time(tmp_path):
     rec = load_recording(entry, {"epic": str(tmp_path)})
     assert rec.id == "epic_P02_02_w124" and rec.to_session("P02_02", 130.0) == 6.0
     assert rec.to_session("P02_02", 10.0) is None
+
+
+def test_a_video_that_ends_too_early_is_an_error(tmp_path):
+    a = _video(tmp_path / "a.mp4", 6)
+    assert len(list(frames(_rec([Part("a", a, 0, 6.5, 0)], 6.5), fps=2))) == 12          # half a second short: fine
+    for parts, off in (([Part("a", a, 0, 20, 0)], []), ([Part("a", a, 0, 20, 0)], [(5.0, 12.0)])):
+        with pytest.raises(ValueError, match="ends after 6 s, 20 s are needed"):
+            list(frames(_rec(parts, 20, off), fps=2))
+
+
+def test_the_length_of_a_home_video_is_known_without_the_video():
+    adl = load_set("adl_sessions")
+    recs = [load_recording(e, gaps=True) for e in adl]
+    assert len(recs) == 20 and all(490 < r.timeline_s < 3801 for r in recs)
+    first = load_recording(adl[0], {"adl": "/videos"})
+    assert (first.timeline_s, first.parts[0].file, first.parts[0].piece) == (1795.2935, "/videos/videos/P_01.MP4", "P_01")
+    assert load_recording(dict(adl[0], length_s=60.0)).timeline_s == 60.0                 # a shortened one, for a try
+
+
+def test_every_part_knows_its_file_in_every_set():
+    clip, session, home = load_set("epic_test_clips")[0], load_set("epic_sessions")[0], load_set("charades_sessions")[0]
+    assert load_recording(clip).parts[0].piece == clip["name"]
+    assert load_recording(home).parts[0].piece == home["parts"][0]["video"]
+    for e, root in ((clip, "epic"), (session, "epic")):
+        for rec in (load_recording(e, {root: "/v"}), load_recording(e, {root: "/v"}, gaps=True)):
+            assert all(p.file.endswith(f"/{p.piece}.mp4") for p in rec.visible)
+
+
+def test_the_detector_reads_pieces_of_kitchen_videos_in_session_time(tmp_path):
+    from evaluation.gate_g1 import window_scores
+
+    class Echo:                                                       # its score is the number in the picture
+        def predict(self, f):
+            return f[:, :1]
+    from model.train_small import PICTURE_SCALE
+    clips = [e for e in load_set("epic_test_clips")]
+    entry = next(e for e in clips if sum(x["video"] == e["video"] for x in clips) > 1)   # two clips of one video
+    t = np.arange(0, 60, 0.5)
+    vec = np.zeros((len(t), 4), np.float32)
+    vec[:, 0] = (t // 4) / PICTURE_SCALE / 100
+    np.savez(tmp_path / f"{entry['name']}.npz", t=t, vec=vec)
+    got = window_scores(Echo(), load_recording(entry), str(tmp_path))
+    assert sorted(got) == list(range(15)) and all(abs(v - k / 100) < 1e-4 for k, v in got.items())
 
 
 def test_test_video_frames_are_distinguishable(tmp_path):

@@ -36,11 +36,11 @@ def window_scores(model, rec, folder: str) -> dict[int, float]:
     from model.train_small import picture_features
     out: dict[int, float] = {}
     for p in rec.visible:
-        t, f = picture_features(os.path.join(folder, f"{p.video}.npz"))
+        t, f = picture_features(os.path.join(folder, f"{p.piece}.npz"))             # t: seconds in the file
         sel = (t >= p.file_from) & (t < p.file_to)
         if not sel.any():
             continue
-        ts = np.array([p.session_time(x) for x in t[sel]])
+        ts = p.at + (t[sel].astype(float) - p.file_from)
         for k, v in zip((ts // WINDOW_S).astype(int), model.predict(f[sel]).max(axis=1)):
             out[int(k)] = max(out.get(int(k), 0.0), float(v))
     return out
@@ -91,7 +91,7 @@ def main():
     recs = [load_recording(s) for s in load_set("charades_sessions") if s["role"] == "val"]
     scores, events, kinds = [], [], []
     for rec in recs:
-        missing = [p.video for p in rec.visible if not os.path.exists(os.path.join(a.pictures, f"{p.video}.npz"))]
+        missing = [p.piece for p in rec.visible if not os.path.exists(os.path.join(a.pictures, f"{p.piece}.npz"))]
         assert not missing, f"{rec.id}: no picture features for {missing[:3]}"
         evs = [e for e in charades_events(rec, a.charades_ann) if e.kind]
         scores.append(window_scores(model, rec, a.pictures))

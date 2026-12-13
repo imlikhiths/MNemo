@@ -3,13 +3,14 @@
 #
 #   python -m evaluation.run_answers --jobs evaluation/jobs/val-answers.json --diaries DIR --roots roots.json --out OUT
 #
-#   engram   the diary lines that search finds → the language model; each question in both of its wordings
-#   llovi    all caption lines of the asked period → the same language model
-#   direct   Qwen looks at pictures of the asked period
+#   engram          the diary lines that search finds → the language model; each question in both of its wordings
+#   engram-chosen   the same from the diary of the moments our small models choose (job["chosen"], evaluation/window_choice.py)
+#   llovi           all caption lines of the asked period → the same language model
+#   direct          Qwen looks at pictures of the asked period
 #
-# What does not fit on the GPU is made smaller and the size that fits is kept from then on (gate G3): fewer pictures for
-# "direct", half as many caption characters for "llovi". A job that fails anyway is left for the next run, and the
-# other jobs go on.
+# The sizes are fixed before the run (amendment A0.9, evaluation/qa_baselines.py). Should one question not fit on the
+# GPU all the same, it alone is asked with fewer pictures or captions ("frames" / "chars" of the answer say how many);
+# the next question starts at the full size again. A job that fails anyway is left for the next run, and the others go on.
 #
 # "Can't tell" is a fixed rule applied to these saved answers afterwards, on the laptop (query/coverage_qa.py), so no GPU
 # run has to be repeated when the rule or the intake detector changes. The truth is not in the job file.
@@ -25,16 +26,18 @@ import time
 import traceback
 
 from evaluation.diary_runner import diary_rows, gpu_name
+from evaluation.freeze import stop_unless_frozen
 from evaluation.jobs import claim, rec_id, share
-from evaluation.qa_baselines import LLOVI_MAX_CHARS, Shots, direct, llovi_prompt
+from evaluation.qa_baselines import LLOVI_MAX_CHARS, PICTURES, Shots, direct, llovi_prompt
 from evaluation.questions import Question
 from evaluation.recording import load_recording
+from evaluation.window_choice import chosen_diary
 from query.coverage_qa import engram_prompt, parse
 from tools.version import made_with
 
-SYSTEMS = ("engram", "llovi", "direct")
-DIARY = {"engram": "states", "llovi": "captions"}          # whose diary a system reads (evaluation/jobs.py)
-FRAME_COUNTS = (96, 64, 48, 32)                            # gate G3: the largest that fits on the GPU
+SYSTEMS = ("engram", "llovi", "direct")                    # engram-chosen needs jobs with "chosen"
+DIARY = {"engram": "states", "engram-chosen": "states", "llovi": "captions"}    # whose diary a system reads (evaluation/jobs.py)
+FEWER = (64, 48, 32, 24, 16)                               # "direct", when a question does not fit on the GPU
 MAX_TOKENS = 60
 TOGETHER = 4
 MIN_LLOVI_CHARS = 5_000
@@ -100,44 +103,47 @@ def _free_memory():
 def answer_llovi(questions: list[Question], rows: list[dict], model,
                  max_chars: int = LLOVI_MAX_CHARS) -> tuple[list[dict], int]:
     """All caption lines of the asked period, one question at a time (long prompts: nothing is padded).
-    → (answers, characters that fit). A prompt too long for the GPU: half as many characters from then on."""
-    oom, out = _out_of_memory(), []
+    → (answers, the smallest limit used). A prompt too long for the GPU: half as many characters for this question."""
+    oom, out, smallest = _out_of_memory(), [], max_chars
     for q in questions:
+        chars = max_chars
         while True:
-            p, n = llovi_prompt(q, rows, max_chars)
+            p, n = llovi_prompt(q, rows, chars)
             t0 = time.time()
             try:
                 raw = model.chats([p], max_new_tokens=MAX_TOKENS)[0]
                 break
             except oom:
-                if max_chars // 2 < MIN_LLOVI_CHARS:
+                if chars // 2 < MIN_LLOVI_CHARS:
                     raise
-                max_chars //= 2
-                print(f"  the caption lines do not fit on the GPU, using at most {max_chars:,} characters", flush=True)
+                chars //= 2
+                smallest = min(smallest, chars)
+                print(f"  {q.id}: the caption lines do not fit on the GPU, using at most {chars:,} characters", flush=True)
             _free_memory()                                    # outside "except", so that the failed try is freed first
         out.append({"id": q.id, "wording": 0, "raw": raw, "lines": n, "chars": len(p),
                     "seconds": round(time.time() - t0, 2), **parse(raw, q.kind)})
-    return out, max_chars
+    return out, smallest
 
 
-def answer_pictures(questions: list[Question], rec, model, frames: int) -> tuple[list[dict], int]:
-    """→ (answers, number of pictures per question). Too many for the GPU: the next smaller number is used from then on."""
+def answer_pictures(questions: list[Question], rec, model) -> tuple[list[dict], int]:
+    """→ (answers, the most pictures a question got). Too many for the GPU: fewer for this question only."""
     oom, shots, out = _out_of_memory(), Shots(rec), []
     for q in questions:
+        frames = PICTURES
         while True:
             t0 = time.time()
             try:
                 a = direct(q, shots, model, frames)
                 break
             except oom:
-                smaller = [n for n in FRAME_COUNTS if n < frames]
+                smaller = [n for n in FEWER if n < frames]
                 if not smaller:
                     raise
-                print(f"  {frames} pictures do not fit on the GPU, using {smaller[0]}", flush=True)
+                print(f"  {q.id}: the pictures do not fit on the GPU, using at most {smaller[0]}", flush=True)
                 frames = smaller[0]
             _free_memory()                                    # outside "except", so that the failed try is freed first
         out.append({"id": q.id, "seconds": round(time.time() - t0, 2), **a})
-    return out, frames
+    return out, max((a["frames"] for a in out), default=0)
 
 
 def _reset_peak():
@@ -159,9 +165,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--share", default="0/1", help="i/n: this run is number i of n that share the recordings")
     ap.add_argument("--claims", help="folder shared by the GPUs of one machine: each takes the next job when it is free")
-    ap.add_argument("--systems", default=",".join(SYSTEMS))
-    ap.add_argument("--frames", type=int, default=FRAME_COUNTS[0], help="pictures per question for 'direct'")
-    ap.add_argument("--llovi-chars", type=int, default=LLOVI_MAX_CHARS, help="caption characters per question for 'llovi'")
+    ap.add_argument("--systems", help="default: those the job file names, or engram, llovi and direct")
     ap.add_argument("--together", type=int, default=TOGETHER, help="questions answered in one go")
     ap.add_argument("--model", default="Qwen/Qwen3-VL-4B-Instruct")
     ap.add_argument("--fake", action="store_true", help="dry run without a GPU: a fake model answers everything")
@@ -169,11 +173,13 @@ def main():
     a = ap.parse_args()
     os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")     # before the first GPU memory
     with open(a.jobs) as f:
-        jobs = json.load(f)["jobs"]
+        spec = json.load(f)
+    jobs, systems = spec["jobs"], a.systems.split(",") if a.systems else spec.get("systems", list(SYSTEMS))
+    stop_unless_frozen(jobs)
     with open(a.roots) as f:
         roots = json.load(f)
     mine = share(jobs, *map(int, a.share.split("/")))
-    todo = [(s, j) for j in sorted(jobs, key=lambda j: -len(j["questions"])) for s in a.systems.split(",")
+    todo = [(s, j) for j in sorted(jobs, key=lambda j: -len(j["questions"])) for s in systems
             if rec_id(j["rec"]) in mine and not os.path.exists(out_path(a.out, s, j))]
     made = made_with()
     print(f"{len(todo)} to run in share {a.share} on {gpu_name()} | {made}", flush=True)
@@ -183,7 +189,7 @@ def main():
         from modules.text_embed import TextEmbedder
         from modules.vlm_logger import VLMDescriber
         model, embedder = VLMDescriber(model_id=a.model), TextEmbedder(device="cpu")
-    t_start, frames, chars, failed = time.time(), a.frames, a.llovi_chars, 0
+    t_start, failed = time.time(), 0
     mine_now = ((s, j) for s, j in todo if not a.claims or claim(a.claims, os.path.relpath(out_path(a.out, s, j), a.out)))
     for k, (system, job) in enumerate(mine_now, 1):
         if a.deadline_min is not None and (time.time() - t_start) / 60 > a.deadline_min:
@@ -191,24 +197,25 @@ def main():
             break
         qs = [Question(**dict(q, truth="", events=[])) for q in job["questions"]]
         name = f"{system:>7s} {rec_id(job['rec'])}{' (gaps)' if job['gaps'] else ''}"
-        t0 = time.time()
+        t0, frames, chars = time.time(), None, None
         _reset_peak()
         try:
             if system == "direct":
                 rec = load_recording(job["rec"], roots, gaps=job["gaps"])
-                answers, frames = answer_pictures(qs, rec, model, frames)
+                answers, frames = answer_pictures(qs, rec, model)
             else:
                 path = os.path.join(a.diaries, "diaries", DIARY[system], f"{rec_id(job['rec'])}__nogap.json")
                 if not os.path.exists(path):
                     print(f"  [{k}] {name}: MISSING DIARY {path}", flush=True)
                     continue
                 with open(path) as f:
-                    rows = diary_rows(json.load(f))
+                    diary = json.load(f)
+                rows = chosen_diary(diary, job["chosen"]) if system == "engram-chosen" else diary_rows(diary)
                 if job["gaps"]:                                       # lines from windows that were not filmed are left out
                     off = load_recording(job["rec"], gaps=True).off_intervals()
                     rows = [r for r in rows if not any(r["t"] < b and x < r["t_end"] for x, b in off)]
                 if system == "llovi":
-                    answers, chars = answer_llovi(qs, rows, model, chars)
+                    answers, chars = answer_llovi(qs, rows, model)
                 else:
                     answers = answer_text(system, qs, rows, model, embedder, a.together)
         except Exception as e:                                        # the other jobs go on; the next run repeats this one
@@ -220,10 +227,9 @@ def main():
         path = out_path(a.out, system, job)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         stats = {"answers": len(answers), "seconds": round(time.time() - t0, 1), "gpu": gpu_name(),
-                 "readable": sum(x["parsed"] for x in answers), "frames": frames if system == "direct" else None,
-                 "chars": chars if system == "llovi" else None, "peak_gb": _peak_gb()}
+                 "readable": sum(x["parsed"] for x in answers), "frames": frames, "chars": chars, "peak_gb": _peak_gb()}
         with open(path + ".part", "w") as f:
-            json.dump({"job": {x: job[x] for x in job if x != "questions"}, "model": a.model, "answers": answers,
+            json.dump({"job": {x: job[x] for x in job if x not in ("questions", "chosen")}, "model": a.model, "answers": answers,
                        "stats": stats, "made_with": made}, f)
         os.replace(path + ".part", path)
         print(f"  [{k}] {name}: {stats['answers']} answers, {stats['readable']} readable, {stats['seconds']:.0f} s, "

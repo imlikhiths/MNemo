@@ -16,6 +16,7 @@ import time
 import traceback
 
 from evaluation.diary_runner import PromptCache, gpu_name, rows_to_json, run_diary, windows_to_json
+from evaluation.freeze import stop_unless_frozen
 from evaluation.jobs import claim, describer_of, largest_first, rec_id, share
 from evaluation.recording import load_recording
 from tools.version import made_with
@@ -52,6 +53,7 @@ def main():
     a = ap.parse_args()
     with open(a.jobs) as f:
         jobs = json.load(f)["jobs"]
+    stop_unless_frozen(jobs)
     with open(a.roots) as f:
         roots = json.load(f)
     mine = share(jobs, *map(int, a.share.split("/")))

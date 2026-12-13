@@ -52,7 +52,23 @@ def test_the_job_file_holds_no_truth():
     assert {j["gaps"] for j in jobs} == {False, True}
 
 
-def test_captions_too_long_for_the_gpu_are_halved_and_the_size_is_kept():
+def test_the_rehearsal_asks_the_same_questions_and_names_its_systems_and_windows():
+    import json
+
+    from evaluation.jobs import SYSTEMS as NAMED
+    from evaluation.run_answers import DIARY
+    with open("evaluation/jobs/val-answers.json") as f:
+        val = json.load(f)
+    with open("evaluation/jobs/val-rehearsal.json") as f:
+        again = json.load(f)
+    assert val["systems"] == NAMED["val-answers"] and again["systems"] == ["engram-chosen", "direct"]
+    assert all(s in DIARY or s == "direct" for s in val["systems"] + again["systems"])
+    assert [{k: v for k, v in j.items() if k != "chosen"} for j in again["jobs"]] == val["jobs"]
+    for j in again["jobs"]:
+        assert j["chosen"] and j["chosen"] == sorted(set(j["chosen"]))
+
+
+def test_captions_too_long_for_the_gpu_are_halved_for_that_question_only():
     import torch
 
     from evaluation.run_answers import answer_llovi
@@ -64,8 +80,36 @@ def test_captions_too_long_for_the_gpu_are_halved_and_the_size_is_kept():
             return super().chats(prompts, max_new_tokens)
 
     rows = [_row(t) for t in range(0, 1800, 4)] * 6                       # about 50,000 characters of captions
-    answers, chars = answer_llovi([_q(), _q()], rows, Small(), max_chars=80_000)
-    assert chars == 20_000 and all(a["chars"] < 30_000 for a in answers) and len(answers) == 2
+    short = _q()
+    short.asked_at = 300.0                                                  # about 23,000 characters: fits as it is
+    answers, smallest = answer_llovi([_q(), short], rows, Small())
+    assert smallest == 20_000 and answers[0]["chars"] < 21_000 < answers[1]["chars"] < 30_000
+
+
+def _shots(shape, n=400):
+    import cv2
+    shots = Shots.__new__(Shots)
+    shots.items = [(t / 2, cv2.imencode(".jpg", np.zeros((*shape, 3), np.uint8))[1]) for t in range(n)]
+    return shots
+
+
+def test_direct_gets_96_pictures_or_48_upright_ones_whatever_came_before(monkeypatch):
+    import torch
+
+    import evaluation.run_answers as ra
+
+    class Look(FakeModel):
+        def look(self, images, labels, prompt, max_new_tokens=60):
+            if len(images) > 64 and "too big" in prompt:
+                raise torch.OutOfMemoryError
+            return f"NO ({len(images)})"
+    for shape, want in (((8, 14), 96), ((14, 8), 48)):
+        monkeypatch.setattr(ra, "Shots", lambda rec, s=shape: _shots(s))
+        got, most = ra.answer_pictures([_q(), _q()], None, Look())
+        assert [a["frames"] for a in got] == [want, want] and most == want
+    monkeypatch.setattr(ra, "Shots", lambda rec: _shots((8, 14)))
+    got, _ = ra.answer_pictures([_q("too big"), _q()], None, Look())
+    assert [a["frames"] for a in got] == [64, 96]                          # only the question that did not fit gets fewer
 
 
 def test_a_failing_job_leaves_the_others_running(tmp_path, monkeypatch, capsys):
@@ -74,7 +118,8 @@ def test_a_failing_job_leaves_the_others_running(tmp_path, monkeypatch, capsys):
 
     import evaluation.run_answers as ra
     recs = [{"id": f"rec{i}", "dataset": "Charades-Ego"} for i in range(2)]
-    (tmp_path / "jobs.json").write_text(json.dumps({"jobs": [{"rec": r, "gaps": False, "model": "m", "questions": []} for r in recs]}))
+    (tmp_path / "jobs.json").write_text(json.dumps({"systems": ["engram"], "jobs": [
+        {"rec": r, "gaps": False, "model": "m", "questions": []} for r in recs]}))
     (tmp_path / "roots.json").write_text("{}")
     for r in recs:
         (tmp_path / "diaries" / "diaries" / "states").mkdir(parents=True, exist_ok=True)
@@ -89,7 +134,7 @@ def test_a_failing_job_leaves_the_others_running(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(ra, "answer_text", answer)
     monkeypatch.setattr(sys, "argv", ["run_answers", "--jobs", str(tmp_path / "jobs.json"), "--roots",
                                       str(tmp_path / "roots.json"), "--diaries", str(tmp_path / "diaries"),
-                                      "--out", str(tmp_path / "out"), "--systems", "engram", "--fake"])
+                                      "--out", str(tmp_path / "out"), "--fake"])
     ra.main()
     done = sorted(p.name for p in (tmp_path / "out" / "answers" / "engram").iterdir())
     assert len(done) == 1 and "FAILED" in capsys.readouterr().out

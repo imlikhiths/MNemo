@@ -12,14 +12,18 @@
 # v - offset (EPIC clips are cut from longer videos; everything else has offset 0).
 
 import glob
+import json
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 
 import config as C
 
 CLOCK0 = datetime(2026, 11, 2, 9, 0, 0)           # every session starts at 09:00:00
 WINDOW_S = C.VLM_WINDOW_S
+CUT_SHORT_S = 2.0         # a video that ends this much before its stretch is a broken file, not a short recording
+                          # (tools/fetch_epic_sets.py accepted kitchen pieces that are up to 1.5 s short)
+ADL_LENGTHS = os.path.join(C.ROOT, "evaluation", "sets", "adl_lengths.json")      # seconds, from the dataset's own files
 
 
 @dataclass
@@ -30,6 +34,7 @@ class Part:
     file_to: float          # end (exclusive) in file seconds
     at: float               # session time of file_from
     offset: float = 0.0     # video time of file second 0
+    piece: str = ""         # the file's name without its ending: an EPIC video is cut into several pieces
 
     @property
     def length(self) -> float:
@@ -97,12 +102,9 @@ def _find(root: str, name: str) -> str:
     return _INDEX[root][name]
 
 
-def video_seconds(path: str) -> float:
-    import cv2
-    cap = cv2.VideoCapture(path)
-    n, fps = cap.get(cv2.CAP_PROP_FRAME_COUNT), cap.get(cv2.CAP_PROP_FPS) or 30.0
-    cap.release()
-    return n / fps
+def _adl_seconds(video: str) -> float:
+    with open(ADL_LENGTHS) as f:
+        return json.load(f)[video]
 
 
 def _subtract(parts: list[Part], blocks: list[tuple[float, float]]) -> list[Part]:
@@ -122,7 +124,7 @@ def _subtract(parts: list[Part], blocks: list[tuple[float, float]]) -> list[Part
             pieces = nxt
         for s, e in pieces:
             if e - s > 1e-6:
-                out.append(Part(p.video, p.file, p.file_from + (s - p.at), p.file_from + (e - p.at), s, p.offset))
+                out.append(replace(p, file_from=p.file_from + (s - p.at), file_to=p.file_from + (e - p.at), at=s))
     return out
 
 
@@ -145,27 +147,26 @@ def recorded_to_session(parts: list[Part], fractions: list[list[float]]) -> list
 def load_recording(entry: dict, roots: dict | None = None, gaps: bool = False) -> Recording:
     """entry: one item of epic_test_clips / epic_val_clips / epic_train_pieces / epic_sessions / charades_sessions /
     adl_sessions. roots: {"epic": folder with clips/ and sessions/, "charades": folder with <id>.mp4, "adl": ADL folder}.
-    roots=None: without the video files, which is enough for labels, questions and features (an ADL recording then needs
-    "length_s" in its entry, because its length is read from the video)."""
+    roots=None: without the video files, which is enough for labels, questions and features."""
     ds = entry["dataset"]
     if "parts" not in entry and ds == "EPIC-KITCHENS-100":           # one-minute clip or training piece
         folder = "train" if entry["role"] == "train" else "clips"
         parts = [Part(entry["video"], roots and os.path.join(roots["epic"], folder, entry["name"] + ".mp4") or "", 0.0,
-                      entry["length"], 0.0, entry["start"])]
+                      entry["length"], 0.0, entry["start"], entry["name"])]
         timeline, blocks, not_scored = entry["length"], [], []
     elif ds == "EPIC-KITCHENS-100":
         from tools.fetch_epic_sets import part_name
         parts = [Part(p["video"], roots and os.path.join(roots["epic"], "sessions", part_name(p) + ".mp4") or "",
-                      p["from_s"], p["to_s"], p["at_s"]) for p in entry["parts"]]
+                      p["from_s"], p["to_s"], p["at_s"], piece=part_name(p)) for p in entry["parts"]]
         timeline, blocks, not_scored = entry["timeline_s"], entry["camera_off_gaps"], entry["not_scored"]
     elif ds == "Charades-Ego":
-        parts = [Part(p["video"], roots and _find(roots["charades"], p["video"]) or "", p["from_s"], p["to_s"], p["at_s"])
-                 for p in entry["parts"]]
+        parts = [Part(p["video"], roots and _find(roots["charades"], p["video"]) or "", p["from_s"], p["to_s"], p["at_s"],
+                      piece=p["video"]) for p in entry["parts"]]
         timeline, blocks, not_scored = entry["timeline_s"], entry.get("camera_off_gaps", []), []
     elif ds == "ADL":
         path = roots and os.path.join(roots["adl"], "videos", entry["video"]) or ""
-        dur = video_seconds(path) if roots else entry["length_s"]
-        parts = [Part(entry["person"], path, 0.0, dur, 0.0)]
+        dur = entry.get("length_s") or _adl_seconds(entry["video"])
+        parts = [Part(entry["person"], path, 0.0, dur, 0.0, piece=os.path.splitext(entry["video"])[0])]
         timeline, blocks, not_scored = dur, entry["camera_off_gaps"], []
     else:
         raise ValueError(f"unknown dataset {ds}")
@@ -179,7 +180,8 @@ def load_recording(entry: dict, roots: dict | None = None, gaps: bool = False) -
 
 def frames(rec: Recording, fps: float, width: int = C.PROCESS_WIDTH):
     """Frames of the visible footage at `fps`, sampled by time from the start of each visible stretch (as
-    modules.video_source.get_frames does for a whole file). Each file is read once, front to back."""
+    modules.video_source.get_frames does for a whole file). Each file is read once, front to back. A video that ends
+    before its stretch does (a download that was cut off) is an error: its recording must not count as a short one."""
     import cv2
     from modules.types import Frame
     period, index = 1.0 / fps, 0
@@ -222,6 +224,9 @@ def frames(rec: Recording, fps: float, width: int = C.PROCESS_WIDTH):
                 t = cur.at + (tf - cur.file_from)
                 yield Frame(index=index, t=t, ts=rec.clock(t), image=image)
                 index += 1
+            if cur is not None and cur.file_to - (i + 1) / src_fps > CUT_SHORT_S:
+                raise ValueError(f"{group[0].file} ends after {(i + 1) / src_fps:.0f} s, {cur.file_to:.0f} s are needed: "
+                                 "download it again")
         finally:
             cap.release()
 

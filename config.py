@@ -148,6 +148,10 @@ QA_MAX_LOG_LINES = 60         # log lines given to the language model when answe
 
 # Diary search (query/locate.py): keyword + meaning (text embeddings) + image fingerprints (CLIP), fused by rank
 TEXT_EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"   # 22M parameters, Apache 2.0, runs on a CPU
+# The exact version of every public model (a commit on huggingface.co): the test must not get a newer one than validation
+MODEL_VERSIONS = {"Qwen/Qwen3-VL-4B-Instruct": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+                  "Qwen/Qwen3-VL-2B-Instruct": "89644892e4d85e24eaac8bacfd4f463576704203",
+                  "sentence-transformers/all-MiniLM-L6-v2": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"}
 FUSION_K = 60                 # reciprocal rank fusion: score = sum over searches of 1 / (FUSION_K + rank)
 
 # Interaction trigger (modules/hoi_gate.py): HOI-TCN decides which windows reach the VLM.

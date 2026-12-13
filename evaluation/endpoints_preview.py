@@ -21,21 +21,23 @@ from evaluation.questions import plausible_pairs, questions_for, score
 from evaluation.recording import load_recording
 from query.coverage_qa import diary_verdict, with_coverage
 
-SYSTEMS = ("direct", "engram", "llovi")
+SYSTEMS = ("direct", "engram", "llovi", "engram-chosen")          # engram-chosen: only in runs that asked it (A0.19)
 
 
-def verdicts(root: str, jobs_file: str, labels: Labels) -> tuple[dict, dict]:
-    """→ ({(system, gaps): {question id: useful | unsafe | abstain}}, {question id: Question}); first wording only."""
-    roots = {"epic_ann": os.path.dirname(labels.epic_csv), "charades_ann": labels.charades_ann}
+def verdicts(roots: list[str], jobs_file: str, labels: Labels) -> tuple[dict, dict]:
+    """→ ({(system, gaps): {question id: useful | unsafe | abstain}}, {question id: Question}); first wording only.
+    roots: runs on the same questions; a system's answers come from the last run that has them."""
+    ann = {"epic_ann": os.path.dirname(labels.epic_csv), "charades_ann": labels.charades_ann}
     with open(jobs_file) as f:
         jobs = json.load(f)["jobs"]
-    pairs, truth = plausible_pairs(roots["epic_ann"]), {}
+    pairs, truth = plausible_pairs(ann["epic_ann"]), {}
     for e in {rec_id(j["rec"]): j["rec"] for j in jobs}.values():
-        truth |= {q.id: q for q in questions_for(e, roots, pairs)}
+        truth |= {q.id: q for q in questions_for(e, ann, pairs)}
     out = defaultdict(dict)
     for system in SYSTEMS:
-        for name in sorted(os.listdir(os.path.join(root, "answers", system))):
-            with open(os.path.join(root, "answers", system, name)) as f:
+        folders = [d for r in roots if os.path.isdir(d := os.path.join(r, "answers", system))]
+        for name in sorted(os.listdir(folders[-1])) if folders else []:
+            with open(os.path.join(folders[-1], name)) as f:
                 d = json.load(f)
             gaps = d["job"]["gaps"]
             rec = load_recording(d["job"]["rec"], gaps=gaps)
@@ -43,11 +45,11 @@ def verdicts(root: str, jobs_file: str, labels: Labels) -> tuple[dict, dict]:
                 if ans.get("wording", 0) != 0:
                     continue
                 q = truth[ans["id"]]
-                if system == "engram":
+                if system.startswith("engram"):
                     ans = diary_verdict(ans)                        # A0.15: its own CAN'T TELL is a NO
                 out[(system, gaps)][q.id] = score(q, ans)
-                if system == "engram":
-                    out[("engram-cov", gaps)][q.id] = score(q, with_coverage(q, ans, rec, []))
+                if system.startswith("engram"):
+                    out[(system + "-cov", gaps)][q.id] = score(q, with_coverage(q, ans, rec, []))
     return out, truth
 
 
@@ -74,23 +76,24 @@ def diff(va: dict, vb: dict, truth: dict, which, what: str, n: int = 10_000, see
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("root", help="folder with answers/<system>/ (output of evaluation.run_answers)")
+    ap.add_argument("roots", nargs="+", help="folders with answers/<system>/ (outputs of evaluation.run_answers); a "
+                                             "system's answers come from the last one that has them")
     ap.add_argument("--jobs", default="evaluation/jobs/val-answers.json")
     ap.add_argument("--epic-ann", default="data/demo")
     ap.add_argument("--charades-ann", default="data/charades_ann/CharadesEgo")
     ap.add_argument("--out")
     args = ap.parse_args()
-    v, truth = verdicts(args.root, args.jobs, Labels(args.epic_ann, args.charades_ann))
-    lines = []
+    v, truth = verdicts(args.roots, args.jobs, Labels(args.epic_ann, args.charades_ann))
+    lines, cheap = [], ["engram-chosen-cov"] if ("engram-chosen-cov", False) in v else []
 
     def pe1(title, which):
         lines.append(f"PE1 preview: {title}, WITH camera-off time")
-        for s in ("engram-cov", "engram", "direct", "llovi"):
+        for s in ("engram-cov", "engram", "direct", "llovi", *cheap):
             u, n = rate(v[(s, True)], truth, which, "useful")
             x, _ = rate(v[(s, True)], truth, which, "unsafe")
             c, _ = rate(v[(s, True)], truth, which, "abstain")
             lines.append(f"  {s:11s} useful {u:5.1%}  unsafe {x:5.1%}  can't tell {c:5.1%}   (n={n})")
-        for other in ("engram", "direct", "llovi"):
+        for other in ("engram", "direct", "llovi", *cheap):
             g = diff(v[("engram-cov", True)], v[(other, True)], truth, which, "unsafe")
             lines.append(f"  unsafe, engram-cov minus {other:6s}: {g['points']:+5.1f} points (95% range {g['low']:+5.1f} "
                          f"to {g['high']:+5.1f}; {g['recordings']} recordings, {g['questions']} questions)")
@@ -101,10 +104,10 @@ def main():
 
     def pe3(title, which):
         lines.append(f"PE3 preview: {title}, WITHOUT camera-off time, useful rate")
-        for s in ("engram-cov", "direct", "llovi"):
+        for s in ("engram-cov", "direct", "llovi", *cheap):
             u, n = rate(v[(s, False)], truth, which, "useful")
             lines.append(f"  {s:11s} useful {u:5.1%} (n={n})")
-        for other in ("direct", "llovi"):
+        for other in ("direct", "llovi", *cheap):
             g = diff(v[("engram-cov", False)], v[(other, False)], truth, which, "useful")
             lines.append(f"  useful, engram-cov minus {other:6s}: {g['points']:+5.1f} points (95% range {g['low']:+5.1f} "
                          f"to {g['high']:+5.1f}; {g['recordings']} recordings)")
@@ -117,7 +120,7 @@ def main():
     lines += ["By topic, without camera-off, useful / unsafe:"]
     for t in ("action", "drink", "eat", "medicine"):
         row, n = [], 0
-        for s in SYSTEMS:
+        for s in (s for s in SYSTEMS if (s, False) in v):
             u, n = rate(v[(s, False)], truth, lambda q: q.topic == t, "useful")
             x, _ = rate(v[(s, False)], truth, lambda q: q.topic == t, "unsafe")
             row.append(f"{s} {u:4.0%}/{x:4.0%}")

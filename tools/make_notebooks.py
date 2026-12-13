@@ -3,6 +3,7 @@
 #   colab/diaries.ipynb   Qwen describes the recordings of a job list (evaluation/run_diaries.py)
 #   colab/answers.ipynb   every answering system answers the questions of a job list (evaluation/run_answers.py)
 #   colab/writer.ipynb    our own diary writer is trained, on both GPUs together (writer/train.py, TODO D4)
+#   colab/test_features.ipynb   hands, objects and pictures of the test videos, without a GPU (TODO F5)
 #
 #   python -m tools.make_notebooks
 #
@@ -24,7 +25,7 @@ PEFT = "0.22.0"
 
 KINDS = {
     "diaries": {
-        "stage": "val", "module": "evaluation.run_diaries", "zip": "diaries", "files": "diaries", "per_job": 1,
+        "stage": "val", "module": "evaluation.run_diaries", "zip": "diaries", "files": "diaries", "per_job": "1",
         "title": "Mnemo evaluation: diaries on the GPU",
         "what": "Qwen3-VL describes a list of recordings, once for every system we compare.",
         "inputs": "the EPIC videos (for `val` and `val-writer`: the dataset with the validation part); for `val-writer` "
@@ -33,11 +34,12 @@ KINDS = {
         "extra_args": "'--together', '8', *(['--adapter', ADAPTER] if ADAPTER else [])",
     },
     "answers": {
-        "stage": "val-answers", "module": "evaluation.run_answers", "zip": "answers", "files": "answers", "per_job": 3,
+        "stage": "val-rehearsal", "module": "evaluation.run_answers", "zip": "answers", "files": "answers",
+        "per_job": "len(SYSTEMS)",
         "title": "Mnemo evaluation: answering the questions on the GPU",
         "what": "Every answering system answers the same questions: Mnemo from its diary, the captions of every moment, and "
-                "Qwen looking at the video itself.",
-        "inputs": "the EPIC videos (for `val-answers`: the dataset with the validation part) and the **diaries of the "
+                "Qwen looking at the video itself. The job list says which of them run.",
+        "inputs": "the EPIC videos (for `val-rehearsal` and `val-answers`: the dataset with the validation part) and the **diaries of the "
                   "original Qwen**: the output of the diaries notebook run with STAGE = `val` (Add Input → Your Work → "
                   "Notebooks), or a private dataset with its `diaries_val_0.zip`. They must have `diaries/states` and "
                   "`diaries/captions`; our writer's diaries (`val-writer`) are not used (A0.8)",
@@ -55,7 +57,16 @@ def code(text):
             "source": text.strip("\n").splitlines(True)}
 
 
-def checks(extra: str) -> dict:
+GPU_CHECK = '''
+def gpus():
+    import torch
+    n = torch.cuda.device_count()
+    assert n >= 1, 'right panel, Accelerator, GPU T4 x2'
+    return ', '.join(torch.cuda.get_device_name(i) for i in range(n))
+check('GPU', gpus)'''
+
+
+def checks(extra: str, gpu: str = GPU_CHECK) -> dict:
     return code('''
 # 1. CHECKS: every line must say OK
 import os, sys, glob, json, shutil, subprocess, time, urllib.request
@@ -68,13 +79,7 @@ def check(name, fn):
     except Exception as e:
         failed.append(name)
         print(f'FAIL  {name}  ->  {type(e).__name__}: {str(e)[:160]}')
-check('Internet is on (right panel, Settings)', lambda: urllib.request.urlopen(REPO, timeout=30).status)
-def gpus():
-    import torch
-    n = torch.cuda.device_count()
-    assert n >= 1, 'right panel, Accelerator, GPU T4 x2'
-    return ', '.join(torch.cuda.get_device_name(i) for i in range(n))
-check('GPU', gpus)
+check('Internet is on (right panel, Settings)', lambda: urllib.request.urlopen(REPO, timeout=30).status)''' + gpu + '''
 def epic():
     n = sum(f.endswith('.mp4') or f.startswith('epic_') for r, d, fs in os.walk('/kaggle/input', followlinks=True) for f in fs)
     assert n, 'Add Input, then choose the dataset with the EPIC videos'
@@ -176,11 +181,13 @@ else:
 print(len(glob.glob(f'{DIARIES}/diaries/*/*.json')), 'diaries found')
 # before any GPU work: every recording of this account has the diary each system reads (evaluation/run_answers.py)
 from evaluation.run_answers import DIARY
-need = sorted({f"{DIARIES}/diaries/{d}/{rec_id(j['rec'])}__nogap.json" for j in my_jobs for d in DIARY.values()})
+SYSTEMS = json.load(open(JOBS))['systems']
+read = sorted({DIARY[s] for s in SYSTEMS if s in DIARY})
+need = sorted({f"{DIARIES}/diaries/{d}/{rec_id(j['rec'])}__nogap.json" for j in my_jobs for d in read})
 missing = [x for x in need if not os.path.exists(x)]
 assert not missing, (f'{len(missing)} of {len(need)} diaries are missing (first: {missing[:2]}). Attach the output '
                      'of the diaries notebook run with STAGE = val, or a dataset with its diaries_val_0.zip')
-print(f'all {len(need)} diaries the answers need are there', sorted(DIARY.values()))''' if kind == "answers" else ""
+print(f'all {len(need)} diaries the answers need are there', read, 'for', SYSTEMS)''' if kind == "answers" else ""
     find_adapter = '''
 # our own diary writer, when this list uses it: the adapter in the attached writer notebook's output
 need = sorted({j['adapter'] for j in my_jobs if 'adapter' in j})
@@ -401,10 +408,160 @@ print('writer_adapter.zip', round(os.path.getsize(f'{WORK}/writer_adapter.zip') 
     ]
 
 
+# the same versions as on the laptop, where the features of the training and validation videos were made or checked
+DETECTORS = "'mediapipe==1.1.0', 'ultralytics==8.4.175', 'open_clip_torch==3.3.0'"
+
+
+def test_features_cells() -> list[dict]:
+    adl_check = '''
+def adl():
+    n = sum(f.startswith('P_') and f.endswith('.MP4') for r, d, fs in os.walk('/kaggle/input', followlinks=True) for f in fs)
+    assert n == 20, f'{n} of 20 home videos: Add Input, engram-adl'
+    return f'{n} files'
+check('the 20 home videos are attached', adl)'''
+    return [
+        md('''
+# Mnemo evaluation: hands, objects and pictures of the test videos
+
+Our small models do not look at the videos themselves. They read two kinds of numbers: where hands and objects are, five
+times a second, and what the whole picture looks like, twice a second. This notebook makes those numbers for the kitchen
+and home test videos (TODO F5). No model is trained and no result is shown. The Charades-Ego test videos are done on the
+laptop.
+
+**Settings (right panel):** Accelerator **None** (this costs no GPU hours), Internet **On**. Input: the EPIC test videos
+(**engram-epic-test**) and the home videos (**engram-adl**). The code comes from GitHub by itself.
+
+**How to run:** Save Version → **Save & Run All (Commit)**. You can close the browser. When it has finished, download
+`test_features_<SHARE>.zip` from **Output**.
+
+**If it says NOT COMPLETE at the end:** add this notebook's output as input and run it once more. Finished work is kept.
+
+*Made by `tools/make_notebooks.py`: change that file, not this notebook.*
+'''),
+        code('''
+SETS = ['epic_test_clips', 'epic_sessions', 'adl_sessions']
+SHARES = 1          # how many notebooks share the work
+SHARE = 0           # this notebook: 0 .. SHARES-1
+HOURS = 10.5        # Kaggle stops a run after 12 hours: nothing new is started after this time
+import time
+T0 = time.time()
+'''),
+        checks(adl_check, gpu=""),
+        setup(DETECTORS),
+        code('''
+# 3. THE DETECTORS ARE THE FROZEN ONES (evaluation/frozen.json), and so is the code that uses them
+from modules.hand_detector import ensure_hand_model
+from modules.object_detector import ObjectDetector
+ensure_hand_model()
+ObjectDetector(any_object=True)                                   # fetches yolov8n.pt once, before the processes start
+from evaluation.freeze import check as frozen_check
+different = frozen_check()
+assert not different, 'This is not the frozen system:\\n' + '\\n'.join(different)
+print('hand and object detectors, and the code, are as frozen')
+'''),
+        code('''
+# 4. VIDEOS of this share
+from evaluation.recording import load_recording
+from model.perception_store import seconds, split, stage_entries
+from tools.fetch_epic_sets import link_pieces
+mine = split(stage_entries('test', '', SETS), SHARES, SHARE)
+EPIC, ADL, FLAT = '/tmp/epic', '/tmp/adl', '/tmp/flat'
+print(link_pieces('/kaggle/input', EPIC), 'EPIC pieces found')
+os.makedirs(f'{ADL}/videos', exist_ok=True)
+os.makedirs(FLAT, exist_ok=True)
+for r, d, fs in os.walk('/kaggle/input', followlinks=True):
+    for f in fs:
+        if f.startswith('P_') and f.endswith('.MP4') and not os.path.exists(f'{ADL}/videos/{f}'):
+            os.symlink(os.path.join(r, f), f'{ADL}/videos/{f}')
+ROOTS = {'epic': EPIC, 'charades': '/tmp/none', 'adl': ADL}
+json.dump(ROOTS, open('/tmp/roots.json', 'w'))
+files = sorted({p.file for x in mine for p in load_recording(x['entry'], ROOTS).parts})
+missing = [f for f in files if not os.path.exists(f)]
+assert not missing, f'{len(missing)} videos are missing. First ones: {missing[:5]}'
+for f in files:                                                    # one folder with exactly this share's videos
+    if not os.path.exists(f'{FLAT}/{os.path.basename(f)}'):
+        os.symlink(os.path.realpath(f), f'{FLAT}/{os.path.basename(f)}')
+print(f'share {SHARE} of {SHARES}: {len(mine)} recordings, {len(files)} videos')
+'''),
+        code('''
+# 5. WHAT AN EARLIER RUN ALREADY MADE (only if its output is attached as input)
+OUT = f'{WORK}/test_features_{SHARE}'
+os.makedirs(f'{OUT}/clip', exist_ok=True)
+kept = 0
+for r, d, fs in os.walk('/kaggle/input', followlinks=True):
+    for f in fs:
+        if f.endswith('.npz') and not f.endswith('.part.npz') and '/test_features_' in r + '/':
+            dst = f"{OUT}/{r.split('/test_features_', 1)[1].split('/', 1)[1]}/{f}"
+            if not os.path.exists(dst):
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy(os.path.join(r, f), dst)
+                kept += 1
+print(kept, 'files from an earlier run')
+N = os.cpu_count()
+def follow(name, cmds, done, total, env=None):
+    """Run the commands together, each with its own log file; how much is done every 10 minutes."""
+    t, logs = time.time(), [f'{WORK}/{name}_{i}.log' for i in range(len(cmds))]
+    procs = [subprocess.Popen(c, cwd=CODE, env=env, stdout=open(l, 'a'), stderr=subprocess.STDOUT) for c, l in zip(cmds, logs)]
+    while any(p.poll() is None for p in procs):
+        for _ in range(60):
+            time.sleep(10)
+            if all(p.poll() is not None for p in procs):
+                break
+        print(f'{(time.time() - t) / 60:4.0f} min: {done()} of {total} {name}', flush=True)
+    for p, l in zip(procs, logs):
+        lines = [x for x in open(l, errors='replace').read().splitlines() if x.strip()]
+        bad = [x for x in lines if 'MISSING' in x or 'DEADLINE' in x] or (lines[-12:] if p.returncode else [])
+        if bad:
+            print(f'{os.path.basename(l)}, exit code {p.returncode}:\\n  ' + '\\n  '.join(bad[-12:]))
+def minutes_left():
+    return max(1, round(HOURS * 60 - (time.time() - T0) / 60))
+'''),
+        code('''
+# 6. PICTURES (about an hour)
+names = sorted(os.path.splitext(f)[0] for f in os.listdir(FLAT))
+json.dump(names, open('/tmp/order.json', 'w'))
+follow('pictures', [[sys.executable, '-m', 'intake.pictures', '--videos', FLAT, '--order', '/tmp/order.json',
+                     '--out', f'{OUT}/clip', '--workers', str(max(1, N // 2))]],
+       lambda: sum(os.path.exists(f'{OUT}/clip/{n}.npz') for n in names), len(names))
+'''),
+        code('''
+# 7. HANDS AND OBJECTS (several hours): one process per processor core, one thread each
+def command(i, n, out, *extra):
+    return [sys.executable, '-u', '-m', 'model.perception_store', '--stage', 'test', '--sets', *SETS, '--roots', '/tmp/roots.json',
+            '--share', f'{SHARE}/{SHARES}', '--proc', f'{i}/{n}', '--out', out, *extra]
+BASE = dict(os.environ, CUDA_VISIBLE_DEVICES='', OMP_NUM_THREADS='1', YOLO_VERBOSE='False')
+ENV = None                                                         # the detector once crashed on Kaggle: try it first
+for name, extra in (('normal', {}), ('without oneDNN', {'MNEMO_NO_MKLDNN': '1'}),
+                    ('without oneDNN, basic CPU instructions', {'MNEMO_NO_MKLDNN': '1', 'ATEN_CPU_CAPABILITY': 'default'})):
+    shutil.rmtree('/tmp/try', ignore_errors=True)
+    r = subprocess.run(command(0, 1, '/tmp/try', '--limit', '1'), cwd=CODE, env=dict(BASE, **extra), capture_output=True, text=True)
+    ok = r.returncode == 0 and len(glob.glob('/tmp/try/*/*.npz')) == 1
+    print(f'{name}: ' + ('works' if ok else f'failed (exit code {r.returncode})\\n' + (r.stdout + r.stderr)[-1200:]))
+    if ok:
+        ENV = dict(BASE, **extra)
+        break
+assert ENV is not None, 'The detector does not run here: send a screenshot of the text above'
+hands = lambda: sum(os.path.exists(f"{OUT}/{x['set']}/{x['id']}.npz") for x in mine)
+follow('hands', [command(i, N, OUT, '--deadline-min', str(minutes_left())) for i in range(N)], hands, len(mine), ENV)
+'''),
+        code('''
+# 8. CHECK EVERY FILE, AND ONE FILE TO DOWNLOAD
+r = subprocess.run([sys.executable, '-m', 'tools.check_features', '--stage', 'test', '--sets', *SETS, '--stores', OUT,
+                    '--pictures', f'{OUT}/clip', '--share', f'{SHARE}/{SHARES}'], cwd=CODE, capture_output=True, text=True)
+print(r.stdout[-6000:], r.stderr[-1500:])
+shutil.make_archive(f'{WORK}/test_features_{SHARE}', 'zip', OUT)
+print(f'test_features_{SHARE}.zip', round(os.path.getsize(f'{WORK}/test_features_{SHARE}.zip') / 1e6), 'MB')
+print('\\nALL DONE' if r.returncode == 0 else '\\nNOT COMPLETE. Add this output as input and run once more.')
+'''),
+    ]
+
+
 def main():
-    for kind in [*KINDS, "writer"]:
-        nb = {"cells": writer_cells() if kind == "writer" else cells(kind), "metadata": META, "nbformat": 4,
-              "nbformat_minor": 5}
+    cpu = dict(META, kaggle=dict(META["kaggle"], accelerator="none", isGpuEnabled=False))
+    for kind in [*KINDS, "writer", "test_features"]:
+        own = {"writer": writer_cells, "test_features": test_features_cells}
+        nb = {"cells": own[kind]() if kind in own else cells(kind), "metadata": cpu if kind == "test_features" else META,
+              "nbformat": 4, "nbformat_minor": 5}
         path = os.path.join(ROOT, "colab", f"{kind}.ipynb")
         with open(path, "w") as f:
             json.dump(nb, f, indent=1)

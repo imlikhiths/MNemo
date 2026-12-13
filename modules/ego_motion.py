@@ -22,7 +22,7 @@ class EgoMotionEstimator:
         scale = _WIDTH / w
         gray = cv2.cvtColor(cv2.resize(image_bgr, (_WIDTH, int(h * scale))), cv2.COLOR_BGR2GRAY)
         prev, self.prev_gray = self.prev_gray, gray
-        if prev is None:
+        if prev is None or prev.shape != gray.shape:       # the next video can be upright after a wide one
             return np.zeros(2)
 
         gh, gw = gray.shape

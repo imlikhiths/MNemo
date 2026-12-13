@@ -560,14 +560,15 @@ class VLMDescriber:
         from transformers import AutoModelForImageTextToText, AutoProcessor
         self.torch = torch
         self.track_states = track_states
-        self.processor = processor or AutoProcessor.from_pretrained(model_id)
+        version = C.MODEL_VERSIONS.get(model_id)                                # None: the newest
+        self.processor = processor or AutoProcessor.from_pretrained(model_id, revision=version)
         cuda = torch.cuda.is_available()
         if cuda and torch.cuda.get_device_capability()[0] < 8:
             memory_saving_attention()
         if model is None:
             # float16 on GPU (the T4 has no bfloat16 support); float32 on CPU
             model = AutoModelForImageTextToText.from_pretrained(
-                model_id, dtype=torch.float16 if cuda else torch.float32,
+                model_id, revision=version, dtype=torch.float16 if cuda else torch.float32,
                 device_map="auto" if cuda else None)
         if adapter:
             from peft import PeftModel

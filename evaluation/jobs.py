@@ -6,10 +6,16 @@
 #   python -m evaluation.jobs g0      gate G0, the prompt: every window, lines-v3 vs lines-v6
 #   python -m evaluation.jobs val     validation answers without the CHECK line (state memory, gate G2, speed)
 #   python -m evaluation.jobs val-answers   every answering system on the validation questions (evaluation/run_answers.py)
+#   python -m evaluation.jobs val-rehearsal    before the final tests: the two systems whose code changed after the last
+#                                              validation run (A0.19), on the same questions; afterwards add the chosen
+#                                              windows with python -m evaluation.window_choice
 #   python -m evaluation.jobs writer-teacher   the original Qwen describes every window of the training recordings of
 #                                              our own diary writer (writer/data.py)
 #   python -m evaluation.jobs val-writer   our own diary writer on exactly the validation jobs of the original
 #                                          ("states" in val): the decision of amendment A0.8
+#   python -m evaluation.jobs test            THE FINAL TEST: every diary of the test recordings (analysis plan, section 5)
+#   python -m evaluation.jobs test-answers    THE FINAL TEST: every answering system on the questions made by rules;
+#                                             afterwards add the chosen windows with python -m evaluation.window_choice
 #
 # A job: {"rec": set entry, "gaps": bool, "system": name, "style": prompt style, "call": {k: bool} | null,
 #         "model": VLM id, "frames": frames per window, "version": prompt version
@@ -79,6 +85,26 @@ def val_writer_jobs() -> list[dict]:
     return [job(r, "states-writer", "states-nocheck", "lines-v3", adapter=WRITER_ADAPTER) for r in validation_recordings()]
 
 
+def test_recordings() -> dict[str, list[dict]]:
+    """The test sets of the analysis plan (section 2): T1 kitchen clips, T2 kitchen sessions, T3 ADL, T4 Charades-Ego."""
+    sets = {"T1": "epic_test_clips", "T2": "epic_sessions", "T3": "adl_sessions", "T4": "charades_sessions"}
+    return {t: [e for e in load_set(name) if e["role"] == "test"] for t, name in sets.items()}
+
+
+def test_jobs() -> list[dict]:
+    """Every diary the endpoints need, the most important first: the diary of every window on all test recordings (all
+    of ENGRAM, and by choosing from it ENGRAM-chosen and every rule that chooses windows, SE1), the captions (LLoVi-style
+    answers, PE2), the two CHECK prompts on T2 (PE2), and the smaller and cheaper describers on T1 (SE7)."""
+    t, v = test_recordings(), "lines-v3"
+    everything = [r for name in ("T4", "T3", "T2", "T1") for r in t[name]]
+    return ([job(r, "states", "states-nocheck", v) for r in everything]
+            + [job(r, "captions", "actions", v) for r in everything]
+            + [job(r, "states-check", "states", v) for r in t["T2"]]
+            + [job(r, "states-neutral", "states-neutral", v) for r in t["T2"]]
+            + [job(r, "states-4-frames", "states-nocheck", v, frames=4) for r in t["T1"]]
+            + [job(r, "states-2b", "states-nocheck", v, model=MODEL_2B) for r in t["T1"]])
+
+
 ASK = ("id", "rec", "topic", "family", "kind", "text", "other_words", "asked_at", "since")
 
 
@@ -88,12 +114,12 @@ def writer_teacher_jobs() -> list[dict]:
     return [job(r, "teacher", "states-nocheck", "lines-v3") for r in training_recordings()]
 
 
-def answer_jobs(recs: list[dict], epic_ann: str = "data/demo",
-                charades_ann: str = "data/charades_ann/CharadesEgo") -> list[dict]:
+def answer_jobs(recs: list[dict], epic_ann: str = "data/demo", charades_ann: str = "data/charades_ann/CharadesEgo",
+                adl_ann: str = os.path.expanduser("~/Documents/Engram/datasets/ADL/ADL_annotations")) -> list[dict]:
     """One job per recording and camera-off condition. The questions are made here from the labels, and only what is
     asked goes into the file: the truth stays on the laptop (evaluation.questions rebuilds it)."""
     from evaluation.questions import plausible_pairs, questions_for
-    roots, pairs = {"epic_ann": epic_ann, "charades_ann": charades_ann}, plausible_pairs(epic_ann)
+    roots, pairs = {"epic_ann": epic_ann, "charades_ann": charades_ann, "adl_ann": adl_ann}, plausible_pairs(epic_ann)
     out = []
     for r in recs:
         qs = [{k: q.to_json()[k] for k in ASK} for q in questions_for(r, roots, pairs)]
@@ -104,6 +130,20 @@ def answer_jobs(recs: list[dict], epic_ann: str = "data/demo",
 def val_answer_jobs() -> list[dict]:
     """The validation sessions: EPIC (actions) and Charades-Ego (medicine, drinking, eating)."""
     return answer_jobs([s for s in load_set("epic_sessions") + load_set("charades_sessions") if s["role"] == "val"])
+
+
+def val_rehearsal_jobs() -> list[dict]:
+    """The questions of val_answer_jobs again (SYSTEMS below says who answers them)."""
+    return val_answer_jobs()
+
+
+def test_answer_jobs() -> list[dict]:
+    """T2 (kitchen actions), T3 and T4 (medicine, drinking, eating), each with and without camera-off time."""
+    t = test_recordings()
+    return answer_jobs(t["T4"] + t["T3"] + t["T2"])
+
+
+SYSTEMS = {"test-answers": ["engram", "engram-chosen", "llovi", "direct"], "val-answers": ["engram", "llovi", "direct"], "val-rehearsal": ["engram-chosen", "direct"]}
 
 
 # ── sharing ──
@@ -164,13 +204,15 @@ def largest_first(jobs: list[dict]) -> list[tuple[str, str]]:
 
 def main():
     stages = {"g0": g0_jobs, "val": val_jobs, "val-answers": val_answer_jobs, "writer-teacher": writer_teacher_jobs,
-              "val-writer": val_writer_jobs}
+              "val-writer": val_writer_jobs, "val-rehearsal": val_rehearsal_jobs,
+              "test": test_jobs, "test-answers": test_answer_jobs}
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=stages)
     a = ap.parse_args()
     jobs, path = stages[a.stage](), os.path.join(JOBS_DIR, f"{a.stage}.json")
     with open(path, "w") as f:
-        json.dump({"stage": a.stage, "kind": "answers" if a.stage.endswith("answers") else "diaries", "jobs": jobs}, f)
+        json.dump({"stage": a.stage, "kind": "answers" if a.stage in SYSTEMS else "diaries",
+                   **({"systems": SYSTEMS[a.stage]} if a.stage in SYSTEMS else {}), "jobs": jobs}, f)
     print(f"{a.stage}: {len(jobs)} jobs on {len({rec_id(j['rec']) for j in jobs})} recordings → {path}")
 
 

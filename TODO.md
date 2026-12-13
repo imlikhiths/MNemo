@@ -25,18 +25,19 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | Prompt for Qwen | chosen (v3), faster than real time; our own trained writer not kept (9 Dec, A0.8) | |
 | Diary lines | read correctly, empty ones left out | |
 | State memory | 0.86 against 0.71 on all validation videos | done (D2) |
-| Small model that picks the moments to describe | no worse than simple rules, clearly better than the old model | done (M3) |
+| Small models that pick the moments to describe | on validation no better than evenly spaced moments, in kitchens and in homes; Mnemo therefore reads the full diary, and choosing moments is its cheap mode (13 Dec, plan A0.19) | done (M3); tell the guide |
 | Medicine, drinking, eating | detector done (9 Dec, gate G1 passes): finds 70% of events with 42% of its alarms right; medicine set aside (12 Dec), reported as an open problem | title (W2) |
-| Answering questions, with "can't tell" | validation (12 Dec, after A6 and A9): Mnemo as often right as Qwen asked directly (60% each, without medicine), clearly better than captions; same verdict for both wordings 92%; "can't tell" when 30% of the period was not filmed: fewer confident mistakes, but not clearly fewer than Qwen asked directly; about medicine it never says a plain "no" | done (A2: the app answers the same way) |
+| Answering questions, with "can't tell" | validation (12 Dec, after A6 and A9): Mnemo is right in 60% of questions without medicine, Qwen asked directly in about 65% (corrected 13 Dec: it had been given too few pictures; not clearly different), captions 57%; same verdict for both wordings 92%; "can't tell" when 30% of the period was not filmed: fewer confident mistakes, but not clearly fewer than Qwen asked directly; about medicine it never says a plain "no" | E3b: ask again with the right number of pictures |
 | Judging and questions by people | pages ready, the team can start | H1, H2 |
-| Final tests | not started | E4 |
+| Final tests | system frozen (13 Dec), test lists ready, about 39 GPU-hours; not started | E3b, F5, then E4 |
 | Paper | to be rewritten around the new results | W2 |
 
 ## The path
 
-1. **E3:** freeze the system.
-2. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
-3. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
+1. ~~**E3:** freeze the system.~~ Done 13 Dec.
+2. **E3b:** the rehearsal on the validation questions (one Kaggle run). Then **F5:** the features of the test videos.
+3. **E4:** the final tests. The team tasks **H1 and H2** must be finished before this.
+4. **S1 to S4, then W2 to W4:** results, paper, reply to the review.
 
 ---
 
@@ -72,10 +73,12 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **F2. Parallel feature runs choke themselves** `P1`
   - **What:** the object detector raises its thread count in every process (to 8 on the laptop), so parallel processes fight for the processor. With a hard limit of one thread each, the laptop reached 38 frames per second with 8 processes. This very likely explains the slow Kaggle runs too.
   - **So far (4 Dec):** the limit is in `model/perception_store.py`, which the Kaggle notebook also uses. A first run reached 31 frames per second, on battery and with other work running.
+  - **13 Dec:** 33 frames per second with 8 processes and nothing else running, but on battery (30 clips, 9,000 frames). To be measured once more with the laptop plugged in.
   - **Done when:** the normal command reaches at least 35 frames per second with 8 processes and nothing else running.
-- [ ] **F3. A command that checks feature files** `P1`
+- [x] **F3. A command that checks feature files** `P1` — Done 13 Dec
   - **What:** F0 was done with a one-off script. The final test features need the same check.
   - **Done when:** one command prints the F0 table and fails on a damaged or missing file, with a unit test.
+  - **Result (13 Dec):** `python -m tools.check_features --stage test` (or `dev`). It opens every file, checks that all numbers are numbers and that the times cover each video from start to end without a hole, prints one line per set, and ends with an error when something is wrong (`tests/test_check_features.py`, 10 tests). It repeats the F0 table: 491 of 521 training pieces, 30 of 30 validation clips, 3 of 3 sessions. Picture features: all 1,307 training videos and 468 validation videos are good.
 - [x] **F4. The remaining intake features** `not needed (7 Dec)`
   - **What:** 1,192 training videos and 7 validation sessions, 13 hours of video, about 2 hours on the laptop after F2. They are not worth running until I1 has chosen what the detector should look at.
   - **Done when:** all 1,872 recordings have features, or the plan says which ones are not needed.
@@ -83,6 +86,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **F5. Features for the test videos** `P1` (after E3, H0)
   - **What:** 22 hours of video, on Kaggle. The notebook refuses to start if any test video is missing, which also checks the `engram-epic-test` dataset.
   - **Also (from I2):** the intake detector's picture features (`intake/pictures.py`, CLIP twice a second) for every test recording, because ENGRAM uses the detector to choose windows (threshold 0.500) and for its "can't tell" alarms (0.677).
+  - **Ready (13 Dec):** `colab/test_features.ipynb` for the kitchen and ADL videos (no GPU hours; tried on the laptop with small test sets). The 760 Charades-Ego test videos are on the laptop and all can be read to the end; their features are made there.
   - **Done when:** every test recording has features and F3 passes.
 
 ## M. Small model that picks the moments worth describing
@@ -155,7 +159,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **Done when:** one scoring module applies these rules with unit tests, and on validation questions asked in two wordings at least 90% get the same verdict both times.
   - **First check (6 Dec):** 295 of 331 (89%), just under 90%.
   - **Second check (9 Dec, balanced questions):** 223 of 273 (82%), further below 90%. Next: find out whether the answers really change with the wording, or only how they are read.
-  - **Result (12 Dec): 93%.** The answers really changed, they were not misread: of the 50 pairs that differ, 31 were the language model choosing between NO and CAN'T TELL for the same thing ("CAN'T TELL, the log does not mention medicine" against "NO, the log does not mention any tablet"), and in 31 of the 50 it had the same diary lines in front of it. Mnemo now reads the model's own CAN'T TELL as NO, "the diary does not show it", and says CAN'T TELL only through its camera-off rule (plan amendment A0.15, `query.coverage_qa.diary_verdict`, unit tests). Same verdict for both wordings: 254 of 273 (93.0%; drinking and eating 92%, kitchen 95%, medicine 90%). Mnemo is then as often right as Qwen asked directly on all questions except medicine (60.1% each, without camera-off time) and clearly better than captions (+3.4 points). Report: `evaluation/gate_results/a6.md`.
+  - **Result (12 Dec): 93%.** The answers really changed, they were not misread: of the 50 pairs that differ, 31 were the language model choosing between NO and CAN'T TELL for the same thing ("CAN'T TELL, the log does not mention medicine" against "NO, the log does not mention any tablet"), and in 31 of the 50 it had the same diary lines in front of it. Mnemo now reads the model's own CAN'T TELL as NO, "the diary does not show it", and says CAN'T TELL only through its camera-off rule (plan amendment A0.15, `query.coverage_qa.diary_verdict`, unit tests). Same verdict for both wordings: 254 of 273 (93.0%; drinking and eating 92%, kitchen 95%, medicine 90%). Mnemo is then as often right as Qwen asked directly on all questions except medicine (60.1% each, without camera-off time) and clearly better than captions (+3.4 points). **Corrected on 13 Dec (plan A0.19): Qwen asked directly had only 48 pictures in that run instead of 96; with the right number it is at about 65%.** Report: `evaluation/gate_results/a6.md`.
   - **Side effect found and fixed (12 Dec):** about medicine, the same change turned most "can't tell" answers into a confident "no": mistakes went from 15% to 38% of the 40 medicine questions. The diary saw 1 of 22 medicine moments, so its "no" means nothing there. Mnemo now never says a plain "no" about medicine: it says it can't tell and to check the pill box (plan A0.17). Mistakes 2.5%, useful answers 0%. Same verdict over all questions: 251 of 273 (91.9%), still above 90%. Answers about drinking, eating and the kitchen did not change.
 - [x] **A8. Questions where "always yes" is not enough** `P0` (before E4)
   - **What:** 81% of the yes/no validation questions have the answer "yes, it happened", so a system that always says yes is right as often as ours (68%). The dangerous mistake, "yes" when it did not happen (a missed dose looks taken), sits in the 19% that are "no": Mnemo 27%, Qwen looking directly 37%.
@@ -184,11 +188,22 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **Fix (5 Dec):** a GPU takes the next unfinished recording whenever it is free, the largest first, instead of a split made in advance (`--claims`, in both notebooks). Unit test and dry run: two GPUs share one list without doing anything twice. The answering run (A1) is the first real test.
   - **Done when:** on Kaggle both GPUs finish within 20% of each other.
   - **Result:** the answering run: 231 and 232 minutes of work on the two GPUs.
-- [ ] **E3. Freeze the system** `P0` (after D2, M3, I2, A1 to A3)
+- [x] **E3. Freeze the system** `P0` (after D2, M3, I2, A1 to A3) — Done 13 Dec
   - **What:** after this point nothing is tuned any more. It protects us from "you adjusted it on the test data", one of the review's main points.
   - **Done when:** one commit lists the prompt, the thresholds, the model files with their fingerprints and the question code, as the evaluation plan requires.
-- [ ] **E4. Final test runs** `P1` (after E3, F5, H1, H2; Kaggle GPU)
-  - **What:** about 85 GPU-hours with the old way of asking. The `val` run will show the new number, which should be about a third of it.
+  - **Result (13 Dec):** `evaluation/frozen.json` (plan A1): 39 settings, 44 code files, 5 model files, the 526 test diaries and the 827 test questions. `python -m evaluation.freeze` names every difference; tried by changing one threshold: it is named, and the test run refuses to start. A test fails when a file the runs load is forgotten. The model files are backed up in `~/Documents/Engram/backups/frozen-models-2026-12-13`.
+  - **Found on the way, all before any test run (plan A0.19):**
+    - *The comparison was not fair to Qwen asked directly:* it had 48 pictures per question on 9 December instead of 96. On 149 questions asked both ways it is right 7 points more often with 96 (range +2 to +12). Estimate for the preview: about 65% against Mnemo's 60%, not "60% each". E3b measures it.
+    - *Which diary:* the plan said Mnemo reads only the moments our small models choose, but everything was validated with the full diary. Choosing loses 40% of the kitchen actions even when it describes 67% of the moments, and is no better than evenly spaced moments. Mnemo therefore reads the full diary; choosing is its cheap mode and is tested next to it. **To tell the guide.** It can still be changed before the first test run.
+    - *Four faults that would have hit the final test:* home recordings had no length without their videos; kitchen pieces were looked up under a wrong name and time; wide and upright videos in one recording stopped the hand features (2 of 11 validation sessions, possible in 19 of 27 test sessions); a cut-off download counted as a very short recording. All have tests. A dress rehearsal with short pieces of all four kinds of test recordings runs through every step.
+  - **Not frozen yet:** the path for the questions people write (H1) and the final analysis (S1). They are frozen before the first test run.
+- [ ] **E3b. Rehearsal on the validation questions** `P0` (you start it on Kaggle, after E3)
+  - **What:** the frozen code answers the validation questions once more on the GPU. Two reasons. (1) Qwen asked directly had too few pictures on 9 December (48 instead of 96 on wide videos), so our comparison was not fair to it. (2) The cheap mode, in which Qwen describes only the moments our small models choose, has never been answered with. It also shows that the code that will run the final tests works on Kaggle.
+  - **How:** `colab/answers.ipynb` with STAGE = `val-rehearsal` (already set). Input: the validation videos and the diaries of the `val` run, as on 9 December.
+  - **Done when:** all 56 jobs are there, the preview of the main results is made again with them, and plan A0.19 has the new numbers.
+- [ ] **E4. Final test runs** `P1` (after E3, E3b, F5, H1, H2; Kaggle GPU)
+  - **What:** about 39 GPU-hours for the 526 diaries (it was 85 with the old way of asking), that is about 20 hours with Kaggle's two GPUs together, shared over accounts; then the answers.
+  - **Ready (13 Dec):** the lists `evaluation/jobs/test.json` (526 diaries on 155 recordings) and `evaluation/jobs/test-answers.json` (827 questions made by rules, each with and without camera-off time). Both are part of the freeze.
   - **Done when:** every system has a diary and answers for every test recording. Nobody looks at a score before all of them are complete.
   - **From A2:** the questions people write (H1) are answered by typing them into `query.ask.ask`, as in the app (plan A0.16). `evaluation/run_answers.py` gets that path once their files exist.
 - [ ] **E5. One full day of one person** `P2`
@@ -320,6 +335,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
+- **13 Dec 2026 (evening):** E3 done: the system is frozen (plan A0.19 and A1). Checking everything first found that Qwen asked directly had been given half its pictures on 9 December: the fair comparison is about 65% for Qwen asked directly against 60% for Mnemo, not 60% each. Mnemo reads the full diary; the moments chosen by our small models are no better than evenly spaced ones and become its cheap mode. Four faults that would have hit the final test are fixed. F3 done; the notebook for the test features (F5) and the final test's lists are ready. Next: the rehearsal on Kaggle (E3b).
 - **13 Dec 2026:** A5 built: Mnemo reads times such as "after lunch", "last night" and "on Monday" (`query/time_phrases.py`, plan A0.18). The box stays open until the 150 phrases of H4 are there to measure it.
 - **12 Dec 2026 (late):** Medicine answers fixed (plan A0.17): Mnemo no longer says a plain "no" about medicine, because A6's change had made it confidently wrong there (15% to 38% of medicine questions, now 2.5%). Counting questions now match every form of a verb ("close" / "closes"). The app's branch `shared-answers` is on GitHub, not merged.
 - **12 Dec 2026 (night):** A2 done: the app and the paper answer with one module (`query/ask.py`, plan A0.16). Every validation question typed into it gives the paper's prompt and verdict (1,092 of 1,092). Three faults in reading typed questions were found and fixed on the way ("after" was corrected to "water", among others).

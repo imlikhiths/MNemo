@@ -94,7 +94,7 @@ def main():
     with open(a.g1) as f:
         t = json.load(f)["flags"]["threshold"]
     alarms = lambda rec: {k: s >= t for k, s in window_scores(model, rec, a.pictures).items()}
-    v, truth = verdicts(a.root, a.jobs, Labels(a.epic_ann, a.charades_ann))
+    v, truth = verdicts([a.root], a.jobs, Labels(a.epic_ann, a.charades_ann))
     cand, why = candidates(a.root, a.diaries, truth, alarms)
     named = [(f"at least {s:.0%} unfilmed" if s else "any unfilmed time", s) for s in SHARES]
     rows = [dict(row(n, cand[s], v, truth, DRINK_EAT), share=s) for n, s in named]

@@ -1,0 +1,119 @@
+{
+ "history": [
+  {
+   "on": "2026-12-13",
+   "why": "The system as chosen on validation data, before any test run (amendments A0 to A0.19)."
+  }
+ ],
+ "settings": {
+  "describer": {
+   "model": "Qwen/Qwen3-VL-4B-Instruct",
+   "version": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+   "window_s": 4.0,
+   "frames": 8,
+   "frame_width": 448,
+   "max_new_tokens": 300,
+   "max_actions": 8,
+   "greedy": true,
+   "prompt": "lines-v3",
+   "prompt_sha": {
+    "states-nocheck": "a1348130536705430727b31c5fd3072bff3839c0d73b6355fe62ee73729fb442",
+    "states": "87259ad1f6d24ffe4310863187a90252dc4e44c4dcebee1992e1f79283655797",
+    "states-neutral": "3b99e55260bb3633759aa97de72863ff42166d6d38de3d3145900714b3f680e4",
+    "actions": "07bff9e970c055c545caf1ad0424a257063dc733df34f6d8755cfef74a826203"
+   }
+  },
+  "answering": {
+   "model": "Qwen/Qwen3-VL-4B-Instruct",
+   "max_new_tokens": 60,
+   "together": 4,
+   "prompt_sha": {
+    "yes_no": "8469522fd7e14f24f36a482099bf82c0aca4dc52bd57478cf7c1534660390691",
+    "when": "ac662591fb82662aabb93115a09cd06f615e5b360e129fcb9262cdfddfcfb6dd",
+    "free": "82fcfce69f85ea407188a936ad9a47f76db4a136d4723a1b406a1de33479a831",
+    "direct": "c45348b2ad75fbab3c64ae483153197ca7770d5e721af7b979f7fd647469485e"
+   },
+   "diary_lines": 60,
+   "diary_lines_free_answer": 20,
+   "search": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "version": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "fusion_k": 60
+   },
+   "cant_tell_share_not_filmed": 0.3,
+   "medicine_no_is_cant_tell": true,
+   "captions_max_chars": 40000,
+   "direct_pictures": [
+    96,
+    48
+   ]
+  },
+  "chosen_moments": {
+   "action_model": "models/small/gate_seed0.pt",
+   "action_threshold": 0.55,
+   "detector": "models/small/intake_pictures_seed1.pt",
+   "detector_threshold": 0.49995899200439453,
+   "heartbeat_windows": 5,
+   "draft_trigger_threshold": 0.6
+  },
+  "test_questions_sha": "cb59e85930adb946b1c1bd16365f9b3eb91f51fccf2b3c1ba4046fcac51517bf",
+  "packages": {
+   "transformers": "4.57.6",
+   "sentence-transformers": "5.7.0",
+   "torch": "2.11.0"
+  }
+ },
+ "code": {
+  "config.py": "b678647614f33a290e691c5e6a50a06708aea201e6b48b72cbd2249fe1da19ba",
+  "modules/vlm_logger.py": "e6ede4247947131759a98b2ec6394ca4a3d1d4bd20305bb1e94ef8a0b77add2a",
+  "modules/state_memory.py": "2e996b5cf899c80e54f9fda2d1ba0811c33d04c23c679c131d6d4fa9a3b5094a",
+  "modules/state_memory.json": "e3eaddf2887de403d80e2220f4aad442336b49c4ec9675ba7f4f96c75a1fc884",
+  "evaluation/diary_runner.py": "74776fab0c1808c33f635e377097c21b1f72d49f56f21e248d3f5e8d5a460e93",
+  "evaluation/run_diaries.py": "988e6d2be5755af6d43e7c66e8daee2e3539f45ebb104e2157e46095a5a4cdae",
+  "evaluation/recording.py": "891644062baf32ed606f4e0924c3c50a940f4b47835cdb77e21beb38552f446a",
+  "modules/types.py": "41d301c9e27a7a224d5705f508146f60853c2e39aa818a2e75acaedb8d6b512e",
+  "tools/fetch_epic_sets.py": "237a201ba07e875e2f055d867ffef36533c049d00676df9bbf784f25b7797d29",
+  "query/coverage_qa.py": "12d5d663b9caf753e4596f6b25de58aa046e3f929be72c93a89858abb7092969",
+  "query/ask.py": "0461db05454e385d08f8d048f02e3d2ae6467155f14e772ae858a7d7ddc31263",
+  "query/time_phrases.py": "b04d0b4ac6ab1a88de46840dc18969703affc46f3d3e3cf3c9ee3b835af77002",
+  "query/llm_qa.py": "542cc7c6fadac5c1c0a879f65098716789dcbe410155af2d20b34f9daeb8ffde",
+  "search/rank.py": "cc52167a26dd115a4be44d86d24b831c350ecd0a877ffccfa755f33b48811ba2",
+  "modules/text_embed.py": "492057ca15db27cd6a4ad8dd6fad1343bd4c96a9112b06a8b767c958624b95dd",
+  "evaluation/qa_baselines.py": "77d1f318a1ee922353513024876dd1db1a976b9e475bf47642c7af4ad70d8694",
+  "evaluation/window_choice.py": "643d77503f167805af57768aa0f1133cddd0afa87ebba4743f2d5e69608199e3",
+  "evaluation/selectors.py": "3b06508ba48af65b4a38ce771159ceda637349bbb85eb7f59ecb50018bfe9d07",
+  "evaluation/gate_g1.py": "98c69f6ff6284cf9cfeb8071460144e037cd510cd2b024f48a559d86dc10046b",
+  "model/small_tcn.py": "bf6650ead690224ecb23299e267d031698e53df5d5d6d7f295912df58b603db3",
+  "model/architecture.py": "b7765cb1df87101a9f6e2dcfe57a22695ea467a65302ec16b62ac70adb789491",
+  "model/train.py": "7f4cafd3380ba033acc8b8cc9056904c22df786e4840f38cee2ac483bfcd2282",
+  "model/train_small.py": "63a2785a85019ffe0fd2611ff939bf80905c3b681335ae8c202fcecb05214107",
+  "modules/landmarks.py": "7da26e78b617769f57e90e31f4c849ca3b1d72c46b8a90362aab4e9f3bfb1bdb",
+  "model/perception_store.py": "eea8110e8a5914c1280c8d8d676a15f17c0b9fdbd15dc02785afdb329539fd05",
+  "modules/perception.py": "3b5eec9d95bb2d24a2cad903d5b7f533237392be01bd5b9d09b05f791b246654",
+  "modules/ego_motion.py": "97790479f051a954edc2c0f5568a9a6b75e0582835db4467ede4babd54553e31",
+  "modules/hand_detector.py": "fa758c283760beee2e4327f0b504a93a16ac059f3d51d6cb4a81963f56024fc6",
+  "modules/object_detector.py": "c72fec3e1ff0abf2a397416b550265dfbf99ef39d04fb390d0e6411541497355",
+  "modules/features.py": "96479156e363c43489f525f7362390be7cfc1d9f3e27b7a05fcfda86c2360c89",
+  "intake/pictures.py": "8f224927337912b151fb4b7a2f5b509f192e3e3eefb1294ae6ba205a0b5e51fa",
+  "evaluation/questions.py": "74df7d7ac32259d44b1d7f16a229921b1596a0a2096ac632f2c9dc3d010387fa",
+  "evaluation/truth.py": "bfc6b68a6af7c5dca7b6d2b0f635764ceda338b1f223d70814affd1a15af044d",
+  "evaluation/found.py": "dc8d1ff41fe218264cd8505495aa4bf8fca12cf514fe61ac8a370476016cc1cf",
+  "evaluation/luck.py": "1669bb977d7e5d92c5642ab8db54d9acfe69c2828f03fecb5da4e143ab1c0c3e",
+  "evaluation/log_accuracy.py": "acbc693fa1bf6699006db9bdd78ecf6fb75c331c2ad1bbbf62c4e46f14c87466",
+  "evaluation/state_probes.py": "b7c0ccee6656895858cf3b2e9ea67d3233da0c58b89f1ea722ca00d73deb31d4",
+  "evaluation/jobs.py": "c6fcbb14da3f8c1bd7a043a15c0bc62fe1a740e77b75ea3a849457df9ca21f39",
+  "evaluation/jobs/test.json": "50fda718856118a0fa6f29eb2b1a61492296b4663827f5d0949685d7c6c92898",
+  "evaluation/sets/epic_test_clips.json": "3444cabac2741227e35cb61413b4d92bd5ecbcc4e20890ea7789e7a8a43dc0f6",
+  "evaluation/sets/epic_sessions.json": "9c99fab7e422344a9362a589df2c7d2ace24ee08e495c960e4da1c898befa271",
+  "evaluation/sets/charades_sessions.json": "40dad41fb88a81ab6de4dd648a8c6ebe4999e2ac086b141364665a18e49d7a6f",
+  "evaluation/sets/adl_sessions.json": "c73f56ef9b8028325973ecbef7b96bad1eaf0691f35fe26173278c3325488c5d",
+  "evaluation/sets/adl_lengths.json": "df594d8df4391af1cdebb452c98d3277ad4dcdb99d8d4e33116c00b81f99667b"
+ },
+ "models": {
+  "models/small/gate_seed0.pt": "b7b10dbc4329a9a62690e1759049644ddd12ec0c310d773c50be18880685763e",
+  "models/small/intake_pictures_seed1.pt": "5fd6a111e045a60df9cc104ff1f7a041162e68a4cab9fd20a4166e1fb5825836",
+  "models/hoi_tcn.pt": "f7717a028223378a0df14c48b256fb524ba0efaf2119afe47c90edaff60d0b75",
+  "hand_landmarker.task": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+  "yolov8n.pt": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+ }
+}

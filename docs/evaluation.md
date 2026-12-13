@@ -24,9 +24,13 @@ as dated amendments.
 | Fetching the EPIC pieces | `tools/fetch_epic_sets.py` |
 | Scoring the runs (gate G0 so far) | `evaluation/analyze.py` |
 | Luck level: what the same diary lines find at wrong times | `evaluation/luck.py` |
+| The system freeze: every setting, prompt, code file and model file that decides a result | `evaluation/freeze.py` → `evaluation/frozen.json` |
+| Mnemo's cheap mode: only the windows our small models choose are described | `evaluation/window_choice.py`, report `evaluation/chosen_moments.py` |
+| Every answering system on the GPU; typed questions, as in the app | `evaluation/run_answers.py`; `query/ask.py` |
+| Are all feature files there and undamaged? | `tools/check_features.py` |
 | Which code and packages made a result | `tools/version.py` |
 | What people judge and write: visible moments, questions with true answers | `evaluation/human/` |
-| Kaggle notebooks | `colab/epic_fetch.ipynb` and `colab/home_videos.ipynb` (CPU), `colab/diaries.ipynb` (GPU) |
+| Kaggle notebooks | `colab/epic_fetch.ipynb`, `colab/home_videos.ipynb` and `colab/test_features.ipynb` (CPU), `colab/diaries.ipynb` and `colab/answers.ipynb` (GPU) |
 
 ## Rebuild the sets and check that they are unchanged
 
