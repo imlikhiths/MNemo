@@ -218,6 +218,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **S1. Score the three main results** `P1`
   - **What:** dangerous wrong answers, open or closed, and answers over long recordings. With ranges that respect "same person", correction for several comparisons, and the standard test for two systems on the same questions.
   - **Done when:** the calculation gives the known answer on made-up data in unit tests, then runs on validation, then on test.
+  - **Built (15 Dec), plan amendment A2:** `evaluation/final_analysis.py` scores PE1, PE2 and PE3 as sections 5 and 6 say, with the decision rules written down before any test answer exists. Recordings are resampled within their dataset, Holm correction per endpoint, exact McNemar next to it. It stops when an answer is missing, and it checks that the questions rebuilt from the labels are exactly the job file's (all 827 test questions match). 13 tests with made-up data (`tests/test_final_analysis.py`). On validation it gives the earlier numbers (`evaluation/gate_results/final_analysis_val.md`): PE1 and PE3 would not be met, PE2 would be (0.864 against 0.582).
+  - **Left:** the questions people write (H1) in PE3, built together with their path in `evaluation/run_answers.py`; then both are frozen (A1); then the test run.
 - [ ] **S2. The other results in the plan** `P2`
   - **What:** cost and waiting time, model size, diary quality, lines that describe other people, and Ego4D.
   - **Done when:** each item in section 5 of the plan has a table or a written reason.

@@ -384,6 +384,38 @@ Also frozen: what is run on which test recording (`evaluation/jobs/test.json`, 5
 
 Still to be written, and therefore not frozen yet: the path that types the questions people write into Mnemo (`evaluation/run_answers.py`, A0.16; its settings are frozen), and the analysis of the endpoints as fixed in sections 5 and 6. They are frozen the same way before the first test run. The 8B describer and answerer of SE7 are optional and would get their own list. The answers of the validation rehearsal (A0.19) check the frozen code on the GPU; they change nothing unless they show a fault.
 
+**A2 (2026-12-15, before any test run): how the three main results are calculated (sections 5 and 6, TODO S1).** Code: `python -m evaluation.final_analysis`. Tests with made-up data whose answers are known: `tests/test_final_analysis.py`. Written before any test answer exists. The validation run below checks it.
+- *Answers:* the first wording of each question (A0.2). ENGRAM reads its model's CAN'T TELL as NO (A0.15). ENGRAM-cov and ENGRAM-chosen-cov apply the rule of A0.14 and A0.17. An answer that cannot be read counts as CAN'T TELL and is also counted as unreadable. Every question of the job file needs an answer from every system; otherwise the analysis stops and names what is missing. Two copies of one answer file from different runs must be identical.
+- *Truth:* the questions are made again from the labels and must be exactly those of the job file. All 827 test questions were checked on 2026-12-15.
+- *Ranges:* recordings are resampled within their dataset (EPIC-KITCHENS clips, EPIC-KITCHENS sessions, ADL, Charades-Ego). In ADL and Charades-Ego one recording is one person, as section 6 asks. Rates are pooled over the questions of the drawn recordings. 10,000 resamples, seed 0, 95% percentile range.
+- *p-values:* two-sided: twice the smaller share of resampled differences on either side of zero (each counted as +1 / (n + 1)), at most 1. So p < 0.05 goes with a 95% range that does not reach zero.
+- *Holm's correction* covers the comparisons that decide an endpoint: three in PE1 (ENGRAM-binary, direct, LLoVi-style), two in PE3 (direct, LLoVi-style), one in PE2. ENGRAM-chosen is reported but decides nothing (A0.19).
+- *McNemar:* the exact test is given next to each comparison. It decides nothing, because it treats the questions of one recording as independent.
+- *"Lower" and "higher"* mean: the difference points the right way and its Holm-adjusted p-value is below 0.05.
+- *PE1 is met* when two things hold. First, ENGRAM-cov's unsafe rate is lower than each of ENGRAM-binary, direct and LLoVi-style. Second, the one-sided lower end (5th percentile) of its useful rate minus ENGRAM-binary's is above −10 points; this margin is not Holm-corrected. If PE1 is not met, every comparison is still reported, and the paper does not claim safer answers (section 9).
+- *PE3 is met* when ENGRAM-cov's useful rate is higher than both direct's and LLoVi-style's. Otherwise the paper's claim becomes cost and safety (section 9).
+- *PE2 is met* when the balanced accuracy of every window with the state memory is higher than that of captions.
+  - The memory is the frozen one (`modules/state_memory.json`, with its threshold per group). It is not fitted again on test diaries.
+  - Captions believe the last open / close or on / off line of their own diary; with no line, the object counts as closed or off.
+  - Balanced accuracy is pooled over all probes of T1 and T2, with all objects together. The groups (doors, taps, appliances) and the ranking number of A0.6 are shown too.
+  - The false "closed" rate of the three CHECK variants on T2 is reported with its 95% range and decides nothing.
+- *Also reported, deciding nothing:*
+  - the endpoints with medicine included, and on medicine alone (A0.13);
+  - each answer table by its true answer, next to "always yes / never" (A0.9);
+  - unreadable answers;
+  - how often both wordings get the same verdict (A0.2);
+  - ENGRAM-chosen (A0.19);
+  - once the two people's judgements exist (H2), PE1 and PE3 again on the questions none of whose medicine, drinking or eating events either person judged not visible (A0.5).
+- *Questions written by people (H1):*
+  - Their yes/no and "when" questions are part of T3 in PE3. They are scored like the others, against the writer's answer and time (30 s), and are also reported on their own.
+  - Their free answers ("what") are judged by people (A0.2) and are not part of PE3.
+  - PE1 uses the rule questions only, because only those are asked with camera-off time.
+  - This part is added to the code together with the path that types those questions (A1). Both are frozen together, before the first test run.
+- *Checked on validation* (answers of 9 and 13 December, diaries of 5 December; `evaluation/gate_results/final_analysis_val.md`). The code gives the numbers of the earlier previews. Ranges differ a little, because recordings are now drawn within their dataset.
+  - PE1 would not be met: unsafe 27.4% against 32.7%, 29.2% and 38.1%; Holm-adjusted p 0.12, 0.84 and 0.011.
+  - PE3 would not be met: 60.1% against 65.7% for direct (−5.6, p 0.20), and +3.4 against LLoVi-style (Holm-adjusted p 0.034).
+  - PE2 would be met: 0.864 against 0.582 (+28.2 points, 95% range +15.1 to +32.2). This is optimistic, because the memory was fitted on these diaries.
+
 ## Gate results (validation data only)
 
 **G0, prompt (2026-12-03): lines-v3.** Sum of EPIC actions found + EPIC state actions found + intake events found: 275 for lines-v3 (129 + 48 + 98), 160 for lines-v6 (110 + 29 + 21). All 30 validation clips and 11 validation sessions were complete. Recalculated on 2026-12-04 from the same saved answers, after the diary-line parser was corrected and doubly labelled meals were merged (A0.4): 261 and 156, or 175 and 114 above the luck level. The choice is the same. On the kitchen actions alone the two prompts are not clearly different (+10 above luck, 95% range −8 to +25). Full table: `evaluation/gate_results/g0.md`.

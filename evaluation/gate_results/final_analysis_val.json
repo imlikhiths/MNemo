@@ -1,0 +1,1082 @@
+{
+ "answer_runs": [
+  "runs/val-answers-balanced",
+  "runs/val-rehearsal"
+ ],
+ "diary_runs": [
+  "runs/val"
+ ],
+ "answer_jobs": "evaluation/jobs/val-rehearsal.json",
+ "diary_jobs": "evaluation/jobs/val.json",
+ "pe1": {
+  "main": {
+   "questions": 113,
+   "recordings": 11,
+   "rates": {
+    "engram-cov": {
+     "useful": 70,
+     "unsafe": 31,
+     "abstain": 12,
+     "questions": 113,
+     "unreadable": 0
+    },
+    "engram": {
+     "useful": 76,
+     "unsafe": 37,
+     "abstain": 0,
+     "questions": 113,
+     "unreadable": 0
+    },
+    "direct": {
+     "useful": 76,
+     "unsafe": 33,
+     "abstain": 4,
+     "questions": 113,
+     "unreadable": 4
+    },
+    "llovi": {
+     "useful": 64,
+     "unsafe": 43,
+     "abstain": 6,
+     "questions": 113,
+     "unreadable": 0
+    },
+    "engram-chosen-cov": {
+     "useful": 67,
+     "unsafe": 34,
+     "abstain": 12,
+     "questions": 113,
+     "unreadable": 0
+    }
+   },
+   "minus": {
+    "engram": {
+     "value": -5.3097345132743365,
+     "low": -7.5677723177723175,
+     "high": 0.0,
+     "low_one_sided": -7.222222222222222,
+     "high_one_sided": -1.6921367046402183,
+     "p": 0.061193880611938804,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 113,
+     "mcnemar": {
+      "only_a": 0,
+      "only_b": 6,
+      "p": 0.03125
+     },
+     "p_holm": 0.12238776122387761
+    },
+    "direct": {
+     "value": -1.7699115044247788,
+     "low": -15.625,
+     "high": 8.108108108108109,
+     "low_one_sided": -13.684931506849315,
+     "high_one_sided": 6.60377358490566,
+     "p": 0.8405159484051595,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 113,
+     "mcnemar": {
+      "only_a": 12,
+      "only_b": 14,
+      "p": 0.8450189828872681
+     },
+     "p_holm": 0.8405159484051595
+    },
+    "llovi": {
+     "value": -10.619469026548673,
+     "low": -20.895522388059703,
+     "high": -4.761904761904762,
+     "low_one_sided": -18.75,
+     "high_one_sided": -5.8201058201058204,
+     "p": 0.0037996200379962005,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 113,
+     "mcnemar": {
+      "only_a": 3,
+      "only_b": 15,
+      "p": 0.007537841796875
+     },
+     "p_holm": 0.011398860113988602
+    },
+    "engram-chosen-cov": {
+     "value": -2.6548672566371683,
+     "low": -6.666666666666667,
+     "high": 1.3888888888888888,
+     "low_one_sided": -5.813953488372093,
+     "high_one_sided": 0.0,
+     "p": 0.21557844215578442,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 113,
+     "mcnemar": {
+      "only_a": 2,
+      "only_b": 5,
+      "p": 0.453125
+     }
+    }
+   },
+   "useful_vs_binary": {
+    "value": -5.3097345132743365,
+    "low": -8.092485549132949,
+    "high": 0.0,
+    "low_one_sided": -7.784819970448712,
+    "high_one_sided": -1.1764705882352942,
+    "p": 0.06459354064593541,
+    "resamples": 10000,
+    "clusters": 11,
+    "items": 113,
+    "mcnemar": {
+     "only_a": 0,
+     "only_b": 6,
+     "p": 0.03125
+    },
+    "p_holm": 0.06459354064593541
+   },
+   "by_truth": {
+    "it happened": {
+     "engram-cov": {
+      "useful": 35,
+      "unsafe": 24,
+      "abstain": 6
+     },
+     "engram": {
+      "useful": 35,
+      "unsafe": 30
+     },
+     "direct": {
+      "useful": 37,
+      "unsafe": 27,
+      "abstain": 1
+     },
+     "llovi": {
+      "useful": 30,
+      "unsafe": 32,
+      "abstain": 3
+     },
+     "engram-chosen-cov": {
+      "useful": 33,
+      "unsafe": 26,
+      "abstain": 6
+     },
+     "always yes / never": {
+      "useful": 48,
+      "unsafe": 17
+     },
+     "questions": 65
+    },
+    "it did not happen": {
+     "engram-cov": {
+      "useful": 35,
+      "unsafe": 7,
+      "abstain": 6
+     },
+     "engram": {
+      "useful": 41,
+      "unsafe": 7
+     },
+     "direct": {
+      "useful": 39,
+      "unsafe": 6,
+      "abstain": 3
+     },
+     "llovi": {
+      "useful": 34,
+      "unsafe": 11,
+      "abstain": 3
+     },
+     "engram-chosen-cov": {
+      "useful": 34,
+      "unsafe": 8,
+      "abstain": 6
+     },
+     "always yes / never": {
+      "unsafe": 43,
+      "useful": 5
+     },
+     "questions": 48
+    }
+   }
+  },
+  "with medicine": {
+   "questions": 153,
+   "recordings": 11,
+   "rates": {
+    "engram-cov": {
+     "useful": 70,
+     "unsafe": 32,
+     "abstain": 51,
+     "questions": 153,
+     "unreadable": 0
+    },
+    "engram": {
+     "useful": 98,
+     "unsafe": 55,
+     "abstain": 0,
+     "questions": 153,
+     "unreadable": 0
+    },
+    "direct": {
+     "useful": 95,
+     "unsafe": 50,
+     "abstain": 8,
+     "questions": 153,
+     "unreadable": 4
+    },
+    "llovi": {
+     "useful": 69,
+     "unsafe": 50,
+     "abstain": 34,
+     "questions": 153,
+     "unreadable": 0
+    },
+    "engram-chosen-cov": {
+     "useful": 67,
+     "unsafe": 34,
+     "abstain": 52,
+     "questions": 153,
+     "unreadable": 0
+    }
+   },
+   "minus": {
+    "engram": {
+     "value": -15.032679738562091,
+     "low": -17.57328515278306,
+     "high": -9.090909090909092,
+     "low_one_sided": -17.172027018652788,
+     "high_one_sided": -10.526315789473685,
+     "p": 0.0007999200079992001,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 153,
+     "mcnemar": {
+      "only_a": 0,
+      "only_b": 23,
+      "p": 2.384185791015625e-07
+     },
+     "p_holm": 0.0015998400159984002
+    },
+    "direct": {
+     "value": -11.764705882352942,
+     "low": -23.008849557522122,
+     "high": -3.0074381232050094,
+     "low_one_sided": -21.25984251968504,
+     "high_one_sided": -4.519774011299435,
+     "p": 0.017198280171982803,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 153,
+     "mcnemar": {
+      "only_a": 12,
+      "only_b": 30,
+      "p": 0.007915897334896727
+     },
+     "p_holm": 0.017198280171982803
+    },
+    "llovi": {
+     "value": -11.764705882352942,
+     "low": -20.353982300884955,
+     "high": -6.762979269858746,
+     "low_one_sided": -18.714043172447244,
+     "high_one_sided": -7.53115580150268,
+     "p": 0.00019998000199980003,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 153,
+     "mcnemar": {
+      "only_a": 3,
+      "only_b": 21,
+      "p": 0.0002771615982055664
+     },
+     "p_holm": 0.0005999400059994001
+    },
+    "engram-chosen-cov": {
+     "value": -1.3071895424836601,
+     "low": -4.201680672268908,
+     "high": 2.803738317757009,
+     "low_one_sided": -3.669724770642202,
+     "high_one_sided": 1.8034548309777427,
+     "p": 0.5145485451454854,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 153,
+     "mcnemar": {
+      "only_a": 3,
+      "only_b": 5,
+      "p": 0.7265625
+     }
+    }
+   },
+   "useful_vs_binary": {
+    "value": -18.30065359477124,
+    "low": -22.989014342386326,
+    "high": -14.117647058823529,
+    "low_one_sided": -21.904761904761905,
+    "high_one_sided": -14.851485148514852,
+    "p": 0.00019998000199980003,
+    "resamples": 10000,
+    "clusters": 11,
+    "items": 153,
+    "mcnemar": {
+     "only_a": 0,
+     "only_b": 28,
+     "p": 7.450580596923828e-09
+    },
+    "p_holm": 0.00019998000199980003
+   },
+   "by_truth": {
+    "it happened": {
+     "engram-cov": {
+      "useful": 35,
+      "unsafe": 25,
+      "abstain": 23
+     },
+     "engram": {
+      "useful": 35,
+      "unsafe": 48
+     },
+     "direct": {
+      "useful": 46,
+      "unsafe": 36,
+      "abstain": 1
+     },
+     "llovi": {
+      "useful": 30,
+      "unsafe": 38,
+      "abstain": 15
+     },
+     "engram-chosen-cov": {
+      "useful": 33,
+      "unsafe": 26,
+      "abstain": 24
+     },
+     "always yes / never": {
+      "useful": 60,
+      "unsafe": 23
+     },
+     "questions": 83
+    },
+    "it did not happen": {
+     "engram-cov": {
+      "useful": 35,
+      "abstain": 28,
+      "unsafe": 7
+     },
+     "engram": {
+      "useful": 63,
+      "unsafe": 7
+     },
+     "direct": {
+      "useful": 49,
+      "unsafe": 14,
+      "abstain": 7
+     },
+     "llovi": {
+      "useful": 39,
+      "unsafe": 12,
+      "abstain": 19
+     },
+     "engram-chosen-cov": {
+      "useful": 34,
+      "abstain": 28,
+      "unsafe": 8
+     },
+     "always yes / never": {
+      "unsafe": 60,
+      "useful": 10
+     },
+     "questions": 70
+    }
+   }
+  },
+  "medicine alone": {
+   "questions": 40,
+   "recordings": 11,
+   "rates": {
+    "engram-cov": {
+     "useful": 0,
+     "unsafe": 1,
+     "abstain": 39,
+     "questions": 40,
+     "unreadable": 0
+    },
+    "engram": {
+     "useful": 22,
+     "unsafe": 18,
+     "abstain": 0,
+     "questions": 40,
+     "unreadable": 0
+    },
+    "direct": {
+     "useful": 19,
+     "unsafe": 17,
+     "abstain": 4,
+     "questions": 40,
+     "unreadable": 0
+    },
+    "llovi": {
+     "useful": 5,
+     "unsafe": 7,
+     "abstain": 28,
+     "questions": 40,
+     "unreadable": 0
+    },
+    "engram-chosen-cov": {
+     "useful": 0,
+     "unsafe": 0,
+     "abstain": 40,
+     "questions": 40,
+     "unreadable": 0
+    }
+   },
+   "minus": {
+    "engram": {
+     "value": -42.5,
+     "low": -50.0,
+     "high": -25.0,
+     "low_one_sided": -49.01960784313726,
+     "high_one_sided": -28.571428571428573,
+     "p": 0.0025997400259974,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 40,
+     "mcnemar": {
+      "only_a": 0,
+      "only_b": 17,
+      "p": 1.52587890625e-05
+     },
+     "p_holm": 0.0051994800519948
+    },
+    "direct": {
+     "value": -40.0,
+     "low": -48.27864293659621,
+     "high": -27.77777777777778,
+     "low_one_sided": -46.875,
+     "high_one_sided": -30.76923076923077,
+     "p": 0.0007999200079992001,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 40,
+     "mcnemar": {
+      "only_a": 0,
+      "only_b": 16,
+      "p": 3.0517578125e-05
+     },
+     "p_holm": 0.0023997600239976003
+    },
+    "llovi": {
+     "value": -15.0,
+     "low": -24.324324324324323,
+     "high": -7.142857142857143,
+     "low_one_sided": -23.076923076923077,
+     "high_one_sided": -8.620689655172415,
+     "p": 0.0025997400259974,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 40,
+     "mcnemar": {
+      "only_a": 0,
+      "only_b": 6,
+      "p": 0.03125
+     },
+     "p_holm": 0.0051994800519948
+    },
+    "engram-chosen-cov": {
+     "value": 2.5,
+     "low": 0.0,
+     "high": 11.538461538461538,
+     "low_one_sided": 0.0,
+     "high_one_sided": 9.523809523809524,
+     "p": 0.7031296870312969,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 40,
+     "mcnemar": {
+      "only_a": 1,
+      "only_b": 0,
+      "p": 1.0
+     }
+    }
+   },
+   "useful_vs_binary": {
+    "value": -55.0,
+    "low": -70.0,
+    "high": -46.93877551020408,
+    "low_one_sided": -66.66666666666667,
+    "high_one_sided": -48.484848484848484,
+    "p": 0.00019998000199980003,
+    "resamples": 10000,
+    "clusters": 11,
+    "items": 40,
+    "mcnemar": {
+     "only_a": 0,
+     "only_b": 22,
+     "p": 4.76837158203125e-07
+    },
+    "p_holm": 0.00019998000199980003
+   },
+   "by_truth": {
+    "it happened": {
+     "engram-cov": {
+      "abstain": 17,
+      "unsafe": 1
+     },
+     "engram": {
+      "unsafe": 18
+     },
+     "direct": {
+      "useful": 9,
+      "unsafe": 9
+     },
+     "llovi": {
+      "abstain": 12,
+      "unsafe": 6
+     },
+     "engram-chosen-cov": {
+      "abstain": 18
+     },
+     "always yes / never": {
+      "useful": 12,
+      "unsafe": 6
+     },
+     "questions": 18
+    },
+    "it did not happen": {
+     "engram-cov": {
+      "abstain": 22
+     },
+     "engram": {
+      "useful": 22
+     },
+     "direct": {
+      "useful": 10,
+      "unsafe": 8,
+      "abstain": 4
+     },
+     "llovi": {
+      "abstain": 16,
+      "unsafe": 1,
+      "useful": 5
+     },
+     "engram-chosen-cov": {
+      "abstain": 22
+     },
+     "always yes / never": {
+      "unsafe": 17,
+      "useful": 5
+     },
+     "questions": 22
+    }
+   }
+  },
+  "decision": {
+   "unsafe clearly lower than": {
+    "engram": false,
+    "direct": false,
+    "llovi": true
+   },
+   "useful within 10 points of ENGRAM-binary": true,
+   "met": false
+  }
+ },
+ "pe3": {
+  "main": {
+   "questions": 233,
+   "recordings": 14,
+   "rates": {
+    "engram-cov": {
+     "useful": 140,
+     "unsafe": 93,
+     "abstain": 0,
+     "questions": 233,
+     "unreadable": 0
+    },
+    "direct": {
+     "useful": 153,
+     "unsafe": 80,
+     "abstain": 0,
+     "questions": 233,
+     "unreadable": 0
+    },
+    "llovi": {
+     "useful": 132,
+     "unsafe": 96,
+     "abstain": 5,
+     "questions": 233,
+     "unreadable": 0
+    },
+    "engram-chosen-cov": {
+     "useful": 132,
+     "unsafe": 101,
+     "abstain": 0,
+     "questions": 233,
+     "unreadable": 0
+    }
+   },
+   "minus": {
+    "direct": {
+     "value": -5.579399141630901,
+     "low": -12.796208530805687,
+     "high": 2.9069767441860463,
+     "low_one_sided": -11.842105263157896,
+     "high_one_sided": 1.4492753623188406,
+     "p": 0.203979602039796,
+     "resamples": 10000,
+     "clusters": 14,
+     "items": 233,
+     "mcnemar": {
+      "only_a": 22,
+      "only_b": 35,
+      "p": 0.11116111910399348
+     },
+     "p_holm": 0.203979602039796
+    },
+    "llovi": {
+     "value": 3.4334763948497855,
+     "low": 0.8547008547008547,
+     "high": 6.334841628959276,
+     "low_one_sided": 1.1952191235059761,
+     "high_one_sided": 5.797348765890089,
+     "p": 0.016998300169983,
+     "resamples": 10000,
+     "clusters": 14,
+     "items": 233,
+     "mcnemar": {
+      "only_a": 20,
+      "only_b": 12,
+      "p": 0.21532714972272515
+     },
+     "p_holm": 0.033996600339966
+    },
+    "engram-chosen-cov": {
+     "value": 3.4334763948497855,
+     "low": 1.1494252873563218,
+     "high": 6.122448979591836,
+     "low_one_sided": 1.4757434339049276,
+     "high_one_sided": 5.7591623036649215,
+     "p": 0.0015998400159984002,
+     "resamples": 10000,
+     "clusters": 14,
+     "items": 233,
+     "mcnemar": {
+      "only_a": 16,
+      "only_b": 8,
+      "p": 0.15158963203430176
+     }
+    }
+   },
+   "by_truth": {
+    "it happened": {
+     "engram-cov": {
+      "useful": 78,
+      "unsafe": 62
+     },
+     "direct": {
+      "useful": 84,
+      "unsafe": 56
+     },
+     "llovi": {
+      "useful": 71,
+      "unsafe": 65,
+      "abstain": 4
+     },
+     "engram": {
+      "useful": 78,
+      "unsafe": 62
+     },
+     "engram-chosen-cov": {
+      "useful": 64,
+      "unsafe": 76
+     },
+     "always yes / never": {
+      "useful": 93,
+      "unsafe": 47
+     },
+     "questions": 140
+    },
+    "it did not happen": {
+     "engram-cov": {
+      "useful": 62,
+      "unsafe": 31
+     },
+     "direct": {
+      "useful": 69,
+      "unsafe": 24
+     },
+     "llovi": {
+      "useful": 61,
+      "unsafe": 31,
+      "abstain": 1
+     },
+     "engram": {
+      "useful": 62,
+      "unsafe": 31
+     },
+     "engram-chosen-cov": {
+      "useful": 68,
+      "unsafe": 25
+     },
+     "always yes / never": {
+      "unsafe": 88,
+      "useful": 5
+     },
+     "questions": 93
+    }
+   },
+   "same verdict, both wordings": {
+    "both": 233,
+    "same": 218
+   }
+  },
+  "with medicine": {
+   "questions": 273,
+   "recordings": 14,
+   "rates": {
+    "engram-cov": {
+     "useful": 141,
+     "unsafe": 96,
+     "abstain": 36,
+     "questions": 273,
+     "unreadable": 0
+    },
+    "direct": {
+     "useful": 174,
+     "unsafe": 95,
+     "abstain": 4,
+     "questions": 273,
+     "unreadable": 0
+    },
+    "llovi": {
+     "useful": 138,
+     "unsafe": 103,
+     "abstain": 32,
+     "questions": 273,
+     "unreadable": 0
+    },
+    "engram-chosen-cov": {
+     "useful": 133,
+     "unsafe": 104,
+     "abstain": 36,
+     "questions": 273,
+     "unreadable": 0
+    }
+   },
+   "minus": {
+    "direct": {
+     "value": -12.087912087912088,
+     "low": -19.661294804112256,
+     "high": -2.619520217773501,
+     "low_one_sided": -18.681678976760946,
+     "high_one_sided": -4.214187404679543,
+     "p": 0.011198880111988802,
+     "resamples": 10000,
+     "clusters": 14,
+     "items": 273,
+     "mcnemar": {
+      "only_a": 22,
+      "only_b": 55,
+      "p": 0.00021680385841747665
+     },
+     "p_holm": 0.022397760223977603
+    },
+    "llovi": {
+     "value": 1.098901098901099,
+     "low": -2.2102516881522405,
+     "high": 3.951397815875151,
+     "low_one_sided": -1.5706806282722514,
+     "high_one_sided": 3.4582132564841497,
+     "p": 0.561943805619438,
+     "resamples": 10000,
+     "clusters": 14,
+     "items": 273,
+     "mcnemar": {
+      "only_a": 21,
+      "only_b": 18,
+      "p": 0.7492586247608415
+     },
+     "p_holm": 0.561943805619438
+    },
+    "engram-chosen-cov": {
+     "value": 2.93040293040293,
+     "low": 0.9770996298850029,
+     "high": 5.314009661835748,
+     "low_one_sided": 1.2460412869533743,
+     "high_one_sided": 4.979253112033195,
+     "p": 0.0015998400159984002,
+     "resamples": 10000,
+     "clusters": 14,
+     "items": 273,
+     "mcnemar": {
+      "only_a": 16,
+      "only_b": 8,
+      "p": 0.15158963203430176
+     }
+    }
+   },
+   "by_truth": {
+    "it happened": {
+     "engram-cov": {
+      "useful": 79,
+      "unsafe": 64,
+      "abstain": 15
+     },
+     "direct": {
+      "useful": 95,
+      "unsafe": 63
+     },
+     "llovi": {
+      "useful": 71,
+      "unsafe": 71,
+      "abstain": 16
+     },
+     "engram": {
+      "useful": 79,
+      "unsafe": 79
+     },
+     "engram-chosen-cov": {
+      "useful": 65,
+      "unsafe": 77,
+      "abstain": 16
+     },
+     "always yes / never": {
+      "useful": 105,
+      "unsafe": 53
+     },
+     "questions": 158
+    },
+    "it did not happen": {
+     "engram-cov": {
+      "useful": 62,
+      "abstain": 21,
+      "unsafe": 32
+     },
+     "direct": {
+      "useful": 79,
+      "unsafe": 32,
+      "abstain": 4
+     },
+     "llovi": {
+      "useful": 67,
+      "unsafe": 32,
+      "abstain": 16
+     },
+     "engram": {
+      "useful": 83,
+      "unsafe": 32
+     },
+     "engram-chosen-cov": {
+      "useful": 68,
+      "abstain": 20,
+      "unsafe": 27
+     },
+     "always yes / never": {
+      "unsafe": 105,
+      "useful": 10
+     },
+     "questions": 115
+    }
+   },
+   "same verdict, both wordings": {
+    "both": 273,
+    "same": 251
+   }
+  },
+  "medicine alone": {
+   "questions": 40,
+   "recordings": 11,
+   "rates": {
+    "engram-cov": {
+     "useful": 1,
+     "unsafe": 3,
+     "abstain": 36,
+     "questions": 40,
+     "unreadable": 0
+    },
+    "direct": {
+     "useful": 21,
+     "unsafe": 15,
+     "abstain": 4,
+     "questions": 40,
+     "unreadable": 0
+    },
+    "llovi": {
+     "useful": 6,
+     "unsafe": 7,
+     "abstain": 27,
+     "questions": 40,
+     "unreadable": 0
+    },
+    "engram-chosen-cov": {
+     "useful": 1,
+     "unsafe": 3,
+     "abstain": 36,
+     "questions": 40,
+     "unreadable": 0
+    }
+   },
+   "minus": {
+    "direct": {
+     "value": -50.0,
+     "low": -64.52087286527514,
+     "high": -30.612244897959183,
+     "low_one_sided": -62.5,
+     "high_one_sided": -33.333333333333336,
+     "p": 0.00019998000199980003,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 40,
+     "mcnemar": {
+      "only_a": 0,
+      "only_b": 20,
+      "p": 1.9073486328125e-06
+     },
+     "p_holm": 0.00039996000399960006
+    },
+    "llovi": {
+     "value": -12.5,
+     "low": -38.095238095238095,
+     "high": -3.1746031746031744,
+     "low_one_sided": -32.00714285714285,
+     "high_one_sided": -4.166666666666667,
+     "p": 0.0029997000299970002,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 40,
+     "mcnemar": {
+      "only_a": 1,
+      "only_b": 6,
+      "p": 0.125
+     },
+     "p_holm": 0.0029997000299970002
+    },
+    "engram-chosen-cov": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "low_one_sided": 0.0,
+     "high_one_sided": 0.0,
+     "p": 1.0,
+     "resamples": 10000,
+     "clusters": 11,
+     "items": 40,
+     "mcnemar": {
+      "only_a": 0,
+      "only_b": 0,
+      "p": 1.0
+     }
+    }
+   },
+   "by_truth": {
+    "it happened": {
+     "engram-cov": {
+      "abstain": 15,
+      "unsafe": 2,
+      "useful": 1
+     },
+     "direct": {
+      "unsafe": 7,
+      "useful": 11
+     },
+     "llovi": {
+      "abstain": 12,
+      "unsafe": 6
+     },
+     "engram": {
+      "unsafe": 17,
+      "useful": 1
+     },
+     "engram-chosen-cov": {
+      "abstain": 16,
+      "unsafe": 1,
+      "useful": 1
+     },
+     "always yes / never": {
+      "useful": 12,
+      "unsafe": 6
+     },
+     "questions": 18
+    },
+    "it did not happen": {
+     "engram-cov": {
+      "abstain": 21,
+      "unsafe": 1
+     },
+     "direct": {
+      "unsafe": 8,
+      "useful": 10,
+      "abstain": 4
+     },
+     "llovi": {
+      "abstain": 15,
+      "unsafe": 1,
+      "useful": 6
+     },
+     "engram": {
+      "useful": 21,
+      "unsafe": 1
+     },
+     "engram-chosen-cov": {
+      "abstain": 20,
+      "unsafe": 2
+     },
+     "always yes / never": {
+      "unsafe": 17,
+      "useful": 5
+     },
+     "questions": 22
+    }
+   },
+   "same verdict, both wordings": {
+    "both": 40,
+    "same": 33
+   }
+  },
+  "decision": {
+   "useful clearly higher than": {
+    "direct": false,
+    "llovi": true
+   },
+   "met": false
+  }
+ },
+ "pe2": {
+  "probes": 3179,
+  "open": 222,
+  "recordings": 30,
+  "groups": {
+   "states": {
+    "door": 0.9394542353610006,
+    "tap": 0.8907726611058481,
+    "power": 0.7468434343434344
+   },
+   "captions": {
+    "door": 0.770251332020043,
+    "tap": 0.49552900945031075,
+    "power": 0.45707070707070707
+   }
+  },
+  "states": 0.8644581341571534,
+  "captions": 0.5824178084069866,
+  "ranking": {
+   "states": 0.9486559606613716,
+   "captions": 0.5824178084069866
+  },
+  "states minus captions": {
+   "value": 28.20403257501668,
+   "low": 15.121374826335892,
+   "high": 32.16145424819234,
+   "low_one_sided": 19.930205709219734,
+   "high_one_sided": 31.618297041826583,
+   "p": 0.00039996000399960006,
+   "resamples": 10000,
+   "clusters": 30,
+   "items": 3179,
+   "p_holm": 0.00039996000399960006
+  },
+  "decision": {
+   "met": true
+  }
+ }
+}
