@@ -25,6 +25,7 @@ as dated amendments.
 | Scoring the runs (gate G0 so far) | `evaluation/analyze.py` |
 | Luck level: what the same diary lines find at wrong times | `evaluation/luck.py` |
 | The three main results with their statistics (amendment A2) | `evaluation/final_analysis.py`, validation report `evaluation/gate_results/final_analysis_val.md` |
+| "Left open" alerts: memory, the app's rule and captions (amendment A4) | `evaluation/alerts.py`, validation report `evaluation/gate_results/alerts_val.md` |
 | The system freeze: every setting, prompt, code file and model file that decides a result | `evaluation/freeze.py` → `evaluation/frozen.json` |
 | Mnemo's cheap mode: only the windows our small models choose are described | `evaluation/window_choice.py`, report `evaluation/chosen_moments.py` |
 | Every answering system on the GPU; typed questions, as in the app | `evaluation/run_answers.py`; `query/ask.py` |

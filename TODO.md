@@ -227,6 +227,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **S3. "Left open" alerts** `P2` (after D2)
   - **What:** Mnemo warns when something was left open or switched on. This has never been tested.
   - **Done when:** correct alerts, missed ones, false alarms per hour and delay are measured.
+  - **Built (17 Dec), plan amendment A4:** `evaluation/alerts.py`, 3 tests. On the 3 validation kitchen sessions no labelled stretch is open for 5 minutes, so 1 and 2 minutes are reported too (fixed before the test). After 1 minute the paper's memory finds 3 of 3 with 2.0 false alarms per hour; the app's rule (last line seen) finds 0 of 3 with 8.0, captions 0 of 3 with 7.3 (`evaluation/gate_results/alerts_val.md`). Optimistic: the memory was fitted on these diaries. **For the app (APP2):** use the memory for its alerts. **Left:** the test run (T2).
 - [ ] **S4. Typical mistakes** `P2`
   - **What:** the review asks what kinds of mistakes Mnemo makes, beyond one good example.
   - **Done when:** the paper has tables per action and per object, and examples where Mnemo fails.

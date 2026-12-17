@@ -431,6 +431,21 @@ Still to be written, and therefore not frozen yet: the path that types the quest
 - *Checked:* a dry run with a stand-in model on a validation home recording, with made-up questions, through the real runner for all three systems; the validation report of A2 is unchanged.
 - *Frozen now:* `evaluation/run_answers.py`, `evaluation/typed.py` and `evaluation/final_analysis.py` join the frozen code (A1). The writers' file and `evaluation/jobs/test-typed.json` are frozen when the questions arrive, before any test run.
 
+**A4 (2026-12-17, before any test run): how the "left open" alerts are counted (SE6, TODO S3).** Code: `python -m evaluation.alerts`. Tests with made-up moments: `tests/test_alerts.py`.
+- *The alert:* it fires when an object has been believed open or switched on, without a "closed" in between, for a set time. After it fires, the next alert for that object needs a "closed" first.
+- *Three ways of believing* are compared:
+  - the state memory of the paper (frozen thresholds), on every window's diary;
+  - what the app shows today: the last open / close / on / off line of the diary;
+  - captions: the last such line of the captions' own diary.
+- *Truth and moments:* those of PE2 (A0.6). Only the ends of filmed windows count where the order of the labels leaves no doubt, and beliefs are looked at only there.
+- *Counted:*
+  - a correct alert: the object is truly open or on at that moment;
+  - a false alarm: it is truly closed or off; also given per hour of filmed footage;
+  - an episode: a stretch truly open or on for at least the set time, without a hole of more than one window;
+  - found: an episode with a correct alert inside it. Its delay is that alert minus (the start of the episode + the set time).
+- *The set time:* section 5 says 5 minutes. On the 3 validation kitchen sessions no labelled stretch lasts that long (the longest: a stove on for 152 s), so 1 and 2 minutes are reported too. All three are fixed now, before any test run. The recordings are the long kitchen sessions (T2).
+- *Validation* (3 sessions, 1.5 hours; `evaluation/gate_results/alerts_val.md`). After 1 minute, the memory finds 3 of 3 episodes with 2.0 false alarms per hour. The app's rule finds 0 of 3 with 8.0, and captions 0 of 3 with 7.3. After 5 minutes there is nothing to find: the memory gives 0.7 false alarms per hour, the app's rule 0.0, captions 2.7. This is optimistic for the memory, because it was fitted on these diaries.
+
 ## Gate results (validation data only)
 
 **G0, prompt (2026-12-03): lines-v3.** Sum of EPIC actions found + EPIC state actions found + intake events found: 275 for lines-v3 (129 + 48 + 98), 160 for lines-v6 (110 + 29 + 21). All 30 validation clips and 11 validation sessions were complete. Recalculated on 2026-12-04 from the same saved answers, after the diary-line parser was corrected and doubly labelled meals were merged (A0.4): 261 and 156, or 175 and 114 above the luck level. The choice is the same. On the kitchen actions alone the two prompts are not clearly different (+10 above luck, 95% range −8 to +25). Full table: `evaluation/gate_results/g0.md`.
