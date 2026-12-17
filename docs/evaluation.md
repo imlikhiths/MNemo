@@ -28,6 +28,7 @@ as dated amendments.
 | The system freeze: every setting, prompt, code file and model file that decides a result | `evaluation/freeze.py` → `evaluation/frozen.json` |
 | Mnemo's cheap mode: only the windows our small models choose are described | `evaluation/window_choice.py`, report `evaluation/chosen_moments.py` |
 | Every answering system on the GPU; typed questions, as in the app | `evaluation/run_answers.py`; `query/ask.py` |
+| The questions people write: the job file, how every system reads and answers them (amendment A3) | `evaluation/typed.py` |
 | Are all feature files there and undamaged? | `tools/check_features.py` |
 | Which code and packages made a result | `tools/version.py` |
 | What people judge and write: visible moments, questions with true answers | `evaluation/human/` |

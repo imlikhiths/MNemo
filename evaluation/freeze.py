@@ -23,20 +23,20 @@ CODE = ["config.py",
         # answering
         "query/coverage_qa.py", "query/ask.py", "query/time_phrases.py", "query/llm_qa.py", "search/rank.py",
         "modules/text_embed.py", "evaluation/qa_baselines.py",
+        "evaluation/run_answers.py", "evaluation/typed.py",
         # choosing moments
         "evaluation/window_choice.py", "evaluation/selectors.py", "evaluation/gate_g1.py", "model/small_tcn.py",
         "model/architecture.py", "model/train.py", "model/train_small.py", "modules/landmarks.py", "model/perception_store.py", "modules/perception.py", "modules/ego_motion.py",
         "modules/hand_detector.py", "modules/object_detector.py", "modules/features.py", "intake/pictures.py",
         # questions, truth and scoring
         "evaluation/questions.py", "evaluation/truth.py", "evaluation/found.py", "evaluation/luck.py",
-        "evaluation/log_accuracy.py", "evaluation/state_probes.py",
+        "evaluation/log_accuracy.py", "evaluation/state_probes.py", "evaluation/final_analysis.py",
         # which recordings, and what is run on them
         "evaluation/jobs.py", "evaluation/jobs/test.json",
         "evaluation/sets/epic_test_clips.json", "evaluation/sets/epic_sessions.json",
         "evaluation/sets/charades_sessions.json", "evaluation/sets/adl_sessions.json", "evaluation/sets/adl_lengths.json"]
 # Loaded by the runs but not frozen, with the reason (tests/test_freeze.py finds every file the runs load)
 FREE = {"evaluation/freeze.py": "this check",
-        "evaluation/run_answers.py": "the questions people write are still to be added; frozen before the first test run (A1)",
         "tools/version.py": "only names the versions in every result",
         "evaluation/sets.py": "made the lists of recordings, which are frozen themselves",
         "intake/charades.py": "made the lists of recordings", "tools/fetch_epic_windows.py": "made the lists and cut the videos",

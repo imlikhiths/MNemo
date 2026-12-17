@@ -182,6 +182,54 @@ def load_answers(roots: list[str], jobs: list[dict], truth: dict, systems: list[
     return dict(out)
 
 
+def load_typed(roots: list[str], jobs: list[dict], people: dict, systems: list[str], judged: dict,
+               hide: set[str] = frozenset()) -> tuple[dict, dict, list[str]]:
+    """The questions people wrote (evaluation/typed.py, A3) → ({(system, False): {id: verdict entry}}, {id: Question},
+    answers that still need people's judgement). Mnemo answers through query/ask.py, which applies the "can't tell" rule
+    itself, so its answers count as ENGRAM-cov (engram-chosen: ENGRAM-chosen-cov). Where / what questions are judged by
+    people and are not part of PE3; they are counted only."""
+    from evaluation.jobs import rec_id
+    from evaluation.questions import score
+    from evaluation.recording import load_recording
+    from evaluation.typed import truth as people_truth
+    name = {"engram": "engram-cov", "engram-chosen": "engram-chosen-cov"}
+    automatic = {"yesno": ("yes", "no", "cant_tell"), "when": ("time", "no", "cant_tell")}
+    items = {q["id"]: q for qs in people.values() for q in qs}
+    truth, out, waiting, missing = {}, defaultdict(dict), [], []
+    for job in jobs:
+        rec = load_recording(job["rec"])
+        for q in job["questions"]:
+            truth[q["id"]] = people_truth(items[q["id"]], rec)
+    for system in systems:
+        files = read_runs(roots, "answers", system)
+        if not files and system in hide:
+            continue
+        for job in jobs:
+            got = {(a["id"], a.get("wording", 0)): a
+                   for a in files.get(f"{rec_id(job['rec'])}__nogap.json", {}).get("answers", [])}
+            for q in job["questions"]:
+                tq, a = truth[q["id"]], got.get((q["id"], 0))
+                if a is None:
+                    missing.append(f"{system} {q['id']}")
+                    continue
+                if tq.kind == "what":
+                    continue
+                def verdict(x):
+                    if x is None:
+                        return None
+                    if x["answer"] in automatic[tq.kind]:
+                        return score(tq, x)
+                    return judged.get(system, {}).get(f"{q['id']}/{x.get('wording', 0)}")
+                v = verdict(a)
+                if v is None:
+                    waiting.append(f"{system} {q['id']}")
+                out[(name.get(system, system), False)][q["id"]] = {
+                    "verdict": v, "unreadable": not a.get("parsed", True), "second": verdict(got.get((q["id"], 1)))}
+    if missing:
+        raise ValueError(f"{len(missing)} answers to people's questions are missing, for example: {missing[:5]}")
+    return dict(out), truth, waiting
+
+
 def questions_of(jobs: list[dict], ann: dict) -> dict:
     """{question id: Question}, made again from the labels, for the recordings of the job file. The job file's own list
     of questions must be the same, or the labels are not the ones the questions were made with."""
@@ -298,12 +346,13 @@ def pe3(v: dict, truth: dict, recs: dict, keep=None) -> dict:
     others = ["direct", "llovi"] + (["engram-chosen-cov"] if "engram-chosen-cov" in vv else [])
     out = {}
     for name, which in (("main", lambda q: q.topic != "medicine"), ("with medicine", lambda q: True),
-                        ("medicine alone", lambda q: q.topic == "medicine")):
+                        ("medicine alone", lambda q: q.topic == "medicine"),
+                        ("people's questions alone", lambda q: q.family == "people" and q.topic != "medicine")):
         ids = sorted(i for i, q in truth.items() if which(q) and (keep is None or i in keep) and i in vv["engram-cov"])
         if not ids:
             continue
         r = compare_answers(vv, truth, recs, ids, "engram-cov", others, "useful", ["direct", "llovi"])
-        r["by_truth"] = by_truth(vv, truth, ids, list(vv))
+        r["by_truth"] = by_truth(vv, truth, ids, [s for s in vv if all(i in vv[s] for i in ids)])
         r["same verdict, both wordings"] = same_verdict(vv, ids, "engram-cov")
         out[name] = r
     m = out["main"]
@@ -439,7 +488,7 @@ def report(r: dict) -> str:
         lines += [f"## PE3: more questions answered right, without camera-off time: {yes(d['met'])}", "",
                   "Useful rate clearly higher than: " + ", ".join(f"{o} {'yes' if x else 'no'}"
                                                                  for o, x in d["useful clearly higher than"].items()), ""]
-        for name in ("main", "with medicine", "medicine alone"):
+        for name in ("main", "with medicine", "medicine alone", "people's questions alone"):
             if name in r["pe3"]:
                 lines += answers_section(f"PE3, {name}", r["pe3"][name], "useful")
     for key, title in (("pe1 visible", "PE1"), ("pe3 visible", "PE3")):
@@ -460,6 +509,10 @@ def main():
     ap.add_argument("--allow-absent", default="", help="systems that may have no answers (validation only)")
     ap.add_argument("--later-wins", action="store_true", help="validation only: a later run replaces an earlier one")
     ap.add_argument("--moments", default="evaluation/sets/human_moments.json", help="A0.5, if it exists")
+    ap.add_argument("--typed-jobs", default="evaluation/jobs/test-typed.json", help="A3: the questions people wrote")
+    ap.add_argument("--people", default="evaluation/sets/human_questions.json")
+    ap.add_argument("--judged", default="evaluation/sets/human_judged.json", help="people's verdicts on answers in words")
+    ap.add_argument("--without-typed", action="store_true", help="validation only: there are no people's questions")
     ap.add_argument("--epic-ann", default="data/demo")
     ap.add_argument("--charades-ann", default="data/charades_ann/CharadesEgo")
     ap.add_argument("--adl-ann", default=os.path.expanduser("~/Documents/Engram/datasets/ADL/ADL_annotations"))
@@ -472,7 +525,20 @@ def main():
     ann = {"epic_ann": a.epic_ann, "charades_ann": a.charades_ann, "adl_ann": a.adl_ann}
     truth = questions_of(jobs, ann)
     recs = {rec_id(j["rec"]): j["rec"] for j in jobs}
-    v = load_answers(a.answers, jobs, truth, a.systems.split(","), set(filter(None, a.allow_absent.split(","))))
+    hide = set(filter(None, a.allow_absent.split(",")))
+    v = load_answers(a.answers, jobs, truth, a.systems.split(","), hide)
+    if not a.without_typed:
+        from evaluation.typed import people_questions
+        with open(a.typed_jobs) as f:
+            typed_jobs = json.load(f)["jobs"]
+        judged = json.load(open(a.judged))["answers"] if os.path.exists(a.judged) else {}
+        vt, tt, waiting = load_typed(a.answers, typed_jobs, people_questions(a.people), a.systems.split(","), judged, hide)
+        if waiting:
+            raise ValueError(f"{len(waiting)} answers in words to people's yes/no or \"when\" questions need people's "
+                             f"judgement first (TODO H5), for example: {waiting[:5]}")
+        truth |= tt
+        for key, x in vt.items():
+            v.setdefault(key, {}).update(x)
     r = {"answer_runs": a.answers, "diary_runs": a.diaries, "answer_jobs": a.answer_jobs, "diary_jobs": a.diary_jobs,
          "pe1": pe1(v, truth, recs), "pe3": pe3(v, truth, recs)}
     if a.diaries:

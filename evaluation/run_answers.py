@@ -8,6 +8,9 @@
 #   llovi           all caption lines of the asked period → the same language model
 #   direct          Qwen looks at pictures of the asked period
 #
+# Jobs with "typed" (the questions people write, evaluation/typed.py, amendment A3) are asked as a person types them:
+# Mnemo through query/ask.py as in the app, the comparison systems with the kind and period read from the same words.
+#
 # The sizes are fixed before the run (amendment A0.9, evaluation/qa_baselines.py). Should one question not fit on the
 # GPU all the same, it alone is asked with fewer pictures or captions ("frames" / "chars" of the answer say how many);
 # the next question starts at the full size again. A job that fails anyway is left for the next run, and the others go on.
@@ -55,6 +58,9 @@ class FakeModel:
 
     def look(self, images, labels, prompt, max_new_tokens=MAX_TOKENS):
         return f"CAN'T TELL ({len(images)} pictures)"
+
+    def chat(self, prompt, max_new_tokens=MAX_TOKENS):
+        return self.chats([prompt], max_new_tokens)[0]
 
 
 def out_path(out: str, system: str, job: dict) -> str:
@@ -146,6 +152,51 @@ def answer_pictures(questions: list[Question], rec, model) -> tuple[list[dict], 
     return out, max((a["frames"] for a in out), default=0)
 
 
+def answer_typed(system: str, job: dict, rec, rows: list[dict] | None, model, embedder) -> tuple[list[dict], int | None]:
+    """The questions people write (evaluation/typed.py). rec: with the video files for direct. rows: the system's diary
+    lines (None for direct). → (answers, the most pictures or the fewest caption characters used)."""
+    from evaluation import typed as T
+    items = job["questions"]
+    if system in ("engram", "engram-chosen"):
+        return T.answer_mnemo(items, rec, rows, model, embedder), None
+    oom, out = _out_of_memory(), []
+    shots = Shots(rec) if system == "direct" else None
+    size = PICTURES if system == "direct" else LLOVI_MAX_CHARS
+    used = 0 if system == "direct" else size
+    for q in items:
+        kind, tq = T.read_question(q["id"], q["text"], rec, rows or ())
+        limit = size
+        while True:
+            t0 = time.time()
+            try:
+                if system == "direct":
+                    if kind in T.FREE:
+                        words, n = T.free_pictures(tq, shots, model, limit)
+                        a = {"answer": "free", "parsed": True, "words": words, "frames": n}
+                    else:
+                        a = direct(tq, shots, model, limit)
+                else:
+                    if kind in T.FREE:
+                        words, n = T.free_captions(tq, rows, model, limit)
+                        a = {"answer": "free", "parsed": True, "words": words, "chars": n}
+                    else:
+                        p, _ = llovi_prompt(tq, rows, limit)
+                        raw = model.chats([p], max_new_tokens=MAX_TOKENS)[0]
+                        a = {"raw": raw, "chars": len(p), **parse(raw, tq.kind)}
+                break
+            except oom:
+                smaller = [n for n in FEWER if n < limit] if system == "direct" else [limit // 2] * (limit // 2 >= MIN_LLOVI_CHARS)
+                if not smaller:
+                    raise
+                limit = smaller[0]
+                print(f"  {q['id']}: too large for the GPU, using at most {limit}", flush=True)
+            _free_memory()                                    # outside "except", so that the failed try is freed first
+        used = max(used, a.get("frames") or 0) if system == "direct" else min(used, limit)
+        out.append({"id": q["id"], "wording": 0, "kind": kind, "since": tq.since, "until": tq.asked_at,
+                    "seconds": round(time.time() - t0, 2), **a})
+    return out, used
+
+
 def _reset_peak():
     import torch
     if torch.cuda.is_available():
@@ -195,14 +246,15 @@ def main():
         if a.deadline_min is not None and (time.time() - t_start) / 60 > a.deadline_min:
             print("DEADLINE: no new job is started; run once more (finished answers are kept)", flush=True)
             break
-        qs = [Question(**dict(q, truth="", events=[])) for q in job["questions"]]
+        typed = job.get("typed", False)
+        qs = [] if typed else [Question(**dict(q, truth="", events=[])) for q in job["questions"]]
         name = f"{system:>7s} {rec_id(job['rec'])}{' (gaps)' if job['gaps'] else ''}"
         t0, frames, chars = time.time(), None, None
         _reset_peak()
         try:
             if system == "direct":
                 rec = load_recording(job["rec"], roots, gaps=job["gaps"])
-                answers, frames = answer_pictures(qs, rec, model)
+                answers, frames = answer_typed(system, job, rec, None, model, embedder) if typed else answer_pictures(qs, rec, model)
             else:
                 path = os.path.join(a.diaries, "diaries", DIARY[system], f"{rec_id(job['rec'])}__nogap.json")
                 if not os.path.exists(path):
@@ -214,7 +266,9 @@ def main():
                 if job["gaps"]:                                       # lines from windows that were not filmed are left out
                     off = load_recording(job["rec"], gaps=True).off_intervals()
                     rows = [r for r in rows if not any(r["t"] < b and x < r["t_end"] for x, b in off)]
-                if system == "llovi":
+                if typed:
+                    answers, chars = answer_typed(system, job, load_recording(job["rec"]), rows, model, embedder)
+                elif system == "llovi":
                     answers, chars = answer_llovi(qs, rows, model)
                 else:
                     answers = answer_text(system, qs, rows, model, embedder, a.together)

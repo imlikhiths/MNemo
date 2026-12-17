@@ -416,6 +416,21 @@ Still to be written, and therefore not frozen yet: the path that types the quest
   - PE3 would not be met: 60.1% against 65.7% for direct (−5.6, p 0.20), and +3.4 against LLoVi-style (Holm-adjusted p 0.034).
   - PE2 would be met: 0.864 against 0.582 (+28.2 points, 95% range +15.1 to +32.2). This is optimistic, because the memory was fitted on these diaries.
 
+**A3 (2026-12-17, before any test run): the questions people write (TODO H1), and the freeze of the last two pieces (A1).** Code: `evaluation/typed.py`, the typed path of `evaluation/run_answers.py`, and its part of `evaluation/final_analysis.py`. Tests: `tests/test_typed.py`. Written before any of the 200 questions exists.
+- *What is asked:* the 20 ADL recordings, without camera-off time. `python -m evaluation.typed jobs` makes the job file `evaluation/jobs/test-typed.json` from the writers' file; it holds the two wordings of each question and never the answer. The person asks at the end of the recording.
+- *Mnemo* (ENGRAM-cov, and ENGRAM-chosen-cov on its chosen windows) answers through `query/ask.py` exactly as in the app (A0.16), in both wordings.
+- *The comparison systems* read the same two things from the words, with the same rules:
+  - the kind of question (`kind_of`): yes/no, "when", a count, or where / what;
+  - the asked period (`asked_period`, A0.18); without a time, the whole recording. A meal named in the period ("after lunch") is placed by the system's own diary: the captions' eating lines; the pictures have none, so for them it is the whole recording. A period outside the recording leaves nothing to look at.
+- *How they answer:* yes/no and "when" with the prompts of the rule questions. A count or a where / what question gets a short answer in words: the caption lines of the period with the app's free-answer prompt (`query/llm_qa.PROMPT`), or the same pictures as a yes/no question with a request for a short answer. First wording only, as for the rule questions.
+- *Scoring:*
+  - A yes, no or can't-tell answer to a yes/no question, and a time, "never" or can't-tell answer to a "when" question, are scored against the writer's answer and time like the rule questions (30 s).
+  - Every other answer to these questions (for example a count where the writer expected yes or no) is judged by two people as useful, unsafe or can't tell (A0.2, TODO H5). The analysis waits for that judgement.
+  - Questions whose true answer is a place, a thing or a number are judged by people (H5) and are not part of PE3.
+- *In PE3* the people's yes/no and "when" questions are part of T3 (A2) and are also reported on their own. A question that names a medicine (the words of A0.17) counts with the medicine questions.
+- *Checked:* a dry run with a stand-in model on a validation home recording, with made-up questions, through the real runner for all three systems; the validation report of A2 is unchanged.
+- *Frozen now:* `evaluation/run_answers.py`, `evaluation/typed.py` and `evaluation/final_analysis.py` join the frozen code (A1). The writers' file and `evaluation/jobs/test-typed.json` are frozen when the questions arrive, before any test run.
+
 ## Gate results (validation data only)
 
 **G0, prompt (2026-12-03): lines-v3.** Sum of EPIC actions found + EPIC state actions found + intake events found: 275 for lines-v3 (129 + 48 + 98), 160 for lines-v6 (110 + 29 + 21). All 30 validation clips and 11 validation sessions were complete. Recalculated on 2026-12-04 from the same saved answers, after the diary-line parser was corrected and doubly labelled meals were merged (A0.4): 261 and 156, or 175 and 114 above the luck level. The choice is the same. On the kitchen actions alone the two prompts are not clearly different (+10 above luck, 95% range −8 to +25). Full table: `evaluation/gate_results/g0.md`.

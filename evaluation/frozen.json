@@ -3,6 +3,17 @@
   {
    "on": "2026-12-13",
    "why": "The system as chosen on validation data, before any test run (amendments A0 to A0.19)."
+  },
+  {
+   "changed": [
+    "code / evaluation/final_analysis.py: frozen None, now 27087651e35d2ec8",
+    "code / evaluation/run_answers.py: frozen None, now 30a97da9e173d874",
+    "code / evaluation/typed.py: frozen None, now a9bb5d5381ad7102"
+   ]
+  },
+  {
+   "on": "2026-12-17",
+   "why": "Amendment A3: the path that asks the questions people write (evaluation/typed.py, evaluation/run_answers.py) and the final analysis (evaluation/final_analysis.py, amendment A2) join the frozen code, before any test run (A1)."
   }
  ],
  "settings": {
@@ -80,6 +91,8 @@
   "search/rank.py": "cc52167a26dd115a4be44d86d24b831c350ecd0a877ffccfa755f33b48811ba2",
   "modules/text_embed.py": "492057ca15db27cd6a4ad8dd6fad1343bd4c96a9112b06a8b767c958624b95dd",
   "evaluation/qa_baselines.py": "77d1f318a1ee922353513024876dd1db1a976b9e475bf47642c7af4ad70d8694",
+  "evaluation/run_answers.py": "30a97da9e173d874aaf3c3bc9013edfcdaafa1f3ada3969f12f097c2993c8f9c",
+  "evaluation/typed.py": "a9bb5d5381ad710222d2e0ca77f8da12d77681213d6fc21fcf73899496c16018",
   "evaluation/window_choice.py": "643d77503f167805af57768aa0f1133cddd0afa87ebba4743f2d5e69608199e3",
   "evaluation/selectors.py": "3b06508ba48af65b4a38ce771159ceda637349bbb85eb7f59ecb50018bfe9d07",
   "evaluation/gate_g1.py": "98c69f6ff6284cf9cfeb8071460144e037cd510cd2b024f48a559d86dc10046b",
@@ -101,6 +114,7 @@
   "evaluation/luck.py": "1669bb977d7e5d92c5642ab8db54d9acfe69c2828f03fecb5da4e143ab1c0c3e",
   "evaluation/log_accuracy.py": "acbc693fa1bf6699006db9bdd78ecf6fb75c331c2ad1bbbf62c4e46f14c87466",
   "evaluation/state_probes.py": "b7c0ccee6656895858cf3b2e9ea67d3233da0c58b89f1ea722ca00d73deb31d4",
+  "evaluation/final_analysis.py": "27087651e35d2ec82331db047024259d4f8e9bdee6c61a178fc4da1e1e4485e0",
   "evaluation/jobs.py": "c6fcbb14da3f8c1bd7a043a15c0bc62fe1a740e77b75ea3a849457df9ca21f39",
   "evaluation/jobs/test.json": "50fda718856118a0fa6f29eb2b1a61492296b4663827f5d0949685d7c6c92898",
   "evaluation/sets/epic_test_clips.json": "3444cabac2741227e35cb61413b4d92bd5ecbcc4e20890ea7789e7a8a43dc0f6",
