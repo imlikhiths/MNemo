@@ -23,6 +23,15 @@
   {
    "on": "2026-12-17",
    "why": "Amendment A4: the counting of the left-open alerts (evaluation/alerts.py) joins the frozen code, before any test run."
+  },
+  {
+   "changed": [
+    "code / evaluation/final_analysis.py: frozen 27087651e35d2ec8, now 8623ed05da2f6e7e"
+   ]
+  },
+  {
+   "on": "2026-12-18",
+   "why": "Amendment A5: Mnemo in PE1 and PE3 is ENGRAM-chosen (our small models choose the moments); every window is reported as the ceiling. Only evaluation/final_analysis.py changes."
   }
  ],
  "settings": {
@@ -123,7 +132,7 @@
   "evaluation/luck.py": "1669bb977d7e5d92c5642ab8db54d9acfe69c2828f03fecb5da4e143ab1c0c3e",
   "evaluation/log_accuracy.py": "acbc693fa1bf6699006db9bdd78ecf6fb75c331c2ad1bbbf62c4e46f14c87466",
   "evaluation/state_probes.py": "b7c0ccee6656895858cf3b2e9ea67d3233da0c58b89f1ea722ca00d73deb31d4",
-  "evaluation/final_analysis.py": "27087651e35d2ec82331db047024259d4f8e9bdee6c61a178fc4da1e1e4485e0",
+  "evaluation/final_analysis.py": "8623ed05da2f6e7e24639d0133620e947019b5bc467b8cf9293ed3ac9b270325",
   "evaluation/alerts.py": "16d1566371a341b2c6b5772ea0765d4f2ed40d67a60442aae380d8e36c560857",
   "evaluation/jobs.py": "c6fcbb14da3f8c1bd7a043a15c0bc62fe1a740e77b75ea3a849457df9ca21f39",
   "evaluation/jobs/test.json": "50fda718856118a0fa6f29eb2b1a61492296b4663827f5d0949685d7c6c92898",

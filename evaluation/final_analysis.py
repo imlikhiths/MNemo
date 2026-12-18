@@ -29,7 +29,10 @@ N_BOOT, SEED = 10_000, 0
 ALPHA = 0.05
 USEFUL_MARGIN = -10.0          # PE1: ENGRAM-cov may lose at most 10 points of useful answers against ENGRAM-binary
 HOME = ("ADL", "Charades-Ego")
-VISIBLE = ("clear", "hint")    # A0.5: an event at least one hint of which both people could see
+VISIBLE = ("clear", "hint")
+# A5: Mnemo is the small models choosing the moments Qwen describes (ENGRAM-chosen); describing every moment is reported
+# next to it as the ceiling.
+MAIN, BINARY, FULL = "engram-chosen-cov", "engram-chosen", "engram-cov"    # A0.5: an event at least one hint of which both people could see
 
 
 # ── statistics (section 6) ──
@@ -315,24 +318,24 @@ def same_verdict(v: dict, ids: list[str], system: str) -> dict:
 
 
 def pe1(v: dict, truth: dict, recs: dict, keep=None) -> dict:
-    """PE1 as in section 5 and A0.13, decided as in A2."""
+    """PE1 as in section 5 and A0.13, decided as in A2; Mnemo is ENGRAM-chosen (A5)."""
     home = lambda q: recs[q.rec]["dataset"] in HOME
     g = lambda s: (s, True)
-    vv = {s: v[g(s)] for s in ("engram-cov", "engram", "direct", "llovi", "engram-chosen-cov") if g(s) in v}
-    others = ["engram", "direct", "llovi"] + (["engram-chosen-cov"] if "engram-chosen-cov" in vv else [])
+    vv = {s: v[g(s)] for s in (MAIN, BINARY, "direct", "llovi", FULL) if g(s) in v}
+    others = [BINARY, "direct", "llovi"] + ([FULL] if FULL in vv else [])
     out = {}
     for name, which in (("main", lambda q: q.topic in ("drink", "eat")), ("with medicine", lambda q: True),
                         ("medicine alone", lambda q: q.topic == "medicine")):
         ids = sorted(i for i, q in truth.items() if home(q) and which(q) and (keep is None or i in keep)
-                     and i in vv["engram-cov"])
+                     and i in vv[MAIN])
         if not ids:
             continue
-        r = compare_answers(vv, truth, recs, ids, "engram-cov", others, "unsafe", ["engram", "direct", "llovi"])
-        r["useful_vs_binary"] = compare_answers(vv, truth, recs, ids, "engram-cov", ["engram"], "useful", ["engram"])["minus"]["engram"]
+        r = compare_answers(vv, truth, recs, ids, MAIN, others, "unsafe", [BINARY, "direct", "llovi"])
+        r["useful_vs_binary"] = compare_answers(vv, truth, recs, ids, MAIN, [BINARY], "useful", [BINARY])["minus"][BINARY]
         r["by_truth"] = by_truth(vv, truth, ids, list(vv))
         out[name] = r
     m = out["main"]
-    lower = {o: m["minus"][o]["value"] < 0 and m["minus"][o]["p_holm"] < ALPHA for o in ("engram", "direct", "llovi")}
+    lower = {o: m["minus"][o]["value"] < 0 and m["minus"][o]["p_holm"] < ALPHA for o in (BINARY, "direct", "llovi")}
     useful_ok = m["useful_vs_binary"]["low_one_sided"] > USEFUL_MARGIN
     out["decision"] = {"unsafe clearly lower than": lower, "useful within 10 points of ENGRAM-binary": useful_ok,
                        "met": all(lower.values()) and useful_ok}
@@ -340,20 +343,20 @@ def pe1(v: dict, truth: dict, recs: dict, keep=None) -> dict:
 
 
 def pe3(v: dict, truth: dict, recs: dict, keep=None) -> dict:
-    """PE3 as in section 5 and A0.13, decided as in A2."""
+    """PE3 as in section 5 and A0.13, decided as in A2; Mnemo is ENGRAM-chosen (A5)."""
     g = lambda s: (s, False)
-    vv = {s: v[g(s)] for s in ("engram-cov", "direct", "llovi", "engram", "engram-chosen-cov") if g(s) in v}
-    others = ["direct", "llovi"] + (["engram-chosen-cov"] if "engram-chosen-cov" in vv else [])
+    vv = {s: v[g(s)] for s in (MAIN, "direct", "llovi", BINARY, FULL) if g(s) in v}
+    others = ["direct", "llovi"] + ([FULL] if FULL in vv else [])
     out = {}
     for name, which in (("main", lambda q: q.topic != "medicine"), ("with medicine", lambda q: True),
                         ("medicine alone", lambda q: q.topic == "medicine"),
                         ("people's questions alone", lambda q: q.family == "people" and q.topic != "medicine")):
-        ids = sorted(i for i, q in truth.items() if which(q) and (keep is None or i in keep) and i in vv["engram-cov"])
+        ids = sorted(i for i, q in truth.items() if which(q) and (keep is None or i in keep) and i in vv[MAIN])
         if not ids:
             continue
-        r = compare_answers(vv, truth, recs, ids, "engram-cov", others, "useful", ["direct", "llovi"])
+        r = compare_answers(vv, truth, recs, ids, MAIN, others, "useful", ["direct", "llovi"])
         r["by_truth"] = by_truth(vv, truth, ids, [s for s in vv if all(i in vv[s] for i in ids)])
-        r["same verdict, both wordings"] = same_verdict(vv, ids, "engram-cov")
+        r["same verdict, both wordings"] = same_verdict(vv, ids, MAIN)
         out[name] = r
     m = out["main"]
     higher = {o: m["minus"][o]["value"] > 0 and m["minus"][o]["p_holm"] < ALPHA for o in ("direct", "llovi")}
@@ -456,7 +459,9 @@ def answers_section(title: str, r: dict, what: str) -> list[str]:
 
 def report(r: dict) -> str:
     yes = lambda b: "**met**" if b else "**not met**"
-    lines = ["# The three main results (analysis plan, section 5; amendment A2)", "",
+    lines = ["# The three main results (analysis plan, section 5; amendments A2 and A5)", "",
+             f"Mnemo = {MAIN}: our small models choose the moments Qwen describes (A5). {FULL}: every moment described, "
+             f"reported as the ceiling. {BINARY}: Mnemo without the \"can't tell\" rule.", "",
              f"Answers: {', '.join(r['answer_runs'])}. Diaries: {', '.join(r['diary_runs'])}. Jobs: {r['answer_jobs']}, "
              f"{r['diary_jobs']}. {N_BOOT:,} resamples, seed {SEED}.", ""]
     if "pe1" in r:

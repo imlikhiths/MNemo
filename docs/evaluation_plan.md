@@ -446,6 +446,18 @@ Still to be written, and therefore not frozen yet: the path that types the quest
 - *The set time:* section 5 says 5 minutes. On the 3 validation kitchen sessions no labelled stretch lasts that long (the longest: a stove on for 152 s), so 1 and 2 minutes are reported too. All three are fixed now, before any test run. The recordings are the long kitchen sessions (T2).
 - *Validation* (3 sessions, 1.5 hours; `evaluation/gate_results/alerts_val.md`). After 1 minute, the memory finds 3 of 3 episodes with 2.0 false alarms per hour. The app's rule finds 0 of 3 with 8.0, and captions 0 of 3 with 7.3. After 5 minutes there is nothing to find: the memory gives 0.7 false alarms per hour, the app's rule 0.0, captions 2.7. This is optimistic for the memory, because it was fitted on these diaries.
 
+**A5 (2026-12-18, before any test run): Mnemo is again our small models choosing the moments Qwen describes.** Decided by the project owner. This reverses the choice of the main system in A0.19; nothing else of A0.19 changes.
+- *Why:* a wearable is worn all day, and for much of the day nothing happens. Describing every 4-second window spends the GPU on those idle stretches, while our small models skip them, and the project's own models belong at its core. Our validation videos are almost all activity (cooking in EPIC-KITCHENS, scripted actions in Charades-Ego), so they show the cost of choosing and little of its saving. The chest-camera mornings of ADL in the test are closer to real use.
+- *Mnemo* in PE1 and PE3 is ENGRAM-chosen: the windows our small models choose (action model at least 0.55, intake detector at least 0.500, at least one window every 20 s; `evaluation/window_choice.py`), with the same answering. ENGRAM-chosen-cov applies the rule of A0.14 and A0.17; ENGRAM-chosen-binary does not.
+- *The comparisons* stay as in A2: PE1, ENGRAM-chosen-cov against ENGRAM-chosen-binary, direct and LLoVi-style; PE3, against direct and LLoVi-style.
+- *Every window described* (ENGRAM-cov) is reported next to it as the ceiling and decides nothing. PE2 and the alerts (A4) are unchanged: they measure the state memory on every window's diary.
+- *No extra GPU:* since A0.7 each window is described on its own, so the chosen diary is the every-window diary restricted to the chosen windows (`window_choice.chosen_diary`), as in the rehearsal. The share of windows described per dataset is reported with the cost (SE3).
+- *Validation* (rehearsal answers; `evaluation/gate_results/final_analysis_val.md`):
+  - PE3: 56.7% right, against 60.1% with every window (−3.4 points, 95% range −6.1 to −1.1), 65.7% for direct (−9.0, −16.1 to −1.4; Holm-adjusted p 0.058) and 56.7% for LLoVi-style.
+  - PE1: unsafe 30.1%, against 35.4% without the rule, 29.2% for direct, 38.1% for LLoVi-style and 27.4% with every window.
+  - Neither endpoint would be met on validation, as before. The small models describe 29% to 67% of the windows, by dataset.
+- If the guide decides otherwise before the test, another amendment reverses this one.
+
 ## Gate results (validation data only)
 
 **G0, prompt (2026-12-03): lines-v3.** Sum of EPIC actions found + EPIC state actions found + intake events found: 275 for lines-v3 (129 + 48 + 98), 160 for lines-v6 (110 + 29 + 21). All 30 validation clips and 11 validation sessions were complete. Recalculated on 2026-12-04 from the same saved answers, after the diary-line parser was corrected and doubly labelled meals were merged (A0.4): 261 and 156, or 175 and 114 above the luck level. The choice is the same. On the kitchen actions alone the two prompts are not clearly different (+10 above luck, 95% range −8 to +25). Full table: `evaluation/gate_results/g0.md`.

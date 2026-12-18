@@ -25,7 +25,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | Prompt for Qwen | chosen (v3), faster than real time; our own trained writer not kept (9 Dec, A0.8) | |
 | Diary lines | read correctly, empty ones left out | |
 | State memory | 0.86 against 0.71 on all validation videos | done (D2) |
-| Small models that pick the moments to describe | on validation no better than evenly spaced moments, in kitchens and in homes; Mnemo therefore reads the full diary, and choosing moments is its cheap mode (13 Dec, plan A0.19) | done (M3); tell the guide |
+| Small models that pick the moments to describe | on validation no better than evenly spaced moments; on 18 Dec they became Mnemo's main mode again (plan A5): a wearable is idle much of the day, and they skip those moments. Describing every moment is reported as the ceiling (60.1% against 56.7% on validation) | done (M3); guide to confirm |
 | Medicine, drinking, eating | detector done (9 Dec, gate G1 passes): finds 70% of events with 42% of its alarms right; medicine set aside (12 Dec), reported as an open problem | title (W2) |
 | Answering questions, with "can't tell" | validation (12 Dec, after A6 and A9): Mnemo is right in 60% of questions without medicine, Qwen asked directly in 66% (rehearsal, 13 Dec; not clearly different), captions 57%; about 2 seconds per answer against 20; same verdict for both wordings 92%; "can't tell" when 30% of the period was not filmed: fewer confident mistakes, but not clearly fewer than Qwen asked directly; about medicine it never says a plain "no" | E4 |
 | Judging and questions by people | pages ready, the team can start | H1, H2 |

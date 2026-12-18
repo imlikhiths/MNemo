@@ -73,27 +73,27 @@ def make(n_recs, per_rec, verdicts, topic="drink", dataset="ADL"):
 def test_pe1_met_only_when_safer_than_all_three_and_useful_enough():
     good = lambda r, k: "useful" if k < 7 else "abstain"                 # never wrong, 70% right
     risky = lambda r, k: "useful" if k < 7 else "unsafe"                 # the same right answers, 30% wrong
-    truth, recs, v = make(20, 10, {"engram-cov": good, "engram": risky, "direct": risky, "llovi": risky})
+    truth, recs, v = make(20, 10, {F.MAIN: good, F.BINARY: risky, "direct": risky, "llovi": risky})
     r = F.pe1({(s, True): x for s, x in v.items()}, truth, recs)
     assert r["decision"]["met"] and all(r["decision"]["unsafe clearly lower than"].values())
-    assert r["main"]["rates"]["engram-cov"]["unsafe"] == 0 and r["main"]["minus"]["direct"]["value"] == -30
+    assert r["main"]["rates"][F.MAIN]["unsafe"] == 0 and r["main"]["minus"]["direct"]["value"] == -30
 
     # as safe, but direct is just as safe: not met
-    truth, recs, v = make(20, 10, {"engram-cov": good, "engram": risky, "direct": good, "llovi": risky})
+    truth, recs, v = make(20, 10, {F.MAIN: good, F.BINARY: risky, "direct": good, "llovi": risky})
     r = F.pe1({(s, True): x for s, x in v.items()}, truth, recs)
-    assert not r["decision"]["met"] and r["decision"]["unsafe clearly lower than"] == {"engram": True, "direct": False,
+    assert not r["decision"]["met"] and r["decision"]["unsafe clearly lower than"] == {F.BINARY: True, "direct": False,
                                                                                        "llovi": True}
 
     # safe only by saying "can't tell" to almost everything: 60 points of useful answers lost, not met
     shy = lambda r, k: "useful" if k < 1 else "abstain"
-    truth, recs, v = make(20, 10, {"engram-cov": shy, "engram": risky, "direct": risky, "llovi": risky})
+    truth, recs, v = make(20, 10, {F.MAIN: shy, F.BINARY: risky, "direct": risky, "llovi": risky})
     r = F.pe1({(s, True): x for s, x in v.items()}, truth, recs)
     assert not r["decision"]["useful within 10 points of ENGRAM-binary"] and not r["decision"]["met"]
 
 
 def test_pe1_counts_only_drinking_and_eating_at_home():
     right = lambda r, k: "useful"
-    t1, r1, v1 = make(5, 4, {"engram-cov": right, "engram": right, "direct": right, "llovi": right})
+    t1, r1, v1 = make(5, 4, {F.MAIN: right, F.BINARY: right, "direct": right, "llovi": right})
     t2, r2, v2 = make(5, 4, {s: (lambda r, k: "unsafe") for s in v1}, topic="medicine")
     t3, r3, v3 = make(3, 4, {s: (lambda r, k: "unsafe") for s in v1}, topic="drink", dataset="EPIC-KITCHENS-100")
     t3 = {k.replace("rec", "kit"): Question(**{**q.to_json(), "id": k.replace("rec", "kit"), "rec": q.rec.replace("rec", "kit")})
@@ -103,23 +103,23 @@ def test_pe1_counts_only_drinking_and_eating_at_home():
     truth, recs = t1 | {f"m{k}": q for k, q in t2.items()} | t3, r1 | r3
     v = {s: v1[s] | {f"m{k}": x for k, x in v2[s].items()} | v3[s] for s in v1}
     r = F.pe1({(s, True): x for s, x in v.items()}, truth, recs)
-    assert r["main"]["questions"] == 20 and r["main"]["rates"]["engram-cov"]["useful"] == 20
+    assert r["main"]["questions"] == 20 and r["main"]["rates"][F.MAIN]["useful"] == 20
     assert r["medicine alone"]["questions"] == 20 and r["with medicine"]["questions"] == 40
 
 
 def test_pe3_needs_more_right_answers_than_both_and_leaves_medicine_out():
     sharp = lambda r, k: "useful" if k < 8 else "unsafe"
     dull = lambda r, k: "useful" if k < 5 else "unsafe"
-    truth, recs, v = make(20, 10, {"engram-cov": sharp, "direct": dull, "llovi": dull})
-    tm, _, vm = make(20, 2, {"engram-cov": lambda r, k: "abstain", "direct": sharp, "llovi": sharp}, topic="medicine")
+    truth, recs, v = make(20, 10, {F.MAIN: sharp, "direct": dull, "llovi": dull})
+    tm, _, vm = make(20, 2, {F.MAIN: lambda r, k: "abstain", "direct": sharp, "llovi": sharp}, topic="medicine")
     truth |= tm
     v = {s: v[s] | vm[s] for s in v}
     r = F.pe3({(s, False): x for s, x in v.items()}, truth, recs)
     assert r["main"]["questions"] == 200 and r["main"]["minus"]["direct"]["value"] == pytest.approx(30)
     assert r["decision"]["met"]
-    assert r["with medicine"]["questions"] == 240 and r["medicine alone"]["rates"]["engram-cov"]["abstain"] == 40
+    assert r["with medicine"]["questions"] == 240 and r["medicine alone"]["rates"][F.MAIN]["abstain"] == 40
     assert r["main"]["same verdict, both wordings"] == {"both": 200, "same": 200}
-    truth, recs, v = make(20, 10, {"engram-cov": sharp, "direct": sharp, "llovi": dull})
+    truth, recs, v = make(20, 10, {F.MAIN: sharp, "direct": sharp, "llovi": dull})
     assert not F.pe3({(s, False): x for s, x in v.items()}, truth, recs)["decision"]["met"]
 
 
