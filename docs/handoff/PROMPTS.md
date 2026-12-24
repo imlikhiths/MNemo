@@ -65,7 +65,14 @@ has non-null "people" values, and .mnemovenv/bin/python -m pytest -q passes. Com
 to the evaluation branch (Kaggle needs it there).
 ```
 
-### P6. Build the blind judging sheet for answers in words (H5; RUNBOOK step 11). Can be done now, with fake data.
+### P6. Blind judging of answers in words (H5): the tool is DONE (24 Dec, A5.2). Only its use after the test is left:
+```
+Read AGENTS.md. Read only docs/handoff/RUNBOOK.md (step 11). After STATUS.md says the test-typed answers are complete,
+run the sheet command of step 11 and tell me which folder to send. When I give you the two judged files, run the merge
+command. Never change a verdict. Done when: evaluation/sets/human_judged.json exists and the merge printed both kappas;
+write them into STATUS.md (H5 row). Commit.
+```
+The original build prompt, kept for reference:
 ```
 Read AGENTS.md. Read only evaluation/typed.py, the function load_typed in evaluation/final_analysis.py,
 evaluation/human/kit.py (for the style of the team pages) and docs/handoff/RUNBOOK.md (step 11).

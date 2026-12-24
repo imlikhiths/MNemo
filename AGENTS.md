@@ -22,7 +22,7 @@ dated amendment (A0 … A5), and the system is frozen by fingerprints. **The fin
 | `docs/evaluation_plan.md` | the frozen analysis plan and every amendment. It decides; nothing else does |
 | `TODO.md` | task list with ids (F5, H1, E4, S1 …) and the log |
 | `docs/handoff/` | STATUS, RUNBOOK, KNOWLEDGE, PROMPTS, MY_CHECKLIST |
-| `evaluation/` | evaluation code: `jobs.py` (job lists), `run_diaries.py` and `run_answers.py` (GPU), `final_analysis.py` (main results), `typed.py` (questions people write), `alerts.py`, `window_choice.py`, `freeze.py` + `frozen.json`, `human/kit.py` (team files) |
+| `evaluation/` | evaluation code: `jobs.py` (job lists), `run_diaries.py` and `run_answers.py` (GPU), `final_analysis.py` (main results), `typed.py` (questions people write), `alerts.py`, `window_choice.py`, `cost.py`, `freeze.py` + `frozen.json`, `human/kit.py` (team files), `human/judge_answers.py` (blind judging) |
 | `evaluation/sets/`, `evaluation/jobs/` | frozen recording lists and job files (`test.json`, `test-answers.json`) |
 | `evaluation/gate_results/` | validation reports, the source of every validation number |
 | `query/`, `search/` | answering (`ask.py`, `coverage_qa.py`, `time_phrases.py`) and diary search |
@@ -30,7 +30,7 @@ dated amendment (A0 … A5), and the system is frozen by fingerprints. **The fin
 | `model/`, `intake/` | our small models, their features and training |
 | `tools/` | `check_features.py`, `make_notebooks.py` |
 | `colab/` | Kaggle notebooks, generated: edit `tools/make_notebooks.py`, then `python -m tools.make_notebooks` |
-| `tests/` | 444 tests (24 Dec), all passing |
+| `tests/` | 452 tests (24 Dec), all passing |
 
 **Not in git (on Likhith's laptop only):** `data/` (EPIC-KITCHENS and Charades-Ego label files), `models/` (our model
 weights), `~/Documents/Engram/datasets/` (videos and features), `~/Documents/Engram/evaluation_work/runs/` (unpacked

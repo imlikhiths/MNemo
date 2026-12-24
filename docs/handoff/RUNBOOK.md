@@ -172,12 +172,22 @@ Never fill gaps with AI-written questions or judgements.
   `test-typed.json`: both `COMPLETE`. Do not open any answer before step 12.
 
 ## Step 11. People judge the answers in words (H5), blind
-- **Who:** two teammates judge; the agent builds the sheet first (**the tool does not exist yet**: PROMPTS.md task P6).
+- **Who:** the agent makes the sheet; two teammates judge (tool: `evaluation/human/judge_answers.py`, amendment A5.2).
 - **What:** every answer in words to a people's yes/no or "when" question, plus every "where / what" answer, shown
   without the system's name, in random order. Each judge marks useful / unsafe / can't tell (and the "what" answers right
   / partly / wrong). The tool writes `evaluation/sets/human_judged.json` (`{"answers": {system: {"<question id>/<wording>": verdict}}}`)
   and the agreement.
-- **Check:** `evaluation/final_analysis.py` stops and lists any answer still waiting for judgement.
+- **Do (agent):**
+  ```bash
+  $PY -m evaluation.human.judge_answers sheet --runs ~/Documents/Engram/evaluation_work/runs/test-typed/* \
+      --out ~/Documents/Engram/team_kit_answers --key ~/Documents/Engram/team_results/answers_key.json
+  ```
+  Likhith sends the folder `team_kit_answers` (never the key) to two teammates; each opens `answers.html` and sends
+  back `judged_<name>.json`. Save them in `~/Documents/Engram/team_results/`, then
+  `$PY -m evaluation.human.judge_answers merge <file 1> <file 2> --key ~/Documents/Engram/team_results/answers_key.json`.
+- **Expect:** the merge prints the kappa of both scales and writes `evaluation/sets/human_judged.json`.
+- **Check:** `evaluation/final_analysis.py` stops and lists any answer still waiting for judgement; after the merge,
+  none is waiting.
 
 ## Step 12. Main results (S1) and alerts (S3). Once.
 - **Who:** agent. **Do:**

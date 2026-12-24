@@ -464,6 +464,12 @@ Still to be written, and therefore not frozen yet: the path that types the quest
 - *Reported:* per dataset and system, GPU seconds per video second, and on sessions the median, 95th-percentile and largest delay and the share of lines later than 60 s.
 - *Validation* (`evaluation/gate_results/cost_val.md`): kitchen sessions, every window 0.70 GPU s per video s (median delay 37 s, 6% over 60 s), Mnemo 0.20 (23 s, 0%), one by one with CHECK 1.14 (93 s, 80%); homes, every window 0.82 (45 s, 41% over 60 s, because of upright videos), Mnemo 0.44 (32 s, 6%).
 
+**A5.2 (2026-12-24, before any test run): how answers in words are judged (A3, TODO H5).** Code: `python -m evaluation.human.judge_answers`; tests `tests/test_judge_answers.py`.
+- *Which answers:* exactly those the analysis cannot score itself (a people's yes/no or "when" question answered in words or in the wrong form), in both wordings where a system gave two, and every answer to a "where / what" question.
+- *How:* two people judge each answer on its own card, next to the question and the writer's true answer, without the system's name, in a random order per person. Yes/no and "when": right, wrong, or "it says it cannot tell" (useful, unsafe, can't tell). Where / what: right, partly right, wrong, cannot tell (A0.2).
+- *Disagreements:* the stricter verdict counts (wrong before can't tell before right). Cohen's kappa is reported for both scales.
+- *Limit:* Mnemo's own wording can give it away; judges are told to judge the meaning only, and the paper says so.
+
 ## Gate results (validation data only)
 
 **G0, prompt (2026-12-03): lines-v3.** Sum of EPIC actions found + EPIC state actions found + intake events found: 275 for lines-v3 (129 + 48 + 98), 160 for lines-v6 (110 + 29 + 21). All 30 validation clips and 11 validation sessions were complete. Recalculated on 2026-12-04 from the same saved answers, after the diary-line parser was corrected and doubly labelled meals were merged (A0.4): 261 and 156, or 175 and 114 above the luck level. The choice is the same. On the kitchen actions alone the two prompts are not clearly different (+10 above luck, 95% range −8 to +25). Full table: `evaluation/gate_results/g0.md`.

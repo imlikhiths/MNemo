@@ -49,8 +49,8 @@ backups. When a box says "paste P…", copy that prompt from `PROMPTS.md` into a
 
 ## C. After the final test
 
-- [ ] If the agent says answers in words need judging: send the judging page (made by **P6**) to two teammates, save
-  their files in `team_results/`, tell the agent.
+- [ ] Paste **P6**. Send the folder it names (not the key file) to two teammates. Save the two `judged_<name>.json`
+  files they send back in `team_results/` and tell the agent.
 - [ ] Paste **P10** (main results). Read them as they are. Do not ask for a re-run to get better numbers.
 - [ ] Show the results to your guide. Agree on the framing and the journal (first choice: Expert Systems with
   Applications).

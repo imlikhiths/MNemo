@@ -41,6 +41,15 @@
   {
    "on": "2026-12-24",
    "why": "Amendment A5.1: the cost and waiting-line analysis of SE3 (evaluation/cost.py) joins the frozen code, before any test run."
+  },
+  {
+   "changed": [
+    "code / evaluation/human/judge_answers.py: frozen None, now 7baf0b5394840e29"
+   ]
+  },
+  {
+   "on": "2026-12-24",
+   "why": "Amendment A5.2: how answers in words are judged blind by two people (evaluation/human/judge_answers.py) joins the frozen code, before any test run."
   }
  ],
  "settings": {
@@ -149,6 +158,7 @@
   "evaluation/final_analysis.py": "8623ed05da2f6e7e24639d0133620e947019b5bc467b8cf9293ed3ac9b270325",
   "evaluation/alerts.py": "16d1566371a341b2c6b5772ea0765d4f2ed40d67a60442aae380d8e36c560857",
   "evaluation/cost.py": "1bc818a9bd14d50d4d9f4c5589e2e4cb3a776f552517aa96529f37e8cd4b3ffd",
+  "evaluation/human/judge_answers.py": "7baf0b5394840e296ff2d0b5aa33d2d1453fbaf4bd7aa08ec0dbcebf36bc52bb",
   "evaluation/jobs.py": "c6fcbb14da3f8c1bd7a043a15c0bc62fe1a740e77b75ea3a849457df9ca21f39",
   "evaluation/jobs/test.json": "50fda718856118a0fa6f29eb2b1a61492296b4663827f5d0949685d7c6c92898",
   "evaluation/sets/epic_test_clips.json": "3444cabac2741227e35cb61413b4d92bd5ecbcc4e20890ea7789e7a8a43dc0f6",

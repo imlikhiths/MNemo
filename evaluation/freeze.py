@@ -31,6 +31,7 @@ CODE = ["config.py",
         # questions, truth and scoring
         "evaluation/questions.py", "evaluation/truth.py", "evaluation/found.py", "evaluation/luck.py",
         "evaluation/log_accuracy.py", "evaluation/state_probes.py", "evaluation/final_analysis.py", "evaluation/alerts.py", "evaluation/cost.py",
+        "evaluation/human/judge_answers.py",
         # which recordings, and what is run on them
         "evaluation/jobs.py", "evaluation/jobs/test.json",
         "evaluation/sets/epic_test_clips.json", "evaluation/sets/epic_sessions.json",

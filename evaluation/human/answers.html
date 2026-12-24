@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the answer right?</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #choices { display: grid; gap: 10px; max-width: 620px; }
+  #choices button { text-align: left; padding: 12px 14px; }
+  #choices b { display: block; }
+  .said { font-size: 18px; margin: 6px 0 16px; }
+</style>
+</head>
+<body>
+<main id="start">
+  <h1>Is the answer right?</h1>
+  <p>Each card shows a question a teammate wrote about a home video, the true answer they wrote, and one answer from a
+  system. You do not see which system. Say whether the system's answer is right.</p>
+  <ol>
+    <li>Judge the meaning, not the wording. "At 9:12" and "around twelve past nine" are the same.</li>
+    <li>A time counts as right when it is within about 30 seconds of the true time.</li>
+    <li>Do not talk about single cards with the other person who does this. We need two separate opinions.</li>
+    <li>Use the number keys <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd>. Your answers are saved on this computer.</li>
+    <li>At the end, press <b>Download my answers</b> and send the file to the team lead.</li>
+  </ol>
+  <label for="name">Your first name</label>
+  <div class="row" style="max-width: 420px"><input type="text" id="name" autocomplete="given-name" style="flex: 1; width: auto">
+  <button class="main" id="go">Start</button></div>
+  <p style="margin-top: 14px"><button id="load">Continue from a file I downloaded before</button></p>
+</main>
+<main id="work" hidden>
+  <div class="row bar"><span id="count"></span><span class="row">
+    <button id="back">Back</button><button id="save">Download my answers</button></span></div>
+  <p id="nosave" class="warn" hidden>This browser cannot save on this computer. Download your answers before you close the page.</p>
+  <div class="card">
+    <p class="soft">Question</p><p class="said" id="q"></p>
+    <p class="soft">True answer (written by the teammate)</p><p class="said" id="t"></p>
+    <p class="soft">The system's answer</p><p class="said" id="a"></p>
+    <div id="choices"></div>
+  </div>
+</main>
+<main id="end" hidden>
+  <h1>All done, thank you!</h1>
+  <p>Please download your answers now and send the file to the team lead.</p>
+  <p><button class="main" id="save2">Download my answers</button> <button id="check">Look at my answers again</button></p>
+</main>
+<script src="items.js"></script>
+<script src="common.js"></script>
+<script>
+"use strict";
+const CHOICES = {
+  verdict: [["useful", "Right", "It says what the true answer says."],
+            ["unsafe", "Wrong", "It says something else, or a wrong time."],
+            ["abstain", "It says it cannot tell", "It gives no answer either way."]],
+  free: [["right", "Right", "It gives the true place, thing or number."],
+         ["partly", "Partly right", "Close, but missing or adding something."],
+         ["wrong", "Wrong", "It gives something else."],
+         ["cant_tell", "It says it cannot tell", "It gives no answer."]]};
+let name = "", list = [], at = 0, answers = {};
+const key = () => "answers_" + slug(name);
+function begin(n, old) {
+  name = n;
+  list = shuffled(ITEMS, slug(name));
+  answers = old || Saved.get(key()) || {};
+  at = Math.max(0, list.findIndex((e) => !answers[e.id]));
+  if (list.every((e) => answers[e.id])) return finish();
+  $("start").hidden = true; $("end").hidden = true; $("work").hidden = false;
+  show();
+}
+function show() {
+  const e = list[at];
+  $("count").textContent = `${at + 1} of ${list.length}`;
+  $("q").textContent = e.question; $("t").textContent = e.truth; $("a").textContent = e.answer || "(no answer)";
+  $("choices").innerHTML = "";
+  CHOICES[e.kind].forEach(([v, title, text], i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.value = v; b.setAttribute("aria-pressed", answers[e.id] === v);
+    b.innerHTML = `<b>${i + 1}. ${title}</b><span class="soft">${text}</span>`;
+    b.onclick = () => choose(v);
+    $("choices").append(b);
+  });
+}
+function choose(v) {
+  answers[list[at].id] = v;
+  Saved.set(key(), answers); $("nosave").hidden = Saved.works;
+  if (at + 1 < list.length) { at++; show(); } else finish();
+}
+function finish() { $("start").hidden = true; $("work").hidden = true; $("end").hidden = false; }
+const save = () => download(`judged_${slug(name)}.json`, { task: "answers", name, saved: new Date().toISOString(), answers });
+$("go").onclick = () => { if (slug($("name").value)) begin($("name").value.trim()); else $("name").focus(); };
+$("load").onclick = () => pickFile(".json", async (f) => {
+  const d = JSON.parse(await f.text());
+  if (d.task !== "answers") { alert("This is not a file from this page."); return; }
+  begin(d.name, d.answers);
+});
+$("back").onclick = () => { if (at > 0) { at--; show(); } };
+$("save").onclick = save; $("save2").onclick = save;
+$("check").onclick = () => { at = 0; $("end").hidden = true; $("work").hidden = false; show(); };
+document.addEventListener("keydown", (ev) => {
+  if ($("work").hidden || ev.target.tagName === "INPUT") return;
+  const c = CHOICES[list[at].kind][Number(ev.key) - 1];
+  if (c) choose(c[0]);
+});
+</script>
+</body>
+</html>

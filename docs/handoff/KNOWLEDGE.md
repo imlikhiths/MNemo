@@ -70,6 +70,8 @@ in `~/Documents/Engram/datasets/ADL/ADL_annotations/`.
 | A3 | the people's questions asked as typed; free answers judged by people | fair to all systems |
 | A4 | left-open alerts counted at 1, 2, 5 minutes | no labelled 5-minute stretch on validation |
 | A5 | **Mnemo = gate chooses windows (ENGRAM-chosen)**; every window = ceiling | wearables are idle much of the day; our own models at the core (owner's decision, 18 Dec) |
+| A5.1 | SE3 waiting line: blocks of ≤ 8 windows within 32 s, measured times | fixed before the test (24 Dec) |
+| A5.2 | answers in words judged blind by two people; the stricter verdict wins | fixed before the test (24 Dec) |
 
 ## 4. Validation numbers (file of origin)
 
