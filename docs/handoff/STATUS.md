@@ -30,7 +30,7 @@ Steps in detail: `RUNBOOK.md`. Background and numbers: `KNOWLEDGE.md`.
 | Own diary writer (D4) | done, not kept | `evaluation/gate_results/writer.md` (−7 kitchen actions, range −47 to +30) | — | report as negative result |
 | Answering, "can't tell", wordings (A1–A3, A6, A8, A9) | done | `answers_balanced.md`, `a6.md`, `a9.md` in `evaluation/gate_results/` | — | none |
 | Medicine set aside (I3, A0.13, A0.17) | done (title left for W2) | plan A0.13, A0.17 | Likhith + guide | choose title in W2 |
-| System frozen (E3) + refreezes A3, A4, A5 | done | `evaluation/frozen.json` (48 code files, 5 models, 39 settings); commits `d47530d`, `dc0bf48`, `bd6c38f`, `10541c6` | — | keep frozen |
+| System frozen (E3) + refreezes A3, A4, A5 | done | `evaluation/frozen.json` (49 code files, 5 models, 42 settings); commits `d47530d`, `dc0bf48`, `bd6c38f`, `10541c6`; A5.1 on branch `handoff` | — | keep frozen |
 | Rehearsal on validation (E3b) | done | `evaluation/gate_results/endpoints_preview_rehearsal.md`, commit `16f4d1b`: 56/56 jobs | — | none |
 | Feature checker (F3) | done | `tools/check_features.py`, commit `61a83d6` | — | none |
 | Final analysis code (S1) | built, frozen; test run pending | `evaluation/final_analysis.py`, `tests/test_final_analysis.py`, `evaluation/gate_results/final_analysis_val.md` | agent | run once after E4 |
@@ -50,7 +50,8 @@ Steps in detail: `RUNBOOK.md`. Background and numbers: `KNOWLEDGE.md`.
 | Windows chosen by the gate on test (A5) | not started; needs test diaries + all features | `evaluation/window_choice.py` | agent | RUNBOOK step 9 |
 | Final test answers (E4, part 2) | not started | `evaluation/jobs/test-answers.json` (827 questions) | Likhith (Kaggle) | RUNBOOK step 10 |
 | Main results (S1), alerts (S3) on test | not started | — | agent | RUNBOOK step 11 |
-| Other results (S2), mistakes (S4), diary-line judging (H3), "where/what" judging (H5) | not started | TODO.md S2, S4, H3, H5 | agent + team | RUNBOOK steps 12–13 |
+| Cost and waiting time (SE3, part of S2) | built, frozen (A5.1); test run pending | `evaluation/cost.py`, `tests/test_cost.py`, `evaluation/gate_results/cost_val.md` | agent | run once after E4 (step 13) |
+| Other results (S2 rest), mistakes (S4), diary-line judging (H3), "where/what" judging (H5) | not started | TODO.md S2, S4, H3, H5 | agent + team | RUNBOOK steps 11–13 |
 | Time phrases measured (A5/H4: 150 phrases) | not started | TODO.md A5, H4 | team (UNVERIFIED who) | optional; RUNBOOK step 13 |
 | Hand-contact baseline (M4) | not started | TODO.md M4 | Sathwik | optional, or a written reason in the paper |
 | Paper rewrite (W2), reply to review (W4), related work (W3) | not started | only the October draft exists (`~/Documents/Engram/paper/engram_paper.tex`) | Likhith + agent; W3 Sneha | RUNBOOK step 14 |

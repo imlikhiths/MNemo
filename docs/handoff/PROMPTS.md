@@ -122,7 +122,13 @@ endpoint marked met / not met exactly as the report says, including where Mnemo 
 done with the numbers). Commit.
 ```
 
-### P11. Cost and waiting time (SE3). Write it on validation BEFORE looking at any test number.
+### P11. Cost and waiting time (SE3): DONE on 24 Dec (`evaluation/cost.py`, A5.1). Only the test run is left:
+```
+Read AGENTS.md. Read only amendment A5.1 in docs/evaluation_plan.md. After STATUS.md says E4 and step 9 are done, run once:
+.mnemovenv/bin/python -m evaluation.cost --diaries ~/Documents/Engram/evaluation_work/runs/test/all --out evaluation/test_results/cost.md
+Done when: the file exists; report every row in STATUS.md. Commit.
+```
+The original prompt, kept for reference:
 ```
 Read AGENTS.md. Read only section 5 (SE3) of docs/evaluation_plan.md, evaluation/run_diaries.py (the "dt" field of
 windows) and ~/Documents/Engram/evaluation_work/guide_report/waiting_line.py (a prototype outside the repo).

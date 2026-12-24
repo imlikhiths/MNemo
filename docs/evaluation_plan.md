@@ -458,6 +458,12 @@ Still to be written, and therefore not frozen yet: the path that types the quest
   - Neither endpoint would be met on validation, as before. The small models describe 29% to 67% of the windows, by dataset.
 - If the guide decides otherwise before the test, another amendment reverses this one.
 
+**A5.1 (2026-12-24, before any test run): how the waiting line of SE3 is simulated.** Code: `python -m evaluation.cost`; tests `tests/test_cost.py`.
+- *Cost:* Qwen's measured GPU seconds per second of video; for Mnemo (A5) only the windows our gate chose.
+- *Waiting line:* one GPU worker describes blocks of up to 8 consecutive described windows, as they were measured. A block closes when it holds 8 windows or when 32 s of video have passed since its first window, so with sparse windows nobody waits longer for company than when every window is described. A block starts when its last window has ended and the worker is free, and takes the sum of its windows' measured times. Styles with the CHECK line go one by one. Assumption: a smaller block costs the same per window as a block of 8 (not measured).
+- *Reported:* per dataset and system, GPU seconds per video second, and on sessions the median, 95th-percentile and largest delay and the share of lines later than 60 s.
+- *Validation* (`evaluation/gate_results/cost_val.md`): kitchen sessions, every window 0.70 GPU s per video s (median delay 37 s, 6% over 60 s), Mnemo 0.20 (23 s, 0%), one by one with CHECK 1.14 (93 s, 80%); homes, every window 0.82 (45 s, 41% over 60 s, because of upright videos), Mnemo 0.44 (32 s, 6%).
+
 ## Gate results (validation data only)
 
 **G0, prompt (2026-12-03): lines-v3.** Sum of EPIC actions found + EPIC state actions found + intake events found: 275 for lines-v3 (129 + 48 + 98), 160 for lines-v6 (110 + 29 + 21). All 30 validation clips and 11 validation sessions were complete. Recalculated on 2026-12-04 from the same saved answers, after the diary-line parser was corrected and doubly labelled meals were merged (A0.4): 261 and 156, or 175 and 114 above the luck level. The choice is the same. On the kitchen actions alone the two prompts are not clearly different (+10 above luck, 95% range −8 to +25). Full table: `evaluation/gate_results/g0.md`.

@@ -223,6 +223,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **Left:** when the 200 questions arrive: `python -m evaluation.human.kit questions <two files>`, then `python -m evaluation.typed jobs`, freeze again with the writers' file and the job file; then the test run.
 - [ ] **S2. The other results in the plan** `P2`
   - **What:** cost and waiting time, model size, diary quality, lines that describe other people, and Ego4D.
+  - **Cost and waiting time built (24 Dec), plan A5.1:** `evaluation/cost.py`, validation report `evaluation/gate_results/cost_val.md` (kitchen sessions: every window 0.70 GPU s per video s, Mnemo 0.20). Left: run once on test.
   - **Done when:** each item in section 5 of the plan has a table or a written reason.
 - [ ] **S3. "Left open" alerts** `P2` (after D2)
   - **What:** Mnemo warns when something was left open or switched on. This has never been tested.
