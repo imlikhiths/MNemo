@@ -49,7 +49,7 @@ Steps in detail: `RUNBOOK.md`. Background and numbers: `KNOWLEDGE.md`.
 | Final test diaries (E4, part 1) | not started; waits for F5, H1, H2 (plan order) | `evaluation/jobs/test.json` (526 jobs) | Likhith (Kaggle) | RUNBOOK step 8 |
 | Windows chosen by the gate on test (A5) | not started; needs test diaries + all features | `evaluation/window_choice.py` | agent | RUNBOOK step 9 |
 | Final test answers (E4, part 2) | not started | `evaluation/jobs/test-answers.json` (827 questions) | Likhith (Kaggle) | RUNBOOK step 10 |
-| Main results (S1), alerts (S3) on test | not started | — | agent | RUNBOOK step 11 |
+| Main results (S1), alerts (S3) on test | not started | — | agent | RUNBOOK step 12 |
 | Cost and waiting time (SE3, part of S2) | built, frozen (A5.1); test run pending | `evaluation/cost.py`, `tests/test_cost.py`, `evaluation/gate_results/cost_val.md` | agent | run once after E4 (step 13) |
 | Blind judging sheet for answers in words (H5 tool, A5.2) | built, frozen | `evaluation/human/judge_answers.py`, `evaluation/human/answers.html`, `tests/test_judge_answers.py` | agent makes the sheet; two teammates judge | RUNBOOK step 11, after the test answers |
 | Other results (S2 rest), mistakes (S4), diary-line judging (H3) | not started | TODO.md S2, S4, H3 | agent + team | RUNBOOK step 13 |

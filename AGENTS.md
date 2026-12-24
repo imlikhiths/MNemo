@@ -13,7 +13,7 @@ from the diary only. Goals: a Q1 journal paper (target: Expert Systems with Appl
 Owner: Likhith. Team: Sathwik, Akshitha, Sneha, Avinash.
 
 The evaluation is pre-registered: `docs/evaluation_plan.md` was fixed before any test run, every later change is a
-dated amendment (A0 … A5), and the system is frozen by fingerprints. **The final test has not been run.**
+dated amendment (A0 … A5.2), and the system is frozen by fingerprints. **The final test has not been run.**
 
 ## Where things are
 
@@ -28,7 +28,7 @@ dated amendment (A0 … A5), and the system is frozen by fingerprints. **The fin
 | `query/`, `search/` | answering (`ask.py`, `coverage_qa.py`, `time_phrases.py`) and diary search |
 | `modules/` | Qwen describer (`vlm_logger.py`), state memory, hand and object detectors |
 | `model/`, `intake/` | our small models, their features and training |
-| `tools/` | `check_features.py`, `make_notebooks.py` |
+| `tools/` | `check_features.py`, `check_runs.py` (is a Kaggle run complete?), `make_notebooks.py` |
 | `colab/` | Kaggle notebooks, generated: edit `tools/make_notebooks.py`, then `python -m tools.make_notebooks` |
 | `tests/` | 452 tests (24 Dec), all passing |
 

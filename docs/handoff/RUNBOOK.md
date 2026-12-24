@@ -206,7 +206,7 @@ Never fill gaps with AI-written questions or judgements.
 
 ## Step 13. Other results (S2, S4, H3, SE-list of the plan section 5)
 - **Who:** agent (code) and team (H3 judging). Each item of section 5 needs a table or a written reason. Prompts in
-  `PROMPTS.md` (tasks P7–P10): cost and waiting time (SE3), model size (SE7: diaries `states-2b` and `states-4-frames`
+  `PROMPTS.md` (tasks P11–P13): cost and waiting time (SE3), model size (SE7: diaries `states-2b` and `states-4-frames`
   on T1 exist in `test.json`), search recall (SE4), other people in the diary (SE9), small models on test (SE1, SE2,
   SE11), typical mistakes (S4), 300 diary lines judged blind by two people (H3, a sheet like step 11), time phrases
   (SE8, only if the 150 phrases of H4 exist).
