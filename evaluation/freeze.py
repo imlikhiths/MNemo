@@ -62,6 +62,22 @@ def file_sha(rel: str) -> str | None:
         return sha(f.read())
 
 
+PEOPLE_FILES = {"questions_file": "evaluation/sets/human_questions.json",    # the writers' questions (H1, kit.py)
+                "moments_file": "evaluation/sets/human_moments.json"}        # the two judges' merged answers (H2)
+TYPED_JOBS = "evaluation/jobs/test-typed.json"                              # their questions as GPU jobs (A3)
+
+
+def jobs_sha(rel: str) -> str | None:
+    """Fingerprint of a job file without the windows our models choose (added later by evaluation/window_choice.py);
+    None while the file does not exist."""
+    path = os.path.join(C.ROOT, rel)
+    if not os.path.exists(path):
+        return None
+    with open(path) as f:
+        jobs = json.load(f)["jobs"]
+    return sha(json.dumps([{k: j[k] for k in sorted(j) if k != "chosen"} for j in jobs], sort_keys=True))
+
+
 def questions_sha() -> str:
     """Fingerprint of the test questions made by rules. The windows our small models choose are added to the same file
     later (evaluation/window_choice.py), so they do not count."""
@@ -96,7 +112,9 @@ def settings() -> dict:
         "chosen_moments": {"action_model": W.GATE_MODEL, "action_threshold": W.GATE_THRESHOLD, "detector": W.DETECTOR_MODEL,
                            "detector_threshold": W.DETECTOR_THRESHOLD, "heartbeat_windows": HEARTBEAT_WINDOWS,
                            "draft_trigger_threshold": C.GATE_THRESHOLD},
-        "test_questions_sha": questions_sha(), "packages": PACKAGES}
+        "test_questions_sha": questions_sha(), "packages": PACKAGES,
+        # the people's files: None until they arrive (A3); then they are frozen with an amendment before any test run
+        "people": {**{k: file_sha(f) for k, f in PEOPLE_FILES.items()}, "typed_jobs_sha": jobs_sha(TYPED_JOBS)}}
 
 
 def now() -> dict:
