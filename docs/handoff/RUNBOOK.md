@@ -11,7 +11,8 @@ results (S1, S3) → other results (S2, S4, H3) → paper (W2–W4) → app and 
 
 Throughout: `PY=.mnemovenv/bin/python`, `export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=2`, run from the repo root.
 Kaggle notebooks clone the GitHub branch **`evaluation`**: whatever they need must be pushed there (Likhith approves
-every push).
+every push). The handoff work sits on the local branch `handoff`; merge it into `evaluation` first
+(`git switch evaluation && git merge --ff-only handoff`).
 
 ---
 
@@ -106,6 +107,8 @@ Honest options, each written down as an amendment **before** any test run:
 Never fill gaps with AI-written questions or judgements.
 
 ## Step 7. Freeze the people's files (amendment A6), before any test run
+- The code that asks and scores their questions and the final analysis were already frozen by amendment A3 (17 Dec)
+  and A5 (18 Dec). This step freezes the files themselves.
 - **Who:** agent; Likhith approves the text.
 - **Do:** add to `docs/evaluation_plan.md`, after A5, a dated amendment **A6** with: how many questions and judgements
   arrived, who wrote them, the authorship replies (and any AI drafting and how it was checked), the kappa, and any
@@ -197,6 +200,9 @@ Never fill gaps with AI-written questions or judgements.
   on T1 exist in `test.json`), search recall (SE4), other people in the diary (SE9), small models on test (SE1, SE2,
   SE11), typical mistakes (S4), 300 diary lines judged blind by two people (H3, a sheet like step 11), time phrases
   (SE8, only if the 150 phrases of H4 exist).
+- **Figures:** draw each from a result file with a small script committed next to it. `evaluation/make_figures.py` is
+  from the October draft and must be rewritten for the new results.
+- **Order:** write and test each analysis on validation first and commit it; only then run it once on test.
 
 ## Step 14. Paper (W2), reply to the review (W4), related work (W3)
 - **Who:** Likhith writes, the agent drafts and checks numbers; Sneha checks the references.

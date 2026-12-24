@@ -360,6 +360,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
+- **24 Dec 2026:** handoff to the next AI agent: `AGENTS.md` and `docs/handoff/` (STATUS, RUNBOOK, KNOWLEDGE, PROMPTS, MY_CHECKLIST). New: `python -m evaluation.human.kit check questions|moments` checks the team's files without writing; `python -m tools.check_runs` tells whether a Kaggle run is complete; the freeze now also watches the people's files (empty until they arrive). No question or judgement file has arrived yet (H1, H2 missing). 444 tests pass, the system is as frozen.
+
 - **13 Dec 2026 (night):** E3b done: the frozen code ran on Kaggle without an error. With its full number of pictures Qwen asked directly is right in 66% of the questions without medicine, Mnemo in 60% (not clearly different), and Mnemo answers about ten times faster. The full diary is clearly better than the cheap mode. Next: the features of the test videos (F5).
 - **13 Dec 2026 (evening):** E3 done: the system is frozen (plan A0.19 and A1). Checking everything first found that Qwen asked directly had been given half its pictures on 9 December: the fair comparison is about 65% for Qwen asked directly against 60% for Mnemo, not 60% each. Mnemo reads the full diary; the moments chosen by our small models are no better than evenly spaced ones and become its cheap mode. Four faults that would have hit the final test are fixed. F3 done; the notebook for the test features (F5) and the final test's lists are ready. Next: the rehearsal on Kaggle (E3b).
 - **13 Dec 2026:** A5 built: Mnemo reads times such as "after lunch", "last night" and "on Monday" (`query/time_phrases.py`, plan A0.18). The box stays open until the 150 phrases of H4 are there to measure it.

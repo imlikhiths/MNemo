@@ -30,7 +30,7 @@ dated amendment (A0 … A5), and the system is frozen by fingerprints. **The fin
 | `model/`, `intake/` | our small models, their features and training |
 | `tools/` | `check_features.py`, `make_notebooks.py` |
 | `colab/` | Kaggle notebooks, generated: edit `tools/make_notebooks.py`, then `python -m tools.make_notebooks` |
-| `tests/` | about 440 tests |
+| `tests/` | 444 tests (24 Dec), all passing |
 
 **Not in git (on Likhith's laptop only):** `data/` (EPIC-KITCHENS and Charades-Ego label files), `models/` (our model
 weights), `~/Documents/Engram/datasets/` (videos and features), `~/Documents/Engram/evaluation_work/runs/` (unpacked
@@ -57,9 +57,11 @@ Run Python from the repo root as `.mnemovenv/bin/python -m <module>`. The shell 
 | check team question files | `.mnemovenv/bin/python -m evaluation.human.kit check questions A.json B.json` | `no problems found` |
 | check team judgement files | `.mnemovenv/bin/python -m evaluation.human.kit check moments A.json B.json` | `no problems found` + agreement |
 | check feature files | `.mnemovenv/bin/python -m tools.check_features --stage test --sets <sets>` | `every file is there and undamaged` |
+| is a Kaggle run complete? | `.mnemovenv/bin/python -m tools.check_runs diaries\|answers --jobs <job file> --runs <folders>` | `COMPLETE` |
 | rebuild notebooks | `.mnemovenv/bin/python -m tools.make_notebooks` | only intended diffs in `colab/` |
 
-GPU work runs on Kaggle (T4 x2), through the notebooks in `colab/`; they clone the GitHub branch `evaluation`.
+GPU work runs on Kaggle (T4 x2), through the notebooks in `colab/`; they clone the GitHub branch `evaluation`, so
+work done on another branch (for example `handoff`) must be merged into `evaluation` before Kaggle can use it.
 Exact steps: `docs/handoff/RUNBOOK.md`.
 
 ## Rules (for every agent and every task)

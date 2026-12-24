@@ -37,6 +37,8 @@ Steps in detail: `RUNBOOK.md`. Background and numbers: `KNOWLEDGE.md`.
 | Path for the people's questions (H1 code, A3) | built, frozen | `evaluation/typed.py`, `tests/test_typed.py`, commit `dc0bf48` | agent | make job file when questions arrive |
 | Left-open alerts code (S3, A4) | built, frozen; test run pending | `evaluation/alerts.py`, `evaluation/gate_results/alerts_val.md` | agent | run once after E4 |
 | Team-file checker (`kit check`) | done 24 Dec | `evaluation/human/kit.py`, `tests/test_human_kit.py` | — | use on arrival |
+| Kaggle-run checker | done 24 Dec | `tools/check_runs.py`, `tests/test_check_runs.py`; the rehearsal run checks as 56/56 COMPLETE | — | use after every GPU run |
+| Freeze watches the people's files | done 24 Dec | `evaluation/freeze.py` (`PEOPLE_FILES`, `jobs_sha`): empty until they arrive, then they must be frozen with A6 | — | RUNBOOK step 7 |
 | Kitchen test features (F5, part 1) | done | commit `96e0f4f`: 8 sessions, 100 clips, 145 picture files, all pass F3 | — | none |
 | Charades-Ego test picture features (F5) | done | 760 files in `~/Documents/Engram/datasets/features/clip`, pass F3 (`--only pictures`) | — | none |
 | Charades-Ego test hand features (F5) | **not started** | `datasets/features/test/charades_sessions/` does not exist | agent (laptop, plugged in) | RUNBOOK step 3 |
@@ -69,5 +71,8 @@ an AI tool. If yes, a team member must check each such question against the vide
 ## Git state
 
 - Research repo `imlikhiths/MNemo`: branch `evaluation` = `10541c6` on GitHub. Kaggle notebooks clone **`evaluation`**,
-  so anything Kaggle needs must reach that branch. This handoff is on the local branch `handoff`; it is not pushed.
+  so anything Kaggle needs must reach that branch. This handoff is on the local branch `handoff` (made from
+  `evaluation`), not pushed. Before RUNBOOK step 7, bring it into `evaluation` with Likhith's OK:
+  `git switch evaluation && git merge --ff-only handoff`, then push `evaluation`.
+- Tests: 444 passed on 24 Dec (`.mnemovenv/bin/python -m pytest -q`).
 - App repo `imlikhiths/mnemo-software`: branch `shared-answers` pushed, not merged into `main`.
