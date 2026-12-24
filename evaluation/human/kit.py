@@ -7,6 +7,10 @@
 #       --adl-ann .../ADL_annotations
 #   python -m evaluation.human.kit moments moments_a.json moments_b.json     agreement, and the merged result
 #   python -m evaluation.human.kit questions questions_a.json questions_b.json
+#   python -m evaluation.human.kit check questions questions_a.json questions_b.json    check only, writes nothing
+#   python -m evaluation.human.kit check moments moments_a.json moments_b.json          check only, with agreement
+#
+# "questions" and "moments" save the merged result to evaluation/sets/ only when every check passes.
 #
 # The home recordings (folder "home" of the kit) are the small copies made by colab/home_videos.ipynb.
 # The videos are research datasets: the kit is for the team only and is never published.
@@ -15,6 +19,7 @@ import argparse
 import collections
 import json
 import os
+import re
 import shutil
 import subprocess
 
@@ -111,6 +116,123 @@ def question_problems(d: dict) -> list[str]:
     return out
 
 
+TIME_SLACK_S = 1.0                         # a time may lie this far past the end of the recording (rounding of the page)
+FIELDS = ("kind", "question", "other_words", "answer", "from", "to")
+
+
+def home_lengths() -> dict[str, float]:
+    """{recording id: seconds} of the 20 test home recordings, in the page's order (P_01 … P_20)."""
+    return {s["id"]: load_recording(s).timeline_s for s in _load("adl_sessions") if s["role"] == "test"}
+
+
+def _norm(text) -> str:
+    return " ".join(re.findall(r"[a-z0-9']+", str(text or "").lower()))
+
+
+def _is_time(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def check_questions(files: list[dict], lengths: dict[str, float] | None = None) -> tuple[list[str], list[str]]:
+    """Every check on the writers' files (TODO H1) → (problems, summary lines). Nothing is written.
+    Per recording 10 questions (3 yes, 3 no, 2 when, 2 what), each with two different wordings ending in "?", an
+    answer, and for every kind but "no" a time inside the recording; no question twice; every one of the 20 recordings
+    written by exactly one person, in that person's half."""
+    lengths = lengths if lengths is not None else home_lengths()
+    order = list(lengths)
+    problems, summary, owner, seen = [], [], {}, {}
+    for d in files:
+        who = str(d.get("name") or "?")
+        if d.get("task") != "questions" or not isinstance(d.get("data"), dict):
+            problems.append(f"{who}: not a file saved by questions.html (task 'questions' with 'data')")
+            continue
+        half = d.get("half")
+        mine = set(order[:len(order) // 2]) if half == 1 else set(order[len(order) // 2:]) if half == 2 else None
+        if mine is None:
+            problems.append(f"{who}: half is {half!r}, not 1 or 2")
+        good = [(rec, qs) for rec, qs in d["data"].items() if isinstance(qs, list)]
+        if len(good) < len(d["data"]):
+            problems.append(f"{who}: a recording's questions are not a list")
+        broken = []
+        for rec, qs in sorted(good):
+            if rec not in lengths:
+                problems.append(f"{who}: {rec} is not one of the 20 test home recordings")
+                continue
+            if mine is not None and rec not in mine:
+                problems.append(f"{who}: {rec} is not in half {half}")
+            if rec in owner:
+                problems.append(f"{rec}: written by both {owner[rec]} and {who}")
+            owner[rec] = who
+            for i, q in enumerate(qs, 1):
+                at = f"{who}: {rec} question {i}"
+                missing = [k for k in FIELDS if k not in q] if isinstance(q, dict) else list(FIELDS)
+                if missing:
+                    problems.append(f"{at}: missing {', '.join(missing)}")
+                    broken.append(rec)
+                    continue
+                if q["kind"] not in KINDS:
+                    problems.append(f"{at}: kind {q['kind']!r} is not one of {', '.join(KINDS)}")
+                for k in ("question", "other_words", "answer"):
+                    if not str(q[k] or "").strip():
+                        problems.append(f"{at}: empty {k}")
+                for k in ("question", "other_words"):
+                    if not str(q[k] or "").strip().endswith("?"):
+                        problems.append(f"{at}: the {k.replace('_', ' ')} does not end with '?'")
+                if q["kind"] == "no":
+                    if q["from"] is not None or q["to"] is not None:
+                        problems.append(f"{at}: an 'it did not happen' question has a time")
+                elif not (_is_time(q["from"]) and _is_time(q["to"])):
+                    problems.append(f"{at}: the time is not a number of seconds")
+                elif not 0 <= q["from"] <= q["to"] <= lengths[rec] + TIME_SLACK_S:
+                    problems.append(f"{at}: time {q['from']:.0f}-{q['to']:.0f} s is outside the recording "
+                                    f"(0-{lengths[rec]:.0f} s) or backwards")
+                for k in ("question", "other_words"):
+                    key = _norm(q[k])
+                    if key and key in seen:
+                        problems.append(f"{at}: '{q[k]}' was already used ({seen[key]})")
+                    seen.setdefault(key, at)
+        complete = {rec: qs for rec, qs in good if rec in lengths and rec not in broken}
+        problems += [f"{who}: {p}" for p in question_problems({"data": complete})]
+        n = sum(len(qs) for _, qs in good)
+        summary.append(f"{who} (half {half}): {n} questions about {len(good)} recordings, saved {d.get('saved', '?')}")
+    problems += [f"{rec}: nobody wrote questions about it" for rec in order if rec not in owner]
+    return problems, summary
+
+
+def check_moments(files: list[dict], events: list[dict]) -> tuple[list[str], list[str]]:
+    """Every check on the two judges' files (TODO H2) → (problems, summary lines with the agreement). Nothing is
+    written. Each file must judge every one of the events with one of clear / hint / no / other."""
+    ids = {e["id"] for e in events}
+    problems, summary, answers = [], [], []
+    for d in files:
+        who = str(d.get("name") or "?")
+        a = d.get("answers")
+        if d.get("task") != "moments" or not isinstance(a, dict):
+            problems.append(f"{who}: not a file saved by moments.html (task 'moments' with 'answers')")
+            continue
+        missing, extra = sorted(ids - set(a)), sorted(set(a) - ids)
+        bad = sorted(k for k, v in a.items() if v not in VISIBLE)
+        problems += [f"{who}: {len(missing)} of {len(ids)} moments not judged, for example {missing[:3]}"] if missing else []
+        problems += [f"{who}: {len(extra)} judgements of unknown moments, for example {extra[:3]}"] if extra else []
+        problems += [f"{who}: {len(bad)} answers are not one of {', '.join(VISIBLE)}, for example {bad[:3]}"] if bad else []
+        counts = collections.Counter(v for k, v in a.items() if k in ids)
+        summary.append(f"{who}: {sum(counts.values())} of {len(ids)} judged, " +
+                       ", ".join(f"{v} {counts[v]}" for v in VISIBLE) + f"; saved {d.get('saved', '?')}")
+        answers.append({k: v for k, v in a.items() if k in ids and v in VISIBLE})
+    if len(files) != 2:
+        problems.append(f"{len(files)} files: two people must judge every moment")
+    if len(answers) == 2 and answers[0].keys() & answers[1].keys():
+        x, y = answers
+        both = sorted(x.keys() & y.keys())
+        same = sum(x[i] == y[i] for i in both)
+        merged = merge_moments(x, y)
+        seen = sum(v in ("clear", "hint") for v in merged.values())
+        summary.append(f"agreement on {len(both)} moments: {same} the same ({100 * same / len(both):.1f}%), "
+                       f"Cohen's kappa {kappa(x, y):.2f}")
+        summary.append(f"merged (the less visible answer counts): {seen} of {len(merged)} visible (clear or hint)")
+    return problems, summary
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="what", required=True)
@@ -120,7 +242,15 @@ def main():
     b.add_argument("--adl-ann", required=True)
     b.add_argument("--charades-tar", default=None)
     for name in ("moments", "questions"):
-        sub.add_parser(name).add_argument("files", nargs=2)
+        x = sub.add_parser(name)
+        x.add_argument("files", nargs=2)
+        x.add_argument("--charades-ann", default="data/charades_ann/CharadesEgo")
+        x.add_argument("--adl-ann", default=os.path.expanduser("~/Documents/Engram/datasets/ADL/ADL_annotations"))
+    c = sub.add_parser("check", help="check the team's files without writing anything")
+    c.add_argument("kind", choices=["questions", "moments"])
+    c.add_argument("files", nargs="+")
+    c.add_argument("--charades-ann", default="data/charades_ann/CharadesEgo")
+    c.add_argument("--adl-ann", default=os.path.expanduser("~/Documents/Engram/datasets/ADL/ADL_annotations"))
     a = ap.parse_args()
     if a.what == "build":
         build(os.path.expanduser(a.out), a.charades_ann, os.path.expanduser(a.adl_ann), a.charades_tar)
@@ -129,7 +259,18 @@ def main():
     for p in a.files:
         with open(p) as f:
             files.append(json.load(f))
-    assert all(d["task"] == a.what for d in files), f"these are not two '{a.what}' files"
+    kind = a.kind if a.what == "check" else a.what
+    if kind == "questions":
+        problems, summary = check_questions(files)
+    else:
+        problems, summary = check_moments(files, intake_events(a.charades_ann, os.path.expanduser(a.adl_ann)))
+    print("\n".join(summary))
+    print("\n".join(problems[:60]) + (f"\n… and {len(problems) - 60} more" if len(problems) > 60 else "")
+          if problems else "no problems found")
+    if a.what == "check" or problems:
+        if problems and a.what != "check":
+            print("nothing was saved: fix the files first")
+        raise SystemExit(1 if problems else 0)
     if a.what == "moments":
         x, y = (d["answers"] for d in files)
         merged = merge_moments(x, y)

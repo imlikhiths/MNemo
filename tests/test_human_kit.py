@@ -54,3 +54,79 @@ def test_a_meal_labelled_twice_is_one_event(tmp_path):
     ev = charades_events(rec, str(tmp_path))
     assert [(e.kind, e.start, e.end) for e in ev] == [("eat", 0, 20.6), ("drink", 5, 9), ("eat", 25, 28), ("eat", 30, 35)]
     assert event_id(rec, ev[0]) == "r/eat/0.0"
+
+
+# ── checks on the files people send (TODO H1, H2) ──
+
+from evaluation.human.kit import check_moments, check_questions, home_lengths
+
+
+def _file(name, half, recs, start=0):
+    """A correct writer's file: 10 questions per recording, every wording different."""
+    data = {}
+    for r in recs:
+        qs = []
+        for i, kind in enumerate(["yes"] * 3 + ["no"] * 3 + ["when"] * 2 + ["what"] * 2):
+            n = f"{r} {start + i}"
+            qs.append({"kind": kind, "question": f"Did I do thing {n}?", "other_words": f"Was thing {n} done by me?",
+                       "answer": "Yes", "from": None if kind == "no" else 10.0, "to": None if kind == "no" else 20.0})
+        data[r] = qs
+    return {"task": "questions", "name": name, "half": half, "saved": "2026-12-18T10:00:00Z", "data": data}
+
+
+def test_the_twenty_home_recordings_have_lengths():
+    lengths = home_lengths()
+    assert len(lengths) == 20 and list(lengths)[0] == "adl_P_01" and all(v > 60 for v in lengths.values())
+
+
+def test_two_correct_question_files_pass():
+    recs = list(home_lengths())
+    problems, summary = check_questions([_file("Sneha", 1, recs[:10]), _file("Avinash", 2, recs[10:])])
+    assert problems == [] and len(summary) == 2
+
+
+def test_every_kind_of_mistake_in_the_question_files_is_named():
+    recs = list(home_lengths())
+    a, b = _file("Sneha", 1, recs[:10]), _file("Avinash", 2, recs[10:9:-1] + recs[12:])   # P_11 missing
+    a["data"][recs[0]][0]["to"] = 1e6                                  # after the end of the recording
+    a["data"][recs[0]][3]["from"] = 5.0                                # a "did not happen" question with a time
+    a["data"][recs[1]][1]["question"] = a["data"][recs[0]][1]["question"]       # the same question twice
+    a["data"][recs[2]][2]["other_words"] = "Was it done"               # no question mark
+    b["data"][recs[0]] = b["data"].pop(recs[12])                       # a recording of the other half, written twice
+    del a["data"][recs[3]][4]["answer"]                               # a missing field
+    problems, _ = check_questions([a, b])
+    text = "\n".join(problems)
+    for expected in ("outside the recording", "has a time", "was already used", "does not end with '?'",
+                     "missing answer", "is not in half 2", "written by both", f"{recs[12]}: nobody wrote"):
+        assert expected in text, expected
+
+
+def test_a_file_from_another_page_is_refused():
+    problems, _ = check_questions([{"task": "moments", "answers": {}}], {"r": 100.0})
+    assert "not a file saved by questions.html" in problems[0]
+
+
+EVENTS = [{"id": f"rec/drink/{i}.0"} for i in range(6)]
+
+
+def _judged(name, values):
+    return {"task": "moments", "name": name, "saved": "x", "answers": {e["id"]: v for e, v in zip(EVENTS, values)}}
+
+
+def test_two_complete_judgement_files_give_the_agreement():
+    a = _judged("Sathwik", ["clear", "clear", "hint", "no", "no", "other"])
+    b = _judged("Akshitha", ["clear", "hint", "hint", "no", "clear", "other"])
+    problems, summary = check_moments([a, b], EVENTS)
+    assert problems == []
+    assert any("4 the same (66.7%)" in s for s in summary)
+    assert any("3 of 6 visible" in s for s in summary)       # clear/clear, clear/hint, hint/hint; clear/no is not
+
+
+def test_missing_unknown_and_wrong_judgements_are_named():
+    a = _judged("Sathwik", ["clear"] * 5)                     # one moment not judged
+    a["answers"]["rec/eat/9.0"] = "clear"                     # a moment that does not exist
+    b = _judged("Akshitha", ["clear"] * 5 + ["maybe"])        # not an allowed answer
+    problems, _ = check_moments([a, b], EVENTS)
+    text = "\n".join(problems)
+    assert "1 of 6 moments not judged" in text and "unknown moments" in text and "not one of clear" in text
+    assert "two people" in "\n".join(check_moments([a], EVENTS)[0])
