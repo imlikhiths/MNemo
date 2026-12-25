@@ -48,7 +48,7 @@ Steps in detail: `RUNBOOK.md`. Background and numbers: `KNOWLEDGE.md`.
 | Freeze watches the people's files | done 24 Dec | `evaluation/freeze.py` (`PEOPLE_FILES`, `jobs_sha`): empty until they arrive, then they must be frozen with A6 | — | RUNBOOK step 7 |
 | Kitchen test features (F5, part 1) | done | commit `96e0f4f`: 8 sessions, 100 clips, 145 picture files, all pass F3 | — | none |
 | Charades-Ego test picture features (F5) | done | 760 files in `~/Documents/Engram/datasets/features/clip`, pass F3 (`--only pictures`) | — | none |
-| Charades-Ego test hand features (F5) | **not started** | `datasets/features/test/charades_sessions/` does not exist | agent (laptop, plugged in) | RUNBOOK step 3 |
+| Charades-Ego test hand features (F5) | **running (25 Dec)** | 8 parallel `OMP_NUM_THREADS=1 nice -n 10` workers running (`AC*/online = 1`); logs `~/Documents/Engram/evaluation_work/hands_*.log` | agent (laptop, plugged in) | wait for `FINISHED` + F3 check |
 | `engram-adl` Kaggle dataset (H0) | made (UNVERIFIED) | Likhith reported on 17 Dec that he ran `colab/home_videos.ipynb` and has the dataset; the agent could not see Kaggle | Likhith | share with Sneha, Avinash, Sathwik, Akshitha; RUNBOOK step 1 |
 | ADL test features (F5, part 2) | **not started** | no `test_features_home_0.zip` in `~/Downloads` | Likhith (Kaggle) | RUNBOOK step 2 |
 | 200 questions on P_01–P_20 (H1) | **received, pending checks** | copied unchanged to `~/Documents/Engram/team_results/` (25 Dec); 0 structural/within-recording errors, 115 cross-recording duplicate wordings in `kit check` (66 Sneha, 49 Avinash); 99/100 yes/when times overlap ADL labels (±15s); all 4 medicine questions match ADL labels | Likhith + Sneha, Avinash | decide cross-recording duplicate rule + collect written authorship notes; then save & run `typed jobs` |
@@ -59,7 +59,7 @@ Steps in detail: `RUNBOOK.md`. Background and numbers: `KNOWLEDGE.md`.
 | Main results (S1), alerts (S3) on test | not started | — | agent | RUNBOOK step 12 |
 | Cost and waiting time (SE3, part of S2) | built, frozen (A5.1); test run pending | `evaluation/cost.py`, `tests/test_cost.py`, `evaluation/gate_results/cost_val.md` | agent | run once after E4 (step 13) |
 | Blind judging sheet for answers in words (H5 tool, A5.2) | built, frozen | `evaluation/human/judge_answers.py`, `evaluation/human/answers.html`, `tests/test_judge_answers.py` | agent makes the sheet; two teammates judge | RUNBOOK step 11, after the test answers |
-| Other results (S2 rest), mistakes (S4), diary-line judging (H3) | **H3 & SE9 tools built (25 Dec)**; test runs pending | `evaluation/human/judge_rows.py` + `rows.html` (`tests/test_judge_rows.py`, dry-run on val OK); `evaluation/other_people.py` + `evaluation/gate_results/other_people_val.md` | agent + team | build rest of S2/S4 on val; run once after E4 (step 13) |
+| Other results (S2 rest), mistakes (S4), diary-line judging (H3) | **H3, SE4, SE9, S4 tools built & validated (25 Dec)**; test runs pending | `judge_rows.py` + `rows.html` (5 tests, val dry-run OK); `other_people.py` + `other_people_val.md` (2 tests); `retrieval.py` + `retrieval_val.md` (2 tests; homes `engram-chosen` R@20: 54.2% kw → 94.0% hybrid); `mistakes.py` + `mistakes_val.md` (1 test) | agent + team | build remaining SE items if needed; run once after E4 (step 13) |
 | Time phrases measured (A5/H4: 150 phrases) | not started | TODO.md A5, H4 | team (UNVERIFIED who) | optional; RUNBOOK step 13 |
 | Hand-contact baseline (M4) | not started | TODO.md M4 | Sathwik | optional, or a written reason in the paper |
 | Paper rewrite (W2), reply to review (W4), related work (W3) | not started | only the October draft exists (`~/Documents/Engram/paper/engram_paper.tex`) | Likhith + agent; W3 Sneha | RUNBOOK step 14 |
@@ -87,5 +87,5 @@ such question against the video, and the paper must say so (RUNBOOK step 4). Nev
   so anything Kaggle needs must reach that branch. This handoff is on the local branch `handoff` (made from
   `evaluation`), not pushed. Before RUNBOOK step 7, bring it into `evaluation` with Likhith's OK:
   `git switch evaluation && git merge --ff-only handoff`, then push `evaluation`.
-- Tests: 455 passed, 3 skipped, 1 expected freeze diff (`human_moments.json` saved, awaits A6 freeze) on 25 Dec (`.mnemovenv/bin/python -m pytest -q`).
+- Tests: 455 passed, 3 skipped, 1 expected freeze diff (`human_moments.json` saved, awaits A6 freeze) on 25 Dec; plus 3 new tests passed (`test_retrieval.py`, `test_mistakes.py`).
 - App repo `imlikhiths/mnemo-software`: branch `shared-answers` pushed, not merged into `main`.

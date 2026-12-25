@@ -149,6 +149,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **Result:** wide videos (EPIC) take 96 pictures (12.1 GB of the T4's 15.6). Upright Charades-Ego videos give each picture twice the size, and there 48 fit (15.1 GB). Captions: 40,000 characters fit everywhere, 80,000 not on the longest. In this run each GPU stepped down when it first ran out, so some recordings got more than others; for the test the sizes are fixed in advance (plan, A0.9).
 - [ ] **A4. Test the diary search** `P2`
   - **What:** a right answer needs the right diary line to be found first.
+  - **Tool built & validated (25 Dec):** `evaluation/retrieval.py`, `tests/test_retrieval.py`, `evaluation/gate_results/retrieval_val.md`. On validation `engram-chosen`: homes R@20 keyword **54.2%** → hybrid **94.0%** (R@40 **95.2%**); kitchen sessions R@40 keyword **41.3%** → hybrid **60.0%** (`states` 73.3%, `captions` 77.3%). Test run waits for E4.
   - **Done when:** a table shows how often the right line is among the first 5, 10, 20 and 40, for keyword search and for combined search.
 - [ ] **A5. Understand times in questions** `P1` `with the team`
   - **What:** Mnemo reads "today", "yesterday" and "this morning", but not "after 9:12", "last night" or "on Monday". It then searches the whole day. A new `query/time_phrases.py` reads them.
@@ -231,6 +232,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **Built (17 Dec), plan amendment A4:** `evaluation/alerts.py`, 3 tests. On the 3 validation kitchen sessions no labelled stretch is open for 5 minutes, so 1 and 2 minutes are reported too (fixed before the test). After 1 minute the paper's memory finds 3 of 3 with 2.0 false alarms per hour; the app's rule (last line seen) finds 0 of 3 with 8.0, captions 0 of 3 with 7.3 (`evaluation/gate_results/alerts_val.md`). Optimistic: the memory was fitted on these diaries. **For the app (APP2):** use the memory for its alerts. **Left:** the test run (T2).
 - [ ] **S4. Typical mistakes** `P2`
   - **What:** the review asks what kinds of mistakes Mnemo makes, beyond one good example.
+  - **Tool built & validated (25 Dec):** `evaluation/mistakes.py`, `tests/test_mistakes.py`, `evaluation/gate_results/mistakes_val.md` (per EPIC verb/noun, intake kind, and missed examples; e.g. `tap` 70.7% `states` vs 1.3% `captions`; `courgette` 0.0%; `medicine` 0.0% `engram-chosen` / 4.5% `states`). Test run waits for E4.
   - **Done when:** the paper has tables per action and per object, and examples where Mnemo fails.
 
 ## H. Tasks for the team (start early, people need time)
@@ -363,6 +365,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | One environment | proposed: the home, with the kitchen and the place where people eat | guide's decision, W2 |
 
 ## Log
+
+- **25 Dec 2026 (later):** Laptop plugged in (`AC*/online = 1`); launched **F5 part 3** (8 parallel Charades-Ego test hand-feature workers). Built & validated **SE4** (`evaluation/retrieval.py`, `retrieval_val.md`: homes `engram-chosen` R@20 54.2% kw → 94.0% hybrid; kitchen R@40 41.3% → 60.0%) and **S4** (`evaluation/mistakes.py`, `mistakes_val.md`).
 
 - **25 Dec 2026:** team files arrived in `~/Downloads`, copied unchanged to `~/Documents/Engram/team_results/`. **H2 done:** `moments_sathwik.json` + `moments_akshitha.json` pass `kit check moments` (82.2% agreement, Cohen's kappa 0.70, 267/365 visible); saved `evaluation/sets/human_moments.json`. **H1 received & audited (not saved yet):** 200 questions pass structural/count/time/within-recording checks, 99/100 yes/when times overlap ADL labels, all 4 medicine Qs align with ADL labels; `kit check questions` reports 115 cross-recording duplicate wordings (66 Sneha, 49 Avinash). Waiting on duplicate-rule decision and written authorship notes before saving and A6 freeze. Built **H3/SE5** tool (`evaluation/human/judge_rows.py`, `rows.html`, 5 tests, validation dry-run OK) and **SE9** script (`evaluation/other_people.py`, 2 tests, `evaluation/gate_results/other_people_val.md`). F5 part 3 (Charades-Ego hands) blocked on laptop being on battery (`AC*/online` = 0).
 
