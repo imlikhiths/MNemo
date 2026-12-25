@@ -240,12 +240,15 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **Done when:** the dataset has P_01.MP4 to P_20.MP4 and the team can open it.
 - [ ] **H1. Write 200 questions** `P1` `with the team` (after H0, before E4)
   - **What:** two teammates watch 10 home recordings each and write 10 questions per recording with the true answer and time, before seeing any result of the system. Each question is written in two wordings. The page `questions.html` of the team kit leads through it (`evaluation/human/`).
+  - **Received (25 Dec):** `questions_sneha.json` (100 Qs, P_01–P_10) and `questions_avinash.json` (100 Qs, P_11–P_20), copied unchanged to `~/Documents/Engram/team_results/`. 0 format/count/time-bounds/within-recording errors (`question_problems()` = 0). `kit check questions` flagged 115 cross-recording duplicate wordings (66 Sneha, 49 Avinash). Waiting on duplicate-rule decision and written authorship notes before saving.
   - **Done when:** 200 questions are saved and `python -m evaluation.human.kit questions` finds no problem.
-- [ ] **H2. Mark which medicine, drinking and eating moments can be seen at all** `P1` `with the team` (before E4)
+- [x] **H2. Mark which medicine, drinking and eating moments can be seen at all** `P1` `with the team` (before E4) — Done 25 Dec
   - **What:** in 8 medicine clips we looked at, the tablet was almost never visible, and a few videos are not first-person. Two teammates mark each of the 365 test events, without seeing any result. We then report all events and the visible ones (evaluation plan, A0.5). The page is `moments.html` of the team kit.
+  - **Result (25 Dec):** `moments_sathwik.json` and `moments_akshitha.json` (365/365 each), `kit check moments`: no problems found. Agreement: 300/365 (82.2%), Cohen's kappa 0.70. Merged (less visible counts): 267/365 visible (`clear`: 183, `hint`: 84, `no`: 30, `other`: 68). Saved to `evaluation/sets/human_moments.json` (to be frozen in A6).
   - **Done when:** every event is marked by two people and `python -m evaluation.human.kit moments` has saved the result with their agreement.
 - [ ] **H3. Judge 300 diary lines as right or wrong** `P2` (after E4)
   - **What:** two teammates see a line with its 4 seconds of video, without knowing which system wrote it. They mark it as right, right but not annotated, almost right, or invented.
+  - **Tool ready (25 Dec):** `evaluation/human/judge_rows.py`, `evaluation/human/rows.html`, `tests/test_judge_rows.py` (5 passed; validation dry-run OK). Run on test after E4.
   - **Done when:** both have judged 300 lines and their agreement is calculated.
 - [ ] **H4. Write 150 time phrases with their exact times** `P2`
   - **What:** one teammate writes phrases such as "after lunch", and another notes the exact time range each one means.
@@ -360,6 +363,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | One environment | proposed: the home, with the kitchen and the place where people eat | guide's decision, W2 |
 
 ## Log
+
+- **25 Dec 2026:** team files arrived in `~/Downloads`, copied unchanged to `~/Documents/Engram/team_results/`. **H2 done:** `moments_sathwik.json` + `moments_akshitha.json` pass `kit check moments` (82.2% agreement, Cohen's kappa 0.70, 267/365 visible); saved `evaluation/sets/human_moments.json`. **H1 received & audited (not saved yet):** 200 questions pass structural/count/time/within-recording checks, 99/100 yes/when times overlap ADL labels, all 4 medicine Qs align with ADL labels; `kit check questions` reports 115 cross-recording duplicate wordings (66 Sneha, 49 Avinash). Waiting on duplicate-rule decision and written authorship notes before saving and A6 freeze. Built **H3/SE5** tool (`evaluation/human/judge_rows.py`, `rows.html`, 5 tests, validation dry-run OK) and **SE9** script (`evaluation/other_people.py`, 2 tests, `evaluation/gate_results/other_people_val.md`). F5 part 3 (Charades-Ego hands) blocked on laptop being on battery (`AC*/online` = 0).
 
 - **24 Dec 2026:** handoff to the next AI agent: `AGENTS.md` and `docs/handoff/` (STATUS, RUNBOOK, KNOWLEDGE, PROMPTS, MY_CHECKLIST). New: `python -m evaluation.human.kit check questions|moments` checks the team's files without writing; `python -m tools.check_runs` tells whether a Kaggle run is complete; the freeze now also watches the people's files (empty until they arrive). No question or judgement file has arrived yet (H1, H2 missing). 444 tests pass, the system is as frozen.
 

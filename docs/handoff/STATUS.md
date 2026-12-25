@@ -1,4 +1,4 @@
-# STATUS — Mnemo / ENGRAM (last checked 24 December 2026)
+# STATUS — Mnemo / ENGRAM (last checked 25 December 2026)
 
 Read this first. Each line has evidence you can open. "UNVERIFIED" means the previous agent could not check it.
 Steps in detail: `RUNBOOK.md`. Background and numbers: `KNOWLEDGE.md`.
@@ -14,9 +14,16 @@ Steps in detail: `RUNBOOK.md`. Background and numbers: `KNOWLEDGE.md`.
    ceiling. `evaluation/final_analysis.py` uses `MAIN = "engram-chosen-cov"`. The 17 Dec guide-update doc that says
    "the full diary of every window" was written before A5 and is **out of date**. The architecture page of 18 Dec is
    correct.
-3. **Blocked on the team:** no question file (H1) and no judgement file (H2) has reached the laptop. Searched on
-   24 Dec: `~/Documents`, `~/Downloads`, `~/Desktop`, `evaluation/sets/` — no `questions_*.json`, no `moments_*.json`,
-   no `evaluation/sets/human_questions.json`, no `evaluation/sets/human_moments.json`. **MISSING.**
+3. **Partially unblocked on the team (25 Dec):**
+   - **H2 (365 moment judgements) is DONE.** `moments_sathwik.json` and `moments_akshitha.json` passed `kit check moments`
+     with no problems (82.2% agreement, Cohen's kappa 0.70, 267 of 365 visible) and were merged into
+     `evaluation/sets/human_moments.json`.
+   - **H1 (200 questions) has ARRIVED** (`questions_sneha.json`, `questions_avinash.json`, copied unchanged to
+     `~/Documents/Engram/team_results/`). All 200 pass format, counts, time bounds, and within-recording checks
+     (`question_problems()` = 0 for both). `kit check questions` reports **115 cross-recording duplicate wordings**
+     (66 Sneha, 49 Avinash, e.g. "Did I brush my teeth?" on 9 different recordings) because `seen` is global across
+     all 20 recordings. **Not saved yet:** waiting on (a) Likhith's decision on cross-recording duplicates vs
+     per-recording uniqueness, and (b) written authorship confirmations from Sneha and Avinash.
 
 ## Table
 
@@ -44,15 +51,15 @@ Steps in detail: `RUNBOOK.md`. Background and numbers: `KNOWLEDGE.md`.
 | Charades-Ego test hand features (F5) | **not started** | `datasets/features/test/charades_sessions/` does not exist | agent (laptop, plugged in) | RUNBOOK step 3 |
 | `engram-adl` Kaggle dataset (H0) | made (UNVERIFIED) | Likhith reported on 17 Dec that he ran `colab/home_videos.ipynb` and has the dataset; the agent could not see Kaggle | Likhith | share with Sneha, Avinash, Sathwik, Akshitha; RUNBOOK step 1 |
 | ADL test features (F5, part 2) | **not started** | no `test_features_home_0.zip` in `~/Downloads` | Likhith (Kaggle) | RUNBOOK step 2 |
-| 200 questions on P_01–P_20 (H1) | **MISSING** | no file on the laptop (searched 24 Dec); due date was 18 Dec | Sneha (P_01–P_10), Avinash (P_11–P_20) | RUNBOOK step 4; authorship check (see below) |
-| Judgements of 365 moments (H2) | **MISSING** | no file on the laptop | Sathwik, Akshitha | RUNBOOK step 5 |
+| 200 questions on P_01–P_20 (H1) | **received, pending checks** | copied unchanged to `~/Documents/Engram/team_results/` (25 Dec); 0 structural/within-recording errors, 115 cross-recording duplicate wordings in `kit check` (66 Sneha, 49 Avinash); 99/100 yes/when times overlap ADL labels (±15s); all 4 medicine questions match ADL labels | Likhith + Sneha, Avinash | decide cross-recording duplicate rule + collect written authorship notes; then save & run `typed jobs` |
+| Judgements of 365 moments (H2) | **done 25 Dec** | `evaluation/sets/human_moments.json` (Sathwik + Akshitha, 365/365 each, 300 same = 82.2%, Cohen's kappa 0.70, 267/365 visible: clear 183, hint 84, no 30, other 68); `kit check moments`: no problems found | — | freeze in A6 (RUNBOOK step 7) |
 | Final test diaries (E4, part 1) | not started; waits for F5, H1, H2 (plan order) | `evaluation/jobs/test.json` (526 jobs) | Likhith (Kaggle) | RUNBOOK step 8 |
 | Windows chosen by the gate on test (A5) | not started; needs test diaries + all features | `evaluation/window_choice.py` | agent | RUNBOOK step 9 |
 | Final test answers (E4, part 2) | not started | `evaluation/jobs/test-answers.json` (827 questions) | Likhith (Kaggle) | RUNBOOK step 10 |
 | Main results (S1), alerts (S3) on test | not started | — | agent | RUNBOOK step 12 |
 | Cost and waiting time (SE3, part of S2) | built, frozen (A5.1); test run pending | `evaluation/cost.py`, `tests/test_cost.py`, `evaluation/gate_results/cost_val.md` | agent | run once after E4 (step 13) |
 | Blind judging sheet for answers in words (H5 tool, A5.2) | built, frozen | `evaluation/human/judge_answers.py`, `evaluation/human/answers.html`, `tests/test_judge_answers.py` | agent makes the sheet; two teammates judge | RUNBOOK step 11, after the test answers |
-| Other results (S2 rest), mistakes (S4), diary-line judging (H3) | not started | TODO.md S2, S4, H3 | agent + team | RUNBOOK step 13 |
+| Other results (S2 rest), mistakes (S4), diary-line judging (H3) | **H3 & SE9 tools built (25 Dec)**; test runs pending | `evaluation/human/judge_rows.py` + `rows.html` (`tests/test_judge_rows.py`, dry-run on val OK); `evaluation/other_people.py` + `evaluation/gate_results/other_people_val.md` | agent + team | build rest of S2/S4 on val; run once after E4 (step 13) |
 | Time phrases measured (A5/H4: 150 phrases) | not started | TODO.md A5, H4 | team (UNVERIFIED who) | optional; RUNBOOK step 13 |
 | Hand-contact baseline (M4) | not started | TODO.md M4 | Sathwik | optional, or a written reason in the paper |
 | Paper rewrite (W2), reply to review (W4), related work (W3) | not started | only the October draft exists (`~/Documents/Engram/paper/engram_paper.tex`) | Likhith + agent; W3 Sneha | RUNBOOK step 14 |
@@ -65,10 +72,14 @@ Steps in detail: `RUNBOOK.md`. Background and numbers: `KNOWLEDGE.md`.
 ## Authorship of the people's questions (must be checked)
 
 The plan (section 7, A0.3) says the 200 questions are written by team members who **watched the video before seeing
-any Mnemo output**. No question file has been received, so who wrote the P_11–P_20 set (Avinash's half) is
-**UNVERIFIED**. When the files arrive: ask each writer, in writing, whether any question, answer or time was drafted by
-an AI tool. If yes, a team member must check each such question against the video, and the paper must say so
-(RUNBOOK step 4). Never generate these questions with AI.
+any Mnemo output**. Both files arrived on 25 Dec (`questions_sneha.json` saved `2026-12-23T17:21:27.653Z`,
+`questions_avinash.json` saved `2026-12-23T19:02:11.108Z`). Both contain specific visual details; Sneha uses
+"minutes into the recording" (17 answers) and Avinash uses exact `00:MM:SS` times (20 answers). All 4 medicine
+questions align closely with ADL labels (`adl_P_01` Q7 `353..366` vs `353..368`; `adl_P_02` Q7 `2616..2657` vs
+`2616..2658`; `adl_P_14` Q3 `963..1010` vs `962..1012`; `adl_P_15` Q8 `1479..1498` vs `1487..1501`). Written authorship
+confirmations are still **PENDING**: ask each writer, in writing, whether they watched the video before seeing any
+Mnemo output and whether any question, answer or time was drafted by an AI tool. If yes, a team member must check each
+such question against the video, and the paper must say so (RUNBOOK step 4). Never generate these questions with AI.
 
 ## Git state
 
@@ -76,5 +87,5 @@ an AI tool. If yes, a team member must check each such question against the vide
   so anything Kaggle needs must reach that branch. This handoff is on the local branch `handoff` (made from
   `evaluation`), not pushed. Before RUNBOOK step 7, bring it into `evaluation` with Likhith's OK:
   `git switch evaluation && git merge --ff-only handoff`, then push `evaluation`.
-- Tests: 452 passed on 24 Dec (`.mnemovenv/bin/python -m pytest -q`).
+- Tests: 455 passed, 3 skipped, 1 expected freeze diff (`human_moments.json` saved, awaits A6 freeze) on 25 Dec (`.mnemovenv/bin/python -m pytest -q`).
 - App repo `imlikhiths/mnemo-software`: branch `shared-answers` pushed, not merged into `main`.

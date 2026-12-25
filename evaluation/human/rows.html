@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is this diary line right?</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #stage { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+  #stage video { width: 100%; max-height: 70vh; }
+  #choices { display: grid; gap: 10px; }
+  #choices button { text-align: left; padding: 12px 14px; }
+  #choices b { display: block; }
+  .line { font-size: 20px; font-weight: 600; margin: 6px 0 14px; }
+  @media (max-width: 820px) { #stage { grid-template-columns: 1fr; } #stage video { max-height: 50vh; } }
+</style>
+</head>
+<body>
+<main id="start">
+  <h1>Is this diary line right?</h1>
+  <p>You will see short 4-second first-person clips next to one line written by a diary system (you do not see which
+  system). Mark whether that line matches what actually happens in the clip.</p>
+  <ol>
+    <li>Judge only what you see in the 4-second clip.</li>
+    <li>Do not talk about single clips with the other person who does this. We need two separate opinions.</li>
+    <li>Use the number keys <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd>.</li>
+    <li>You can stop at any time. Your answers are saved on this computer.</li>
+    <li>At the end, press <b>Download my answers</b> and send the file to the team lead.</li>
+  </ol>
+  <label for="name">Your first name</label>
+  <div class="row" style="max-width: 420px"><input type="text" id="name" autocomplete="given-name" style="flex: 1; width: auto">
+  <button class="main" id="go">Start</button></div>
+  <p style="margin-top: 14px"><button id="load">Continue from a file I downloaded before</button></p>
+</main>
+<main id="work" hidden>
+  <div class="row bar"><span id="count"></span><span class="row">
+    <button id="back">Back</button><button id="save">Download my answers</button></span></div>
+  <p id="nosave" class="warn" hidden>This browser cannot save on this computer. Download your answers before you close the page.</p>
+  <div id="stage">
+    <div><video id="v" muted playsinline loop controls></video>
+      <div class="row" style="margin-top: 10px"><button id="again">Play again</button><span class="soft" id="time"></span></div>
+      <p id="missing" class="warn" hidden></p></div>
+    <div class="card">
+      <p class="soft">Diary line</p>
+      <p class="line" id="line"></p>
+      <div id="choices"></div>
+    </div>
+  </div>
+</main>
+<main id="end" hidden>
+  <h1>All done, thank you!</h1>
+  <p>Please download your answers now and send the file to the team lead.</p>
+  <p><button class="main" id="save2">Download my answers</button> <button id="check">Look at my answers again</button></p>
+</main>
+<script src="items.js"></script>
+<script src="common.js"></script>
+<script>
+"use strict";
+const CHOICES = [
+  ["correct", "Correct", "It accurately describes what happens in the clip."],
+  ["unannotated", "Correct, not annotated", "It really happens in the clip, even if it is a small/unlabelled action."],
+  ["near_miss", "Near miss", "Close, but the action, object or place is slightly wrong."],
+  ["invented", "Invented / wrong", "This does not happen in the clip at all."]];
+const v = $("v");
+let name = "", list = [], at = 0, answers = {};
+const key = () => "mnemo-rows-" + slug(name);
+const show = (id) => ["start", "work", "end"].forEach((x) => { $(x).hidden = x !== id; });
+
+CHOICES.forEach(([value, title, text], i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.value = value;
+  b.innerHTML = `<b><kbd>${i + 1}</kbd> ${title}</b><span class="soft">${text}</span>`;
+  b.onclick = () => choose(value);
+  $("choices").append(b);
+});
+function begin(n, old) {
+  name = n;
+  list = shuffled(ITEMS, slug(name));
+  answers = old || Saved.get(key()) || {};
+  at = list.findIndex((e) => !answers[e.id]);
+  if (at < 0) { at = list.length - 1; show("end"); return; }
+  show("work"); draw();
+}
+function draw() {
+  const e = list[at];
+  $("count").textContent = `Line ${at + 1} of ${list.length} · ${Object.keys(answers).length} answered`;
+  $("line").textContent = e.line;
+  $("time").textContent = e.time;
+  [...$("choices").children].forEach((b) => b.setAttribute("aria-pressed", answers[e.id] === b.dataset.value));
+  $("back").disabled = at === 0;
+  $("missing").hidden = true;
+  v.src = e.clip;
+  v.play().catch(() => {});
+}
+function choose(vval) {
+  answers[list[at].id] = vval;
+  Saved.set(key(), answers);
+  $("nosave").hidden = Saved.works;
+  const next = list.findIndex((e, i) => i > at && !answers[e.id]);
+  const open = next >= 0 ? next : list.findIndex((e) => !answers[e.id]);
+  if (open < 0) { v.pause(); show("end"); return; }
+  at = open; draw();
+}
+const save = () => download(`rows_${slug(name)}.json`, { task: "rows", name, saved: new Date().toISOString(), answers });
+v.onerror = () => { $("missing").textContent = `Clip missing: ${list[at].clip}`; $("missing").hidden = false; };
+$("go").onclick = () => { if (slug($("name").value)) begin($("name").value.trim()); else $("name").focus(); };
+$("name").onkeydown = (e) => { if (e.key === "Enter") $("go").click(); };
+$("load").onclick = () => pickFile(".json", async (f) => {
+  const d = JSON.parse(await f.text());
+  if (d.task !== "rows") { alert("This is not a file from this page."); return; }
+  begin(d.name, { ...(Saved.get("mnemo-rows-" + slug(d.name)) || {}), ...d.answers });
+});
+$("back").onclick = () => { if (at > 0) { at--; draw(); } };
+$("again").onclick = () => { v.currentTime = 0; v.play().catch(() => {}); };
+$("save").onclick = $("save2").onclick = save;
+$("check").onclick = () => { at = 0; show("work"); draw(); };
+document.onkeydown = (e) => {
+  if ($("work").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+  const i = "1234".indexOf(e.key);
+  if (i >= 0) choose(CHOICES[i][0]);
+  else if (e.key === " ") { e.preventDefault(); v.currentTime = 0; v.play().catch(() => {}); }
+  else if (e.key === "ArrowLeft" || e.key === "Backspace") $("back").click();
+};
+</script>
+</body>
+</html>
