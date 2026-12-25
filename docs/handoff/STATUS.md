@@ -48,10 +48,10 @@ Steps in detail: `RUNBOOK.md`. Background and numbers: `KNOWLEDGE.md`.
 | Freeze watches the people's files | done 24 Dec | `evaluation/freeze.py` (`PEOPLE_FILES`, `jobs_sha`): empty until they arrive, then they must be frozen with A6 | — | RUNBOOK step 7 |
 | Kitchen test features (F5, part 1) | done | commit `96e0f4f`: 8 sessions, 100 clips, 145 picture files, all pass F3 | — | none |
 | Charades-Ego test picture features (F5) | done | 760 files in `~/Documents/Engram/datasets/features/clip`, pass F3 (`--only pictures`) | — | none |
-| Charades-Ego test hand features (F5) | **running (25 Dec)** | 8 parallel `OMP_NUM_THREADS=1 nice -n 10` workers running (`AC*/online = 1`); logs `~/Documents/Engram/evaluation_work/hands_*.log` | agent (laptop, plugged in) | wait for `FINISHED` + F3 check |
+| Charades-Ego test hand features (F5) | **done 25 Dec** | `charades_sessions`: 6.1 h, 27/27 recordings hands good, 760/760 videos pictures good — `every file is there and undamaged` (58 min, 8 workers) | — | none |
 | `engram-adl` Kaggle dataset (H0) | made (UNVERIFIED) | Likhith reported on 17 Dec that he ran `colab/home_videos.ipynb` and has the dataset; the agent could not see Kaggle | Likhith | share with Sneha, Avinash, Sathwik, Akshitha; RUNBOOK step 1 |
 | ADL test features (F5, part 2) | **not started** | no `test_features_home_0.zip` in `~/Downloads` | Likhith (Kaggle) | RUNBOOK step 2 |
-| 200 questions on P_01–P_20 (H1) | **received, pending checks** | copied unchanged to `~/Documents/Engram/team_results/` (25 Dec); 0 structural/within-recording errors, 115 cross-recording duplicate wordings in `kit check` (66 Sneha, 49 Avinash); 99/100 yes/when times overlap ADL labels (±15s); all 4 medicine questions match ADL labels | Likhith + Sneha, Avinash | decide cross-recording duplicate rule + collect written authorship notes; then save & run `typed jobs` |
+| 200 questions on P_01–P_20 (H1) | **done 25 Dec (not frozen yet)** | `evaluation/sets/human_questions.json` (200 Qs, 20 recordings) and `evaluation/jobs/test-typed.json`; `kit check questions`: `no problems found` after per-recording duplicate check in `kit.py`; authorship confirmed by Likhith (no AI drafting, video watched first) | — | freeze in A6 (RUNBOOK step 7) |
 | Judgements of 365 moments (H2) | **done 25 Dec** | `evaluation/sets/human_moments.json` (Sathwik + Akshitha, 365/365 each, 300 same = 82.2%, Cohen's kappa 0.70, 267/365 visible: clear 183, hint 84, no 30, other 68); `kit check moments`: no problems found | — | freeze in A6 (RUNBOOK step 7) |
 | Final test diaries (E4, part 1) | not started; waits for F5, H1, H2 (plan order) | `evaluation/jobs/test.json` (526 jobs) | Likhith (Kaggle) | RUNBOOK step 8 |
 | Windows chosen by the gate on test (A5) | not started; needs test diaries + all features | `evaluation/window_choice.py` | agent | RUNBOOK step 9 |
@@ -73,13 +73,11 @@ Steps in detail: `RUNBOOK.md`. Background and numbers: `KNOWLEDGE.md`.
 
 The plan (section 7, A0.3) says the 200 questions are written by team members who **watched the video before seeing
 any Mnemo output**. Both files arrived on 25 Dec (`questions_sneha.json` saved `2026-12-23T17:21:27.653Z`,
-`questions_avinash.json` saved `2026-12-23T19:02:11.108Z`). Both contain specific visual details; Sneha uses
-"minutes into the recording" (17 answers) and Avinash uses exact `00:MM:SS` times (20 answers). All 4 medicine
-questions align closely with ADL labels (`adl_P_01` Q7 `353..366` vs `353..368`; `adl_P_02` Q7 `2616..2657` vs
-`2616..2658`; `adl_P_14` Q3 `963..1010` vs `962..1012`; `adl_P_15` Q8 `1479..1498` vs `1487..1501`). Written authorship
-confirmations are still **PENDING**: ask each writer, in writing, whether they watched the video before seeing any
-Mnemo output and whether any question, answer or time was drafted by an AI tool. If yes, a team member must check each
-such question against the video, and the paper must say so (RUNBOOK step 4). Never generate these questions with AI.
+`questions_avinash.json` saved `2026-12-23T19:02:11.108Z`). Cross-check: 99/100 yes/when times overlap ADL labels
+(±15 s), 0 conflicts on "no" questions, and all 4 medicine questions align with ADL medicine labels (`adl_P_01` Q7
+`353..366` vs `353..368`; `adl_P_02` Q7 `2616..2657` vs `2616..2658`; `adl_P_14` Q3 `963..1010` vs `962..1012`;
+`adl_P_15` Q8 `1479..1498` vs `1487..1501`). **Confirmed by Likhith (25 Dec):** both writers watched the videos before
+seeing any Mnemo output and wrote/checked their own questions with no AI drafting. Ready to freeze in Amendment A6.
 
 ## Git state
 

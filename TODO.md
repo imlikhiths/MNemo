@@ -88,7 +88,7 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
   - **Also (from I2):** the intake detector's picture features (`intake/pictures.py`, CLIP twice a second) for every test recording, because ENGRAM uses the detector to choose windows (threshold 0.500) and for its "can't tell" alarms (0.677).
   - **Ready (13 Dec):** `colab/test_features.ipynb` for the kitchen and ADL videos (no GPU hours; tried on the laptop with small test sets). The 760 Charades-Ego test videos are on the laptop and all can be read to the end; their features are made there.
   - **In two runs (13 Dec):** `engram-adl` (H0) does not exist yet, so the notebook now takes the videos that are attached and says which part is left. First run: the kitchen (5.6 hours of video), zip `test_features_kitchen_0.zip`. Second run, after H0: the 20 home videos (9.1 hours), zip `test_features_home_0.zip`. F5 is finished only when both are there.
-  - **Kitchen part done (15 Dec):** `test_features_kitchen_0.zip` from Kaggle, checked with F3: hands of 8 of 8 sessions and 100 of 100 clips, pictures of 145 of 145 videos, every file undamaged; copied to `datasets/features/test/` and `datasets/features/clip/` (nothing overwritten) and checked again there. The pictures of the 760 Charades-Ego test videos (made on the laptop) pass F3 too. **Left:** the hands of the 27 Charades-Ego test sessions (laptop, plugged in) and everything of the 20 ADL homes (after H0).
+  - **Kitchen + Charades-Ego done (15 & 25 Dec):** `test_features_kitchen_0.zip` checked with F3 (8/8 sessions, 100/100 clips, 145/145 pictures). Charades-Ego test hands finished 25 Dec (58 min, 8 workers): `charades_sessions` 6.1 h, 27/27 recordings hands good, 760/760 videos pictures good — `every file is there and undamaged`. **Left:** the 20 ADL homes (`test_features_home_0.zip`, Kaggle CPU run with `engram-adl`).
   - **Done when:** every test recording has features and F3 passes.
 
 ## M. Small model that picks the moments worth describing
@@ -240,9 +240,9 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 - [ ] **H0. Small copies of the 20 home recordings** `P0` `with the team` (H1, part of H2, F5 and E4 need them)
   - **What:** run `colab/home_videos.ipynb` on Kaggle (no GPU, 1 to 4 hours, nothing to watch) and save its output as the private dataset `engram-adl`.
   - **Done when:** the dataset has P_01.MP4 to P_20.MP4 and the team can open it.
-- [ ] **H1. Write 200 questions** `P1` `with the team` (after H0, before E4)
+- [x] **H1. Write 200 questions** `P1` `with the team` (after H0, before E4) — Done 25 Dec
   - **What:** two teammates watch 10 home recordings each and write 10 questions per recording with the true answer and time, before seeing any result of the system. Each question is written in two wordings. The page `questions.html` of the team kit leads through it (`evaluation/human/`).
-  - **Received (25 Dec):** `questions_sneha.json` (100 Qs, P_01–P_10) and `questions_avinash.json` (100 Qs, P_11–P_20), copied unchanged to `~/Documents/Engram/team_results/`. 0 format/count/time-bounds/within-recording errors (`question_problems()` = 0). `kit check questions` flagged 115 cross-recording duplicate wordings (66 Sneha, 49 Avinash). Waiting on duplicate-rule decision and written authorship notes before saving.
+  - **Result (25 Dec):** `questions_sneha.json` (100 Qs, P_01–P_10) and `questions_avinash.json` (100 Qs, P_11–P_20) saved to `evaluation/sets/human_questions.json` and `evaluation/jobs/test-typed.json`. Per-recording duplicate check in `evaluation/human/kit.py` (approved by Likhith): `no problems found`. Authorship confirmed by Likhith (watched videos first, no Mnemo output, no AI drafting). Awaits A6 freeze.
   - **Done when:** 200 questions are saved and `python -m evaluation.human.kit questions` finds no problem.
 - [x] **H2. Mark which medicine, drinking and eating moments can be seen at all** `P1` `with the team` (before E4) — Done 25 Dec
   - **What:** in 8 medicine clips we looked at, the tablet was almost never visible, and a few videos are not first-person. Two teammates mark each of the 365 test events, without seeing any result. We then report all events and the visible ones (evaluation plan, A0.5). The page is `moments.html` of the team kit.
@@ -365,6 +365,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 | One environment | proposed: the home, with the kitchen and the place where people eat | guide's decision, W2 |
 
 ## Log
+
+- **25 Dec 2026 (evening):** **F5 part 3 done** (58 min, 8 workers): `tools.check_features --stage test --sets charades_sessions` reports `27/27 hands good, 760/760 pictures good — every file is there and undamaged`. **H1 done:** Likhith approved per-recording duplicate check in `kit.py` and confirmed both writers watched the videos first with no AI drafting; saved `evaluation/sets/human_questions.json` and `evaluation/jobs/test-typed.json` (`no problems found`, 19/19 kit+typed tests pass). Drafted Amendment A6, waiting on Likhith's OK to freeze. Only remaining pre-test feature job: `test_features_home_0.zip` (Kaggle CPU run with `engram-adl`).
 
 - **25 Dec 2026 (later):** Laptop plugged in (`AC*/online = 1`); launched **F5 part 3** (8 parallel Charades-Ego test hand-feature workers). Built & validated **SE4** (`evaluation/retrieval.py`, `retrieval_val.md`: homes `engram-chosen` R@20 54.2% kw → 94.0% hybrid; kitchen R@40 41.3% → 60.0%) and **S4** (`evaluation/mistakes.py`, `mistakes_val.md`).
 

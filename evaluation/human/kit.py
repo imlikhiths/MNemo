@@ -140,7 +140,7 @@ def check_questions(files: list[dict], lengths: dict[str, float] | None = None) 
     written by exactly one person, in that person's half."""
     lengths = lengths if lengths is not None else home_lengths()
     order = list(lengths)
-    problems, summary, owner, seen = [], [], {}, {}
+    problems, summary, owner = [], [], {}
     for d in files:
         who = str(d.get("name") or "?")
         if d.get("task") != "questions" or not isinstance(d.get("data"), dict):
@@ -155,6 +155,7 @@ def check_questions(files: list[dict], lengths: dict[str, float] | None = None) 
             problems.append(f"{who}: a recording's questions are not a list")
         broken = []
         for rec, qs in sorted(good):
+            seen = {}
             if rec not in lengths:
                 problems.append(f"{who}: {rec} is not one of the 20 test home recordings")
                 continue

@@ -1,0 +1,1642 @@
+{
+ "adl_P_01": [
+  {
+   "kind": "yes",
+   "question": "Did I put food in the microwave?",
+   "other_words": "Did I place something inside the microwave to heat it?",
+   "answer": "Yes, I put food in the microwave.",
+   "from": 295,
+   "to": 330
+  },
+  {
+   "kind": "yes",
+   "question": "Did I wash dishes at the kitchen sink?",
+   "other_words": "Did I clean the dishes using the kitchen sink?",
+   "answer": "Yes, I handled and cleaned dishes at the sink.",
+   "from": 670,
+   "to": 895
+  },
+  {
+   "kind": "yes",
+   "question": "Did I handle a plate in the kitchen?",
+   "other_words": "Did I pick up and move a plate while working in the kitchen?",
+   "answer": "Yes, I handled a plate in the kitchen.",
+   "from": 823,
+   "to": 863
+  },
+  {
+   "kind": "no",
+   "question": "Did I go outside today?",
+   "other_words": "Have I left the apartment?",
+   "answer": "No, you stayed inside your apartment.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I vacuum the floor?",
+   "other_words": "Have I cleaned the carpet with the vacuum cleaner?",
+   "answer": "No, you did not vacuum the floor.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I iron any clothes?",
+   "other_words": "Have I pressed my clothes with an iron?",
+   "answer": "No, you did not iron any clothes.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I take my pill?",
+   "other_words": "What time did I have my medicine?",
+   "answer": "You took it with water about 6 minutes into the recording.",
+   "from": 353,
+   "to": 366
+  },
+  {
+   "kind": "when",
+   "question": "When did I use my laptop?",
+   "other_words": "What time was I on my computer?",
+   "answer": "You used it from about 19 to 21\u00bd minutes into the recording.",
+   "from": 1145,
+   "to": 1295
+  },
+  {
+   "kind": "what",
+   "question": "What did I wear on my hands to wash the dishes?",
+   "other_words": "What was I wearing while doing the dishes with the orange plates?",
+   "answer": "You wore pink rubber gloves.",
+   "from": 658,
+   "to": 894
+  },
+  {
+   "kind": "what",
+   "question": "What did I pour into my bowl?",
+   "other_words": "What food did I put in the bowl from the clear bag?",
+   "answer": "You poured cereal into your bowl.",
+   "from": 1084,
+   "to": 1097
+  }
+ ],
+ "adl_P_02": [
+  {
+   "kind": "yes",
+   "question": "Did I brush my teeth?",
+   "other_words": "Have I cleaned my teeth today?",
+   "answer": "Yes, you brushed your teeth at the bathroom sink.",
+   "from": 20,
+   "to": 65
+  },
+  {
+   "kind": "yes",
+   "question": "Did I vacuum the floor?",
+   "other_words": "Have I used the vacuum cleaner today?",
+   "answer": "Yes, you vacuumed the carpet.",
+   "from": 302,
+   "to": 377
+  },
+  {
+   "kind": "yes",
+   "question": "Did I do my laundry?",
+   "other_words": "Have I washed my clothes today?",
+   "answer": "Yes, you took your clothes to the laundry room and loaded the machines.",
+   "from": 1705,
+   "to": 1790
+  },
+  {
+   "kind": "no",
+   "question": "Did I take a shower?",
+   "other_words": "Have I had a bath today?",
+   "answer": "No, you did not take a shower.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I drive a car?",
+   "other_words": "Have I been behind the wheel today?",
+   "answer": "No, you did not drive. You walked to the laundry room.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I iron my clothes?",
+   "other_words": "Have I pressed my clothes with an iron?",
+   "answer": "No, you did not iron any clothes.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I take my pill?",
+   "other_words": "What time did I have my medicine?",
+   "answer": "You took it about 44 minutes into the recording, in the bathroom.",
+   "from": 2616,
+   "to": 2657
+  },
+  {
+   "kind": "when",
+   "question": "When did I leave home with my laundry?",
+   "other_words": "What time did I carry my laundry basket outside?",
+   "answer": "You left about 27 minutes into the recording.",
+   "from": 1621,
+   "to": 1665
+  },
+  {
+   "kind": "what",
+   "question": "What fruit did I eat with peanut butter?",
+   "other_words": "Which fruit did I have with my peanut butter snack?",
+   "answer": "You ate a banana with peanut butter.",
+   "from": 695,
+   "to": 895
+  },
+  {
+   "kind": "what",
+   "question": "Where did I wash my clothes?",
+   "other_words": "Where did I take my laundry?",
+   "answer": "You washed them in the shared laundry room, a short walk from your home.",
+   "from": 1624,
+   "to": 1791
+  }
+ ],
+ "adl_P_03": [
+  {
+   "kind": "yes",
+   "question": "Did I brush my teeth?",
+   "other_words": "Have I cleaned my teeth today?",
+   "answer": "Yes, you brushed your teeth at the bathroom sink.",
+   "from": 139,
+   "to": 226
+  },
+  {
+   "kind": "yes",
+   "question": "Did I wash the dishes?",
+   "other_words": "Have I cleaned the pots and plates?",
+   "answer": "Yes, you washed the pots and plates in the kitchen sink.",
+   "from": 311,
+   "to": 588
+  },
+  {
+   "kind": "yes",
+   "question": "Did I shave?",
+   "other_words": "Have I trimmed the hair on my face today?",
+   "answer": "Yes, you shaved in front of the bathroom mirror.",
+   "from": 2169,
+   "to": 2260
+  },
+  {
+   "kind": "no",
+   "question": "Did I vacuum the floor?",
+   "other_words": "Have I used the vacuum cleaner today?",
+   "answer": "No, you did not vacuum the floor.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I iron my clothes?",
+   "other_words": "Have I pressed my clothes with an iron?",
+   "answer": "No, you did not iron any clothes.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I drive a car?",
+   "other_words": "Have I been behind the wheel today?",
+   "answer": "No, you did not drive a car.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I do a crossword puzzle?",
+   "other_words": "What time was I solving the puzzle book?",
+   "answer": "You worked on it from about 25 to 35\u00bd minutes into the recording.",
+   "from": 1525,
+   "to": 2134
+  },
+  {
+   "kind": "when",
+   "question": "When did I put my clothes in the washing machine?",
+   "other_words": "What time did I start my laundry?",
+   "answer": "You put them in about 22\u00bd minutes into the recording.",
+   "from": 1357,
+   "to": 1418
+  },
+  {
+   "kind": "what",
+   "question": "What cereal did I eat?",
+   "other_words": "What was the name on the cereal box I poured from?",
+   "answer": "You had Cheerios.",
+   "from": 632,
+   "to": 670
+  },
+  {
+   "kind": "what",
+   "question": "What hot drink did I make in my blue mug?",
+   "other_words": "What did I prepare in the cup with hot water?",
+   "answer": "You made a cup of tea.",
+   "from": 996,
+   "to": 1084
+  }
+ ],
+ "adl_P_04": [
+  {
+   "kind": "yes",
+   "question": "Did I brush my teeth?",
+   "other_words": "Have I cleaned my teeth today?",
+   "answer": "Yes, you brushed your teeth at the bathroom sink.",
+   "from": 38,
+   "to": 111
+  },
+  {
+   "kind": "yes",
+   "question": "Did I put on my skincare products?",
+   "other_words": "Have I applied lotion to my face?",
+   "answer": "Yes, you applied your skincare products in front of the mirror.",
+   "from": 369,
+   "to": 527
+  },
+  {
+   "kind": "yes",
+   "question": "Did I watch television?",
+   "other_words": "Have I had the TV on today?",
+   "answer": "Yes, you watched television from the sofa.",
+   "from": 988,
+   "to": 1274
+  },
+  {
+   "kind": "no",
+   "question": "Did I iron my clothes?",
+   "other_words": "Have I pressed my clothes with an iron?",
+   "answer": "No, you did not iron any clothes.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I vacuum the floor?",
+   "other_words": "Have I used the vacuum cleaner?",
+   "answer": "No, you did not vacuum the floor.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I drive a car?",
+   "other_words": "Have I been behind the wheel?",
+   "answer": "No, you did not drive a car.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I make my hot drink?",
+   "other_words": "What time did I prepare the drink in my mug?",
+   "answer": "You made it about 14 to 16 minutes into the recording.",
+   "from": 822,
+   "to": 937
+  },
+  {
+   "kind": "when",
+   "question": "When did I use my computer?",
+   "other_words": "What time was I at my desk typing?",
+   "answer": "You used it about 23\u00bd to 25\u00bd minutes into the recording.",
+   "from": 1429,
+   "to": 1534
+  },
+  {
+   "kind": "what",
+   "question": "What is the picture on my mug?",
+   "other_words": "What decoration does my cup have?",
+   "answer": "Your white mug has a pink flower on it.",
+   "from": 920,
+   "to": 1294
+  },
+  {
+   "kind": "what",
+   "question": "Where did I sit to watch television?",
+   "other_words": "What was I sitting on while the TV was on?",
+   "answer": "You sat on the sofa.",
+   "from": 980,
+   "to": 1278
+  }
+ ],
+ "adl_P_05": [
+  {
+   "kind": "yes",
+   "question": "Did I do my laundry?",
+   "other_words": "Have I washed my clothes?",
+   "answer": "Yes, you put your clothes in the machine in the laundry room.",
+   "from": 30,
+   "to": 120
+  },
+  {
+   "kind": "yes",
+   "question": "Did I wash my hands?",
+   "other_words": "Have I cleaned my hands at the sink?",
+   "answer": "Yes, you washed your hands at the bathroom sink.",
+   "from": 541,
+   "to": 634
+  },
+  {
+   "kind": "yes",
+   "question": "Did I brush my teeth?",
+   "other_words": "Have I cleaned my teeth?",
+   "answer": "Yes, you brushed your teeth in front of the mirror.",
+   "from": 673,
+   "to": 805
+  },
+  {
+   "kind": "no",
+   "question": "Did I drive a car?",
+   "other_words": "Have I been behind the wheel?",
+   "answer": "No, you did not drive a car.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I iron my clothes?",
+   "other_words": "Have I used an iron today?",
+   "answer": "No, you did not iron any clothes.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I water the plants?",
+   "other_words": "Have I given the plants a drink?",
+   "answer": "No, you did not water any plants.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I play a video game?",
+   "other_words": "What time was I using the game controller?",
+   "answer": "You played about 3\u00bd to 5\u00bd minutes into the recording.",
+   "from": 207,
+   "to": 339
+  },
+  {
+   "kind": "when",
+   "question": "When did I use my computer?",
+   "other_words": "What time was I typing at my desk?",
+   "answer": "You used it about 6 to 8 minutes into the recording.",
+   "from": 353,
+   "to": 510
+  },
+  {
+   "kind": "what",
+   "question": "What colour was my T-shirt?",
+   "other_words": "Which colour top was I wearing?",
+   "answer": "You were wearing a light green T-shirt.",
+   "from": 515,
+   "to": 849
+  },
+  {
+   "kind": "what",
+   "question": "Which kitchen appliance did I carry?",
+   "other_words": "What machine did I pick up in the kitchen?",
+   "answer": "You carried a blender.",
+   "from": 864,
+   "to": 874
+  }
+ ],
+ "adl_P_06": [
+  {
+   "kind": "yes",
+   "question": "Did I make coffee?",
+   "other_words": "Have I prepared a cup of coffee?",
+   "answer": "Yes, you made coffee and added creamer.",
+   "from": 190,
+   "to": 270
+  },
+  {
+   "kind": "yes",
+   "question": "Did I watch television?",
+   "other_words": "Have I had the TV on?",
+   "answer": "Yes, you watched television from the sofa.",
+   "from": 278,
+   "to": 589
+  },
+  {
+   "kind": "yes",
+   "question": "Did I clean the bathroom?",
+   "other_words": "Have I wiped the mirror and counter?",
+   "answer": "Yes, you cleaned the bathroom mirror and counter.",
+   "from": 1081,
+   "to": 1213
+  },
+  {
+   "kind": "no",
+   "question": "Did I do my laundry?",
+   "other_words": "Have I washed my clothes?",
+   "answer": "No, you did not do laundry.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I go outside?",
+   "other_words": "Have I left the house?",
+   "answer": "No, you stayed indoors.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I vacuum the floor?",
+   "other_words": "Have I used the vacuum cleaner?",
+   "answer": "No, you did not vacuum the floor.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I prepare my bread?",
+   "other_words": "What time was I spreading things on the slices?",
+   "answer": "You prepared it in the first 3 minutes of the recording.",
+   "from": 7,
+   "to": 173
+  },
+  {
+   "kind": "when",
+   "question": "When did I use my laptop?",
+   "other_words": "What time was I on my computer?",
+   "answer": "You used it about 11 to 15 minutes into the recording.",
+   "from": 660,
+   "to": 903
+  },
+  {
+   "kind": "what",
+   "question": "What letters were on my coffee mug?",
+   "other_words": "What was written on my cup?",
+   "answer": "Your mug said USC.",
+   "from": 175,
+   "to": 277
+  },
+  {
+   "kind": "what",
+   "question": "What did I put on my bread from the bottle?",
+   "other_words": "What did I squeeze onto the slices?",
+   "answer": "You put honey on your bread.",
+   "from": 55,
+   "to": 78
+  }
+ ],
+ "adl_P_07": [
+  {
+   "kind": "yes",
+   "question": "Did I do my laundry?",
+   "other_words": "Have I put my clothes in the washer?",
+   "answer": "Yes, you put your clothes in the washing machine.",
+   "from": 154,
+   "to": 248
+  },
+  {
+   "kind": "yes",
+   "question": "Did I read a book?",
+   "other_words": "Have I done any reading?",
+   "answer": "Yes, you read a book at your desk.",
+   "from": 2016,
+   "to": 2411
+  },
+  {
+   "kind": "yes",
+   "question": "Did I wash the dishes?",
+   "other_words": "Have I cleaned the mug and pan?",
+   "answer": "Yes, you washed your mug, a pan and other dishes.",
+   "from": 2428,
+   "to": 2590
+  },
+  {
+   "kind": "no",
+   "question": "Did I drive a car?",
+   "other_words": "Have I been behind the wheel?",
+   "answer": "No, you did not drive. You walked.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I iron my clothes?",
+   "other_words": "Have I used an iron?",
+   "answer": "No, you did not iron any clothes.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I take a shower?",
+   "other_words": "Have I had a bath?",
+   "answer": "No, you did not take a shower.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I collect my mail?",
+   "other_words": "What time did I go to the mailbox?",
+   "answer": "You collected it about 5\u00bd minutes into the recording.",
+   "from": 336,
+   "to": 379
+  },
+  {
+   "kind": "what",
+   "question": "What colour is my front door?",
+   "other_words": "Which colour door did I come home through?",
+   "answer": "Your front door is red.",
+   "from": 399,
+   "to": 408
+  },
+  {
+   "kind": "what",
+   "question": "What detergent did I use?",
+   "other_words": "Which brand was my laundry soap?",
+   "answer": "You used Tide.",
+   "from": 156,
+   "to": 245
+  },
+  {
+   "kind": "when",
+   "question": "When did I first use my computer?",
+   "other_words": "What time did I first sit at my desktop?",
+   "answer": "You started about 9 minutes into the recording.",
+   "from": 505,
+   "to": 1016
+  }
+ ],
+ "adl_P_08": [
+  {
+   "kind": "yes",
+   "question": "Did I wash the dishes?",
+   "other_words": "Have I cleaned the pots and plates?",
+   "answer": "Yes, you washed the pots, pans and plates.",
+   "from": 111,
+   "to": 205
+  },
+  {
+   "kind": "yes",
+   "question": "Did I cook eggs?",
+   "other_words": "Have I fried any eggs?",
+   "answer": "Yes, you cooked eggs on the stove.",
+   "from": 738,
+   "to": 781
+  },
+  {
+   "kind": "yes",
+   "question": "Did I tie up the garbage bag?",
+   "other_words": "Have I closed up the trash?",
+   "answer": "Yes, you tied up the garbage bag.",
+   "from": 904,
+   "to": 982
+  },
+  {
+   "kind": "no",
+   "question": "Did I do my laundry?",
+   "other_words": "Have I washed my clothes?",
+   "answer": "No, you did not do laundry.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I vacuum the floor?",
+   "other_words": "Have I used the vacuum cleaner?",
+   "answer": "No, you did not vacuum the floor.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I drive a car?",
+   "other_words": "Have I been behind the wheel?",
+   "answer": "No, you did not drive a car.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I use my laptop?",
+   "other_words": "What time was I typing on my computer?",
+   "answer": "You used it right at the start of the recording.",
+   "from": 0,
+   "to": 75
+  },
+  {
+   "kind": "when",
+   "question": "When did I sit down to eat?",
+   "other_words": "What time did I have my meal at the table?",
+   "answer": "You sat down to eat about 20 minutes into the recording.",
+   "from": 1211,
+   "to": 1507
+  },
+  {
+   "kind": "what",
+   "question": "What colour was my bowl?",
+   "other_words": "Which colour was the bowl on the white counter?",
+   "answer": "Your bowl was orange.",
+   "from": 233,
+   "to": 281
+  },
+  {
+   "kind": "what",
+   "question": "What pattern was on my plate?",
+   "other_words": "What design did the plate have?",
+   "answer": "Your white plate had red flowers on it.",
+   "from": 445,
+   "to": 482
+  }
+ ],
+ "adl_P_09": [
+  {
+   "kind": "yes",
+   "question": "Did I read a book?",
+   "other_words": "Have I done any reading?",
+   "answer": "Yes, you read a book on the sofa.",
+   "from": 169,
+   "to": 287
+  },
+  {
+   "kind": "yes",
+   "question": "Did I do my laundry?",
+   "other_words": "Have I put my clothes in the washer?",
+   "answer": "Yes, you put your clothes in the washing machine.",
+   "from": 681,
+   "to": 784
+  },
+  {
+   "kind": "yes",
+   "question": "Did I wash my hands?",
+   "other_words": "Have I cleaned my hands at the sink?",
+   "answer": "Yes, you washed your hands at the bathroom sink.",
+   "from": 1080,
+   "to": 1151
+  },
+  {
+   "kind": "no",
+   "question": "Did I drive a car?",
+   "other_words": "Have I been behind the wheel?",
+   "answer": "No, you did not drive a car.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I iron my clothes?",
+   "other_words": "Have I used an iron?",
+   "answer": "No, you did not iron any clothes.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I watch television?",
+   "other_words": "Have I had the TV on?",
+   "answer": "No, you did not watch television.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I use my computer?",
+   "other_words": "What time was I typing at my desk?",
+   "answer": "You used it in the first 2 minutes of the recording.",
+   "from": 11,
+   "to": 115
+  },
+  {
+   "kind": "when",
+   "question": "When did I take out the cheesecake?",
+   "other_words": "What time did I get my dessert?",
+   "answer": "You took it out about 14 minutes into the recording.",
+   "from": 831,
+   "to": 934
+  },
+  {
+   "kind": "what",
+   "question": "What dessert did I have in the box?",
+   "other_words": "What sweet food did I take from the fridge?",
+   "answer": "You had a cheesecake.",
+   "from": 843,
+   "to": 934
+  },
+  {
+   "kind": "what",
+   "question": "What did I drink from in the kitchen?",
+   "other_words": "What was I holding with a green cap?",
+   "answer": "You held a bottle of water with a green cap.",
+   "from": 800,
+   "to": 820
+  }
+ ],
+ "adl_P_10": [
+  {
+   "kind": "yes",
+   "question": "Did I eat cereal?",
+   "other_words": "Have I had my cereal?",
+   "answer": "Yes, you ate cereal at the dining table.",
+   "from": 141,
+   "to": 325
+  },
+  {
+   "kind": "yes",
+   "question": "Did I dry my hands?",
+   "other_words": "Have I wiped my hands on a towel?",
+   "answer": "Yes, you dried your hands on a towel.",
+   "from": 577,
+   "to": 589
+  },
+  {
+   "kind": "yes",
+   "question": "Did I use my laptop?",
+   "other_words": "Have I been on my computer?",
+   "answer": "Yes, you used your laptop in the living room.",
+   "from": 692,
+   "to": 868
+  },
+  {
+   "kind": "no",
+   "question": "Did I do my laundry?",
+   "other_words": "Have I washed my clothes?",
+   "answer": "No, you did not do laundry.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I go outside?",
+   "other_words": "Have I left the house?",
+   "answer": "No, you stayed indoors.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I iron my clothes?",
+   "other_words": "Have I used an iron?",
+   "answer": "No, you did not iron any clothes.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I pour my cereal?",
+   "other_words": "What time did I get my cereal ready?",
+   "answer": "You got it ready about 1 to 2 minutes into the recording.",
+   "from": 72,
+   "to": 98
+  },
+  {
+   "kind": "when",
+   "question": "When did I brush my teeth?",
+   "other_words": "What time did I clean my teeth?",
+   "answer": "You brushed them about 7\u00bd to 9 minutes into the recording.",
+   "from": 426,
+   "to": 566
+  },
+  {
+   "kind": "what",
+   "question": "What cereal did I have?",
+   "other_words": "What was the name on the cereal box?",
+   "answer": "You had Kashi Cinnamon Harvest",
+   "from": 66,
+   "to": 98
+  },
+  {
+   "kind": "what",
+   "question": "What colour was the towel?",
+   "other_words": "Which colour towel hung on the rail?",
+   "answer": "The towel was maroon",
+   "from": 578,
+   "to": 593
+  }
+ ],
+ "adl_P_11": [
+  {
+   "kind": "yes",
+   "question": "Did I put sugar in my tea?",
+   "other_words": "Was sugar added to my tea?",
+   "answer": "Yes, you put sugar in your tea.",
+   "from": 185,
+   "to": 245
+  },
+  {
+   "kind": "yes",
+   "question": "Did I put my shoes on?",
+   "other_words": "Have I got my shoes on after getting up from the desk?",
+   "answer": "Yes, you put on your white shoes.",
+   "from": 76,
+   "to": 92
+  },
+  {
+   "kind": "yes",
+   "question": "Did I wash my hands?",
+   "other_words": "Have I cleaned my hands at the sink?",
+   "answer": "Yes, you washed your hands at the bathroom sink.",
+   "from": 446,
+   "to": 460
+  },
+  {
+   "kind": "no",
+   "question": "Did I put milk in my tea?",
+   "other_words": "Was any milk added to my tea?",
+   "answer": "No, you did not put milk in your tea. You only added sugar.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I use the microwave?",
+   "other_words": "Have I heated anything in the microwave?",
+   "answer": "No, you did not use the microwave.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I wash my tea mug?",
+   "other_words": "Have I cleaned the glass mug I drank tea from?",
+   "answer": "No, you did not wash your tea mug.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I throw away the teabag?",
+   "other_words": "What time did I put the used teabag in the bin?",
+   "answer": "You threw the teabag in the bin at about 00:05:12.",
+   "from": 308,
+   "to": 314
+  },
+  {
+   "kind": "when",
+   "question": "When did I use my phone to dial a number?",
+   "other_words": "What time did I dial a number on my phone?",
+   "answer": "You started dialling on your phone at about 00:07:56.",
+   "from": 476,
+   "to": 488
+  },
+  {
+   "kind": "what",
+   "question": "Where did I put the big soda bottle?",
+   "other_words": "In which place did I leave the large bottle of soda?",
+   "answer": "You put the big soda bottle in the fridge.",
+   "from": 146,
+   "to": 154
+  },
+  {
+   "kind": "what",
+   "question": "How many spoons of sugar did I put in my tea?",
+   "other_words": "What number of spoonfuls of sugar went into my tea?",
+   "answer": "You put 3 spoons of sugar in your tea.",
+   "from": 232,
+   "to": 245
+  }
+ ],
+ "adl_P_12": [
+  {
+   "kind": "yes",
+   "question": "Did I brush my teeth?",
+   "other_words": "Have I cleaned my teeth?",
+   "answer": "Yes, you brushed your teeth.",
+   "from": 8,
+   "to": 48
+  },
+  {
+   "kind": "yes",
+   "question": "Did I wash my bowl?",
+   "other_words": "Has the bowl I used been cleaned?",
+   "answer": "Yes, you washed the bowl at the kitchen sink.",
+   "from": 304,
+   "to": 364
+  },
+  {
+   "kind": "yes",
+   "question": "Did I sweep the bathroom?",
+   "other_words": "Have I cleaned the bathroom floor with a broom?",
+   "answer": "Yes, you swept the bathroom floor.",
+   "from": 616,
+   "to": 655
+  },
+  {
+   "kind": "no",
+   "question": "Did I vacuum the floor?",
+   "other_words": "Have I used the vacuum cleaner?",
+   "answer": "No, you did not vacuum. You swept with a broom.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I put milk in my mug?",
+   "other_words": "Was any milk added to my hot drink?",
+   "answer": "No, you did not put milk in your mug.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I do the laundry?",
+   "other_words": "Have I washed my clothes?",
+   "answer": "No, you did not do the laundry.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I open the drink can?",
+   "other_words": "What time did I open my can of soda?",
+   "answer": "You opened the red drink can at about 00:06:23.",
+   "from": 380,
+   "to": 386
+  },
+  {
+   "kind": "when",
+   "question": "When did I pour hot water into my mug?",
+   "other_words": "What time did I fill my mug from the kettle?",
+   "answer": "You poured hot water into your mug at about 00:09:40.",
+   "from": 580,
+   "to": 585
+  },
+  {
+   "kind": "what",
+   "question": "What sport did I watch on TV?",
+   "other_words": "Which sport was showing on the television?",
+   "answer": "You watched basketball on TV.",
+   "from": 136,
+   "to": 184
+  },
+  {
+   "kind": "what",
+   "question": "What snack did I pour into the bowl?",
+   "other_words": "Which snack did I put in my bowl?",
+   "answer": "You poured green pea snacks into the bowl.",
+   "from": 688,
+   "to": 702
+  }
+ ],
+ "adl_P_13": [
+  {
+   "kind": "yes",
+   "question": "Did I mop the kitchen floor?",
+   "other_words": "Has the kitchen floor been mopped?",
+   "answer": "Yes, you mopped the kitchen floor.",
+   "from": 610,
+   "to": 688
+  },
+  {
+   "kind": "yes",
+   "question": "Did I vacuum the living room?",
+   "other_words": "Have I used the vacuum cleaner in the living room?",
+   "answer": "Yes, you vacuumed the living room.",
+   "from": 840,
+   "to": 960
+  },
+  {
+   "kind": "yes",
+   "question": "Did I put dates in a bowl?",
+   "other_words": "Have I taken some dates out into a small bowl?",
+   "answer": "Yes, you put some dates in a small glass bowl.",
+   "from": 1000,
+   "to": 1016
+  },
+  {
+   "kind": "no",
+   "question": "Did I put my clothes in the dryer?",
+   "other_words": "Have I used the dryer for my clothes?",
+   "answer": "No, you did not use the dryer. You only started the washing machine.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I eat the apple?",
+   "other_words": "Have I eaten my apple?",
+   "answer": "No, you did not eat the apple. You put it back in the fridge.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I use the microwave?",
+   "other_words": "Have I heated any food in the microwave?",
+   "answer": "No, you did not use the microwave.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I start the washing machine?",
+   "other_words": "What time did I set my clothes washing?",
+   "answer": "You started the washing machine at about 00:28:12.",
+   "from": 1688,
+   "to": 1698
+  },
+  {
+   "kind": "when",
+   "question": "When did I turn on the TV?",
+   "other_words": "What time was the television switched on?",
+   "answer": "You turned on the TV at about 00:19:06.",
+   "from": 1144,
+   "to": 1148
+  },
+  {
+   "kind": "what",
+   "question": "Where did I put the teapot after making tea?",
+   "other_words": "In which place did I leave the teapot?",
+   "answer": "You put the teapot on top of the kettle on the stove.",
+   "from": 782,
+   "to": 788
+  },
+  {
+   "kind": "what",
+   "question": "How many teabags did I put in the teapot?",
+   "other_words": "What number of teabags went into the teapot?",
+   "answer": "You put 1 teabag in the teapot.",
+   "from": 740,
+   "to": 748
+  }
+ ],
+ "adl_P_14": [
+  {
+   "kind": "yes",
+   "question": "Did I wipe the kitchen counter?",
+   "other_words": "Has the kitchen counter been wiped down?",
+   "answer": "Yes, you wiped the kitchen counter with a cloth.",
+   "from": 88,
+   "to": 170
+  },
+  {
+   "kind": "yes",
+   "question": "Did I make toast?",
+   "other_words": "Have I toasted some bread?",
+   "answer": "Yes, you made two slices of toast.",
+   "from": 390,
+   "to": 398
+  },
+  {
+   "kind": "yes",
+   "question": "Did I take my pills?",
+   "other_words": "Have I taken my tablets?",
+   "answer": "Yes, you took pills from the bottles in the kitchen.",
+   "from": 963,
+   "to": 1010
+  },
+  {
+   "kind": "no",
+   "question": "Did I boil water in a pot on the stove?",
+   "other_words": "Have I heated a pot of water on the stove?",
+   "answer": "No, you did not boil water on the stove.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I cook rice in the rice cooker?",
+   "other_words": "Have I used the rice cooker?",
+   "answer": "No, you did not use the rice cooker.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I shave?",
+   "other_words": "Have I shaved my face?",
+   "answer": "No, you did not shave.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I turn off the TV?",
+   "other_words": "What time was the television switched off?",
+   "answer": "You turned off the TV at about 00:15:42.",
+   "from": 941,
+   "to": 943
+  },
+  {
+   "kind": "when",
+   "question": "When did I brush my teeth?",
+   "other_words": "What time did I clean my teeth?",
+   "answer": "You started brushing your teeth at about 00:19:20.",
+   "from": 1160,
+   "to": 1190
+  },
+  {
+   "kind": "what",
+   "question": "What did I spread on my toast?",
+   "other_words": "Which spread did I put on my toast?",
+   "answer": "You spread Philadelphia cream cheese on your toast.",
+   "from": 402,
+   "to": 410
+  },
+  {
+   "kind": "what",
+   "question": "What did I press beside the door in the hallway?",
+   "other_words": "Which button did I push next to the hallway door?",
+   "answer": "You pressed the doorbell.",
+   "from": 1055,
+   "to": 1057
+  }
+ ],
+ "adl_P_15": [
+  {
+   "kind": "yes",
+   "question": "Did I brush my teeth?",
+   "other_words": "Have I cleaned my teeth?",
+   "answer": "Yes, you brushed your teeth.",
+   "from": 280,
+   "to": 305
+  },
+  {
+   "kind": "yes",
+   "question": "Did I put the red-lid container in the microwave?",
+   "other_words": "Have I heated the container with the red lid?",
+   "answer": "Yes, you heated the red-lid container in the microwave.",
+   "from": 1076,
+   "to": 1094
+  },
+  {
+   "kind": "yes",
+   "question": "Did I wash the black pot?",
+   "other_words": "Has the black pot been cleaned?",
+   "answer": "Yes, you washed the black pot at the kitchen sink.",
+   "from": 1128,
+   "to": 1202
+  },
+  {
+   "kind": "no",
+   "question": "Did the TV turn on when I used the remote?",
+   "other_words": "Was I able to switch on the television?",
+   "answer": "No, the TV did not turn on. The screen stayed dark.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I use the rice cooker?",
+   "other_words": "Have I cooked rice in the rice cooker?",
+   "answer": "No, you did not use the rice cooker.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I do the laundry?",
+   "other_words": "Have I washed my clothes?",
+   "answer": "No, you did not do the laundry.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I last take the red-lid container out of the microwave?",
+   "other_words": "What time did I last remove the red-lid container from the microwave?",
+   "answer": "You last took it out of the microwave at about 00:22:40.",
+   "from": 1356,
+   "to": 1364
+  },
+  {
+   "kind": "when",
+   "question": "When did I take out my pills?",
+   "other_words": "What time did I get my tablets from the pack?",
+   "answer": "You first took out your pills at about 00:24:40.",
+   "from": 1479,
+   "to": 1498
+  },
+  {
+   "kind": "what",
+   "question": "Where did I put my laptop?",
+   "other_words": "In which place is my laptop now?",
+   "answer": "You put your laptop in the pink bag on the chair.",
+   "from": 1562,
+   "to": 1572
+  },
+  {
+   "kind": "what",
+   "question": "What did I take out of the pink packet in the kitchen?",
+   "other_words": "Which food came out of the pink packet?",
+   "answer": "You took out white steamed buns.",
+   "from": 1278,
+   "to": 1294
+  }
+ ],
+ "adl_P_16": [
+  {
+   "kind": "yes",
+   "question": "Did I vacuum the floor?",
+   "other_words": "Have I used the vacuum cleaner?",
+   "answer": "Yes, you vacuumed the floor.",
+   "from": 508,
+   "to": 585
+  },
+  {
+   "kind": "yes",
+   "question": "Did I comb my hair?",
+   "other_words": "Is my hair combed?",
+   "answer": "Yes, you combed your hair in front of the mirror.",
+   "from": 106,
+   "to": 124
+  },
+  {
+   "kind": "yes",
+   "question": "Did I wash my plate?",
+   "other_words": "Has my plate been cleaned after eating?",
+   "answer": "Yes, you washed your plate at the kitchen sink.",
+   "from": 612,
+   "to": 624
+  },
+  {
+   "kind": "no",
+   "question": "Did I use the coffee maker?",
+   "other_words": "Have I made coffee in the machine?",
+   "answer": "No, you did not use the coffee maker.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I mop the floor?",
+   "other_words": "Has the floor been mopped?",
+   "answer": "No, you did not mop the floor. You vacuumed it.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I make a phone call?",
+   "other_words": "Have I called anyone on the phone?",
+   "answer": "No, you did not make a phone call.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I take my food out of the microwave?",
+   "other_words": "What time did I remove my plate from the microwave?",
+   "answer": "You took your food out of the microwave at about 00:07:28.",
+   "from": 446,
+   "to": 452
+  },
+  {
+   "kind": "when",
+   "question": "When did I pour milk into the red mug?",
+   "other_words": "What time did I put milk in my red mug?",
+   "answer": "You poured milk into the red mug at about 00:03:05.",
+   "from": 182,
+   "to": 188
+  },
+  {
+   "kind": "what",
+   "question": "Where did I put the red mug?",
+   "other_words": "In which place did I leave my red mug?",
+   "answer": "You put the red mug in the kitchen sink.",
+   "from": 226,
+   "to": 233
+  },
+  {
+   "kind": "what",
+   "question": "What colour towel did I dry my face with?",
+   "other_words": "Which colour was the towel I used on my face?",
+   "answer": "You dried your face with a yellow towel.",
+   "from": 96,
+   "to": 102
+  }
+ ],
+ "adl_P_17": [
+  {
+   "kind": "yes",
+   "question": "Did I use mouthwash?",
+   "other_words": "Have I rinsed my mouth with mouthwash?",
+   "answer": "Yes, you used mouthwash in the bathroom.",
+   "from": 44,
+   "to": 60
+  },
+  {
+   "kind": "yes",
+   "question": "Did I put milk in my tea?",
+   "other_words": "Was milk added to my tea?",
+   "answer": "Yes, you put milk in your tea.",
+   "from": 372,
+   "to": 380
+  },
+  {
+   "kind": "yes",
+   "question": "Did I have cereal?",
+   "other_words": "Have I made myself a bowl of cereal?",
+   "answer": "Yes, you made a bowl of cereal and ate it.",
+   "from": 516,
+   "to": 602
+  },
+  {
+   "kind": "no",
+   "question": "Did I eat a banana?",
+   "other_words": "Have I had one of the bananas?",
+   "answer": "No, you did not eat a banana. They stayed on top of the microwave.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I cook anything in the frying pan?",
+   "other_words": "Have I used the frying pan for cooking?",
+   "answer": "No, you did not cook anything in the frying pan.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I make toast?",
+   "other_words": "Have I toasted any bread?",
+   "answer": "No, you did not make toast.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I pour hot water into my mug?",
+   "other_words": "What time did I fill my mug from the kettle?",
+   "answer": "You poured hot water into your mug at about 00:05:36.",
+   "from": 334,
+   "to": 348
+  },
+  {
+   "kind": "when",
+   "question": "When did I take my mug out of the microwave?",
+   "other_words": "What time did I remove my mug from the microwave?",
+   "answer": "You took your mug out of the microwave at about 00:08:23.",
+   "from": 502,
+   "to": 506
+  },
+  {
+   "kind": "what",
+   "question": "What brand of tea did I use?",
+   "other_words": "Which make of teabag did I put in my mug?",
+   "answer": "You used Lipton tea.",
+   "from": 250,
+   "to": 256
+  },
+  {
+   "kind": "what",
+   "question": "Where did I go to eat my cereal?",
+   "other_words": "In which place did I start eating my cereal?",
+   "answer": "You went out to the balcony with your cereal.",
+   "from": 592,
+   "to": 600
+  }
+ ],
+ "adl_P_18": [
+  {
+   "kind": "yes",
+   "question": "Did I brush my teeth?",
+   "other_words": "Have I cleaned my teeth?",
+   "answer": "Yes, you brushed your teeth.",
+   "from": 44,
+   "to": 106
+  },
+  {
+   "kind": "yes",
+   "question": "Did I wash the dishes?",
+   "other_words": "Have the dishes been cleaned?",
+   "answer": "Yes, you washed the dishes with gloves on.",
+   "from": 550,
+   "to": 652
+  },
+  {
+   "kind": "yes",
+   "question": "Did I make my bed?",
+   "other_words": "Has my bed been made?",
+   "answer": "Yes, you made your bed.",
+   "from": 332,
+   "to": 492
+  },
+  {
+   "kind": "no",
+   "question": "Did I iron my clothes?",
+   "other_words": "Have I used an iron on my clothes?",
+   "answer": "No, you did not iron your clothes.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I vacuum the floor?",
+   "other_words": "Have I used a vacuum cleaner?",
+   "answer": "No, you did not vacuum the floor.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I use the microwave?",
+   "other_words": "Have I heated anything in the microwave?",
+   "answer": "No, you did not use the microwave.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I pour my tea?",
+   "other_words": "What time did I pour tea into my glass?",
+   "answer": "You poured your tea at about 00:18:24.",
+   "from": 1102,
+   "to": 1116
+  },
+  {
+   "kind": "when",
+   "question": "When did I pick up my blue water bottle?",
+   "other_words": "What time did I take my blue bottle in my hand?",
+   "answer": "You picked up your blue water bottle at about 00:12:30.",
+   "from": 748,
+   "to": 764
+  },
+  {
+   "kind": "what",
+   "question": "What colour gloves did I wear to wash the dishes?",
+   "other_words": "Which colour were my dishwashing gloves?",
+   "answer": "You wore blue gloves.",
+   "from": 552,
+   "to": 650
+  },
+  {
+   "kind": "what",
+   "question": "What did I wash after taking it out of the fridge?",
+   "other_words": "Which food from the fridge did I rinse under the tap?",
+   "answer": "You washed a tomato.",
+   "from": 724,
+   "to": 736
+  }
+ ],
+ "adl_P_19": [
+  {
+   "kind": "yes",
+   "question": "Did I vacuum the living room?",
+   "other_words": "Have I used the vacuum cleaner in the living room?",
+   "answer": "Yes, you vacuumed with the yellow vacuum cleaner.",
+   "from": 288,
+   "to": 425
+  },
+  {
+   "kind": "yes",
+   "question": "Did I brush my teeth?",
+   "other_words": "Have I cleaned my teeth?",
+   "answer": "Yes, you brushed your teeth.",
+   "from": 1248,
+   "to": 1355
+  },
+  {
+   "kind": "yes",
+   "question": "Did I mop the kitchen floor?",
+   "other_words": "Has the kitchen floor been mopped?",
+   "answer": "Yes, you mopped the kitchen floor.",
+   "from": 3448,
+   "to": 3500
+  },
+  {
+   "kind": "no",
+   "question": "Did I ride my bicycle?",
+   "other_words": "Have I been out on my bike?",
+   "answer": "No, you did not ride your bicycle. It stayed in the living room.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I use the coffee maker?",
+   "other_words": "Have I made coffee in the machine?",
+   "answer": "No, you did not use the coffee maker.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I iron my clothes?",
+   "other_words": "Have I used an iron on my clothes?",
+   "answer": "No, you did not iron your clothes.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I start the dryer?",
+   "other_words": "What time did I set my clothes drying?",
+   "answer": "You started the dryer at about 00:18:34.",
+   "from": 1106,
+   "to": 1116
+  },
+  {
+   "kind": "when",
+   "question": "When did I pour milk on my cereal?",
+   "other_words": "What time did I add milk to my cereal bowl?",
+   "answer": "You poured milk on your cereal at about 00:38:18.",
+   "from": 2296,
+   "to": 2303
+  },
+  {
+   "kind": "what",
+   "question": "How many bottles did I pour from into the washing machine?",
+   "other_words": "What number of laundry bottles did I use for the wash?",
+   "answer": "You used 2 bottles, one white and one blue.",
+   "from": 1938,
+   "to": 1976
+  },
+  {
+   "kind": "what",
+   "question": "Where did I put the black mug after pouring the milk?",
+   "other_words": "In which place did I leave my black mug to heat?",
+   "answer": "You put the black mug in the microwave.",
+   "from": 3406,
+   "to": 3410
+  }
+ ],
+ "adl_P_20": [
+  {
+   "kind": "yes",
+   "question": "Did I brush my teeth?",
+   "other_words": "Have I cleaned my teeth?",
+   "answer": "Yes, you brushed your teeth.",
+   "from": 76,
+   "to": 190
+  },
+  {
+   "kind": "yes",
+   "question": "Did I wash the frying pan?",
+   "other_words": "Has the frying pan been cleaned?",
+   "answer": "Yes, you washed the frying pan at the kitchen sink.",
+   "from": 430,
+   "to": 525
+  },
+  {
+   "kind": "yes",
+   "question": "Did I sweep the kitchen floor?",
+   "other_words": "Has the kitchen floor been swept?",
+   "answer": "Yes, you swept the kitchen floor.",
+   "from": 1306,
+   "to": 1330
+  },
+  {
+   "kind": "no",
+   "question": "Did I ride my bicycle?",
+   "other_words": "Have I been out on my bike?",
+   "answer": "No, you did not ride your bicycle.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I iron my clothes?",
+   "other_words": "Have I used an iron on my clothes?",
+   "answer": "No, you did not iron your clothes.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "no",
+   "question": "Did I water any plants?",
+   "other_words": "Have I given water to any plants?",
+   "answer": "No, you did not water any plants.",
+   "from": null,
+   "to": null
+  },
+  {
+   "kind": "when",
+   "question": "When did I turn on the TV?",
+   "other_words": "What time was the television switched on?",
+   "answer": "You turned on the TV at about 00:25:17.",
+   "from": 1514,
+   "to": 1520
+  },
+  {
+   "kind": "when",
+   "question": "When did I use my phone to dial a number?",
+   "other_words": "What time did I dial a number on my phone?",
+   "answer": "You dialled on your phone at about 00:18:16.",
+   "from": 1096,
+   "to": 1107
+  },
+  {
+   "kind": "what",
+   "question": "What did I cook in the pot on the stove?",
+   "other_words": "Which food did I put in the pot of boiling water?",
+   "answer": "You cooked dumplings.",
+   "from": 866,
+   "to": 888
+  },
+  {
+   "kind": "what",
+   "question": "Where did I take my laundry?",
+   "other_words": "In which place did I wash my clothes?",
+   "answer": "You took your laundry to the shared laundry room.",
+   "from": 678,
+   "to": 752
+  }
+ ]
+}

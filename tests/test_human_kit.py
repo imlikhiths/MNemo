@@ -90,7 +90,7 @@ def test_every_kind_of_mistake_in_the_question_files_is_named():
     a, b = _file("Sneha", 1, recs[:10]), _file("Avinash", 2, recs[10:9:-1] + recs[12:])   # P_11 missing
     a["data"][recs[0]][0]["to"] = 1e6                                  # after the end of the recording
     a["data"][recs[0]][3]["from"] = 5.0                                # a "did not happen" question with a time
-    a["data"][recs[1]][1]["question"] = a["data"][recs[0]][1]["question"]       # the same question twice
+    a["data"][recs[0]][1]["question"] = a["data"][recs[0]][2]["question"]       # the same question twice in one recording
     a["data"][recs[2]][2]["other_words"] = "Was it done"               # no question mark
     b["data"][recs[0]] = b["data"].pop(recs[12])                       # a recording of the other half, written twice
     del a["data"][recs[3]][4]["answer"]                               # a missing field
