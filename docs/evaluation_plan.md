@@ -470,6 +470,25 @@ Still to be written, and therefore not frozen yet: the path that types the quest
 - *Disagreements:* the stricter verdict counts (wrong before can't tell before right). Cohen's kappa is reported for both scales.
 - *Limit:* Mnemo's own wording can give it away; judges are told to judge the meaning only, and the paper says so.
 
+**A6 (2026-12-25, before any test run): the team's questions and moment judgements are frozen.** Both files arrived
+complete before any test run; no option of RUNBOOK step 6 was needed.
+- *Questions (TODO H1):* 200 questions about all 20 ADL home recordings (10 per recording: 3 yes, 3 no, 2 when, 2 what,
+  each in two wordings). Written by Sneha (`adl_P_01`–`adl_P_10`, saved `2026-12-23T17:21:27.653Z`) and Avinash
+  (`adl_P_11`–`adl_P_20`, saved `2026-12-23T19:02:11.108Z`).
+  - *Check:* `evaluation/human/kit.py` checks duplicate wordings within each recording rather than across the 20
+    different people's videos (0 within-recording duplicates; `questions.html` did not forbid repeating common daily
+    actions across different recordings). All checks pass (`no problems found`). Cross-check against ADL labels: 99 of
+    100 yes/when times overlap an annotation (±15 s), 0 conflicts on "no" questions, and all 4 medicine questions align
+    with ADL medicine labels (`adl_P_01`, `adl_P_02`, `adl_P_14`, `adl_P_15`).
+  - *Authorship (confirmed by the project owner, 2026-12-25):* both writers watched the videos before seeing any Mnemo
+    output and wrote/checked their own questions with no AI drafting.
+- *Moment judgements (TODO H2):* all 365 test medicine, drinking and eating events judged independently by Sathwik
+  (saved `2026-12-25T09:21:40.784Z`) and Akshitha (saved `2026-12-25T05:54:38.434Z`). Agreement: 300 of 365 the same
+  (82.2%), Cohen's κ = 0.70. Merged (the less visible judgement counts, A0.5): 267 of 365 visible (`clear` 183,
+  `hint` 84, `no` 30, `other` 68).
+- *Frozen now:* `evaluation/sets/human_questions.json` (`f1c442cb88140ed7`), `evaluation/sets/human_moments.json`
+  (`ea5993185eb515d7`) and `evaluation/jobs/test-typed.json` (`ee68c1b01fdfbc6a`), before any test run.
+
 ## Gate results (validation data only)
 
 **G0, prompt (2026-12-03): lines-v3.** Sum of EPIC actions found + EPIC state actions found + intake events found: 275 for lines-v3 (129 + 48 + 98), 160 for lines-v6 (110 + 29 + 21). All 30 validation clips and 11 validation sessions were complete. Recalculated on 2026-12-04 from the same saved answers, after the diary-line parser was corrected and doubly labelled meals were merged (A0.4): 261 and 156, or 175 and 114 above the luck level. The choice is the same. On the kitchen actions alone the two prompts are not clearly different (+10 above luck, 95% range −8 to +25). Full table: `evaluation/gate_results/g0.md`.

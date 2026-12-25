@@ -50,6 +50,17 @@
   {
    "on": "2026-12-24",
    "why": "Amendment A5.2: how answers in words are judged blind by two people (evaluation/human/judge_answers.py) joins the frozen code, before any test run."
+  },
+  {
+   "changed": [
+    "settings / people / moments_file: frozen None, now ea5993185eb515d7",
+    "settings / people / questions_file: frozen None, now f1c442cb88140ed7",
+    "settings / people / typed_jobs_sha: frozen None, now ee68c1b01fdfbc6a"
+   ]
+  },
+  {
+   "on": "2026-12-25",
+   "why": "Amendment A6: the people's questions, their job file and the moment judgements are frozen before any test run."
   }
  ],
  "settings": {
@@ -110,9 +121,9 @@
    "torch": "2.11.0"
   },
   "people": {
-   "questions_file": null,
-   "moments_file": null,
-   "typed_jobs_sha": null
+   "questions_file": "f1c442cb88140ed71d5a2ae7d03dc29ab5097dab9cad70f119b23b4ee9097188",
+   "moments_file": "ea5993185eb515d7bc4bb4cb5aec38eef06c97a883778df23c536e7a76ac4736",
+   "typed_jobs_sha": "ee68c1b01fdfbc6ad1db0ef04b06020fee1039451aae7f6d930bad0930527075"
   }
  },
  "code": {

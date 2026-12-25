@@ -45,14 +45,14 @@ Steps in detail: `RUNBOOK.md`. Background and numbers: `KNOWLEDGE.md`.
 | Left-open alerts code (S3, A4) | built, frozen; test run pending | `evaluation/alerts.py`, `evaluation/gate_results/alerts_val.md` | agent | run once after E4 |
 | Team-file checker (`kit check`) | done 24 Dec | `evaluation/human/kit.py`, `tests/test_human_kit.py` | — | use on arrival |
 | Kaggle-run checker | done 24 Dec | `tools/check_runs.py`, `tests/test_check_runs.py`; the rehearsal run checks as 56/56 COMPLETE | — | use after every GPU run |
-| Freeze watches the people's files | done 24 Dec | `evaluation/freeze.py` (`PEOPLE_FILES`, `jobs_sha`): empty until they arrive, then they must be frozen with A6 | — | RUNBOOK step 7 |
+| Freeze watches the people's files | **done 25 Dec (A6)** | `evaluation/frozen.json` now pins `human_questions.json` (`f1c442cb88140ed7`), `human_moments.json` (`ea5993185eb515d7`), `test-typed.json` (`ee68c1b01fdfbc6a`) | — | keep frozen |
 | Kitchen test features (F5, part 1) | done | commit `96e0f4f`: 8 sessions, 100 clips, 145 picture files, all pass F3 | — | none |
 | Charades-Ego test picture features (F5) | done | 760 files in `~/Documents/Engram/datasets/features/clip`, pass F3 (`--only pictures`) | — | none |
 | Charades-Ego test hand features (F5) | **done 25 Dec** | `charades_sessions`: 6.1 h, 27/27 recordings hands good, 760/760 videos pictures good — `every file is there and undamaged` (58 min, 8 workers) | — | none |
 | `engram-adl` Kaggle dataset (H0) | made (UNVERIFIED) | Likhith reported on 17 Dec that he ran `colab/home_videos.ipynb` and has the dataset; the agent could not see Kaggle | Likhith | share with Sneha, Avinash, Sathwik, Akshitha; RUNBOOK step 1 |
 | ADL test features (F5, part 2) | **not started** | no `test_features_home_0.zip` in `~/Downloads` | Likhith (Kaggle) | RUNBOOK step 2 |
-| 200 questions on P_01–P_20 (H1) | **done 25 Dec (not frozen yet)** | `evaluation/sets/human_questions.json` (200 Qs, 20 recordings) and `evaluation/jobs/test-typed.json`; `kit check questions`: `no problems found` after per-recording duplicate check in `kit.py`; authorship confirmed by Likhith (no AI drafting, video watched first) | — | freeze in A6 (RUNBOOK step 7) |
-| Judgements of 365 moments (H2) | **done 25 Dec** | `evaluation/sets/human_moments.json` (Sathwik + Akshitha, 365/365 each, 300 same = 82.2%, Cohen's kappa 0.70, 267/365 visible: clear 183, hint 84, no 30, other 68); `kit check moments`: no problems found | — | freeze in A6 (RUNBOOK step 7) |
+| 200 questions on P_01–P_20 (H1) | **done & frozen (A6, 25 Dec)** | `evaluation/sets/human_questions.json` (200 Qs, 20 recordings) and `evaluation/jobs/test-typed.json`; `kit check questions`: `no problems found`; authorship confirmed by Likhith | — | none |
+| Judgements of 365 moments (H2) | **done & frozen (A6, 25 Dec)** | `evaluation/sets/human_moments.json` (Sathwik + Akshitha, 365/365 each, 300 same = 82.2%, Cohen's kappa 0.70, 267/365 visible: clear 183, hint 84, no 30, other 68); `kit check moments`: no problems found | — | none |
 | Final test diaries (E4, part 1) | not started; waits for F5, H1, H2 (plan order) | `evaluation/jobs/test.json` (526 jobs) | Likhith (Kaggle) | RUNBOOK step 8 |
 | Windows chosen by the gate on test (A5) | not started; needs test diaries + all features | `evaluation/window_choice.py` | agent | RUNBOOK step 9 |
 | Final test answers (E4, part 2) | not started | `evaluation/jobs/test-answers.json` (827 questions) | Likhith (Kaggle) | RUNBOOK step 10 |
@@ -85,5 +85,5 @@ seeing any Mnemo output and wrote/checked their own questions with no AI draftin
   so anything Kaggle needs must reach that branch. This handoff is on the local branch `handoff` (made from
   `evaluation`), not pushed. Before RUNBOOK step 7, bring it into `evaluation` with Likhith's OK:
   `git switch evaluation && git merge --ff-only handoff`, then push `evaluation`.
-- Tests: 455 passed, 3 skipped, 1 expected freeze diff (`human_moments.json` saved, awaits A6 freeze) on 25 Dec; plus 3 new tests passed (`test_retrieval.py`, `test_mistakes.py`).
+- Tests: 459 passed, 3 skipped on 25 Dec (`.mnemovenv/bin/python -m pytest -q`; `evaluation.freeze`: `Everything is as it was frozen.`).
 - App repo `imlikhiths/mnemo-software`: branch `shared-answers` pushed, not merged into `main`.

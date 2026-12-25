@@ -366,6 +366,8 @@ The app works. The paper draft was judged not ready for a Q1 journal on 25 Novem
 
 ## Log
 
+- **25 Dec 2026 (A6 freeze):** Likhith approved Amendment A6. Added A6 to `docs/evaluation_plan.md` and froze `evaluation/sets/human_questions.json` (`f1c442cb88140ed7`), `evaluation/sets/human_moments.json` (`ea5993185eb515d7`), and `evaluation/jobs/test-typed.json` (`ee68c1b01fdfbc6a`) in `evaluation/frozen.json`.
+
 - **25 Dec 2026 (evening):** **F5 part 3 done** (58 min, 8 workers): `tools.check_features --stage test --sets charades_sessions` reports `27/27 hands good, 760/760 pictures good — every file is there and undamaged`. **H1 done:** Likhith approved per-recording duplicate check in `kit.py` and confirmed both writers watched the videos first with no AI drafting; saved `evaluation/sets/human_questions.json` and `evaluation/jobs/test-typed.json` (`no problems found`, 19/19 kit+typed tests pass). Drafted Amendment A6, waiting on Likhith's OK to freeze. Only remaining pre-test feature job: `test_features_home_0.zip` (Kaggle CPU run with `engram-adl`).
 
 - **25 Dec 2026 (later):** Laptop plugged in (`AC*/online = 1`); launched **F5 part 3** (8 parallel Charades-Ego test hand-feature workers). Built & validated **SE4** (`evaluation/retrieval.py`, `retrieval_val.md`: homes `engram-chosen` R@20 54.2% kw → 94.0% hybrid; kitchen R@40 41.3% → 60.0%) and **S4** (`evaluation/mistakes.py`, `mistakes_val.md`).
